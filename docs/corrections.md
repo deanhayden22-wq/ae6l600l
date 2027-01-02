@@ -16638,3 +16638,14 @@ Trace: `disassembly/analysis/every_two_byte_cell_trace.txt`. Checks: `scripts/tr
 * **Worth a log when an injector seems to be missing:** u16 `0xFFFF7D80` (0 = all four run) and `0xFFFF7D08` (255 = no torque cut).
 * **Six labels completed** that said only who writes the cell.
 * **Not covered:** counters that need more than 0.4 s, or act only in a start.
+
+---
+
+## 1129. For 207 of the 324 cells reached through pointer lists the filling routine is known now; for 117 it is not — **EMULATION; DECODED; ANSWERS plan row 928; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/who_fills_the_lists_trace.txt`. Checks: `scripts/trace/who_fills_the_lists.py`.
+
+* **207 of 324** cells now have the routine and the instruction that fills them; the trace lists them.
+* **23** showed only the store of 0, **94** none: front sensor test results, wake-up timer, driver chip lines, scan tool answers.
+* **No effect on the tune:** these are test results and answers, not fuel, timing or boost.
+* **Left for after the join:** the labels themselves and the 157 comments of item 1117, since they are on the tandem line.
