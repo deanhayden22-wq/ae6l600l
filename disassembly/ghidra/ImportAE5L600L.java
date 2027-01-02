@@ -2226,6 +2226,7 @@ public class ImportAE5L600L extends GhidraScript {
         count += new DecodedLabels48().apply();
         count += new DecodedLabels49().apply();
         count += new DecodedLabels50().apply();
+        count += new DecodedLabels51().apply();
         // <<< END decoded labels <<<
         printf("ImportAE5L600L: Applied %d labels/comments.\n", count);
         printf("Done! ROM is labeled for AE5L600L analysis.\n");
@@ -20389,6 +20390,30 @@ public class ImportAE5L600L extends GhidraScript {
             + "440).");
         count += labelComment(0x000BF808L, "overlay_page_bit",
             "[DECODED] 1 << r4. (item 397) Trace: code_memory_leftovers_trace.txt (corrections item 397).");
+        count += labelComment(0x000C0000L, "rom_stamp_to_ram_value_1",
+            "[TRACED] u8: 65 (stock the same). Use: [BF90] = this in 0x05CF7C rom_stamp_to_ram. Read from the "
+            + "bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C0001L, "rom_stamp_to_ram_value_2",
+            "[TRACED] u8: 69 (stock the same). Use: [BF91] = this in 0x05CF7C rom_stamp_to_ram. Read from the "
+            + "bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C0002L, "rom_stamp_to_ram_value_3",
+            "[TRACED] u8: 53 (stock the same). Use: [BF92] = this in 0x05CF7C rom_stamp_to_ram. Read from the "
+            + "bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C0003L, "rom_stamp_to_ram_value_4",
+            "[TRACED] u8: 76 (stock the same). Use: [BF93] = this in 0x05CF7C rom_stamp_to_ram. Read from the "
+            + "bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C0004L, "rom_stamp_to_ram_value_5",
+            "[TRACED] u8: 54 (stock the same). Use: [BF94] = this in 0x05CF7C rom_stamp_to_ram. Read from the "
+            + "bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C0005L, "rom_stamp_to_ram_value_6",
+            "[TRACED] u8: 48 (stock the same). Use: [BF95] = this in 0x05CF7C rom_stamp_to_ram. Read from the "
+            + "bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C0006L, "rom_stamp_to_ram_value_7",
+            "[TRACED] u8: 48 (stock the same). Use: [BF96] = this in 0x05CF7C rom_stamp_to_ram. Read from the "
+            + "bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C0007L, "rom_stamp_to_ram_value_8",
+            "[TRACED] u8: 76 (stock the same). Use: [BF97] = this in 0x05CF7C rom_stamp_to_ram. Read from the "
+            + "bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000C008CL, "pedal_volts_offset",
             "[TRACED] f32 0; a cell = (it + 7.62939e-05 * ([8DA0] * [4120])) or (? + 7.62939e-05 * ?); read "
             + "by 0x005840 pedal_adc_spike_filter. (item 430) Trace: calibration_names_trace.txt (corrections "
@@ -20396,6 +20421,30 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000C0094L, "pedal_spike_repeat_limit",
             "[TRACED] u8 3; ? >= it; read by 0x005840 pedal_adc_spike_filter. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000C0110L, "knock_cal_copy_cam_2_pulses_expected_value",
+            "[TRACED] u8: 2 (stock the same). Use: [8DCE] = this in 0x058800 knock_cal_copy; [8DCF] = this in "
+            + "0x058800 knock_cal_copy. [8DCE] = cam_2_pulses_expected. Changing it changes the result in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C0111L, "knock_cal_copy_cam_2_count_value",
+            "[TRACED] u8: 3 (stock the same). Use: [8DCA] = this in 0x058800 knock_cal_copy; [8DCB] = this in "
+            + "0x058800 knock_cal_copy. [8DCA] = cam_2_count_step. Changing it changes the result in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C0112L, "knock_cal_copy_cam_2_angle_step_1_value",
+            "[TRACED] u8: 2 (stock the same). Use: [8DC4] = this in 0x058800 knock_cal_copy. [8DC4] = "
+            + "cam_2_angle_step_1. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C0113L, "knock_cal_copy_cam_3_angle_step_1_value",
+            "[TRACED] u8: 8 (stock the same). Use: [8DC6] = this in 0x058800 knock_cal_copy. [8DC6] = "
+            + "cam_3_angle_step_1. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C0114L, "knock_cal_copy_cam_2_angle_step_2_value",
+            "[TRACED] u8: 14 (stock the same). Use: [8DC5] = this in 0x058800 knock_cal_copy. [8DC5] = "
+            + "cam_2_angle_step_2. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C0115L, "knock_cal_copy_cam_3_angle_step_2_value",
+            "[TRACED] u8: 20 (stock the same). Use: [8DC7] = this in 0x058800 knock_cal_copy. [8DC7] = "
+            + "cam_3_angle_step_2. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000C0BADL, "cal_Boost_Control_Disable_Delay_Fine_Correction",
             "[TRACED] table or number: \"Boost Control Disable Delay (Fine Correction)\". [5D02] passes. (item "
             + "852) Trace: old_calibration_labels_trace.txt (corrections item 852).");
@@ -20593,6 +20642,19 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 4 (stock the same). Use: this > 5 in 0x05668E throttle_steady_on_stop. Changing it "
             + "changes the result in the emulator. (item 868) Trace: "
             + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000C306AL, "sai_pump_time_used_margin_high",
+            "[TRACED] u16: 62 (stock the same). Use: 0x0BEA98() > (this + 15) in 0x059564 sai_pump_time_used. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C306EL, "sai_pump_time_used_margin_low",
+            "[TRACED] u16: 15 (stock the same). Use: 0x0BEA98() > (62 + this) in 0x059564 sai_pump_time_used. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C30B0L, "pedal_released_pedal_released_pass_count_limit",
+            "[TRACED] u16: 3 (stock the same). Use: [85D4] >= this in 0x04FBE0 pedal_released_check; [85D4] = "
+            + "this in 0x04F574 torque_request_block_init. [85D4] = pedal_released_pass_count. Seen in a "
+            + "comparison in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
         count += labelComment(0x000C30C0L, "quiet_pressure_store_tank_pressure_test_wait_limit",
             "[TRACED] u16: 78 (stock the same). Use: [7E70] >= this in 0x03E6E0 quiet_pressure_store. [7E70] "
             + "= tank_pressure_test_wait. Read from the bytes only. (item 867) Trace: "
@@ -20606,6 +20668,22 @@ public class ImportAE5L600L extends GhidraScript {
             + "throttle_steady_on_stop. [8CB0] = plate_position_now_stop_check. Changing it changes the result "
             + "in the emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
             + "868).");
+        count += labelComment(0x000C3444L, "pedal_released_request_as_sport_pedal_limit_1",
+            "[TRACED] f32: 0.001 (stock the same). Use: this or 0.001 > [8584] in 0x04FBE0 "
+            + "pedal_released_check. [8584] = request_as_sport_pedal_percent. Changing it changes the result in "
+            + "the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C3448L, "pedal_released_request_as_sport_pedal_limit_2",
+            "[TRACED] f32: 0.001 (stock the same). Use: 0.001 or this > [8584] in 0x04FBE0 "
+            + "pedal_released_check. [8584] = request_as_sport_pedal_percent. Changing it changes the result in "
+            + "the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C344CL, "pedal_released_request_as_sport_pedal_limit_3",
+            "[TRACED] f32: 0.252 (stock the same). Use: this or 0.252 > [8584] in 0x04FBE0 "
+            + "pedal_released_check. [8584] = request_as_sport_pedal_percent. Changing it changes the result in "
+            + "the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C3450L, "pedal_released_request_as_sport_pedal_limit_4",
+            "[TRACED] f32: 0.252 (stock the same). Use: 0.252 or this > [8584] in 0x04FBE0 "
+            + "pedal_released_check. [8584] = request_as_sport_pedal_percent. Changing it changes the result in "
+            + "the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000C3474L, "cal_Gear_Determination_Thresholds_A",
             "[TRACED] table: Numbers of the definition table \"Gear Determination Thresholds A\". (item 851) "
             + "Trace: table_scale_labels_trace.txt (corrections item 851).");
@@ -20672,9 +20750,31 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 3 (stock the same). Use: [7244] >= this in 0x02EB02 eeprom_writeback_pass. [7244] = "
             + "eeprom_writeback_state. Read from the bytes only. (item 865) Trace: fuel_number_names_trace.txt "
             + "(corrections item 865).");
+        count += labelComment(0x000C47BDL, "wake_timer_first_setting_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x05B82E wake_timer_first_setting. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000C47BFL, "wake_timer_next_wait_limit",
+            "[TRACED] u8: 5 (stock the same). Use: this >= 2 in 0x05BB38 wake_timer_next_wait; [3694] = this "
+            + "in 0x05BE18 wake_timer_ask_next. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C47C0L, "wake_timer_ask_next_wake_timer_count_value",
+            "[TRACED] u8: 7 (stock the same). Use: [3694] = this in 0x05BE18 wake_timer_ask_next; [8EEE] = 5 "
+            + "or this or 9 in 0x05B73C wake_count_update. [3694] = wake_timer_count. Changing it changes the "
+            + "result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000C47C1L, "wake_time_wake_timer_count_margin",
+            "[TRACED] u8: 9 (stock the same). Use: [3694] >= (this + -1) in 0x05B5D8 wake_time_check; [8EEE] "
+            + "= 5 or 7 or this in 0x05B73C wake_count_update. [3694] = wake_timer_count. Changing it changes "
+            + "the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
         count += labelComment(0x000C48DCL, "front_stuck_test_min_run_passes",
             "[TRACED] u16 7500; [67EC] >= it; read by 0x06665E front_stuck_conditions. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000C4B04L, "device_bit_off_sequence_timer_wake_passes_limit",
+            "[TRACED] u32: 112500 (stock the same). Use: [8EA0] >= this in 0x05AB44 device_bit_off_sequence. "
+            + "[8EA0] = timer_wake_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000C5054L, "ctl7904_init_tail_ctl7904_centre_rec_limit_1",
             "[TRACED] f32: 0.028 (stock the same). Use: this > [318C] in 0x034F28 ctl7904_init_tail; [318C] = "
             + "((-0.01 / -1) + this) in 0x035E88 ctl7904_filter_start. [318C] = ctl7904_centre_rec. Seen in a "
@@ -20711,6 +20811,15 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 0 (stock the same). Use: [76D8] = ((? + ?) + this) in 0x032204 "
             + "ptr_table_state_block_update_0x032204. [76D8] = afc_model_out_a. Changing it changes the result "
             + "in the emulator. (item 865) Trace: fuel_number_names_trace.txt (corrections item 865).");
+        count += labelComment(0x000C5658L, "wake_time_limit_low",
+            "[TRACED] f32: 3600 (stock the same). Use: this or 5400 > 60000 in 0x05B5D8 wake_time_check; "
+            + "near([3674], 60000, +-60) or near([3674], 60000 or this, +-60) = 0 in 0x05B5D8 wake_time_check. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000C565CL, "wake_time_limit_high",
+            "[TRACED] f32: 5400 (stock the same). Use: 3600 or this > 60000 in 0x05B5D8 wake_time_check; 180 "
+            + "> 3600 or this in 0x05BB38 wake_timer_next_wait. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000C56B4L, "leak_test_out1_soak_leak_test_pressure_limit_low",
             "[TRACED] f32: -38.303 (stock the same). Use: [AC6C] > this in 0x03E2BC leak_test_out1_soak. "
             + "[AC6C] = leak_test_pressure. Seen in a comparison in the emulator. (item 867) Trace: "
@@ -20875,6 +20984,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 16 (stock the same). Use: [7A51] > this in 0x037492 vapour_flow_lag_gain. [7A51] = "
             + "vapour_lag_passes_a. Seen in a comparison in the emulator. (item 867) Trace: "
             + "open_loop_cut_number_names_trace.txt (corrections item 867).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels19 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000CBBF7L, "vapour_flow_lag_gain_vapour_lag_passes_b_limit",
             "[TRACED] u8: 16 (stock the same). Use: [7A52] > this in 0x037492 vapour_flow_lag_gain. [7A52] = "
             + "vapour_lag_passes_b. Seen in a comparison in the emulator. (item 867) Trace: "
@@ -20987,13 +21103,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: 65535 (stock the same). Use: [3164] >= this in 0x02FDE0 crank_test_addend_update. "
             + "[3164] = fuel_pump_command_count. Seen in a comparison in the emulator. (item 865) Trace: "
             + "fuel_number_names_trace.txt (corrections item 865).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels19 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000CBC22L, "crank_test_addend_test_pulse_cycle_count_limit_1",
             "[TRACED] u16: 65535 (stock the same). Use: [7304] >= this in 0x02FDE0 crank_test_addend_update. "
             + "[7304] = test_pulse_cycle_count. Read from the bytes only. (item 865) Trace: "
@@ -22122,6 +22231,13 @@ public class ImportAE5L600L extends GhidraScript {
             + "ctl7904_rear_target_lag. [78AC] = rear_target_offset_by_speed, [78B8] = rear_o2_target_smoothed. "
             + "Changing it changes the result in the emulator. (item 865) Trace: fuel_number_names_trace.txt "
             + "(corrections item 865).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels20 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000CC0DCL, "ctl7904_offset_by_speed_rear_target_offset_by_speed_value",
             "[TRACED] f32: 0 (stock the same). Use: [78AC] = this in 0x03528A ctl7904_offset_by_speed. [78AC] "
             + "= rear_target_offset_by_speed. Changing it changes the result in the emulator. (item 865) Trace: "
@@ -22231,13 +22347,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 0 (stock the same). Use: ([797C] + this) > [7944] in 0x0359A4 "
             + "rear_trim_filter_and_vote. [797C] = rear_learn_band_low, [7944] = rear_trim_kept_copy. Read from "
             + "the bytes only. (item 865) Trace: fuel_number_names_trace.txt (corrections item 865).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels20 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000CC14CL, "rear_trim_filter_and_vote_rear_learn_band_high_margin",
             "[TRACED] f32: 0 (stock the same). Use: ([7980] + this) > [7944] in 0x0359A4 "
             + "rear_trim_filter_and_vote. [7980] = rear_learn_band_high, [7944] = rear_trim_kept_copy. Changing "
@@ -23366,6 +23475,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 69 (stock the same). Use: this > [64D8] in 0x03BFA6 throttle_fault_zone; (this - "
             + "13.8) > [64D8] in 0x03BFA6 throttle_fault_zone. [64D8] = accel_pedal. Seen in a comparison in "
             + "the emulator. (item 867) Trace: open_loop_cut_number_names_trace.txt (corrections item 867).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels21 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000CC5ECL, "throttle_fault_zone_pedal_margin",
             "[TRACED] f32: 13.8 (stock the same). Use: (34.5 - this) > [64D8] in 0x03BFA6 "
             + "throttle_fault_zone; (69 - this) > [64D8] in 0x03BFA6 throttle_fault_zone. [64D8] = accel_pedal. "
@@ -23500,13 +23616,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000CCDA0L, "cal_Minimum_Primary_Open_Loop_Enrichment_Throttle",
             "[TRACED] table or number: \"Minimum Primary Open Loop Enrichment (Throttle)\". [62DC] throttle "
             + "plate. (item 852) Trace: old_calibration_labels_trace.txt (corrections item 852).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels21 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000CCDA8L, "axis_pedal_of_minimum_primary_open_loop_enrichment_accelerator",
             "[TRACED] scale: Scale for Accelerator Pedal Angle (6 points) of \"Minimum Primary Open Loop "
             + "Enrichment (Accelerator)\". Input: accel_pedal [64D8]. (item 851) Trace: "
@@ -23836,6 +23945,38 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 255 (stock the same). Use: this = 0 in 0x043782 knock_detector. Changing it changes "
             + "the result in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections "
             + "item 866).");
+        count += labelComment(0x000D298CL, "knock_cal_copy_knock_range_lo_value",
+            "[TRACED] u8: 1 (stock the same). Use: [8DB0] = this in 0x058800 knock_cal_copy. [8DB0] = "
+            + "knock_range_lo. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D298DL, "knock_cal_copy_knock_range_lo_slot_1_value",
+            "[TRACED] u8: 1 (stock the same). Use: [8DB1] = this in 0x058800 knock_cal_copy. [8DB1] = "
+            + "knock_range_lo_slot_1. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D298EL, "knock_cal_copy_knock_range_lo_slot_2_value",
+            "[TRACED] u8: 1 (stock the same). Use: [8DB2] = this in 0x058800 knock_cal_copy. [8DB2] = "
+            + "knock_range_lo_slot_2. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D298FL, "knock_cal_copy_knock_range_lo_slot_3_value",
+            "[TRACED] u8: 1 (stock the same). Use: [8DB3] = this in 0x058800 knock_cal_copy. [8DB3] = "
+            + "knock_range_lo_slot_3. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D2990L, "knock_cal_copy_knock_range_hi_value",
+            "[TRACED] u8: 2 (stock the same). Use: [8DB4] = this in 0x058800 knock_cal_copy. [8DB4] = "
+            + "knock_range_hi. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D2991L, "knock_cal_copy_knock_range_hi_slot_1_value",
+            "[TRACED] u8: 2 (stock the same). Use: [8DB5] = this in 0x058800 knock_cal_copy. [8DB5] = "
+            + "knock_range_hi_slot_1. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D2992L, "knock_cal_copy_knock_range_hi_slot_2_value",
+            "[TRACED] u8: 2 (stock the same). Use: [8DB6] = this in 0x058800 knock_cal_copy. [8DB6] = "
+            + "knock_range_hi_slot_2. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D2993L, "knock_cal_copy_knock_range_hi_slot_3_value",
+            "[TRACED] u8: 2 (stock the same). Use: [8DB7] = this in 0x058800 knock_cal_copy. [8DB7] = "
+            + "knock_range_hi_slot_3. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000D2994L, "knock_gain_range_select_limit",
             "[TRACED] u8: 255 (stock the same). Use: this = -1 in 0x043B7C knock_gain_range_select; [81B1] = "
             + "? in 0x043B7C knock_gain_range_select. Changing it changes the result in the emulator. (item "
@@ -24541,6 +24682,13 @@ public class ImportAE5L600L extends GhidraScript {
             + "ol_timing_retard_ramp_step; max(([8004] - this) or ([8004] - this or 0.02), 0) in 0x0415B8 "
             + "ol_timing_retard_ramp_step. [8004] = ol_timing_retard_ramp. Changing it changes the result in "
             + "the emulator. (item 866) Trace: timing_knock_number_names_trace.txt (corrections item 866).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels22 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000D2C04L, "enrich_timing_factor_enrichment_for_timing_held_step_down",
             "[TRACED] f32: 0.003 (stock the same). Use: [800C] = max(([800C] - this), [8010]) in 0x0418AC "
             + "enrich_timing_factor. [800C] = enrichment_for_timing_held, [8010] = enrichment_for_timing. "
@@ -24686,13 +24834,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 0 (stock the same). Use: [805C] = this in 0x042506 tip_in_pull_run. [805C] = "
             + "tip_in_timing_pull. Changing it changes the result in the emulator. (item 866) Trace: "
             + "timing_knock_number_names_trace.txt (corrections item 866).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels22 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000D2C94L, "tip_in_pull_run_rpm_limit",
             "[TRACED] f32: 3000 (stock the same). Use: this > [6624] in 0x042506 tip_in_pull_run. [6624] = "
             + "rpm. Seen in a comparison in the emulator. (item 866) Trace: timing_knock_number_names_trace.txt "
@@ -25544,6 +25685,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x05755A throttle_i_update. Changing it "
             + "changes the result in the emulator. (item 868) Trace: "
             + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D617BL, "request_second_tip_in_latch_second_tip_in_wait_value",
+            "[TRACED] u8: 13 (stock the same). Use: [85D6] = this in 0x04F9D8 request_second_tip_in_latch. "
+            + "[85D6] = second_tip_in_wait. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D617CL, "request_second_tip_in_latch_overrun_cut_tier_limit",
+            "[TRACED] u8: 5 (stock the same). Use: [7C9A] >= this in 0x04F9D8 request_second_tip_in_latch. "
+            + "[7C9A] = overrun_cut_tier. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000D617DL, "idle_feedback_term_limiter_limit_1",
             "[TRACED] u8: 1 (stock the same). Use: this = 0 in 0x052084 idle_feedback_term_limiter. Changing "
             + "it changes the result in the emulator. (item 868) Trace: "
@@ -25711,6 +25860,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: 60 (stock the same). Use: [8B4C] >= this in 0x054640 idle_air_drift_sample. [8B4C] "
             + "= drift_steady_idle_passes. Read from the bytes only. (item 868) Trace: "
             + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels23 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000D61BCL, "idle_air_drift_sample_run_passes_limit",
             "[TRACED] u16: 937 (stock the same). Use: [67EC] >= this in 0x054640 idle_air_drift_sample. "
             + "[67EC] = passes_since_cranking. Seen in a comparison in the emulator. (item 868) Trace: "
@@ -25873,13 +26029,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: 0 (stock the same). Use: [8D40] = 2048 or this or 0x0BDD88() in 0x05783C "
             + "throttle_command_limit. [8D40] = throttle_command_limited. Changing it changes the result in the "
             + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels23 {
-        int apply() {
-        int count = 0;
+        count += labelComment(0x000D620EL, "request_rise_limits_by_gear_passes_since_gearbox_request_limit",
+            "[TRACED] u16: 63 (stock the same). Use: [5E74] >= this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[5E74] = passes_since_gearbox_request. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000D6214L, "cal_Idle_Airflow_Min_Target_Decel_Initial_Idle_Activation_Ma",
             "[TRACED] table or number: \"Idle Airflow Min Target Decel Initial Idle Activation Max Mode "
             + "Counter\". Also the pass count that starts idle speed feedback. (item 852) Trace: "
@@ -26056,6 +26209,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: 625 (stock the same). Use: [67EC] >= this in 0x05408C idle_air_rpm_falls_term. "
             + "[67EC] = passes_since_cranking. Seen in a comparison in the emulator. (item 868) Trace: "
             + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D626CL, "idle_air_demand_idle_air_demand_clamped_value",
+            "[TRACED] f32: 3 (stock the same). Use: [87A0] = this in 0x04FE00 idle_air_demand_calc. [87A0] = "
+            + "idle_air_demand_clamped. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000D6270L, "idle_target_low_battery_value",
             "[TRACED] f32: 800 (stock the same). Use: [8944] = this in 0x051558 idle_target_low_battery_calc. "
             + "[8944] = idle_target_low_battery. Changing it changes the result in the emulator. (item 868) "
@@ -26445,6 +26602,155 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 45 (stock the same). Use: [8CF8] = this in 0x056BB8 throttle_spring_test_target. "
             + "[8CF8] = throttle_spring_test_plate_target. Changing it changes the result in the emulator. "
             + "(item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        count += labelComment(0x000D63C4L, "request_rise_limits_by_gear_request_rise_gear_factor_value_1",
+            "[TRACED] f32: 0.1 (stock the same). Use: [86E8] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86E8] = request_rise_gear_factor_limits. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D63C8L, "request_rise_limits_by_gear_request_rise_gear_factor_value_2",
+            "[TRACED] f32: 0.1 (stock the same). Use: [86E8] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86E8] = request_rise_gear_factor_limits. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D63CCL, "request_rise_limits_by_gear_request_rise_gear_factor_value_3",
+            "[TRACED] f32: 0.25 (stock the same). Use: [86E8] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86E8] = request_rise_gear_factor_limits. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D63D0L, "request_rise_limits_by_gear_request_rise_gear_factor_value_4",
+            "[TRACED] f32: 0.2 (stock the same). Use: [86E8] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86E8] = request_rise_gear_factor_limits. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D63D4L, "request_rise_limits_by_gear_request_rise_gear_factor_value_5",
+            "[TRACED] f32: 0.2 (stock the same). Use: [86E8] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86E8] = request_rise_gear_factor_limits. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D63D8L, "request_rise_limits_by_gear_request_rise_gear_factor_1_value_1",
+            "[TRACED] f32: 1 (stock the same). Use: [86EC] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86EC] = request_rise_gear_factor_1. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D63DCL, "request_rise_limits_by_gear_request_rise_gear_factor_1_value_2",
+            "[TRACED] f32: 1 (stock the same). Use: [86EC] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86EC] = request_rise_gear_factor_1. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D63E0L, "request_rise_limits_by_gear_request_rise_gear_factor_1_value_3",
+            "[TRACED] f32: 1.5 (stock the same). Use: [86EC] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86EC] = request_rise_gear_factor_1. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D63E4L, "request_rise_limits_by_gear_request_rise_gear_factor_1_value_4",
+            "[TRACED] f32: 1.5 (stock the same). Use: [86EC] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86EC] = request_rise_gear_factor_1. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D63E8L, "request_rise_limits_by_gear_request_rise_gear_factor_1_value_5",
+            "[TRACED] f32: 2 (stock the same). Use: [86EC] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86EC] = request_rise_gear_factor_1. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D63ECL, "request_rise_limits_by_gear_request_rise_gear_factor_2_value_1",
+            "[TRACED] f32: 1.25 (stock the same). Use: [86F0] = this or 1.25 or 1.75 or 2 in 0x04F6E8 "
+            + "request_rise_limits_by_gear. [86F0] = request_rise_gear_factor_2. Changing it changes the result "
+            + "in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D63F0L, "request_rise_limits_by_gear_request_rise_gear_factor_2_value_2",
+            "[TRACED] f32: 1.25 (stock the same). Use: [86F0] = 1.25 or this or 1.75 or 2 in 0x04F6E8 "
+            + "request_rise_limits_by_gear. [86F0] = request_rise_gear_factor_2. Changing it changes the result "
+            + "in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D63F4L, "request_rise_limits_by_gear_request_rise_gear_factor_2_value_3",
+            "[TRACED] f32: 1.75 (stock the same). Use: [86F0] = 1.25 or 1.25 or this or 2 in 0x04F6E8 "
+            + "request_rise_limits_by_gear. [86F0] = request_rise_gear_factor_2. Read from the bytes only. "
+            + "(item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D63F8L, "request_rise_limits_by_gear_request_rise_gear_factor_2_value_4",
+            "[TRACED] f32: 2 (stock the same). Use: [86F0] = 1.25 or 1.25 or 1.75 or this in 0x04F6E8 "
+            + "request_rise_limits_by_gear. [86F0] = request_rise_gear_factor_2. Read from the bytes only. "
+            + "(item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6400L, "request_rise_limits_by_gear_rise_factor_mode_steps_value",
+            "[TRACED] f32: 1 (stock the same). Use: [86FC] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86FC] = rise_factor_mode_steps. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6404L, "request_rise_limits_by_gear_rise_factor_mode_threshold_1_value",
+            "[TRACED] f32: 1 (stock the same). Use: [8700] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[8700] = rise_factor_mode_threshold_1. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6408L, "request_rise_limits_by_gear_rise_factor_mode_threshold_2_value",
+            "[TRACED] f32: 2 (stock the same). Use: [8704] = this or 1 in 0x04F6E8 "
+            + "request_rise_limits_by_gear. [8704] = rise_factor_mode_threshold_2. Changing it changes the "
+            + "result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D640CL, "request_rise_limits_by_gear_rise_factor_1_second_tip_in_value_1",
+            "[TRACED] f32: 1 (stock the same). Use: [86F4] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86F4] = rise_factor_1_second_tip_in. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6410L, "request_rise_limits_by_gear_rise_factor_1_second_tip_in_value_2",
+            "[TRACED] f32: 2 (stock the same). Use: [86F4] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86F4] = rise_factor_1_second_tip_in. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6414L, "request_rise_limits_by_gear_rise_factor_1_second_tip_in_value_3",
+            "[TRACED] f32: 3 (stock the same). Use: [86F4] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86F4] = rise_factor_1_second_tip_in. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6418L, "request_rise_limits_by_gear_rise_factor_1_second_tip_in_value_4",
+            "[TRACED] f32: 3 (stock the same). Use: [86F4] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86F4] = rise_factor_1_second_tip_in. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D641CL, "request_rise_limits_by_gear_rise_factor_1_second_tip_in_value_5",
+            "[TRACED] f32: 3 (stock the same). Use: [86F4] = this in 0x04F6E8 request_rise_limits_by_gear. "
+            + "[86F4] = rise_factor_1_second_tip_in. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6420L, "request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_1",
+            "[TRACED] f32: 1 (stock the same). Use: [86F8] = this or 2 or 3 or 3 in 0x04F6E8 "
+            + "request_rise_limits_by_gear. [86F8] = rise_factor_2_second_tip_in. Changing it changes the "
+            + "result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D6424L, "request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_2",
+            "[TRACED] f32: 2 (stock the same). Use: [86F8] = 1 or this or 3 or 3 in 0x04F6E8 "
+            + "request_rise_limits_by_gear. [86F8] = rise_factor_2_second_tip_in. Changing it changes the "
+            + "result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D6428L, "request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_3",
+            "[TRACED] f32: 3 (stock the same). Use: [86F8] = 1 or 2 or this or 3 in 0x04F6E8 "
+            + "request_rise_limits_by_gear. [86F8] = rise_factor_2_second_tip_in. Read from the bytes only. "
+            + "(item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D642CL, "request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_4",
+            "[TRACED] f32: 3 (stock the same). Use: [86F8] = 1 or 2 or 3 or this in 0x04F6E8 "
+            + "request_rise_limits_by_gear. [86F8] = rise_factor_2_second_tip_in. Read from the bytes only. "
+            + "(item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6434L, "request_second_tip_in_latch_request_after_knock_cap_limit",
+            "[TRACED] f32: 0.1 (stock the same). Use: |[8570] - [85E4]| > this in 0x04F9D8 "
+            + "request_second_tip_in_latch. [8570] = request_after_knock_cap, [85E4] = "
+            + "requested_torque_after_ramps. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6448L, "idle_air_sum_second_speed_limit",
+            "[TRACED] f32: 255 (stock the same). Use: this > [65FC] in 0x04FEF2 idle_air_sum_second_calc. "
+            + "[65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D644CL, "idle_air_sum_second_coolant_limit",
+            "[TRACED] f32: 119 (stock the same). Use: this > [6350] in 0x04FEF2 idle_air_sum_second_calc. "
+            + "[6350] = coolant_temp. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6450L, "idle_air_sum_second_fn_out_limit_low",
+            "[TRACED] f32: 100 (stock the same). Use: this > [7D68] in 0x04FEF2 idle_air_sum_second_calc. "
+            + "[7D68] = fn_03CD4A_out. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6454L, "idle_air_sum_second_fn_out_limit_high",
+            "[TRACED] f32: 110 (stock the same). Use: this > [7D68] in 0x04FEF2 idle_air_sum_second_calc. "
+            + "[7D68] = fn_03CD4A_out. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6458L, "idle_air_sum_second_intake_air_temp_limit",
+            "[TRACED] f32: 119 (stock the same). Use: this > [6364] in 0x04FEF2 idle_air_sum_second_calc. "
+            + "[6364] = intake_air_temp. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D645CL, "idle_air_sum_second_rpm_limit_low",
+            "[TRACED] f32: 10000 (stock the same). Use: this > [6624] in 0x04FEF2 idle_air_sum_second_calc. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is "
+            + "always \"under\". (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6460L, "idle_air_sum_second_rpm_limit_high",
+            "[TRACED] f32: 11000 (stock the same). Use: this > [6624] in 0x04FEF2 idle_air_sum_second_calc. "
+            + "[6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is "
+            + "always \"under\". (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6464L, "idle_air_sum_second_idle_air_hot_limit_step_down",
+            "[TRACED] f32: 0 (stock the same). Use: [87D0] = max(([87D0] - this), [87A8]) in 0x04FEF2 "
+            + "idle_air_sum_second_calc; returns max(([87D0] - this), [87A8]) in 0x04FEF2 "
+            + "idle_air_sum_second_calc. [87D0] = idle_air_hot_limit, [87A8] = idle_air_pedal_part. Read from "
+            + "the bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D6468L, "idle_air_sum_second_idle_air_hot_limit_step_up",
+            "[TRACED] f32: 0 (stock the same). Use: [87D0] = min(([87D0] + this), [87A8]) in 0x04FEF2 "
+            + "idle_air_sum_second_calc. [87D0] = idle_air_hot_limit, [87A8] = idle_air_pedal_part. Read from "
+            + "the bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000D646CL, "base_idle_air_choose_value_1",
             "[TRACED] f32: 100 (stock the same). Use: [87F4] = [87F0] or this or 0.01 or 0.01 in 0x050222 "
             + "base_idle_air_choose. [87F4] = base_idle_air_step, [87F0] = base_idle_air_even_step. Changing it "
@@ -26889,6 +27195,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 1.5 (stock the same). Use: [8A40] = this or 0 in 0x052F80 steering_air_step. "
             + "[8A40] = idle_air_steering_on. Changing it changes the result in the emulator. (item 868) Trace: "
             + "throttle_idle_torque_number_names_trace.txt (corrections item 868).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels24 {
+        int apply() {
+        int count = 0;
         count += labelComment(0x000D662CL, "steering_air_idle_air_steering_on_value_low",
             "[TRACED] f32: 0 (stock the same). Use: [8A40] = 1.5 or this in 0x052F80 steering_air_step. "
             + "[8A40] = idle_air_steering_on. Read from the bytes only. (item 868) Trace: "
@@ -27228,13 +27541,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "idle_battery_lag_step; returns smooth([4130], [8B90], this) in 0x054F18 idle_battery_lag_step. "
             + "[8B90] = idle_battery_lag, [4130] = battery_voltage. Changing it changes the result in the "
             + "emulator. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item 868).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels24 {
-        int apply() {
-        int count = 0;
         count += labelComment(0x000D6760L, "idle_feedback_carry_over_floor",
             "[TRACED] f32: -1 (stock the same). Use: [8BF4] = limit(([8BF4] + [8C0C]), this to 5) in 0x0553C4 "
             + "idle_feedback_carry_over_calc; returns limit(([8BF4] + [8C0C]), this to 5) in 0x0553C4 "
@@ -27447,12 +27753,44 @@ public class ImportAE5L600L extends GhidraScript {
             + "rear_o2_heater_duty. [218C] = coolant_at_engine_stop_2, [6354] = coolant_at_start. Read from the "
             + "bytes only. (item 868) Trace: throttle_idle_torque_number_names_trace.txt (corrections item "
             + "868).");
+        count += labelComment(0x000D8A30L, "knock_cal_copy_cam_0_angle_step_1_value",
+            "[TRACED] u8: 0 (stock the same). Use: [8DC0] = this in 0x058800 knock_cal_copy. [8DC0] = "
+            + "cam_0_angle_step_1. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8A31L, "knock_cal_copy_cam_1_angle_step_1_value",
+            "[TRACED] u8: 6 (stock the same). Use: [8DC2] = this in 0x058800 knock_cal_copy. [8DC2] = "
+            + "cam_1_angle_step_1. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8A32L, "knock_cal_copy_cam_0_angle_step_2_value",
+            "[TRACED] u8: 12 (stock the same). Use: [8DC1] = this in 0x058800 knock_cal_copy. [8DC1] = "
+            + "cam_0_angle_step_2. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8A33L, "knock_cal_copy_cam_1_angle_step_2_value",
+            "[TRACED] u8: 18 (stock the same). Use: [8DC3] = this in 0x058800 knock_cal_copy. [8DC3] = "
+            + "cam_1_angle_step_2. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8A35L, "cam_clean_strokes_cam_clean_half_passes_limit_1",
+            "[TRACED] u8: 3 (stock the same). Use: [91D9] >= this in 0x062310 cam_clean_strokes. [91D9] = "
+            + "cam_clean_half_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8A36L, "cam_clean_strokes_cam_clean_half_passes_limit_2",
+            "[TRACED] u8: 3 (stock the same). Use: [91D9] >= this in 0x062310 cam_clean_strokes. [91D9] = "
+            + "cam_clean_half_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000D8A39L, "cal_Manifold_Pressure_Sensor_CEL_Delays",
             "[TRACED] table: Numbers of the definition table \"Manifold Pressure Sensor CEL Delays\". (item "
             + "851) Trace: table_scale_labels_trace.txt (corrections item 851).");
         count += labelComment(0x000D8A40L, "p0336_wrong_turns_limit",
             "[TRACED] u8 10; [96A6] >= it; read by 0x06F114 crank_count_p0336. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D8A4FL, "knock_cal_copy_cam_0_pulses_expected_value",
+            "[TRACED] u8: 3 (stock the same). Use: [8DCC] = this in 0x058800 knock_cal_copy; [8DCD] = this in "
+            + "0x058800 knock_cal_copy. [8DCC] = cam_0_pulses_expected. Changing it changes the result in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8A50L, "knock_cal_copy_cam_0_count_value",
+            "[TRACED] u8: 1 (stock the same). Use: [8DC8] = this in 0x058800 knock_cal_copy; [8DC9] = this in "
+            + "0x058800 knock_cal_copy. [8DC8] = cam_0_count_step. Changing it changes the result in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000D8A51L, "cam_missing_start_count",
             "[TRACED] u8 4; [ABF4] >= it; read by 0x0900D2 cam_missing_running_check. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
@@ -27465,6 +27803,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D8A54L, "cam_missing_count_step_down",
             "[TRACED] u8 1; [ABE4] >= it; read by 0x090156 cam_missing_running_count. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D8A66L, "tgv_slow_timers_tumble_valve_slow_divider_limit",
+            "[TRACED] u16: 24 (stock the same). Use: [9108] >= this in 0x0606A6 tgv_slow_timers. [9108] = "
+            + "tumble_valve_slow_divider. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000D8A6CL, "spark_state_engine_stopped_limit",
             "[TRACED] u16: 2736 (stock the same). Use: this >= 250 in 0x03EA62 spark_state_engine_stopped. "
             + "Changing it changes the result in the emulator. (item 867) Trace: "
@@ -27478,12 +27820,71 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D8AB8L, "cam_check_min_run_passes",
             "[TRACED] u16 25; [67EC] >= it; read by 0x0900D2 cam_missing_running_check. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D8ABAL, "knock_cal_copy_throttle_sensor_1_high_limit_value",
+            "[TRACED] u16: 63675 (stock the same). Use: [8DB8] = this in 0x058800 knock_cal_copy. [8DB8] = "
+            + "throttle_sensor_1_high_limit_copy_8DB8. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8ABCL, "knock_cal_copy_throttle_sensor_1_low_limit_value",
+            "[TRACED] u16: 3539 (stock the same). Use: [8DBC] = this in 0x058800 knock_cal_copy. [8DBC] = "
+            + "throttle_sensor_1_low_limit_copy_8DBC. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8ABEL, "knock_cal_copy_throttle_sensor_2_high_limit_value",
+            "[TRACED] u16: 63675 (stock the same). Use: [8DBA] = this in 0x058800 knock_cal_copy. [8DBA] = "
+            + "throttle_sensor_2_high_limit_copy_8DBA. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8AC0L, "knock_cal_copy_throttle_sensor_2_low_limit_value",
+            "[TRACED] u16: 15073 (stock the same). Use: [8DBE] = this in 0x058800 knock_cal_copy. [8DBE] = "
+            + "throttle_sensor_2_low_limit_copy_8DBE. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8AC2L, "knock_cal_copy_pedal_window_high_value",
+            "[TRACED] u16: 62692 (stock the same). Use: [8DA8] = this in 0x058800 knock_cal_copy. [8DA8] = "
+            + "pedal_window_high. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8AC4L, "knock_cal_copy_pedal_window_low_value",
+            "[TRACED] u16: 3945 (stock the same). Use: [8DAC] = this in 0x058800 knock_cal_copy. [8DAC] = "
+            + "pedal_window_low. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8AC6L, "knock_cal_copy_pedal_sensor_2_high_limit_value",
+            "[TRACED] u16: 62692 (stock the same). Use: [8DAA] = this in 0x058800 knock_cal_copy. [8DAA] = "
+            + "pedal_sensor_2_high_limit_copy_8DAA. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8AC8L, "knock_cal_copy_pedal_sensor_2_low_limit_value",
+            "[TRACED] u16: 3945 (stock the same). Use: [8DAE] = this in 0x058800 knock_cal_copy. [8DAE] = "
+            + "pedal_sensor_2_low_limit_copy_8DAE. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000D8AD8L, "cal_Manifold_Pressure_Sensor_Scaling",
             "[TRACED] Definition name: \"Manifold Pressure Sensor Scaling_\". The name comes from the "
             + "definition file, not from code. (item 406) Trace: two_names_trace.txt (corrections item 406).");
         count += labelComment(0x000D8ADCL, "map_sensor_offset_mmhg",
             "[TRACED] f32 -414; [42FC] = (it + ([4300] * 7.62939e-05 + 0) * 514.2); read by 0x00A59C "
             + "map_filter_step. (item 430) Trace: calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D8AE0L, "knock_cal_copy_tumble_valve_1_scale_copy_value",
+            "[TRACED] f32: 31.9444 (stock the same). Use: [8DD0] = this in 0x058800 knock_cal_copy; [8DD4] = "
+            + "this in 0x058800 knock_cal_copy. [8DD0] = tumble_valve_1_scale_copy_8DD0. Changing it changes "
+            + "the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D8AE4L, "knock_cal_copy_tumble_valve_1_offset_copy_value",
+            "[TRACED] f32: 0 (stock the same). Use: [8DD8] = this in 0x058800 knock_cal_copy; [8DDC] = this "
+            + "in 0x058800 knock_cal_copy. [8DD8] = tumble_valve_1_offset_copy_8DD8. Changing it changes the "
+            + "result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D8AE8L, "knock_cal_copy_pedal_sensor_1_scale_copy_value",
+            "[TRACED] f32: 6.6 (stock the same). Use: [8DA0] = this in 0x058800 knock_cal_copy. [8DA0] = "
+            + "pedal_sensor_1_scale_copy_8DA0. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8AECL, "knock_cal_copy_pedal_sensor_2_scale_copy_value",
+            "[TRACED] f32: 6.6 (stock the same). Use: [8DA4] = this in 0x058800 knock_cal_copy. [8DA4] = "
+            + "pedal_sensor_2_scale_copy_8DA4. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8B00L, "cam_clean_start_cam_duty_ch0_f32_value",
+            "[TRACED] f32: 95 (stock the same). Use: [91C4] = this in 0x0622F0 cam_clean_start; [91C8] = this "
+            + "in 0x0622F0 cam_clean_start. [91C4] = cam_duty_ch0_f32. Changing it changes the result in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D8B04L, "cam_duty_select_cam_duty_ch0_f32_value_high",
+            "[TRACED] f32: 9.36 (stock the same). Use: [91C4] = limit(this, 9.36 to 99.998) in 0x061FEA "
+            + "cam_duty_select; [91C8] = limit(this, 9.36 to 99.998) in 0x061FEA cam_duty_select. [91C4] = "
+            + "cam_duty_ch0_f32. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000D8B14L, "crank_check_battery_min",
             "[TRACED] f32 8; it > [4130]; read by 0x06EFE4 crank_no_signal_p0335. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
@@ -27532,6 +27933,58 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D91E0L, "cal_Ignition_Dwell",
             "[TRACED] table or number: \"Ignition Dwell\". [4150] engine speed x [4130] battery. (item 852) "
             + "Trace: old_calibration_labels_trace.txt (corrections item 852).");
+        count += labelComment(0x000D9310L, "fan_calm_cruise_limit_high",
+            "[TRACED] u8: 165 (stock the same). Use: this = -91 in 0x059080 fan_calm_cruise. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9311L, "fan_calm_cruise_limit_low",
+            "[TRACED] u8: 0 (stock the same). Use: this = 90 in 0x059080 fan_calm_cruise. Read from the bytes "
+            + "only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9312L, "fan_coasting_level_fan_level_for_coasting_value",
+            "[TRACED] u8: 2 (stock the same). Use: [8E08] = this in 0x058CA4 fan_coasting_level; returns this "
+            + "or 0 or [8E04] or [8E0D] in 0x058CA4 fan_coasting_level. [8E08] = fan_level_for_coasting. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9314L, "fan_calm_cruise_fan_calm_slow_passes_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [8E22] >= this in 0x059080 fan_calm_cruise. [8E22] = "
+            + "fan_calm_slow_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9316L, "fan_calm_cruise_fan_calm_wait_after_ac_value",
+            "[TRACED] u16: 156 (stock the same). Use: [8E24] = this in 0x059080 fan_calm_cruise. [8E24] = "
+            + "fan_calm_wait_after_ac. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9318L, "fan_calm_cruise_fan_calm_wait_after_load_value",
+            "[TRACED] u16: 0 (stock the same). Use: [8E26] = this in 0x059080 fan_calm_cruise; [8E28] = this "
+            + "in 0x059080 fan_calm_cruise. [8E26] = fan_calm_wait_after_load. Changing it changes the result "
+            + "in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D931AL, "fan_calm_cruise_fan_calm_load_passes_limit",
+            "[TRACED] u16: 219 (stock the same). Use: [8E2A] >= this in 0x059080 fan_calm_cruise. [8E2A] = "
+            + "fan_calm_load_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D931CL, "fan_coasting_level_coasting_passes_limit",
+            "[TRACED] u16: 1 (stock the same). Use: [8E20] >= this in 0x058CA4 fan_coasting_level. [8E20] = "
+            + "coasting_passes. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D931EL, "fan_coasting_level_fan_passes_since_coasting_limit_high",
+            "[TRACED] u16: 63 (stock the same). Use: [8E02] >= this in 0x058CA4 fan_coasting_level. [8E02] = "
+            + "fan_passes_since_coasting_ended. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9320L, "fan_coasting_level_fan_passes_since_coasting_limit_low",
+            "[TRACED] u16: 0 (stock the same). Use: [8E04] >= this in 0x058CA4 fan_coasting_level. [8E04] = "
+            + "fan_passes_since_coasting_began. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9322L, "fan_level_out_fan_level_1_passes_limit",
+            "[TRACED] u16: 95 (stock the same). Use: [8E00] >= this in 0x058F08 fan_level_out. [8E00] = "
+            + "fan_level_1_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9324L, "fan_level_rx514_temperature_limit_low",
+            "[TRACED] f32: 119 (stock the same). Use: this > [5EC4] in 0x058AC2 fan_level. [5EC4] = "
+            + "rx514_temperature. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9328L, "fan_level_rx514_temperature_limit_high",
+            "[TRACED] f32: 120 (stock the same). Use: this > [5EC4] in 0x058AC2 fan_level. [5EC4] = "
+            + "rx514_temperature. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000D932CL, "cal_Radiator_Fan_Modes_A_ECT",
             "[TRACED] table or number: \"Radiator Fan Modes A (ECT)\". sets [8DF0]. (item 852) Trace: "
             + "old_calibration_labels_trace.txt (corrections item 852).");
@@ -27541,9 +27994,270 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D934CL, "cal_Radiator_Fan_Modes_Veh_Speed",
             "[TRACED] table or number: \"Radiator Fan Modes (Veh. Speed)\". [65FC] speed. (item 852) Trace: "
             + "old_calibration_labels_trace.txt (corrections item 852).");
+        count += labelComment(0x000D9364L, "fan_calm_cruise_speed_limit_1",
+            "[TRACED] f32: 40 (stock the same). Use: this > [65FC] in 0x059080 fan_calm_cruise. [65FC] = "
+            + "vehicle_speed_kmh. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9368L, "fan_calm_cruise_speed_limit_2",
+            "[TRACED] f32: 45 (stock the same). Use: this > [65FC] in 0x059080 fan_calm_cruise. [65FC] = "
+            + "vehicle_speed_kmh. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D936CL, "fan_calm_cruise_speed_limit_3",
+            "[TRACED] f32: 90 (stock the same). Use: this > [65FC] in 0x059080 fan_calm_cruise. [65FC] = "
+            + "vehicle_speed_kmh. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9370L, "fan_calm_cruise_speed_limit_4",
+            "[TRACED] f32: 105 (stock the same). Use: this > [65FC] in 0x059080 fan_calm_cruise. [65FC] = "
+            + "vehicle_speed_kmh. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9374L, "fan_calm_cruise_outside_air_estimate_cell_limit_low",
+            "[TRACED] f32: 32 (stock the same). Use: this > [2270] in 0x059080 fan_calm_cruise. [2270] = "
+            + "outside_air_estimate_cell. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9378L, "fan_calm_cruise_outside_air_estimate_cell_limit_high",
+            "[TRACED] f32: 35 (stock the same). Use: this > [2270] in 0x059080 fan_calm_cruise. [2270] = "
+            + "outside_air_estimate_cell. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D937CL, "fan_calm_cruise_rpm_limit_low",
+            "[TRACED] f32: 2500 (stock the same). Use: this > [6624] in 0x059080 fan_calm_cruise. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9380L, "fan_calm_cruise_rpm_limit_high",
+            "[TRACED] f32: 3000 (stock the same). Use: this > [6624] in 0x059080 fan_calm_cruise. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9384L, "fan_calm_cruise_load_limit_1",
+            "[TRACED] f32: 1 (stock the same). Use: this > [63F8] in 0x059080 fan_calm_cruise. [63F8] = "
+            + "engine_load. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9388L, "fan_calm_cruise_load_limit_2",
+            "[TRACED] f32: 1.2 (stock the same). Use: this > [63F8] in 0x059080 fan_calm_cruise. [63F8] = "
+            + "engine_load. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D938CL, "fan_calm_cruise_load_limit_3",
+            "[TRACED] f32: 1 (stock the same). Use: this > [63F8] in 0x059080 fan_calm_cruise. [63F8] = "
+            + "engine_load. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9390L, "fan_calm_cruise_intake_air_temp_limit_low",
+            "[TRACED] f32: 35 (stock the same). Use: this > [6364] in 0x059080 fan_calm_cruise. [6364] = "
+            + "intake_air_temp. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9394L, "fan_calm_cruise_intake_air_temp_limit_high",
+            "[TRACED] f32: 40 (stock the same). Use: this > [6364] in 0x059080 fan_calm_cruise. [6364] = "
+            + "intake_air_temp. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9398L, "fan_coasting_level_speed_limit_low",
+            "[TRACED] f32: 16 (stock the same). Use: this > [65FC] in 0x058CA4 fan_coasting_level. [65FC] = "
+            + "vehicle_speed_kmh. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D939CL, "fan_coasting_level_speed_limit_high",
+            "[TRACED] f32: 20 (stock the same). Use: this > [65FC] in 0x058CA4 fan_coasting_level. [65FC] = "
+            + "vehicle_speed_kmh. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93A0L, "fan_coasting_level_rpm_limit_low",
+            "[TRACED] f32: 800 (stock the same). Use: this > [6624] in 0x058CA4 fan_coasting_level. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93A4L, "fan_coasting_level_rpm_limit_high",
+            "[TRACED] f32: 1100 (stock the same). Use: this > [6624] in 0x058CA4 fan_coasting_level. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93A8L, "fan_coasting_level_coolant_limit_low",
+            "[TRACED] f32: 89 (stock the same). Use: this > [6350] in 0x058CA4 fan_coasting_level. [6350] = "
+            + "coolant_temp. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93ACL, "fan_coasting_level_coolant_limit_high",
+            "[TRACED] f32: 90 (stock the same). Use: this > [6350] in 0x058CA4 fan_coasting_level. [6350] = "
+            + "coolant_temp. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93B0L, "air_pump_valve_request_air_pump_on_passes_short_limit",
+            "[TRACED] u8: 10 (stock the same). Use: [8E76] >= this in 0x059FB4 air_pump_valve_request. [8E76] "
+            + "= air_pump_on_passes_short. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93B1L, "air_pump_start_block_limit_low",
+            "[TRACED] u8: 1 (stock the same). Use: this = 0 in 0x05A066 air_pump_start_block_check. Changing "
+            + "it changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D93B2L, "sai_pump_time_used_air_pump_runs_this_start_limit",
+            "[TRACED] u8: 1 (stock the same). Use: [3664] >= this in 0x059564 sai_pump_time_used. [3664] = "
+            + "air_pump_runs_this_start. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93B4L, "sai_pump_time_used_air_pump_time_1_limit",
+            "[TRACED] u16: 3125 (stock the same). Use: [365C] >= this in 0x059564 sai_pump_time_used. [365C] "
+            + "= air_pump_time_1. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93B6L, "sai_pump_test_run_air_pump_test_passes_limit",
+            "[TRACED] u16: 313 (stock the same). Use: [8E40] >= this in 0x059B42 sai_pump_test_run. [8E40] = "
+            + "air_pump_test_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93B8L, "air_pump_start_block_fuel_cut_passes_limit",
+            "[TRACED] u16: 313 (stock the same). Use: [8E74] >= this in 0x05A066 air_pump_start_block_check. "
+            + "[8E74] = fuel_cut_passes_8E74. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93BAL, "air_pump_start_block_limit_high",
+            "[TRACED] u16: 78 (stock the same). Use: 0x0BEA98() > this in 0x05A066 "
+            + "air_pump_start_block_check. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93BCL, "sai_pump_output_air_pump_on_passes_limit",
+            "[TRACED] u16: 31 (stock the same). Use: [8E56] >= this in 0x059C3A sai_pump_output. [8E56] = "
+            + "air_pump_on_passes_8E56. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93BEL, "air_pump_valve_sequencer_passes_since_air_valve_1_limit",
+            "[TRACED] u16: 3 (stock the same). Use: [8E82] >= this in 0x05A498 air_pump_valve_sequencer; "
+            + "[8E84] >= this in 0x05A498 air_pump_valve_sequencer. [8E82] = passes_since_air_valve_1_opened. "
+            + "Seen in a comparison in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D93C0L, "sai_pump_conditions_battery_limit",
+            "[TRACED] f32: 10.9 (stock the same). Use: this > [4130] in 0x059862 sai_pump_conditions; (this - "
+            + "2) > [4130] in 0x059862 sai_pump_conditions. [4130] = battery_voltage. Seen in a comparison in "
+            + "the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93C4L, "sai_pump_conditions_battery_margin",
+            "[TRACED] f32: 2 (stock the same). Use: (10.9 - this) > [4130] in 0x059862 sai_pump_conditions. "
+            + "[4130] = battery_voltage. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93C8L, "sai_pump_conditions_coldest_temp_since_start_limit_1",
+            "[TRACED] f32: 3 (stock the same). Use: 3 or this > [682C] in 0x059862 sai_pump_conditions. "
+            + "[682C] = coldest_temp_since_start_cell. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93CCL, "sai_pump_conditions_coldest_temp_since_start_limit_2",
+            "[TRACED] f32: 3 (stock the same). Use: this or 3 > [682C] in 0x059862 sai_pump_conditions. "
+            + "[682C] = coldest_temp_since_start_cell. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93D0L, "sai_pump_conditions_coldest_temp_since_start_limit_3",
+            "[TRACED] f32: 120 (stock the same). Use: this > [682C] in 0x059862 sai_pump_conditions. [682C] = "
+            + "coldest_temp_since_start_cell. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93D4L, "sai_pump_time_limits_air_pump_rise_expected_limit",
+            "[TRACED] f32: 5 (stock the same). Use: [68D0] > this in 0x0596F8 sai_pump_time_limits. [68D0] = "
+            + "air_pump_rise_expected_running. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93D8L, "sai_cold_soak_flag_coolant_at_engine_stop_limit_1",
+            "[TRACED] f32: 25 (stock the same). Use: this > ([3654] - [8E38]) in 0x0597D4 sai_cold_soak_flag. "
+            + "[3654] = coolant_at_engine_stop, [8E38] = sai_coolant_at_start. Changing it changes the result "
+            + "in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93DCL, "sai_cold_soak_flag_coolant_at_engine_stop_limit_2",
+            "[TRACED] f32: 25 (stock the same). Use: this > ([3654] - [8E38]) in 0x0597D4 sai_cold_soak_flag. "
+            + "[3654] = coolant_at_engine_stop, [8E38] = sai_coolant_at_start. Changing it changes the result "
+            + "in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93E0L, "sai_valve_window_sai_coolant_at_start_limit_low",
+            "[TRACED] f32: 0 (stock the same). Use: this > [8E38] in 0x059AE2 sai_valve_window. [8E38] = "
+            + "sai_coolant_at_start. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93E4L, "sai_valve_window_sai_coolant_at_start_limit_high",
+            "[TRACED] f32: 60 (stock the same). Use: this > [8E38] in 0x059AE2 sai_valve_window. [8E38] = "
+            + "sai_coolant_at_start. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93E8L, "sai_valve_time_left_speed_limit",
+            "[TRACED] f32: 4 (stock the same). Use: this > [65FC] in 0x0599FE sai_valve_time_left. [65FC] = "
+            + "vehicle_speed_kmh. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93ECL, "air_pump_valve_request_battery_limit",
+            "[TRACED] f32: 10.9 (stock the same). Use: this > [4130] in 0x059FB4 air_pump_valve_request; "
+            + "(this - 2) > [4130] in 0x059FB4 air_pump_valve_request. [4130] = battery_voltage. Seen in a "
+            + "comparison in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D93F0L, "air_pump_valve_request_battery_margin",
+            "[TRACED] f32: 2 (stock the same). Use: (10.9 - this) > [4130] in 0x059FB4 "
+            + "air_pump_valve_request. [4130] = battery_voltage. Changing it changes the result in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93F4L, "air_pump_valve_request_air_pump_rise_expected_limit",
+            "[TRACED] f32: 60 (stock the same). Use: [68E4] > this in 0x059FB4 air_pump_valve_request. [68E4] "
+            + "= air_pump_rise_expected. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D93F8L, "air_pump_start_block_air_pump_airflow_limit_margin",
+            "[TRACED] f32: 5 (stock the same). Use: ([8E6C] - this) > [63C4] in 0x05A066 "
+            + "air_pump_start_block_check. [8E6C] = air_pump_airflow_limit, [63C4] = mass_airflow_gps. Changing "
+            + "it changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D93FCL, "air_pump_start_block_outside_pressure_kept_mmhg_margin",
+            "[TRACED] f32: 100 (stock the same). Use: ([2200] - [620C]) > ([8E70] + this) in 0x05A066 "
+            + "air_pump_start_block_check. [2200] = outside_pressure_kept_mmhg, [620C] = manifold_pressure, "
+            + "[8E70] = air_pump_vacuum_limit. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D97E4L, "device_bit_off_sequence_key_off_passes_shutdown_limit_high",
+            "[TRACED] u16: 6 (stock the same). Use: [8E9C] >= this in 0x05AB44 device_bit_off_sequence. "
+            + "[8E9C] = key_off_passes_shutdown. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D97E6L, "ignition_off_flag_32ms_key_off_passes_limit",
+            "[TRACED] u16: 6 (stock the same). Use: [8EFE] >= this in 0x05CE9C ignition_off_flag_32ms. [8EFE] "
+            + "= key_off_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D97E8L, "device_bit_off_sequence_key_off_passes_shutdown_limit_low",
+            "[TRACED] u16: 0 (stock the same). Use: [8E9C] >= this in 0x05AB44 device_bit_off_sequence. "
+            + "[8E9C] = key_off_passes_shutdown. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D97ECL, "reinit_request_ack_scan_tool_setting_000_value",
+            "[TRACED] u8: 4 (stock the same). Use: [8F0B] = this in 0x05D032 reinit_request_ack. [8F0B] = "
+            + "scan_tool_setting_000. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D97F0L, "scan_reply_rom_byte_number_1",
+            "[TRACED] u8: 138 (stock the same). Use: returns this in 0x05D1E0 scan_reply_rom_byte_D97F0. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D97F1L, "scan_reply_rom_byte_number_2",
+            "[TRACED] u8: 18 (stock the same). Use: returns this in 0x05D1E6 scan_reply_rom_byte_D97F1. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D97F2L, "scan_reply_rom_byte_number_3",
+            "[TRACED] u8: 88 (stock the same). Use: returns this in 0x05D1EC scan_reply_rom_byte_D97F2. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D97F3L, "scan_reply_rom_byte_number_4",
+            "[TRACED] u8: 112 (stock the same). Use: returns this in 0x05D1F2 scan_reply_rom_byte_D97F3. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D97F4L, "scan_reply_rom_byte_number_5",
+            "[TRACED] u8: 7 (stock the same). Use: returns this in 0x05D1F8 scan_reply_rom_byte_D97F4. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9858L, "starter_key_on_starter_tries_left_value",
+            "[TRACED] u8: 3 (stock the same). Use: [36C6] = this in 0x05F89C starter_key_on. [36C6] = "
+            + "starter_tries_left. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D985AL, "starter_output_control_starter_on_passes_limit",
+            "[TRACED] u16: 1250 (stock the same). Use: [9062] >= this in 0x05F954 starter_output_control. "
+            + "[9062] = starter_on_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D985CL, "starter_output_control_starter_on_no_request_passes_limit",
+            "[TRACED] u16: 25 (stock the same). Use: [9060] >= this in 0x05F954 starter_output_control. "
+            + "[9060] = starter_on_no_request_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D985EL, "starter_no_pulse_flag_crank_no_cam_pulse_passes_limit",
+            "[TRACED] u16: 63 (stock the same). Use: [9064] >= this in 0x05FE08 starter_no_pulse_flag. [9064] "
+            + "= crank_no_cam_pulse_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9860L, "starter_output_control_starter_second_output_left_limit",
+            "[TRACED] u16: 6 (stock the same). Use: [36C2] > this in 0x05F954 starter_output_control; [36C2] "
+            + "= this in 0x05F89C starter_key_on. [36C2] = starter_second_output_left. Seen in a comparison in "
+            + "the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9862L, "starter_output_control_passes_since_second_starter_limit",
+            "[TRACED] u16: 13 (stock the same). Use: [906E] >= this in 0x05F954 starter_output_control. "
+            + "[906E] = passes_since_second_starter_output. Seen in a comparison in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9864L, "starter_engine_runs_passes_over_rpm_starter_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [906A] >= this in 0x05FE7C starter_engine_runs. [906A] = "
+            + "passes_over_1000_rpm_starter. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9866L, "starter_switch_held_flag_starter_switch_held_passes_limit",
+            "[TRACED] u16: 63 (stock the same). Use: [906C] >= this in 0x05FFEE starter_switch_held_flag. "
+            + "[906C] = starter_switch_held_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9868L, "starter_second_output_engine_runs_passes_starter_limit",
+            "[TRACED] u16: 0 (stock the same). Use: [9078] >= this in 0x060044 starter_second_output; [9074] "
+            + "= this in 0x060044 starter_second_output. [9078] = engine_runs_passes_starter. Seen in a "
+            + "comparison in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D986AL, "starter_second_output_starter_second_output_passes_limit",
+            "[TRACED] u16: 375 (stock the same). Use: [9076] >= this in 0x060044 starter_second_output. "
+            + "[9076] = starter_second_output_passes. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000D9A3CL, "rev_output_smoothing_run_passes",
             "[TRACED] u16 250; [67EC] >= it; read by 0x060392 rev_output_smoothing_pick. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D9A3EL, "rev_output_smoothing_pick_rev_output_passes_since_limit",
+            "[TRACED] u16: 625 (stock the same). Use: [9090] >= this in 0x060392 rev_output_smoothing_pick. "
+            + "[9090] = rev_output_passes_since_shift. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000D9A40L, "rev_output_smoothing_speed_max",
             "[TRACED] f32 4; it > [65FC]; read by 0x060392 rev_output_smoothing_pick. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
@@ -27571,6 +28285,743 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000D9A60L, "rev_output_smoothing_1_B",
             "[TRACED] f32 1; [9080] = it; read by 0x060392 rev_output_smoothing_pick. (item 430) Trace: "
             + "calibration_names_trace.txt (corrections item 430).");
+        count += labelComment(0x000D9AC4L, "cruise_blend_weight_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this >= 1 in 0x06114E cruise_blend_weight_step; this > 4 "
+            + "in 0x06114E cruise_blend_weight_step. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9AC6L, "tgv_first_position_tumble_closing_travel_passes_limit_high",
+            "[TRACED] u16: 400 (stock the same). Use: [90AE] >= this in 0x060AC4 tgv_first_position. [90AE] = "
+            + "tumble_closing_travel_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9AC8L, "tgv_first_position_tumble_closing_travel_passes_limit_low",
+            "[TRACED] u16: 49 (stock the same). Use: [90AE] >= this in 0x060AC4 tgv_first_position. [90AE] = "
+            + "tumble_closing_travel_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9ACAL, "tgv_first_position_tumble_opening_travel_passes_limit",
+            "[TRACED] u16: 575 (stock the same). Use: [90AC] >= this in 0x060AC4 tgv_first_position. [90AC] = "
+            + "tumble_opening_travel_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9ACCL, "tgv_command_from_cruise_tumble_opening_travel_passes_limit",
+            "[TRACED] u16: 13 (stock the same). Use: [90AC] >= this in 0x060C04 tgv_command_from_cruise. "
+            + "[90AC] = tumble_opening_travel_passes. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9ACEL, "tgv_command_from_cruise_tgv_open_hold_time_limit",
+            "[TRACED] u16: 100 (stock the same). Use: [90B6] > this in 0x060C04 tgv_command_from_cruise. "
+            + "[90B6] = tgv_open_hold_time. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9AD0L, "cruise_maps_valve_tumble_closing_travel_passes_limit",
+            "[TRACED] u16: 25 (stock the same). Use: [90AE] >= this in 0x0611EC cruise_maps_valve_permit; "
+            + "[9106] >= this in 0x0611EC cruise_maps_valve_permit. [90AE] = tumble_closing_travel_passes. Seen "
+            + "in a comparison in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9AD2L, "tgv_slow_timers_tgv_relief_pulse_time_limit",
+            "[TRACED] u16: 1 (stock the same). Use: [90B8] >= this in 0x0606A6 tgv_slow_timers. [90B8] = "
+            + "tgv_relief_pulse_time. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9AD4L, "cruise_maps_neutral_timer_cruise_maps_neutral_edge_value_high",
+            "[TRACED] u16: 375 (stock the same). Use: [90B0] = this in 0x060E50 cruise_maps_neutral_timer. "
+            + "[90B0] = cruise_maps_neutral_edge_passes. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9AD6L, "cruise_maps_neutral_timer_cruise_maps_neutral_edge_value_low",
+            "[TRACED] u16: 250 (stock the same). Use: [90B0] = this in 0x060E50 cruise_maps_neutral_timer. "
+            + "[90B0] = cruise_maps_neutral_edge_passes. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9AD8L, "cruise_maps_arm_cruise_maps_wait_passes_limit",
+            "[TRACED] u16: 250 (stock the same). Use: [90B2] >= this in 0x0610E6 cruise_maps_arm. [90B2] = "
+            + "cruise_maps_wait_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9ADAL, "cruise_maps_arm_cruise_maps_passes_since_limit",
+            "[TRACED] u16: 375 (stock the same). Use: [90B4] >= this in 0x0610E6 cruise_maps_arm. [90B4] = "
+            + "cruise_maps_passes_since_left. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9ADCL, "tgv_key_off_sequence_tumble_opening_travel_passes_limit",
+            "[TRACED] u16: 25 (stock the same). Use: [90AC] >= this in 0x061294 tgv_key_off_sequence. [90AC] "
+            + "= tumble_opening_travel_passes. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9AE0L, "tgv_motor_duty_out_limit",
+            "[TRACED] f32: 4.2 (stock the same). Use: 100 > ([9094] * [9098]) or this in 0x06089C "
+            + "tgv_motor_duty_out. [9094] = tgv_motor_duty, [9098] = tumble_motor_duty_factor. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9AE4L, "tgv_at_stop_flags_tgv_sensor_1_fresh_margin_high",
+            "[TRACED] f32: 36 (stock the same). Use: [6468] > ([21BC] - this) in 0x060912 tgv_at_stop_flags; "
+            + "[646C] > ([21C4] - this) in 0x060912 tgv_at_stop_flags. [6468] = tgv_sensor_1_fresh, [21BC] = "
+            + "tumble_valve_open_end_1. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9AE8L, "tgv_at_stop_flags_tgv_sensor_1_fresh_margin_low",
+            "[TRACED] f32: 35 (stock the same). Use: [6468] > ([21BC] - this) in 0x060912 tgv_at_stop_flags; "
+            + "[646C] > ([21C4] - this) in 0x060912 tgv_at_stop_flags. [6468] = tgv_sensor_1_fresh, [21BC] = "
+            + "tumble_valve_open_end_1. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9AECL, "tgv_at_stop_flags_tumble_valve_closed_end_1_margin_low",
+            "[TRACED] f32: -10 (stock the same). Use: ([21AC] + this) > [6468] in 0x060912 tgv_at_stop_flags; "
+            + "([21B4] + this) > [646C] in 0x060912 tgv_at_stop_flags. [21AC] = tumble_valve_closed_end_1, "
+            + "[6468] = tgv_sensor_1_fresh. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9AF0L, "tgv_at_stop_flags_tumble_valve_closed_end_1_margin_high",
+            "[TRACED] f32: -5 (stock the same). Use: ([21AC] + this) > [6468] in 0x060912 tgv_at_stop_flags; "
+            + "([21B4] + this) > [646C] in 0x060912 tgv_at_stop_flags. [21AC] = tumble_valve_closed_end_1, "
+            + "[6468] = tgv_sensor_1_fresh. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9AF4L, "tgv_near_closed_flag_tumble_valve_closed_end_1_margin_low",
+            "[TRACED] f32: 1 (stock the same). Use: ([21AC] + this) > [6468] in 0x0609DA "
+            + "tgv_near_closed_flag; ([21B4] + this) > [646C] in 0x0609DA tgv_near_closed_flag. [21AC] = "
+            + "tumble_valve_closed_end_1, [6468] = tgv_sensor_1_fresh. Changing it changes the result in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9AF8L, "tgv_near_closed_flag_tumble_valve_closed_end_1_margin_high",
+            "[TRACED] f32: 2 (stock the same). Use: ([21AC] + this) > [6468] in 0x0609DA "
+            + "tgv_near_closed_flag; ([21B4] + this) > [646C] in 0x0609DA tgv_near_closed_flag. [21AC] = "
+            + "tumble_valve_closed_end_1, [6468] = tgv_sensor_1_fresh. Changing it changes the result in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9AFCL, "tgv_first_position_tgv_motor_duty_value_1",
+            "[TRACED] f32: 12.5 (stock the same). Use: [9094] = this in 0x060AC4 tgv_first_position. [9094] = "
+            + "tgv_motor_duty. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B00L, "tgv_first_position_tgv_motor_duty_value_2",
+            "[TRACED] f32: 35 (stock the same). Use: [9094] = 15 or this or 15 in 0x060AC4 "
+            + "tgv_first_position; [9094] = this in 0x060C04 tgv_command_from_cruise. [9094] = tgv_motor_duty. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B04L, "tgv_first_position_tgv_motor_duty_value_3",
+            "[TRACED] f32: 15 (stock the same). Use: [9094] = 15 or 35 or this in 0x060AC4 "
+            + "tgv_first_position; [9094] = this in 0x060C04 tgv_command_from_cruise. [9094] = tgv_motor_duty. "
+            + "Read from the bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D9B08L, "tgv_first_position_tgv_motor_duty_value_4",
+            "[TRACED] f32: 15 (stock the same). Use: [9094] = this or 35 or 15 in 0x060AC4 "
+            + "tgv_first_position; [9094] = this in 0x060C04 tgv_command_from_cruise. [9094] = tgv_motor_duty. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B0CL, "tgv_first_position_tgv_motor_duty_value_5",
+            "[TRACED] f32: 15 (stock the same). Use: [9094] = this in 0x060AC4 tgv_first_position. [9094] = "
+            + "tgv_motor_duty. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B10L, "tgv_command_from_cruise_rpm_for_cruise_maps_limit_low",
+            "[TRACED] f32: 2900 (stock the same). Use: this > [90E8] in 0x060C04 tgv_command_from_cruise. "
+            + "[90E8] = rpm_for_cruise_maps. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B14L, "tgv_command_from_cruise_rpm_for_cruise_maps_limit_high",
+            "[TRACED] f32: 3000 (stock the same). Use: this > [90E8] in 0x060C04 tgv_command_from_cruise. "
+            + "[90E8] = rpm_for_cruise_maps. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B18L, "tgv_command_from_cruise_tgv_motor_duty_value",
+            "[TRACED] f32: 12.5 (stock the same). Use: [9094] = this or [90CC] in 0x060C04 "
+            + "tgv_command_from_cruise. [9094] = tgv_motor_duty, [90CC] = tumble_hold_duty_from_lower_valve. "
+            + "Read from the bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D9B1CL, "cruise_maps_valve_tgv_cycles_per_km_limit",
+            "[TRACED] f32: 6.25 (stock the same). Use: this > [90A0] in 0x0611EC cruise_maps_valve_permit. "
+            + "[90A0] = tgv_cycles_per_km. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B20L, "tgv_fault_park_tgv_motor_duty_value",
+            "[TRACED] f32: 12.5 (stock the same). Use: [9094] = this in 0x0613C0 tgv_fault_park. [9094] = "
+            + "tgv_motor_duty. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B24L, "tgv_start_open_wanted_cruise_decision_coolant_limit_low",
+            "[TRACED] f32: -40 (stock the same). Use: this > [90E0] in 0x061468 tgv_start_open_wanted. [90E0] "
+            + "= cruise_decision_coolant. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B28L, "tgv_start_open_wanted_cruise_decision_coolant_limit_high",
+            "[TRACED] f32: 120 (stock the same). Use: this > [90E0] in 0x061468 tgv_start_open_wanted. [90E0] "
+            + "= cruise_decision_coolant. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B2CL, "cruise_maps_arm_speed_for_cruise_maps_limit",
+            "[TRACED] f32: 4 (stock the same). Use: this > [90EC] in 0x0610E6 cruise_maps_arm. [90EC] = "
+            + "speed_for_cruise_maps. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B30L, "cruise_condition_dwell_cruise_decision_coolant_limit",
+            "[TRACED] f32: -40 (stock the same). Use: this > [90E0] in 0x060ECC cruise_condition_dwell. "
+            + "[90E0] = cruise_decision_coolant. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels25 {
+        int apply() {
+        int count = 0;
+        count += labelComment(0x000D9B34L, "cruise_condition_dwell_airflow_for_cruise_maps_limit_low",
+            "[TRACED] f32: 45 (stock the same). Use: this > [90F0] in 0x060ECC cruise_condition_dwell. [90F0] "
+            + "= airflow_for_cruise_maps. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B38L, "cruise_condition_dwell_airflow_for_cruise_maps_limit_high",
+            "[TRACED] f32: 50 (stock the same). Use: this > [90F0] in 0x060ECC cruise_condition_dwell. [90F0] "
+            + "= airflow_for_cruise_maps. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B3CL, "cruise_condition_dwell_cruise_maps_intake_air_limit_margin",
+            "[TRACED] f32: 1 (stock the same). Use: ([90FC] + this) > [90E4] in 0x060ECC "
+            + "cruise_condition_dwell. [90FC] = cruise_maps_intake_air_limit, [90E4] = "
+            + "intake_air_for_cruise_maps. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B40L, "cruise_blend_weight_cruise_map_blend_weight_step_up",
+            "[TRACED] f32: 0.008 (stock the same). Use: [90A8] = limit(([90A8] + this), 0 to 1) in 0x06114E "
+            + "cruise_blend_weight_step; returns limit(([90A8] + this), 0 to 1) in 0x06114E "
+            + "cruise_blend_weight_step. [90A8] = cruise_map_blend_weight. Changing it changes the result in "
+            + "the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B44L, "cruise_blend_weight_cruise_map_blend_weight_step_down",
+            "[TRACED] f32: 0.008 (stock the same). Use: ([90A8] - this) in 0x06114E cruise_blend_weight_step; "
+            + "limit(([90A8] + 0.008) or ([90A8] - this), 0 to 1) in 0x06114E cruise_blend_weight_step. [90A8] "
+            + "= cruise_map_blend_weight. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B48L, "tgv_moves_per_km_tgv_km_kept_limit",
+            "[TRACED] f32: 100 (stock the same). Use: near(max(([36D0] + ((([9100] / 1000) / 3600) * 64)), "
+            + "this), 0, +-0.01) = 0 in 0x060608 tgv_moves_per_km; [90A0] = min(((([36C8] + (1 + 1)) / (1 + 1)) "
+            + "/ max(([36D0] + ((([9100] / 1000) / 3600) * 64)), this)), 100) in 0x060608 tgv_moves_per_km. "
+            + "[36D0] = tgv_km_kept, [9100] = tgv_km_remainder. Changing it changes the result in the emulator. "
+            + "(item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B4CL, "tgv_key_off_sequence_coolant_at_wake_limit",
+            "[TRACED] f32: -40 (stock the same). Use: this > [217C] in 0x061294 tgv_key_off_sequence. [217C] "
+            + "= coolant_at_wake. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9B50L, "tgv_key_off_sequence_tgv_motor_duty_value",
+            "[TRACED] f32: 25.1 (stock the same). Use: [9094] = this in 0x061294 tgv_key_off_sequence. [9094] "
+            + "= tgv_motor_duty. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E5CL, "cam_duty_select_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x061FEA cam_duty_select. Changing it changes "
+            + "the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D9E5DL, "cam_feedback_terms_limit",
+            "[TRACED] u8: 1 (stock the same). Use: this = 1 in 0x0623FE cam_feedback_terms. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9E5EL, "cam_target_runner_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 1 in 0x06291E cam_target_runner; this = 2 in "
+            + "0x06291E cam_target_runner. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E5FL, "cam_target_cam_gate_speed_passes_limit",
+            "[TRACED] u8: 0 (stock the same). Use: [927B] >= this in 0x06297E cam_target_permit. [927B] = "
+            + "cam_gate_speed_passes. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E60L, "cam_hold_duty_learn_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x062F08 cam_hold_duty_learn. Read from the "
+            + "bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E61L, "cam_p_term_ch0_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x063150 cam_p_term_ch0. Changing it changes "
+            + "the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D9E62L, "cam_valve_gain_correct_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 0 in 0x0633F8 cam_valve_gain_correct. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9E63L, "cam_zero_flag_store_limit",
+            "[TRACED] u8: 0 (stock the same). Use: this = 1 in 0x061F02 cam_zero_flag_store. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9E64L, "cam_enable_state_run_passes_limit_low",
+            "[TRACED] u16: 125 (stock the same). Use: [67EC] >= this in 0x061522 cam_enable_state. [67EC] = "
+            + "passes_since_cranking. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E66L, "cam_target_from_maps_run_passes_limit",
+            "[TRACED] u16: 1250 (stock the same). Use: [67EC] >= this in 0x062C42 cam_target_from_maps. "
+            + "[67EC] = passes_since_cranking. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E68L, "cam_hold_duty_learn_cam_steady_target_passes_limit",
+            "[TRACED] u16: 63 (stock the same). Use: [92A8] > this in 0x062F08 cam_hold_duty_learn. [92A8] = "
+            + "cam_steady_target_passes. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E6AL, "cam_duty_window_latch_cam_duty_window_count_limit",
+            "[TRACED] u16: 438 (stock the same). Use: [9132] >= this in 0x061652 cam_duty_window_latch. "
+            + "[9132] = cam_duty_window_count. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E6CL, "cam_enable_state_run_passes_limit_high",
+            "[TRACED] u16: 1250 (stock the same). Use: [67EC] >= this in 0x061522 cam_enable_state. [67EC] = "
+            + "passes_since_cranking. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E6EL, "cam_enable_state_passes_since_50_c_cam_limit",
+            "[TRACED] u16: 10 (stock the same). Use: [9130] >= this in 0x061522 cam_enable_state. [9130] = "
+            + "passes_since_50_c_cam. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E70L, "cam_zero_steady_count_cams_still_passes_limit",
+            "[TRACED] u16: 63 (stock the same). Use: [91B8] > this in 0x061DA0 cam_zero_steady_count. [91B8] "
+            + "= cams_still_passes. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E72L, "cam_zero_done_count_cam_rest_agree_passes_limit",
+            "[TRACED] u16: 63 (stock the same). Use: [91BA] > this in 0x061E70 cam_zero_done_count. [91BA] = "
+            + "cam_rest_agree_passes. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E74L, "cam_duty_select_passes_cams_dropped_limit",
+            "[TRACED] u16: 63 (stock the same). Use: [91D4] >= this in 0x061FEA cam_duty_select. [91D4] = "
+            + "passes_cams_dropped. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E78L, "cam_enable_limits_coolant_limit_1",
+            "[TRACED] f32: 0 (stock the same). Use: this > [6350] in 0x0616F0 cam_enable_limits. [6350] = "
+            + "coolant_temp. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E7CL, "cam_enable_limits_coolant_limit_2",
+            "[TRACED] f32: 5 (stock the same). Use: this > [6350] in 0x0616F0 cam_enable_limits. [6350] = "
+            + "coolant_temp. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E80L, "cam_enable_limits_coolant_limit_3",
+            "[TRACED] f32: 110 (stock the same). Use: this > [6350] in 0x0616F0 cam_enable_limits. [6350] = "
+            + "coolant_temp. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E84L, "cam_enable_limits_coolant_limit_4",
+            "[TRACED] f32: 115 (stock the same). Use: this > [6350] in 0x0616F0 cam_enable_limits. [6350] = "
+            + "coolant_temp. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E88L, "cam_enable_limits_rpm_limit_1",
+            "[TRACED] f32: 200 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E8CL, "cam_enable_limits_rpm_limit_2",
+            "[TRACED] f32: 300 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E90L, "cam_enable_limits_rpm_limit_3",
+            "[TRACED] f32: 8500 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "
+            + "\"under\". (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E94L, "cam_enable_limits_rpm_limit_4",
+            "[TRACED] f32: 8600 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "
+            + "\"under\". (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E98L, "cam_duty_select_cam_duty_ch0_f32_value_low",
+            "[TRACED] f32: 0 (stock the same). Use: [91C4] = this in 0x061FEA cam_duty_select; [91C8] = this "
+            + "in 0x061FEA cam_duty_select. [91C4] = cam_duty_ch0_f32. Read from the bytes only. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9E9CL, "cam_feedback_terms_intake_air_temp_limit",
+            "[TRACED] f32: 90 (stock the same). Use: this > [6364] in 0x0623FE cam_feedback_terms. [6364] = "
+            + "intake_air_temp. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9EA0L, "cam_feedback_conditions_rpm_limit_low",
+            "[TRACED] f32: 500 (stock the same). Use: [6624] > this in 0x06273A cam_feedback_conditions; "
+            + "[6624] > (this - 50) in 0x06273A cam_feedback_conditions. [6624] = rpm. Seen in a comparison in "
+            + "the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9EA4L, "cam_feedback_conditions_rpm_margin_high",
+            "[TRACED] f32: 50 (stock the same). Use: [6624] > (500 - this) in 0x06273A "
+            + "cam_feedback_conditions. [6624] = rpm. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9EA8L, "cam_feedback_conditions_cam_target_from_maps_mixed_limit_low",
+            "[TRACED] f32: 2 (stock the same). Use: [924C] > this in 0x06273A cam_feedback_conditions. [924C] "
+            + "= cam_target_from_maps_mixed. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9EACL, "cam_feedback_conditions_cam_target_from_maps_mixed_limit_high",
+            "[TRACED] f32: 3 (stock the same). Use: [924C] > this in 0x06273A cam_feedback_conditions. [924C] "
+            + "= cam_target_from_maps_mixed. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9EB0L, "cam_feedback_conditions_rpm_limit_high",
+            "[TRACED] f32: 3000 (stock the same). Use: this > [6624] in 0x06273A cam_feedback_conditions; "
+            + "(this - 0) > [6624] in 0x06273A cam_feedback_conditions. [6624] = rpm. Seen in a comparison in "
+            + "the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9EB4L, "cam_feedback_conditions_rpm_margin_low",
+            "[TRACED] f32: 0 (stock the same). Use: (3000 - this) > [6624] in 0x06273A "
+            + "cam_feedback_conditions. [6624] = rpm. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9EB8L, "cam_feedback_terms_cam_1_error_limit",
+            "[TRACED] f32: 0.5 (stock the same). Use: |[9184] - 0| > this in 0x0623FE cam_feedback_terms; "
+            + "|[9188] - 0| > this in 0x0623FE cam_feedback_terms. [9184] = cam_1_error. Changing it changes "
+            + "the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D9EBCL, "cam_feedback_terms_cam_1_error_speed_limit",
+            "[TRACED] f32: 0.5 (stock the same). Use: |[919C] - 0| > this in 0x0623FE cam_feedback_terms; "
+            + "|[91A0] - 0| > this in 0x0623FE cam_feedback_terms. [919C] = cam_1_error_speed. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9EC0L, "cam_feedback_terms_speed_limit",
+            "[TRACED] f32: 4 (stock the same). Use: this > [65FC] in 0x0623FE cam_feedback_terms. [65FC] = "
+            + "vehicle_speed_kmh. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9EC4L, "cam_feedback_terms_cam_error_part_0_factor",
+            "[TRACED] f32: 1 (stock the same). Use: [91E0] = (([91E8] + [91F0]) * this) in 0x0623FE "
+            + "cam_feedback_terms; [91E4] = (([91EC] + [91F4]) * this) in 0x0623FE cam_feedback_terms. [91E0] = "
+            + "cam_error_part_0, [91E8] = cam_1_duty_from_error, [91F0] = cam_1_duty_from_error_speed. Changing "
+            + "it changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9EC8L, "cam_target_runner_cam_target_ch0_f32_value",
+            "[TRACED] f32: 0 (stock the same). Use: [9244] = this in 0x06291E cam_target_runner; [9248] = 0 "
+            + "or this in 0x06291E cam_target_runner. [9244] = cam_target_ch0_f32. Read from the bytes only. "
+            + "(item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9ECCL, "cam_target_runner_cam_target_ch1_f32_value",
+            "[TRACED] f32: 0 (stock the same). Use: [9248] = this or 0 in 0x06291E cam_target_runner. [9248] "
+            + "= cam_target_ch1_f32. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9ED0L, "cam_target_lag_stage_cam_1_target_scaled_factor",
+            "[TRACED] f32: 1 (stock the same). Use: [9250] = (0 + [9244] * this) in 0x062BB8 "
+            + "cam_target_lag_stage. [9250] = cam_1_target_scaled, [9244] = cam_target_ch0_f32. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9ED4L, "cam_target_lag_stage_cam_1_target_scaled_value",
+            "[TRACED] f32: 0 (stock the same). Use: [9250] = (this + [9244] * 1) in 0x062BB8 "
+            + "cam_target_lag_stage. [9250] = cam_1_target_scaled, [9244] = cam_target_ch0_f32. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9ED8L, "cam_target_lag_stage_cam_2_target_scaled_factor",
+            "[TRACED] f32: 1 (stock the same). Use: [9254] = (0 + [9248] * this) in 0x062BB8 "
+            + "cam_target_lag_stage. [9254] = cam_2_target_scaled, [9248] = cam_target_ch1_f32. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9EDCL, "cam_target_lag_stage_cam_2_target_scaled_value",
+            "[TRACED] f32: 0 (stock the same). Use: [9254] = (this + [9248] * 1) in 0x062BB8 "
+            + "cam_target_lag_stage. [9254] = cam_2_target_scaled, [9248] = cam_target_ch1_f32. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9EE0L, "cam_target_lag_stage_cam_target_lagged_ch0_f32_smoothing",
+            "[TRACED] f32: 1 (stock the same). Use: [9230] = smooth([9250], [9230], this) in 0x062BB8 "
+            + "cam_target_lag_stage. [9230] = cam_target_lagged_ch0_f32, [9250] = cam_1_target_scaled. Changing "
+            + "it changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9EE4L, "cam_target_lag_stage_cam_2_target_in_use_smoothing",
+            "[TRACED] f32: 1 (stock the same). Use: [9234] = smooth([9254], [9234], this) in 0x062BB8 "
+            + "cam_target_lag_stage. [9234] = cam_2_target_in_use, [9254] = cam_2_target_scaled. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9EE8L, "cam_target_lag_stage_cam_1_target_smoothed_smoothing",
+            "[TRACED] f32: 0.96875 (stock the same). Use: [9238] = smooth([9230], [9238], this) in 0x062BB8 "
+            + "cam_target_lag_stage; [923C] = smooth([9234], [923C], this) in 0x062BB8 cam_target_lag_stage. "
+            + "[9238] = cam_1_target_smoothed, [9230] = cam_target_lagged_ch0_f32. Changing it changes the "
+            + "result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D9EECL, "cam_target_from_maps_colder_of_start_and_intake_limit",
+            "[TRACED] f32: 119 (stock the same). Use: this > [925C] in 0x062C42 cam_target_from_maps. [925C] "
+            + "= colder_of_start_and_intake_air. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9EF0L, "cam_target_from_maps_speed_limit_low",
+            "[TRACED] f32: 4 (stock the same). Use: this > [65FC] in 0x062C42 cam_target_from_maps. [65FC] = "
+            + "vehicle_speed_kmh. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9EF4L, "cam_target_from_maps_rpm_limit_low",
+            "[TRACED] f32: 8000 (stock the same). Use: this > [6624] in 0x062C42 cam_target_from_maps. [6624] "
+            + "= rpm. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9EF8L, "cam_target_from_maps_rpm_limit_high",
+            "[TRACED] f32: 8200 (stock the same). Use: this > [6624] in 0x062C42 cam_target_from_maps. [6624] "
+            + "= rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "
+            + "\"under\". (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9EFCL, "cam_target_from_maps_speed_limit_high",
+            "[TRACED] f32: 300 (stock the same). Use: this > [65FC] in 0x062C42 cam_target_from_maps. [65FC] "
+            + "= vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the "
+            + "answer is always \"under\". (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D9F00L, "cam_target_from_maps_cam_target_ch1_f32_value",
+            "[TRACED] f32: 0 (stock the same). Use: [9248] = this in 0x062C42 cam_target_from_maps. [9248] = "
+            + "cam_target_ch1_f32. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F04L, "cam_target_from_maps_cam_target_raw_value",
+            "[TRACED] f32: 0 (stock the same). Use: [9240] = this in 0x062C42 cam_target_from_maps. [9240] = "
+            + "cam_target_raw. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F08L, "cam_target_from_maps_cam_target_from_maps_mixed_value",
+            "[TRACED] f32: 0 (stock the same). Use: [924C] = (this + [9240] * [9260]) in 0x062C42 "
+            + "cam_target_from_maps. [924C] = cam_target_from_maps_mixed, [9240] = cam_target_raw, [9260] = "
+            + "cam_target_coolant_factor. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F0CL, "cam_target_speed_limit_1",
+            "[TRACED] f32: 0 (stock the same). Use: this > [65FC] in 0x06297E cam_target_permit. [65FC] = "
+            + "vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the "
+            + "answer is never \"under\". (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D9F10L, "cam_target_speed_limit_2",
+            "[TRACED] f32: 0 (stock the same). Use: this > [65FC] in 0x06297E cam_target_permit. [65FC] = "
+            + "vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the "
+            + "answer is never \"under\". (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D9F14L, "cam_target_pedal_limit",
+            "[TRACED] f32: 100 (stock the same). Use: this > [64D8] in 0x06297E cam_target_permit. [64D8] = "
+            + "accel_pedal. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F18L, "cam_target_rpm_limit",
+            "[TRACED] f32: 10000 (stock the same). Use: this > [6624] in 0x06297E cam_target_permit. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "
+            + "\"under\". (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F1CL, "cam_target_zero_standing_speed_limit",
+            "[TRACED] f32: -10 (stock the same). Use: [65FC] > this in 0x062A46 "
+            + "cam_target_zero_standing_check. [65FC] = vehicle_speed_kmh. Seen in a comparison in the "
+            + "emulator. No real reading gets there, so the answer is always \"over\". (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F20L, "cam_target_zero_hot_stop_coolant_at_engine_stop_limit",
+            "[TRACED] f32: 40 (stock the same). Use: this > ([3654] - [8E38]) in 0x062A8E "
+            + "cam_target_zero_hot_stop_check. [3654] = coolant_at_engine_stop, [8E38] = sai_coolant_at_start. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F24L, "cam_hold_duty_learn_cam_target_lagged_ch0_f32_limit_high",
+            "[TRACED] f32: 3 (stock the same). Use: [9230] > this in 0x062F08 cam_hold_duty_learn; [9234] > "
+            + "this in 0x062F08 cam_hold_duty_learn. [9230] = cam_target_lagged_ch0_f32. Seen in a comparison "
+            + "in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F28L, "cam_hold_duty_learn_cam_target_lagged_ch0_f32_limit_low",
+            "[TRACED] f32: 2 (stock the same). Use: this > |[9230] - [9298]| in 0x062F08 cam_hold_duty_learn; "
+            + "this > |[9234] - [929C]| in 0x062F08 cam_hold_duty_learn. [9230] = cam_target_lagged_ch0_f32, "
+            + "[9298] = cam_1_target_smoothed_last_pass. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F2CL, "cam_hold_duty_learn_cam_position_ch0_f32_limit",
+            "[TRACED] f32: 2 (stock the same). Use: this > |[9164] - [92A0]| in 0x062F08 cam_hold_duty_learn; "
+            + "this > |[9168] - [92A4]| in 0x062F08 cam_hold_duty_learn. [9164] = cam_position_ch0_f32, [92A0] "
+            + "= cam_1_angle_last_pass. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F30L, "cam_hold_duty_learn_cam_hold_duty_ch0_f32_limit",
+            "[TRACED] f32: 0.1 (stock the same). Use: |[9288] - [91C4]| > this in 0x062F08 "
+            + "cam_hold_duty_learn; |[928C] - [91C8]| > this in 0x062F08 cam_hold_duty_learn. [9288] = "
+            + "cam_hold_duty_ch0_f32, [91C4] = cam_duty_ch0_f32. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F34L, "cam_hold_duty_learn_cam_hold_duty_learned_0_smoothing",
+            "[TRACED] f32: 0.01171 (stock the same). Use: [9280] = limit(smooth(([9280] + [91E0]), [9280], "
+            + "this), 24.4 to 52.8) in 0x062F08 cam_hold_duty_learn; [9284] = limit(smooth(([9284] + [91E4]), "
+            + "[9284], this), 24.4 to 52.8) in 0x062F08 cam_hold_duty_learn. [9280] = cam_hold_duty_learned_0, "
+            + "[91E0] = cam_error_part_0. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F38L, "cam_hold_duty_learn_cam_hold_duty_learned_0_floor",
+            "[TRACED] f32: 24.4 (stock the same). Use: [9280] = limit(smooth(([9280] + [91E0]), [9280], "
+            + "0.01171), this to 52.8) in 0x062F08 cam_hold_duty_learn; [9284] = limit(smooth(([9284] + "
+            + "[91E4]), [9284], 0.01171), this to 52.8) in 0x062F08 cam_hold_duty_learn. [9280] = "
+            + "cam_hold_duty_learned_0, [91E0] = cam_error_part_0. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F3CL, "cam_hold_duty_learn_cam_hold_duty_learned_0_ceiling",
+            "[TRACED] f32: 52.8 (stock the same). Use: [9280] = limit(smooth(([9280] + [91E0]), [9280], "
+            + "0.01171), 24.4 to this) in 0x062F08 cam_hold_duty_learn; [9284] = limit(smooth(([9284] + "
+            + "[91E4]), [9284], 0.01171), 24.4 to this) in 0x062F08 cam_hold_duty_learn. [9280] = "
+            + "cam_hold_duty_learned_0, [91E0] = cam_error_part_0. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F40L, "cam_hold_duty_start_cam_hold_duty_learned_0_value",
+            "[TRACED] f32: 40 (stock the same). Use: [9280] = this in 0x062EEC cam_hold_duty_start; [9284] = "
+            + "this in 0x062EEC cam_hold_duty_start. [9280] = cam_hold_duty_learned_0. Changing it changes the "
+            + "result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D9F44L, "cam_p_term_ch0_cam_1_error_limit_low",
+            "[TRACED] f32: -5 (stock the same). Use: this > [9184] in 0x063150 cam_p_term_ch0; this > [9188] "
+            + "in 0x0631FC cam_p_term_ch1. [9184] = cam_1_error. Seen in a comparison in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F48L, "cam_p_term_ch0_cam_1_error_limit_high",
+            "[TRACED] f32: 5 (stock the same). Use: [9184] > this in 0x063150 cam_p_term_ch0; [9188] > this "
+            + "in 0x0631FC cam_p_term_ch1. [9184] = cam_1_error. Seen in a comparison in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F4CL, "cam_p_term_ch0_cam_error_fast_ch0_limit_low",
+            "[TRACED] f32: -5 (stock the same). Use: this > [92BC] in 0x063150 cam_p_term_ch0; this > [92C0] "
+            + "in 0x0631FC cam_p_term_ch1. [92BC] = cam_error_fast_ch0. Seen in a comparison in the emulator. "
+            + "(item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F50L, "cam_p_term_ch0_cam_error_fast_ch0_limit_high",
+            "[TRACED] f32: 5 (stock the same). Use: [92BC] > this in 0x063150 cam_p_term_ch0; [92C0] > this "
+            + "in 0x0631FC cam_p_term_ch1. [92BC] = cam_error_fast_ch0. Seen in a comparison in the emulator. "
+            + "(item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F54L, "cam_p_term_ch0_cam_1_quick_part_raw_factor",
+            "[TRACED] f32: 1.25 (stock the same). Use: [92B4] = ([92BC] * this) or ([92BC] * this or 1.5) in "
+            + "0x063150 cam_p_term_ch0. [92B4] = cam_1_quick_part_raw, [92BC] = cam_error_fast_ch0. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9F58L, "cam_p_term_ch1_cam_2_quick_part_raw_factor",
+            "[TRACED] f32: 1.25 (stock the same). Use: [92B8] = ([92C0] * this) or ([92C0] * this or 1.5) in "
+            + "0x0631FC cam_p_term_ch1. [92B8] = cam_2_quick_part_raw, [92C0] = cam_2_error_fast_part. Changing "
+            + "it changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9F5CL, "cam_p_term_ch0_cam_1_quick_part_raw_value",
+            "[TRACED] f32: 1.5 (stock the same). Use: [92B4] = ([92BC] * 1.25) or ([92BC] * 1.25 or this) in "
+            + "0x063150 cam_p_term_ch0. [92B4] = cam_1_quick_part_raw, [92BC] = cam_error_fast_ch0. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9F60L, "cam_p_term_ch1_cam_2_quick_part_raw_value",
+            "[TRACED] f32: 1.5 (stock the same). Use: [92B8] = ([92C0] * 1.25) or ([92C0] * 1.25 or this) in "
+            + "0x0631FC cam_p_term_ch1. [92B8] = cam_2_quick_part_raw, [92C0] = cam_2_error_fast_part. Read "
+            + "from the bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item "
+            + "869).");
+        count += labelComment(0x000D9F64L, "cam_p_term_ch0_cam_1_quick_duty_factor",
+            "[TRACED] f32: 1 (stock the same). Use: [92AC] = ((([92B4] * [92D0]) * [92D4]) * this) in "
+            + "0x063150 cam_p_term_ch0. [92AC] = cam_1_quick_duty, [92B4] = cam_1_quick_part_raw, [92D0] = "
+            + "cam_2_quick_duty_rpm_factor. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F68L, "cam_p_term_ch1_cam_2_quick_duty_factor",
+            "[TRACED] f32: 1 (stock the same). Use: [92B0] = ((([92B8] * [92D0]) * [92D4]) * this) in "
+            + "0x0631FC cam_p_term_ch1. [92B0] = cam_2_quick_duty, [92B8] = cam_2_quick_part_raw, [92D0] = "
+            + "cam_2_quick_duty_rpm_factor. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F6CL, "cam_error_split_ch0_cam_error_slow_ch0_smoothing",
+            "[TRACED] f32: 0.6 (stock the same). Use: [92C4] = limit(smooth([9184], [92C4], this), 0 to "
+            + "[9184]) in 0x0632A8 cam_error_split_ch0. [92C4] = cam_error_slow_ch0, [9184] = cam_1_error. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F70L, "cam_error_split_ch1_cam_2_error_slow_part_smoothing",
+            "[TRACED] f32: 0.6 (stock the same). Use: [92C8] = limit(smooth([9188], [92C8], this), 0 to "
+            + "[9188]) in 0x063312 cam_error_split_ch1. [92C8] = cam_2_error_slow_part, [9188] = cam_2_error. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F74L, "cam_valve_gain_correct_cam_1_valve_current_error_limit_1",
+            "[TRACED] f32: 0 (stock the same). Use: [92F8] > this in 0x0633F8 cam_valve_gain_correct; [92FC] "
+            + "> this in 0x0633F8 cam_valve_gain_correct. [92F8] = cam_1_valve_current_error. Seen in a "
+            + "comparison in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D9F78L, "cam_valve_gain_correct_cam_1_valve_current_error_limit_2",
+            "[TRACED] f32: 0 (stock the same). Use: this > [92F8] in 0x0633F8 cam_valve_gain_correct; this > "
+            + "[92FC] in 0x0633F8 cam_valve_gain_correct. [92F8] = cam_1_valve_current_error. Seen in a "
+            + "comparison in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections "
+            + "item 869).");
+        count += labelComment(0x000D9F7CL, "cam_valve_gain_correct_cam_valve_1_gain_ceiling",
+            "[TRACED] f32: 16 (stock the same). Use: [92E0] = limit(1, 0 to this) in 0x0633F8 "
+            + "cam_valve_gain_correct; [92E4] = limit(1, 0 to this) in 0x0633F8 cam_valve_gain_correct. [92E0] "
+            + "= cam_valve_1_gain. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F80L, "cam_valve_gain_correct_cam_valve_1_gain_floor",
+            "[TRACED] f32: 0 (stock the same). Use: [92E0] = limit(1, this to 16) in 0x0633F8 "
+            + "cam_valve_gain_correct; [92E4] = limit(1, this to 16) in 0x0633F8 cam_valve_gain_correct. [92E0] "
+            + "= cam_valve_1_gain. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F84L, "cam_valve_gain_correct_cam_valve_1_gain_factor",
+            "[TRACED] f32: 1 (stock the same). Use: [92E8] = (table 0AF808 * this) or table 0AF808 in "
+            + "0x0633F8 cam_valve_gain_correct; [92EC] = (table 0AF7F4 * this) or table 0AF7F4 in 0x0633F8 "
+            + "cam_valve_gain_correct. [92E8] = cam_valve_1_gain_step. Changing it changes the result in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F88L, "cam_valve_current_error_cam_valve_1_current_smoothed_smoothing",
+            "[TRACED] f32: 0.35 (stock the same). Use: [92F0] = smooth([643C], [92F0], this) in 0x0634F2 "
+            + "cam_valve_current_error; [92F4] = smooth([6448], [92F4], this) in 0x0634F2 "
+            + "cam_valve_current_error. [92F0] = cam_valve_1_current_smoothed, [643C] = avcs_valve_1_current. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F8CL, "cam_valve_expected_current_cam_valve_1_current_expected_step_up",
+            "[TRACED] f32: 0 (stock the same). Use: [9300] = ([9308] + this) in 0x063550 "
+            + "cam_valve_expected_current; [9304] = ([930C] + this) in 0x063550 cam_valve_expected_current. "
+            + "[9300] = cam_valve_1_current_expected, [9308] = cam_valve_1_current_table_value. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9F90L, "cam_duty_window_latch_cam_duty_ch0_f32_limit_high",
+            "[TRACED] f32: 56 (stock the same). Use: [91C4] > this in 0x061652 cam_duty_window_latch; [91C8] "
+            + "> this in 0x061652 cam_duty_window_latch. [91C4] = cam_duty_ch0_f32. Seen in a comparison in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F94L, "cam_duty_window_latch_cam_duty_ch0_f32_limit_low",
+            "[TRACED] f32: 18 (stock the same). Use: this > [91C4] in 0x061652 cam_duty_window_latch; this > "
+            + "[91C8] in 0x061652 cam_duty_window_latch. [91C4] = cam_duty_ch0_f32. Seen in a comparison in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F98L, "cam_enable_limits_rpm_limit_5",
+            "[TRACED] f32: 500 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9F9CL, "cam_enable_limits_rpm_limit_6",
+            "[TRACED] f32: 600 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FA0L, "cam_enable_limits_rpm_limit_7",
+            "[TRACED] f32: 1100 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FA4L, "cam_enable_limits_rpm_limit_8",
+            "[TRACED] f32: 1200 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FA8L, "cam_enable_state_coolant_limit_low",
+            "[TRACED] f32: 50 (stock the same). Use: [6350] > this in 0x061522 cam_enable_state; this > "
+            + "[6350] in 0x061626 cam_warm_pass_count. [6350] = coolant_temp. Seen in a comparison in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FACL, "cam_enable_state_coolant_limit_high",
+            "[TRACED] f32: 100 (stock the same). Use: [6350] > this in 0x061522 cam_enable_state. [6350] = "
+            + "coolant_temp. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FB0L, "cam_enable_state_speed_limit",
+            "[TRACED] f32: 2 (stock the same). Use: this > [65FC] in 0x061522 cam_enable_state. [65FC] = "
+            + "vehicle_speed_kmh. Read from the bytes only. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FB4L, "cam_angle_smooth_rpm_limit",
+            "[TRACED] f32: 8000 (stock the same). Use: this > [6624] in 0x0618A8 cam_angle_smooth. [6624] = "
+            + "rpm. Read from the bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9FB8L, "cam_angle_smooth_cam_angle_0_limit",
+            "[TRACED] f32: 150 (stock the same). Use: a cell = limit(([44D4] + ?), 0 to this) or limit(?, 0 "
+            + "to this) in 0x0618A8 cam_angle_smooth. [44D4] = cam_angle_0. Changing it changes the result in "
+            + "the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FBCL, "cam_angle_smooth_limit_1",
+            "[TRACED] f32: 0.5 (stock the same). Use: a cell = smooth(?, ?, this) in 0x0618A8 "
+            + "cam_angle_smooth. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FC0L, "cam_angle_smooth_limit_2",
+            "[TRACED] f32: 0.9375 (stock the same). Use: a cell = smooth(?, ?, this) or smooth(?, ?, this or "
+            + "0.9375) in 0x0618A8 cam_angle_smooth. Changing it changes the result in the emulator. (item 869) "
+            + "Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FC4L, "cam_angle_smooth_limit_3",
+            "[TRACED] f32: 0.9375 (stock the same). Use: a cell = smooth(?, ?, 0.9375) or smooth(?, ?, 0.9375 "
+            + "or this) in 0x0618A8 cam_angle_smooth. Changing it changes the result in the emulator. (item "
+            + "869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FC8L, "cam_angle_smooth_limit_4",
+            "[TRACED] f32: -20 (stock the same). Use: a cell = limit((? - ?), this to 20) in 0x0618A8 "
+            + "cam_angle_smooth; returns limit((? - ?), this to 20) in 0x0618A8 cam_angle_smooth. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9FCCL, "cam_angle_smooth_limit_5",
+            "[TRACED] f32: 20 (stock the same). Use: a cell = limit((? - ?), -20 to this) in 0x0618A8 "
+            + "cam_angle_smooth; returns limit((? - ?), -20 to this) in 0x0618A8 cam_angle_smooth. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9FD0L, "cam_angle_above_zero_limit",
+            "[TRACED] f32: 0.9375 (stock the same). Use: a cell = smooth(?, ?, this) in 0x061968 "
+            + "cam_angle_above_zero; returns smooth(?, ?, this) in 0x061968 cam_angle_above_zero. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9FD4L, "cam_error_from_target_limit",
+            "[TRACED] f32: 0.9375 (stock the same). Use: a cell = smooth(?, ?, this) in 0x0619E0 "
+            + "cam_error_from_target; returns smooth(?, ?, this) in 0x0619E0 cam_error_from_target. Changing it "
+            + "changes the result in the emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt "
+            + "(corrections item 869).");
+        count += labelComment(0x000D9FD8L, "cam_zero_rpm_flag_limit_low",
+            "[TRACED] f32: 1100 (stock the same). Use: this > [6624] in 0x061F3C cam_zero_rpm_flag. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FDCL, "cam_zero_rpm_flag_limit_high",
+            "[TRACED] f32: 1200 (stock the same). Use: this > [6624] in 0x061F3C cam_zero_rpm_flag. [6624] = "
+            + "rpm. Seen in a comparison in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FE0L, "cam_zero_learn_cam_1_angle_smoothed_limit",
+            "[TRACED] f32: 50 (stock the same). Use: this > [914C] in 0x061C20 cam_zero_learn; this > [9150] "
+            + "in 0x061C20 cam_zero_learn. [914C] = cam_1_angle_smoothed. Seen in a comparison in the emulator. "
+            + "(item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FE4L, "cam_zero_learn_cam_angle_lagged_ch0_f32_limit_low",
+            "[TRACED] f32: -0.2 (stock the same). Use: ([9154] - [36D8]) > this in 0x061C20 cam_zero_learn; "
+            + "([9158] - [36E0]) > this in 0x061C20 cam_zero_learn. [9154] = cam_angle_lagged_ch0_f32, [36D8] = "
+            + "cam_zero_learned_ch0. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FE8L, "cam_zero_learn_cam_angle_lagged_ch0_f32_limit_high",
+            "[TRACED] f32: 0.2 (stock the same). Use: this > ([9154] - [36D8]) in 0x061C20 cam_zero_learn; "
+            + "this > ([9158] - [36E0]) in 0x061C20 cam_zero_learn. [9154] = cam_angle_lagged_ch0_f32, [36D8] = "
+            + "cam_zero_learned_ch0. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FECL, "cam_zero_learn_cam_zero_learned_ch0_floor",
+            "[TRACED] f32: 0 (stock the same). Use: [36D8] = limit(smooth([9154], [36D8], 0.1875), this to "
+            + "50) in 0x061C20 cam_zero_learn; [36E0] = limit(smooth([9158], [36E0], 0.1875), this to 50) in "
+            + "0x061C20 cam_zero_learn. [36D8] = cam_zero_learned_ch0, [9154] = cam_angle_lagged_ch0_f32. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FF0L, "cam_zero_learn_cam_zero_learned_ch0_ceiling",
+            "[TRACED] f32: 50 (stock the same). Use: [36D8] = limit(smooth([9154], [36D8], 0.1875), 0 to "
+            + "this) in 0x061C20 cam_zero_learn; [36E0] = limit(smooth([9158], [36E0], 0.1875), 0 to this) in "
+            + "0x061C20 cam_zero_learn. [36D8] = cam_zero_learned_ch0, [9154] = cam_angle_lagged_ch0_f32. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FF4L, "cam_zero_learn_cam_zero_learned_ch0_smoothing",
+            "[TRACED] f32: 0.1875 (stock the same). Use: [36D8] = limit(smooth([9154], [36D8], this), 0 to "
+            + "50) in 0x061C20 cam_zero_learn; [36E0] = limit(smooth([9158], [36E0], this), 0 to 50) in "
+            + "0x061C20 cam_zero_learn. [36D8] = cam_zero_learned_ch0, [9154] = cam_angle_lagged_ch0_f32. "
+            + "Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FF8L, "cam_zero_learn_cam_angle_lagged_ch0_f32_smoothing",
+            "[TRACED] f32: 0.1875 (stock the same). Use: smooth([9154], [36D8], this) in 0x061C20 "
+            + "cam_zero_learn; smooth([9158], [36E0], this) in 0x061C20 cam_zero_learn. [9154] = "
+            + "cam_angle_lagged_ch0_f32, [36D8] = cam_zero_learned_ch0. Changing it changes the result in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000D9FFCL, "cam_zero_reset_cam_zero_learned_ch0_value",
+            "[TRACED] f32: 30 (stock the same). Use: [36D8] = this in 0x061B3C cam_zero_reset. [36D8] = "
+            + "cam_zero_learned_ch0. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000DA000L, "cam_zero_reset_cam_zero_learned_ch1_value",
+            "[TRACED] f32: 30 (stock the same). Use: [36E0] = this in 0x061B3C cam_zero_reset. [36E0] = "
+            + "cam_zero_learned_ch1. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000DA004L, "cam_zero_steady_count_cam_1_angle_change_limit",
+            "[TRACED] f32: 1 (stock the same). Use: |[915C] - 0| > this in 0x061DA0 cam_zero_steady_count; "
+            + "|[9160] - 0| > this in 0x061DA0 cam_zero_steady_count. [915C] = cam_1_angle_change. Read from "
+            + "the bytes only. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000DA008L, "cam_zero_done_count_cam_angle_lagged_ch0_f32_limit_low",
+            "[TRACED] f32: -0.5 (stock the same). Use: ([9154] - [36D8]) > this in 0x061E70 "
+            + "cam_zero_done_count; ([9158] - [36E0]) > this in 0x061E70 cam_zero_done_count. [9154] = "
+            + "cam_angle_lagged_ch0_f32, [36D8] = cam_zero_learned_ch0. Changing it changes the result in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000DA00CL, "cam_zero_done_count_cam_angle_lagged_ch0_f32_limit_high",
+            "[TRACED] f32: 0.5 (stock the same). Use: this > ([9154] - [36D8]) in 0x061E70 "
+            + "cam_zero_done_count; this > ([9158] - [36E0]) in 0x061E70 cam_zero_done_count. [9154] = "
+            + "cam_angle_lagged_ch0_f32, [36D8] = cam_zero_learned_ch0. Changing it changes the result in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000DA010L, "cam_duty_park_cam_duty_ch0_f32_value",
+            "[TRACED] f32: 9.36 (stock the same). Use: [91C4] = this in 0x061FD4 cam_duty_park; [91C8] = this "
+            + "in 0x061FD4 cam_duty_park. [91C4] = cam_duty_ch0_f32. Changing it changes the result in the "
+            + "emulator. (item 869) Trace: boost_cam_pump_number_names_trace.txt (corrections item 869).");
+        count += labelComment(0x000DA014L, "cam_duty_select_cam_duty_ch0_f32_ceiling",
+            "[TRACED] f32: 99.998 (stock the same). Use: [91C4] = limit((([9288] + [91E0]) + [92AC]), 9.36 to "
+            + "this) in 0x061FEA cam_duty_select; [91C8] = limit((([928C] + [91E4]) + [92B0]), 9.36 to this) in "
+            + "0x061FEA cam_duty_select. [91C4] = cam_duty_ch0_f32, [9288] = cam_hold_duty_ch0_f32, [91E0] = "
+            + "cam_error_part_0. Changing it changes the result in the emulator. (item 869) Trace: "
+            + "boost_cam_pump_number_names_trace.txt (corrections item 869).");
         count += labelComment(0x000DA8E4L, "axis_load_of_intake_cam_advance_angle_cruise_avcs",
             "[TRACED] number: Scale for load of \"Intake Cam Advance Angle Cruise (AVCS)\". (item 854) Trace: "
             + "old_code_labels_trace.txt (corrections item 854).");
@@ -28143,6 +29594,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF225CL, "air_pump_learned_flag_kept",
             "[TRACED] u8: Kept byte-pair (value, complement): 0 = no learn yet, 1 = learned. From item 155. "
             + "(item 856) Trace: old_address_names_trace.txt (corrections item 856).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels26 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF2260L, "intake_heat_soak_cell",
             "[TRACED] guarded float C (kept): 0..20, heat picked up by the intake air. (item 237) Trace: "
             + "outside_air_estimate_trace.txt (corrections item 237).");
@@ -28269,13 +29727,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF23ACL, "front_test_offset_copy",
             "[TRACED] u32 pair: Copy of [23A8], used to repair it. Written by 0x0678D6, 0x06B258. (item 810) "
             + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels25 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF23B0L, "front_test_offset_limit",
             "[TRACED] u32 pair: Kept: largest good value for [23A8]: 25. Written by 0x0677B8, 0x06B258. (item "
             + "810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
@@ -29132,6 +30583,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16 pair: Kept: the same for P0038. Over 320 sets the code. Written by 0x0821C0, "
             + "0x082210, 0x082260 and 1 more. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections "
             + "item 814).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels27 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF2EA4L, "p0038_wrong_passes_copy",
             "[TRACED] u16 pair: Copy of [2EA0], used to repair it. Written by 0x0821C0, 0x082210, 0x082298 "
             + "and 1 more. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
@@ -29263,13 +30721,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2F16L, "p0441_passive_not_done_copy",
             "[TRACED] u8 pair: Copy of [2F14]. Written by 0x08523E, 0x085252, 0x08536E and 1 more. (item 814) "
             + "Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels26 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF2F18L, "p0441_active_not_done",
             "[TRACED] u8 pair: Kept: 0 = [2F04] is filled in, 1 = not done since the last clear. Written by "
             + "0x08523E, 0x085252, 0x085326 and 1 more. (item 814) Trace: drive_air_pump_cells_trace.txt "
@@ -30140,6 +31591,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF3508L, "leak_test_c2_lowest_copy",
             "[TRACED] u16+check: Copy of [3504] for key-off. Written by 0x0953B4, 0x0958F2. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels28 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF350CL, "leak_test_c3_value",
             "[TRACED] u16+check: Kept, scan app test C3: change of pressure between two looks at step 5, in "
             + "0.25 Pa. Written by 0x0953B4, 0x0957DC. (item 816) Trace: leak_scan_cells_trace.txt (corrections "
@@ -30263,13 +31721,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF35A0L, "leak_test_c2_not_done",
             "[TRACED] u8 pair: Kept: 0 = test C2 ran in the last parked run, 1 = it did not. Written by "
             + "0x0953B4, 0x0957DC. (item 816) Trace: leak_scan_cells_trace.txt (corrections item 816).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels27 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF35A2L, "leak_test_c2_not_done_copy",
             "[TRACED] u8 pair: Copy of [35A0]. Written by 0x0953B4, 0x0958F2. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
@@ -31145,6 +32596,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF4040L, "manifold_pressure_raw",
             "[TRACED] u16 sensor count, 65536 = 5 V. (item 418) Trace: map_sensor_limits_trace.txt "
             + "(corrections item 418).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels29 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF4042L, "maf_sensor_counts",
             "[TRACED] u16 airflow sensor count, 65536 = 5 V. (item 419) Trace: raw_sensor_cells_trace.txt "
             + "(corrections item 419).");
@@ -31276,13 +32734,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: Newest converter count of input 21 (cam valve 4 current). The 1 ms task copies it "
             + "to [404E]. Written by 0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt "
             + "(corrections item 830).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels28 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF4090L, "adc_newest_ch22",
             "[TRACED] u16: Newest converter count of input 22. The 1 ms task copies it to [4050]. Written by "
             + "0x0043EE. (item 830) Trace: start_up_chip_driver_cells_trace.txt (corrections item 830).");
@@ -32129,6 +33580,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF44B0L, "tumble_valve_1_count_smoothed",
             "[TRACED] u16: Smoothed converter count of tumble valve 1 position. Written by 0x00D4EC. (item "
             + "831) Trace: crank_injector_network_driver_cells_trace.txt (corrections item 831).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels30 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF44B2L, "tumble_valve_2_count_smoothed",
             "[TRACED] u16: The same for tumble valve 2. Written by 0x00D4EC. (item 831) Trace: "
             + "crank_injector_network_driver_cells_trace.txt (corrections item 831).");
@@ -32251,13 +33709,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5B6CL, "last_reset_call_argument",
             "[TRACED] u8: 0x00FBBA's argument, 0 at reset (0x00FA8A). From item 114. (item 856) Trace: "
             + "old_address_names_trace.txt (corrections item 856).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels29 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF5B88L, "key_on_zero_5B88",
             "[TRACED] u8: 0 at key-on. Written by 0x0100E4, 0x010124. (item 821) Trace: "
             + "boost_network_cells_trace.txt (corrections item 821).");
@@ -33095,6 +34546,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: High byte 1 = a scan tool has opened session 2 or 3 and stopped the storing of "
             + "codes. Sent in the message flags, so the other units know. Written by 0x014D20. (item 801) "
             + "Trace: boost_ac_cells_trace.txt (corrections item 801).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels31 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF5DBEL, "dash_lamp_code_5DBE",
             "[TRACED] u16: Check-engine lamp code for the dash message (high byte): 0 on, 1 off, 2 flicker, 3 "
             + "slow blink, 4 misfire blink. Written by 0x0142CC, 0x01609C. (item 801) Trace: "
@@ -33216,13 +34674,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5DF7L, "frame_411_torque_flags_build",
             "[UNVERIFIED] u8: Frame 0x411 byte 0 while it is built. Written by 0x01469A. (item 821) Trace: "
             + "boost_network_cells_trace.txt (corrections item 821).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels30 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF5DF8L, "frame_411_cruise_flags_build",
             "[UNVERIFIED] u8: Cruise control flag byte of 0x411: 80 set lamp, 40 main lamp, 2 [6155], 1 [5FCA]. "
             + "Written by 0x01469A. (item 835) Trace: boost_network_helper_cells_trace.txt (corrections item "
@@ -34040,6 +35491,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF5FA0L, "brake_unit_speed_1",
             "[TRACED] f32: [5F64] x 1.0, or x 1.039 with [5F03] = 1. Cruise control reads it. Written by "
             + "0x01846A. (item 836) Trace: cruise_sensor_helper_cells_trace.txt (corrections item 836).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels32 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF5FA4L, "wheel_speed_1",
             "[TRACED] f32 km/h: first wheel speed of frame 0x513. (item 353) Trace: "
             + "speed_sensor_codes_trace.txt (corrections item 353).");
@@ -34161,13 +35619,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: With [5FD9]: distance setting. Each press steps 0,0 - 1,0 - 0,1 - 0,0; 0,0 with the "
             + "main switch off. Sent in 0x411. Written by 0x018C5E. (item 807) Trace: "
             + "torque_cruise_cells_trace.txt (corrections item 807).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels31 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF5FD9L, "distance_setting_bit_b",
             "[TRACED] u8: See [5FD8]. Written by 0x018C5E. (item 807) Trace: torque_cruise_cells_trace.txt "
             + "(corrections item 807).");
@@ -34997,6 +36448,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u16: Passes the plate has stood on its stop while learning; 10 are enough. 65535 = not "
             + "there, or already learned. Written by 0x01E0CC, 0x01E236. (item 806) Trace: "
             + "sensor_cells_trace.txt (corrections item 806).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels33 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF627AL, "keyoff_passes_after_stop",
             "[TRACED] u16: Passes with the key off after the stop learning is over. Timer for the key-off "
             + "rest measurement. Written by 0x01E208, 0x01E6E4. (item 806) Trace: sensor_cells_trace.txt "
@@ -35123,13 +36581,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF62E4L, "plate_change_2calls",
             "[TRACED] 0x01F588: [62DC] minus [62DC] from two calls earlier Trace: fn_01FE46_trace.txt "
             + "(corrections item 114).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels32 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF62E8L, "plate_change_4_passes",
             "[UNVERIFIED] f32: Plate change over 4 passes. Written by 0x01F588. (item 822) Trace: "
             + "cruise_sensor_cells_trace.txt (corrections item 822).");
@@ -35974,6 +37425,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Crank request pin while the starter control [69A9] is active. [65D6] follows. "
             + "Written by 0x02273A, 0x022760. (item 822) Trace: cruise_sensor_cells_trace.txt (corrections item "
             + "822).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels34 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF65D6L, "crank_request_pin",
             "[TRACED] u8: 1 = crank request: pin bit 13 of [4480] while the starter control [69A9] is active. "
             + "Written by 0x02273A, 0x022760. (item 806) Trace: sensor_cells_trace.txt (corrections item 806).");
@@ -36094,13 +37552,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6634L, "rpm_change",
             "[TRACED] f32 rpm change per half turn, halving mean. (item 421) Trace: "
             + "sensor_area_cells_trace.txt (corrections item 421).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels33 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF6638L, "rpm_slow_change",
             "[TRACED] f32: Change per pass of the slowly filtered rpm [662C], halving mean. Written by "
             + "0x023270, 0x023274, 0x0232A6 and 1 more. (item 806) Trace: sensor_cells_trace.txt (corrections "
@@ -36975,6 +38426,13 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Bit 7: closed loop, or lost for 7 passes or less. Bit 5: intake air -40 C or more. "
             + "Bit 3: always. Bit 2: under 11000 rpm. Written by 0x0268AE, 0x026FA8, 0x02760C and 1 more. (item "
             + "808) Trace: fault_memory_cells_trace.txt (corrections item 808).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels35 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF6A53L, "purge_cap_bits",
             "[TRACED] u8: Bit 7: 1 while [7D68] is above 0 (4e-6), 0 when it is 0. Then the rear trim factor "
             + "[6A34] may act. (item 845) Trace: idle_air_injection_helper_cells_trace.txt (corrections item "
@@ -37104,13 +38562,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = throttle motor drive and servo on for 3 passes, and not in key-off steps 425 to "
             + "445 (P2101). Written by 0x029C5A. (item 808) Trace: fault_memory_cells_trace.txt (corrections "
             + "item 808).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels34 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF6AB5L, "p2101_good",
             "[TRACED] 1 after 125 good passes: P2101 is reported good. (item 297) Trace: "
             + "sensor_leftovers_trace.txt (corrections item 297).");
@@ -37921,6 +39372,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF726EL, "test_connector_joined_flag",
             "[TRACED] byte: 1 = test-mode connector joined; holds IAM at 0 and boost duty at 0. (item 244) "
             + "Trace: kept_memory_checks_trace.txt (corrections item 244).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels36 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF726FL, "after_start_floor_on_0",
             "[TRACED] 1 = after-start floor of the pulse still active, channel 0. (item 414) Trace: "
             + "names_start_trace.txt (corrections item 414).");
@@ -38041,13 +39499,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = a test pulse was on. It picks the other set of floor tables. Written by "
             + "0x02EF4C, 0x02EFD2, 0x02F83E. (item 817) Trace: fuel_inner_cells_trace.txt (corrections item "
             + "817).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels35 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF72D2L, "start_marks_cleared",
             "[UNVERIFIED] u8: 1 = the kept start marks were cleared after key-off. Written by 0x02EF26, 0x02F768. "
             + "(item 817) Trace: fuel_inner_cells_trace.txt (corrections item 817).");
@@ -38851,6 +40302,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7894L, "afl_gate_vapour",
             "[UNVERIFIED] f32 copy of [69FC]. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections "
             + "item 439).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels37 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF7898L, "afl_gate_vapour_state",
             "[TRACED] u16 copy of [6A22]. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections "
             + "item 439).");
@@ -38976,13 +40434,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7952L, "rear_trim_far_off_flag_7952",
             "[TRACED] u8: As [7951], but cleared when [6A28] = 1. Cannot happen on this ROM. Written by "
             + "0x035E2C. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels36 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7954L, "ctl7904_block_base",
             "[TRACED] Start of the RAM block of the 7904 controller; f32 copy of the filtered airflow, read "
             + "by 0x0358A0. (item 406) Trace: two_names_trace.txt (corrections item 406).");
@@ -39778,6 +41229,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7C54L, "tipin_table_a",
             "[TRACED] f32 table 0x0AD37C or 0x0AD368. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels38 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF7C58L, "tipin_table_b",
             "[TRACED] f32 table 0x0AD3A4 or 0x0AD390. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -39900,13 +41358,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7CA5L, "overrun_cut_channel_2",
             "[TRACED] u8: 1 = overrun cut of injector channel 2, from stage 3. [7CA6] is channel 3, stage 4. "
             + "Written by 0x03AE6C. (item 800) Trace: fuel_knock_cells_trace.txt (corrections item 800).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels37 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF7CA6L, "overrun_exit_flag",
             "[TRACED] u8, one output of 0x03AE6C. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -40716,6 +42167,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7FB8L, "cold_retard_start_coolant_factor",
             "[TRACED] f32: Factor of H. Table 0x0ADD90/0x0ADDA4 at [6354]: 100 at <=30, 75 at >=70. From item "
             + "111. (item 856) Trace: old_address_names_trace.txt (corrections item 856).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels39 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF7FBCL, "cold_start_retard_degrees",
             "[TRACED] f32: Cold start timing retard in degrees, 0 or more, taken from the timing (item 464). "
             + "Forced to 0 once the latch [7FF4] is set. From item 111. (item 856) Trace: "
@@ -40841,13 +42299,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8014L, "timing_801x_rpm_limit",
             "[TRACED] f32 table 0x0AE0D8. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections "
             + "item 439).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels38 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8018L, "timing_801x_map",
             "[TRACED] f32 table 0x0AE46C or 0x0AE450. (item 439) Trace: cells_fuel_timing_names_trace.txt "
             + "(corrections item 439).");
@@ -41653,6 +43104,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8344L, "second_chip_pair_2_sent",
             "[TRACED] u8: 1 = pair 2 was sent in this pass. Written by 0x04B50C, 0x04B6BC. (item 818) Trace: "
             + "timing_inner_cells_trace.txt (corrections item 818).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels40 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8345L, "second_chip_pair_3_sent",
             "[TRACED] u8: 1 = pair 3 was sent in this pass. Written by 0x04B50C, 0x04B6BC. (item 818) Trace: "
             + "timing_inner_cells_trace.txt (corrections item 818).");
@@ -41771,13 +43229,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8389L, "anti_theft_area_8389",
             "[UNVERIFIED] -: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, "
             + "injection or sensor data. (item 849) Trace: old_ram_labels_trace.txt (corrections item 849).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels39 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8391L, "anti_theft_area_8391",
             "[UNVERIFIED] -: Memory of the anti-theft code, left undescribed on purpose. Not idle, knock, "
             + "injection or sensor data. (item 849) Trace: old_ram_labels_trace.txt (corrections item 849).");
@@ -42658,6 +44109,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8928L, "idle_target_ramp_ms_left",
             "[TRACED] f32: Milliseconds until the idle target reaches its table value: 8 x distance / step. "
             + "Written by 0x050E0C. (item 804) Trace: idle_cells_trace.txt (corrections item 804).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels41 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF892CL, "idle_target_table",
             "[TRACED] f32: Idle target of this idle state, by coolant. Written by 0x050E0C. (item 834) Trace: "
             + "throttle_idle_helper_cells_trace.txt (corrections item 834).");
@@ -42780,13 +44238,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8992L, "battery_weak_with_ac_last",
             "[TRACED] u8: Last value of [8991]. Written by 0x050E08, 0x051A50. (item 819) Trace: "
             + "throttle_inner_cells_trace.txt (corrections item 819).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels40 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8993L, "cam_off_rest_pedal_released",
             "[TRACED] u8: 1 = a cam is off its rest, the pedal is released and the rest angles are known. "
             + "Written by 0x051400. (item 819) Trace: throttle_inner_cells_trace.txt (corrections item 819).");
@@ -43607,6 +45058,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8C92L, "run_down_step_passes_2",
             "[UNVERIFIED] u16: The same, second counter: 0. Written by 0x055D10. (item 819) Trace: "
             + "throttle_inner_cells_trace.txt (corrections item 819).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels42 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8C94L, "rundown_plate_open",
             "[UNVERIFIED] u8: 1 = the plate is above its rest by more than the limit while the engine runs down. "
             + "Written by 0x055D10. (item 834) Trace: throttle_idle_helper_cells_trace.txt (corrections item "
@@ -43730,13 +45188,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8CD6L, "spring_test_still_at_40",
             "[TRACED] u16: 1 = the plate stands still at the 40 opening. Written by 0x056220. (item 819) "
             + "Trace: throttle_inner_cells_trace.txt (corrections item 819).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels41 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8CD8L, "spring_test_good_now",
             "[TRACED] u16: 1 = it stands still and the spring was found good. Written by 0x056220. (item 819) "
             + "Trace: throttle_inner_cells_trace.txt (corrections item 819).");
@@ -44552,6 +46003,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF8EDEL, "wake_chip_time_raw",
             "[TRACED] u16 time read from the wake-up chip. (item 415) Trace: names_sched_trace.txt "
             + "(corrections item 415).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels43 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF8EE0L, "wake_chip_setting_raw",
             "[TRACED] u16: Wake-up time set in the timer chip: minutes, or 2 ms steps when [8EE2] = 1. (item "
             + "848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
@@ -44677,13 +46135,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: Setting 0x089: which outputs the stopped-engine test may drive (fuel pump, fan, "
             + "A/C); starts at 0xFE. Written by 0x05E7AE, 0x05E96C. (item 805) Trace: "
             + "cam_cruise_cells_trace.txt (corrections item 805).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels42 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF8F1EL, "stopped_test_enable_08A",
             "[TRACED] u8: Setting 0x08A: same, with the wastegate duty test on bit 2; starts at 0xFF. Written "
             + "by 0x05E7B4, 0x05E96C. (item 805) Trace: cam_cruise_cells_trace.txt (corrections item 805).");
@@ -45508,6 +46959,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF930CL, "cam_valve_2_current_table_value",
             "[UNVERIFIED] f32: The same for valve 2 before an offset of 0. Written by 0x063550. (item 839) Trace: "
             + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels44 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF9310L, "cam_valve_2_duty_looked_up",
             "[TRACED] f32: Duty [91C8] used for the last lookup. Written by 0x063550. (item 839) Trace: "
             + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
@@ -45627,13 +47085,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF93A8L, "front_rich_turn_stand_sum",
             "[UNVERIFIED] f32: Sum of the ms the sensor stood still at rich turns. Written by 0x067136. (item "
             + "839) Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels43 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF93ACL, "front_lean_turn_stand_sum",
             "[UNVERIFIED] f32: The same for lean turns. Written by 0x067136. (item 839) Trace: "
             + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
@@ -46444,6 +47895,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF96B1L, "chip_saves_good",
             "[TRACED] u8: 1 = all three savings worked. Both 0 = not judged yet. Written by 0x06F480. (item "
             + "809) Trace: fault_group_cells_trace.txt (corrections item 809).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels45 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF96B2L, "keyoff_last_save_asked",
             "[TRACED] u8: 1 = the last save of this key-off was asked for (event 6). Written by 0x06F40C. "
             + "(item 848) Trace: messages_scan_wake_cells_trace.txt (corrections item 848).");
@@ -46618,13 +48076,6 @@ public class ImportAE5L600L extends GhidraScript {
             + "status bit of one of these DTC records is set (array A: 95 P2006, 97 P2007), only while byte "
             + "[AD44] == 1 or byte [36F4] is 0xFF / 0xA5; else 0. Array A = 0xFFFFAD52 + slot, B = 0xFFFF3836 + "
             + "2*slot. From item 138. (item 856) Trace: old_address_names_trace.txt (corrections item 856).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels44 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF9717L, "code_set_tumble_valve_stuck_open",
             "[TRACED] u8: Tumble-valve stuck-open DTC flag, rewritten by 0x028210 every call: 1 while a "
             + "status bit of one of these DTC records is set (array A: 94 P2004, 96 P2005), only while byte "
@@ -47475,6 +48926,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9948L, "misfire_speed_drop_4_to_5_back",
             "[TRACED] f32: Window speed 4 back less 5 back, never under 0. Written by 0x076164, 0x0763BE. "
             + "(item 840) Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels46 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFF994CL, "misfire_sig_S1_ch1",
             "[TRACED] Float S1 = (x1 - x0) + (x2 - x3) or x1 - x0, channel 1 (0x0764EE). Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
@@ -47598,13 +49056,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF99ECL, "misfire_limit_lower_1_2_before",
             "[UNVERIFIED] f32: Lower limit of set 1 two firings ago. Test A uses it. (item 841) Trace: "
             + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels45 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFF99F0L, "misfire_limit_lower_2_2_before",
             "[TRACED] f32: Lower limit of set 2 two firings ago. Test A uses it. (item 841) Trace: "
             + "misfire_signal_kept_cells_trace.txt (corrections item 841).");
@@ -48440,6 +49891,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA220L, "misfire_b_candidate_now_2",
             "[TRACED] u8: Bit 0: 1 = the same, for [A187]. Written by 0x078692. (item 840) Trace: "
             + "misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels47 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA221L, "misfire_c_candidate_now",
             "[TRACED] u8: Bit 0: 1 = this firing is a candidate of test C. Written by 0x078800. (item 840) "
             + "Trace: misfire_catalyst_helper_cells_trace.txt (corrections item 840).");
@@ -48573,13 +50031,6 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] f32: Least peak that counts in test 2 of the cylinder mixture check, by load and rpm. "
             + "Written by 0x07D4B0, 0x07D506, 0x07D554 and 1 more. (item 825) Trace: "
             + "cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels46 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA264L, "p219a_swing_limit_1_ago",
             "[UNVERIFIED] f32: The same, one firing ago. Written by 0x07D4B0, 0x07D506, 0x07D554 and 1 more. "
             + "(item 825) Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
@@ -49431,6 +50882,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA520L, "rear_cut_still_to_test",
             "[UNVERIFIED] u8: 1 = P013E is still on the list of tests to do in this drive. Written by 0x08447A. "
             + "(item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels48 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA521L, "rear_cut_not_masked",
             "[UNVERIFIED] u8: 1 = no other code holds the cut test back. Written by 0x08447A. (item 826) Trace: "
             + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
@@ -49560,13 +51018,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA56CL, "p0441_vent_line_request",
             "[TRACED] byte: request for the vent valve line at 0xFFFFF74E bit 15. (item 357) Trace: "
             + "vapour_flow_test_trace.txt (corrections item 357).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels47 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA56EL, "p0441_no_purge_passes",
             "[TRACED] u16: Passes in a row without purge and with 100 mmHg or more of vacuum. Readings count "
             + "from 31 on. Written by 0x0853B6, 0x085500. (item 827) Trace: "
@@ -50386,6 +51837,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA7FAL, "air_pulse_both_shut_state_passes",
             "[TRACED] u16: Passes with both valves shut. Pulses count from 4 on. Written by 0x08A8AC. (item "
             + "827) Trace: vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels49 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFA7FCL, "air_step_1_pump_passes",
             "[TRACED] u16: Passes with the pump on. Written by 0x08AA8A. (item 827) Trace: "
             + "vapour_air_pump_inner_cells_trace.txt (corrections item 827).");
@@ -50519,13 +51977,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA835L, "p2097_good_passes_failed_before",
             "[TRACED] u8: Good passes for P2097 when it failed in an earlier drive. Written by 0x08C326. "
             + "(item 828) Trace: starter_thermostat_sensor_cells_trace.txt (corrections item 828).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels48 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFA836L, "p2096_good_passes_failed_before",
             "[TRACED] u8: Good passes for P2096 when it failed in an earlier drive. Written by 0x08C326. "
             + "(item 828) Trace: starter_thermostat_sensor_cells_trace.txt (corrections item 828).");
@@ -51363,6 +52814,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFACF2L, "scan_leak_done",
             "[TRACED] u8: 1 = large leak check done. Written by 0x094BFC, 0x094CC2. (item 816) Trace: "
             + "leak_scan_cells_trace.txt (corrections item 816).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels50 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFACF3L, "scan_leak_large_bad",
             "[TRACED] u8: 1 = large leak. Never 1: its limit is 1500 mmHg. Written by 0x094BFC, 0x094CC2. "
             + "(item 816) Trace: leak_scan_cells_trace.txt (corrections item 816).");
@@ -51493,13 +52951,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFAD2EL, "leak_drive_counted",
             "[TRACED] u8: 1 = this drive is in [35DC]. Written by 0x0965C0. (item 829) Trace: "
             + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels49 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFAD2FL, "leak_test_counted",
             "[UNVERIFIED] u8: 1 = its test is in [35E0]. Written by 0x0965C0. (item 829) Trace: "
             + "leak_steps_scan_answer_cells_trace.txt (corrections item 829).");
@@ -52327,6 +53778,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFB6BDL, "scan_frame_out_byte_2",
             "[TRACED] u8: Byte 2 of the frame to send. Written by 0x09D0B8, 0x09D830, 0x09D8C0. (item 832) "
             + "Trace: late_driver_helper_cells_trace.txt (corrections item 832).");
+        return count;
+        }
+    }
+
+    private class DecodedLabels51 {
+        int apply() {
+        int count = 0;
         count += labelComment(0xFFFFB6BEL, "scan_frame_out_byte_3",
             "[UNVERIFIED] u8: Byte 3 of the frame to send. Written by 0x09D0B8, 0x09D8C0. (item 832) Trace: "
             + "late_driver_helper_cells_trace.txt (corrections item 832).");
@@ -52452,13 +53910,6 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFBFA4L, "boot_loader_jump_message",
             "[TRACED] u32: where the A0 message lies, for the started program. (item 378) Trace: "
             + "boot_loader_commands_trace.txt (corrections item 378).");
-        return count;
-        }
-    }
-
-    private class DecodedLabels50 {
-        int apply() {
-        int count = 0;
         count += labelComment(0xFFFFBFA8L, "boot_message_window_flag",
             "[TRACED] u8: (BFEC == 0x55), written only when the boot window runs. From item 114. (item 856) "
             + "Trace: old_address_names_trace.txt (corrections item 856).");

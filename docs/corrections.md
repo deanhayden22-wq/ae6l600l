@@ -16246,3 +16246,22 @@ Trace: `disassembly/analysis/throttle_idle_torque_number_names_trace.txt`. Emula
   - `idle_air_in_gear_at`: `0x0D66B0` (300 km/h, always under) for speed
 - **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
 - **Lever:** none found. No number here has been tried on the car.
+
+---
+
+## 869. 339 single numbers of boost, cams, fans and pumps have a name; 10 of them are limits no real reading reaches (row 669)
+
+Trace: `disassembly/analysis/boost_cam_pump_number_names_trace.txt`. Emulation: `scripts/trace/emu_boost_cam_pump_number_names.py` (3 checks, all PASS).
+
+- **Where:** the code at 0x047000 to 0x065FFF. The page `docs/constants/boost-cams-pump.md` now shows the name beside each number.
+- **How sure:** each label ends with how it was checked. "Read from the bytes only" means the use is certain and the effect was not seen.
+- **Limits no real reading reaches** (longest lists shortened):
+  - `idle_air_sum_second_calc`: `0x0D645C` (10000 rpm, always under), `0x0D6460` (11000 rpm, always under) for rpm
+  - `cam_enable_limits`: `0x0D9E90` (8500 rpm, always under), `0x0D9E94` (8600 rpm, always under) for rpm
+  - `cam_target_from_maps`: `0x0D9EF8` (8200 rpm, always under) for rpm
+  - `cam_target_from_maps`: `0x0D9EFC` (300 km/h, always under) for speed
+  - `cam_target_permit`: `0x0D9F0C` (0 km/h, never under), `0x0D9F10` (0 km/h, never under) for speed
+  - `cam_target_permit`: `0x0D9F18` (10000 rpm, always under) for rpm
+  - `cam_target_zero_standing_check`: `0x0D9F1C` (-10 km/h, always over) for speed
+- **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
+- **Lever:** none found. No number here has been tried on the car.

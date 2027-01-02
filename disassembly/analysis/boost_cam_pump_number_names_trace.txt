@@ -1,0 +1,831 @@
+====================================================================================================================
+Item 869 (plan row 669). Single numbers of boost, cams, fans and pumps.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 78 row 669, corrections item 869)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : each number changed in the emulator and its routine run again with the same inputs,
+                 scripts/trace/emu_boost_cam_pump_number_names.py (all PASS); fn_dump listings.
+Builds on      : items 428 and 637
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+Each of the 339 now has a name that says which cell it acts on and how: a limit, a step, a smoothing factor or a start value. 189 are limits. In the emulator 127 were seen in the comparison the label names, and 164 more changed the result when the number was changed. The other 48 are read from the bytes only, because the test runs did not reach their path. 10 limits lie where no real reading gets, so that question always has the same answer and the part behind it is fixed. No number here differs between stock and the tune.
+
+====================================================================================================================
+THE 339 NUMBERS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+  [0C0000]  u8   rom_stamp_to_ram_value_1
+          65 (stock the same). Use: [BF90] = this in 0x05CF7C rom_stamp_to_ram. Read from the bytes only.  [bytes]
+  [0C0001]  u8   rom_stamp_to_ram_value_2
+          69 (stock the same). Use: [BF91] = this in 0x05CF7C rom_stamp_to_ram. Read from the bytes only.  [bytes]
+  [0C0002]  u8   rom_stamp_to_ram_value_3
+          53 (stock the same). Use: [BF92] = this in 0x05CF7C rom_stamp_to_ram. Read from the bytes only.  [bytes]
+  [0C0003]  u8   rom_stamp_to_ram_value_4
+          76 (stock the same). Use: [BF93] = this in 0x05CF7C rom_stamp_to_ram. Read from the bytes only.  [bytes]
+  [0C0004]  u8   rom_stamp_to_ram_value_5
+          54 (stock the same). Use: [BF94] = this in 0x05CF7C rom_stamp_to_ram. Read from the bytes only.  [bytes]
+  [0C0005]  u8   rom_stamp_to_ram_value_6
+          48 (stock the same). Use: [BF95] = this in 0x05CF7C rom_stamp_to_ram. Read from the bytes only.  [bytes]
+  [0C0006]  u8   rom_stamp_to_ram_value_7
+          48 (stock the same). Use: [BF96] = this in 0x05CF7C rom_stamp_to_ram. Read from the bytes only.  [bytes]
+  [0C0007]  u8   rom_stamp_to_ram_value_8
+          76 (stock the same). Use: [BF97] = this in 0x05CF7C rom_stamp_to_ram. Read from the bytes only.  [bytes]
+  [0C0110]  u8   knock_cal_copy_cam_2_pulses_expected_value
+          2 (stock the same). Use: [8DCE] = this in 0x058800 knock_cal_copy; [8DCF] = this in 0x058800 knock_cal_copy. [8DCE] = cam_2_pulses_expected. Changing it changes the result in the emulator.  [B1]
+  [0C0111]  u8   knock_cal_copy_cam_2_count_value
+          3 (stock the same). Use: [8DCA] = this in 0x058800 knock_cal_copy; [8DCB] = this in 0x058800 knock_cal_copy. [8DCA] = cam_2_count_step. Changing it changes the result in the emulator.  [B1]
+  [0C0112]  u8   knock_cal_copy_cam_2_angle_step_1_value
+          2 (stock the same). Use: [8DC4] = this in 0x058800 knock_cal_copy. [8DC4] = cam_2_angle_step_1. Changing it changes the result in the emulator.  [B1]
+  [0C0113]  u8   knock_cal_copy_cam_3_angle_step_1_value
+          8 (stock the same). Use: [8DC6] = this in 0x058800 knock_cal_copy. [8DC6] = cam_3_angle_step_1. Changing it changes the result in the emulator.  [B1]
+  [0C0114]  u8   knock_cal_copy_cam_2_angle_step_2_value
+          14 (stock the same). Use: [8DC5] = this in 0x058800 knock_cal_copy. [8DC5] = cam_2_angle_step_2. Changing it changes the result in the emulator.  [B1]
+  [0C0115]  u8   knock_cal_copy_cam_3_angle_step_2_value
+          20 (stock the same). Use: [8DC7] = this in 0x058800 knock_cal_copy. [8DC7] = cam_3_angle_step_2. Changing it changes the result in the emulator.  [B1]
+  [0C306A]  u16  sai_pump_time_used_margin_high
+          62 (stock the same). Use: 0x0BEA98() > (this + 15) in 0x059564 sai_pump_time_used. Changing it changes the result in the emulator.  [B1]
+  [0C306E]  u16  sai_pump_time_used_margin_low
+          15 (stock the same). Use: 0x0BEA98() > (62 + this) in 0x059564 sai_pump_time_used. Changing it changes the result in the emulator.  [B1]
+  [0C30B0]  u16  pedal_released_pedal_released_pass_count_limit
+          3 (stock the same). Use: [85D4] >= this in 0x04FBE0 pedal_released_check; [85D4] = this in 0x04F574 torque_request_block_init. [85D4] = pedal_released_pass_count. Seen in a comparison in the emulator.  [A1]
+  [0C3444]  f32  pedal_released_request_as_sport_pedal_limit_1
+          0.001 (stock the same). Use: this or 0.001 > [8584] in 0x04FBE0 pedal_released_check. [8584] = request_as_sport_pedal_percent. Changing it changes the result in the emulator.  [B1]
+  [0C3448]  f32  pedal_released_request_as_sport_pedal_limit_2
+          0.001 (stock the same). Use: 0.001 or this > [8584] in 0x04FBE0 pedal_released_check. [8584] = request_as_sport_pedal_percent. Changing it changes the result in the emulator.  [B1]
+  [0C344C]  f32  pedal_released_request_as_sport_pedal_limit_3
+          0.252 (stock the same). Use: this or 0.252 > [8584] in 0x04FBE0 pedal_released_check. [8584] = request_as_sport_pedal_percent. Changing it changes the result in the emulator.  [B1]
+  [0C3450]  f32  pedal_released_request_as_sport_pedal_limit_4
+          0.252 (stock the same). Use: 0.252 or this > [8584] in 0x04FBE0 pedal_released_check. [8584] = request_as_sport_pedal_percent. Changing it changes the result in the emulator.  [B1]
+  [0C47BD]  u8   wake_timer_first_setting_limit
+          0 (stock the same). Use: this = 0 in 0x05B82E wake_timer_first_setting. Changing it changes the result in the emulator.  [B1]
+  [0C47BF]  u8   wake_timer_next_wait_limit
+          5 (stock the same). Use: this >= 2 in 0x05BB38 wake_timer_next_wait; [3694] = this in 0x05BE18 wake_timer_ask_next. Changing it changes the result in the emulator.  [B1]
+  [0C47C0]  u8   wake_timer_ask_next_wake_timer_count_value
+          7 (stock the same). Use: [3694] = this in 0x05BE18 wake_timer_ask_next; [8EEE] = 5 or this or 9 in 0x05B73C wake_count_update. [3694] = wake_timer_count. Changing it changes the result in the emulator.  [B1]
+  [0C47C1]  u8   wake_time_wake_timer_count_margin
+          9 (stock the same). Use: [3694] >= (this + -1) in 0x05B5D8 wake_time_check; [8EEE] = 5 or 7 or this in 0x05B73C wake_count_update. [3694] = wake_timer_count. Changing it changes the result in the emulator.  [B1]
+  [0C4B04]  u32  device_bit_off_sequence_timer_wake_passes_limit
+          112500 (stock the same). Use: [8EA0] >= this in 0x05AB44 device_bit_off_sequence. [8EA0] = timer_wake_passes. Seen in a comparison in the emulator.  [A1]
+  [0C5658]  f32  wake_time_limit_low
+          3600 (stock the same). Use: this or 5400 > 60000 in 0x05B5D8 wake_time_check; near([3674], 60000, +-60) or near([3674], 60000 or this, +-60) = 0 in 0x05B5D8 wake_time_check. Changing it changes the result in the emulator.  [B1]
+  [0C565C]  f32  wake_time_limit_high
+          5400 (stock the same). Use: 3600 or this > 60000 in 0x05B5D8 wake_time_check; 180 > 3600 or this in 0x05BB38 wake_timer_next_wait. Read from the bytes only.  [bytes]
+  [0D298C]  u8   knock_cal_copy_knock_range_lo_value
+          1 (stock the same). Use: [8DB0] = this in 0x058800 knock_cal_copy. [8DB0] = knock_range_lo. Changing it changes the result in the emulator.  [B1]
+  [0D298D]  u8   knock_cal_copy_knock_range_lo_slot_1_value
+          1 (stock the same). Use: [8DB1] = this in 0x058800 knock_cal_copy. [8DB1] = knock_range_lo_slot_1. Changing it changes the result in the emulator.  [B1]
+  [0D298E]  u8   knock_cal_copy_knock_range_lo_slot_2_value
+          1 (stock the same). Use: [8DB2] = this in 0x058800 knock_cal_copy. [8DB2] = knock_range_lo_slot_2. Changing it changes the result in the emulator.  [B1]
+  [0D298F]  u8   knock_cal_copy_knock_range_lo_slot_3_value
+          1 (stock the same). Use: [8DB3] = this in 0x058800 knock_cal_copy. [8DB3] = knock_range_lo_slot_3. Changing it changes the result in the emulator.  [B1]
+  [0D2990]  u8   knock_cal_copy_knock_range_hi_value
+          2 (stock the same). Use: [8DB4] = this in 0x058800 knock_cal_copy. [8DB4] = knock_range_hi. Changing it changes the result in the emulator.  [B1]
+  [0D2991]  u8   knock_cal_copy_knock_range_hi_slot_1_value
+          2 (stock the same). Use: [8DB5] = this in 0x058800 knock_cal_copy. [8DB5] = knock_range_hi_slot_1. Changing it changes the result in the emulator.  [B1]
+  [0D2992]  u8   knock_cal_copy_knock_range_hi_slot_2_value
+          2 (stock the same). Use: [8DB6] = this in 0x058800 knock_cal_copy. [8DB6] = knock_range_hi_slot_2. Changing it changes the result in the emulator.  [B1]
+  [0D2993]  u8   knock_cal_copy_knock_range_hi_slot_3_value
+          2 (stock the same). Use: [8DB7] = this in 0x058800 knock_cal_copy. [8DB7] = knock_range_hi_slot_3. Changing it changes the result in the emulator.  [B1]
+  [0D617B]  u8   request_second_tip_in_latch_second_tip_in_wait_value
+          13 (stock the same). Use: [85D6] = this in 0x04F9D8 request_second_tip_in_latch. [85D6] = second_tip_in_wait. Changing it changes the result in the emulator.  [B1]
+  [0D617C]  u8   request_second_tip_in_latch_overrun_cut_tier_limit
+          5 (stock the same). Use: [7C9A] >= this in 0x04F9D8 request_second_tip_in_latch. [7C9A] = overrun_cut_tier. Seen in a comparison in the emulator.  [A1]
+  [0D620E]  u16  request_rise_limits_by_gear_passes_since_gearbox_request_limit
+          63 (stock the same). Use: [5E74] >= this in 0x04F6E8 request_rise_limits_by_gear. [5E74] = passes_since_gearbox_request. Seen in a comparison in the emulator.  [A1]
+  [0D626C]  f32  idle_air_demand_idle_air_demand_clamped_value
+          3 (stock the same). Use: [87A0] = this in 0x04FE00 idle_air_demand_calc. [87A0] = idle_air_demand_clamped. Read from the bytes only.  [bytes]
+  [0D63C4]  f32  request_rise_limits_by_gear_request_rise_gear_factor_value_1
+          0.1 (stock the same). Use: [86E8] = this in 0x04F6E8 request_rise_limits_by_gear. [86E8] = request_rise_gear_factor_limits. Changing it changes the result in the emulator.  [B1]
+  [0D63C8]  f32  request_rise_limits_by_gear_request_rise_gear_factor_value_2
+          0.1 (stock the same). Use: [86E8] = this in 0x04F6E8 request_rise_limits_by_gear. [86E8] = request_rise_gear_factor_limits. Changing it changes the result in the emulator.  [B1]
+  [0D63CC]  f32  request_rise_limits_by_gear_request_rise_gear_factor_value_3
+          0.25 (stock the same). Use: [86E8] = this in 0x04F6E8 request_rise_limits_by_gear. [86E8] = request_rise_gear_factor_limits. Read from the bytes only.  [bytes]
+  [0D63D0]  f32  request_rise_limits_by_gear_request_rise_gear_factor_value_4
+          0.2 (stock the same). Use: [86E8] = this in 0x04F6E8 request_rise_limits_by_gear. [86E8] = request_rise_gear_factor_limits. Read from the bytes only.  [bytes]
+  [0D63D4]  f32  request_rise_limits_by_gear_request_rise_gear_factor_value_5
+          0.2 (stock the same). Use: [86E8] = this in 0x04F6E8 request_rise_limits_by_gear. [86E8] = request_rise_gear_factor_limits. Changing it changes the result in the emulator.  [B1]
+  [0D63D8]  f32  request_rise_limits_by_gear_request_rise_gear_factor_1_value_1
+          1 (stock the same). Use: [86EC] = this in 0x04F6E8 request_rise_limits_by_gear. [86EC] = request_rise_gear_factor_1. Changing it changes the result in the emulator.  [B1]
+  [0D63DC]  f32  request_rise_limits_by_gear_request_rise_gear_factor_1_value_2
+          1 (stock the same). Use: [86EC] = this in 0x04F6E8 request_rise_limits_by_gear. [86EC] = request_rise_gear_factor_1. Changing it changes the result in the emulator.  [B1]
+  [0D63E0]  f32  request_rise_limits_by_gear_request_rise_gear_factor_1_value_3
+          1.5 (stock the same). Use: [86EC] = this in 0x04F6E8 request_rise_limits_by_gear. [86EC] = request_rise_gear_factor_1. Read from the bytes only.  [bytes]
+  [0D63E4]  f32  request_rise_limits_by_gear_request_rise_gear_factor_1_value_4
+          1.5 (stock the same). Use: [86EC] = this in 0x04F6E8 request_rise_limits_by_gear. [86EC] = request_rise_gear_factor_1. Read from the bytes only.  [bytes]
+  [0D63E8]  f32  request_rise_limits_by_gear_request_rise_gear_factor_1_value_5
+          2 (stock the same). Use: [86EC] = this in 0x04F6E8 request_rise_limits_by_gear. [86EC] = request_rise_gear_factor_1. Changing it changes the result in the emulator.  [B1]
+  [0D63EC]  f32  request_rise_limits_by_gear_request_rise_gear_factor_2_value_1
+          1.25 (stock the same). Use: [86F0] = this or 1.25 or 1.75 or 2 in 0x04F6E8 request_rise_limits_by_gear. [86F0] = request_rise_gear_factor_2. Changing it changes the result in the emulator.  [B1]
+  [0D63F0]  f32  request_rise_limits_by_gear_request_rise_gear_factor_2_value_2
+          1.25 (stock the same). Use: [86F0] = 1.25 or this or 1.75 or 2 in 0x04F6E8 request_rise_limits_by_gear. [86F0] = request_rise_gear_factor_2. Changing it changes the result in the emulator.  [B1]
+  [0D63F4]  f32  request_rise_limits_by_gear_request_rise_gear_factor_2_value_3
+          1.75 (stock the same). Use: [86F0] = 1.25 or 1.25 or this or 2 in 0x04F6E8 request_rise_limits_by_gear. [86F0] = request_rise_gear_factor_2. Read from the bytes only.  [bytes]
+  [0D63F8]  f32  request_rise_limits_by_gear_request_rise_gear_factor_2_value_4
+          2 (stock the same). Use: [86F0] = 1.25 or 1.25 or 1.75 or this in 0x04F6E8 request_rise_limits_by_gear. [86F0] = request_rise_gear_factor_2. Read from the bytes only.  [bytes]
+  [0D6400]  f32  request_rise_limits_by_gear_rise_factor_mode_steps_value
+          1 (stock the same). Use: [86FC] = this in 0x04F6E8 request_rise_limits_by_gear. [86FC] = rise_factor_mode_steps. Changing it changes the result in the emulator.  [B1]
+  [0D6404]  f32  request_rise_limits_by_gear_rise_factor_mode_threshold_1_value
+          1 (stock the same). Use: [8700] = this in 0x04F6E8 request_rise_limits_by_gear. [8700] = rise_factor_mode_threshold_1. Changing it changes the result in the emulator.  [B1]
+  [0D6408]  f32  request_rise_limits_by_gear_rise_factor_mode_threshold_2_value
+          2 (stock the same). Use: [8704] = this or 1 in 0x04F6E8 request_rise_limits_by_gear. [8704] = rise_factor_mode_threshold_2. Changing it changes the result in the emulator.  [B1]
+  [0D640C]  f32  request_rise_limits_by_gear_rise_factor_1_second_tip_in_value_1
+          1 (stock the same). Use: [86F4] = this in 0x04F6E8 request_rise_limits_by_gear. [86F4] = rise_factor_1_second_tip_in. Changing it changes the result in the emulator.  [B1]
+  [0D6410]  f32  request_rise_limits_by_gear_rise_factor_1_second_tip_in_value_2
+          2 (stock the same). Use: [86F4] = this in 0x04F6E8 request_rise_limits_by_gear. [86F4] = rise_factor_1_second_tip_in. Changing it changes the result in the emulator.  [B1]
+  [0D6414]  f32  request_rise_limits_by_gear_rise_factor_1_second_tip_in_value_3
+          3 (stock the same). Use: [86F4] = this in 0x04F6E8 request_rise_limits_by_gear. [86F4] = rise_factor_1_second_tip_in. Read from the bytes only.  [bytes]
+  [0D6418]  f32  request_rise_limits_by_gear_rise_factor_1_second_tip_in_value_4
+          3 (stock the same). Use: [86F4] = this in 0x04F6E8 request_rise_limits_by_gear. [86F4] = rise_factor_1_second_tip_in. Read from the bytes only.  [bytes]
+  [0D641C]  f32  request_rise_limits_by_gear_rise_factor_1_second_tip_in_value_5
+          3 (stock the same). Use: [86F4] = this in 0x04F6E8 request_rise_limits_by_gear. [86F4] = rise_factor_1_second_tip_in. Changing it changes the result in the emulator.  [B1]
+  [0D6420]  f32  request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_1
+          1 (stock the same). Use: [86F8] = this or 2 or 3 or 3 in 0x04F6E8 request_rise_limits_by_gear. [86F8] = rise_factor_2_second_tip_in. Changing it changes the result in the emulator.  [B1]
+  [0D6424]  f32  request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_2
+          2 (stock the same). Use: [86F8] = 1 or this or 3 or 3 in 0x04F6E8 request_rise_limits_by_gear. [86F8] = rise_factor_2_second_tip_in. Changing it changes the result in the emulator.  [B1]
+  [0D6428]  f32  request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_3
+          3 (stock the same). Use: [86F8] = 1 or 2 or this or 3 in 0x04F6E8 request_rise_limits_by_gear. [86F8] = rise_factor_2_second_tip_in. Read from the bytes only.  [bytes]
+  [0D642C]  f32  request_rise_limits_by_gear_rise_factor_2_second_tip_in_value_4
+          3 (stock the same). Use: [86F8] = 1 or 2 or 3 or this in 0x04F6E8 request_rise_limits_by_gear. [86F8] = rise_factor_2_second_tip_in. Read from the bytes only.  [bytes]
+  [0D6434]  f32  request_second_tip_in_latch_request_after_knock_cap_limit
+          0.1 (stock the same). Use: |[8570] - [85E4]| > this in 0x04F9D8 request_second_tip_in_latch. [8570] = request_after_knock_cap, [85E4] = requested_torque_after_ramps. Changing it changes the result in the emulator.  [B1]
+  [0D6448]  f32  idle_air_sum_second_speed_limit
+          255 (stock the same). Use: this > [65FC] in 0x04FEF2 idle_air_sum_second_calc. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D644C]  f32  idle_air_sum_second_coolant_limit
+          119 (stock the same). Use: this > [6350] in 0x04FEF2 idle_air_sum_second_calc. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D6450]  f32  idle_air_sum_second_fn_out_limit_low
+          100 (stock the same). Use: this > [7D68] in 0x04FEF2 idle_air_sum_second_calc. [7D68] = fn_03CD4A_out. Seen in a comparison in the emulator.  [A1]
+  [0D6454]  f32  idle_air_sum_second_fn_out_limit_high
+          110 (stock the same). Use: this > [7D68] in 0x04FEF2 idle_air_sum_second_calc. [7D68] = fn_03CD4A_out. Seen in a comparison in the emulator.  [A1]
+  [0D6458]  f32  idle_air_sum_second_intake_air_temp_limit
+          119 (stock the same). Use: this > [6364] in 0x04FEF2 idle_air_sum_second_calc. [6364] = intake_air_temp. Read from the bytes only.  [bytes]
+  [0D645C]  f32  idle_air_sum_second_rpm_limit_low
+          10000 (stock the same). Use: this > [6624] in 0x04FEF2 idle_air_sum_second_calc. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0D6460]  f32  idle_air_sum_second_rpm_limit_high
+          11000 (stock the same). Use: this > [6624] in 0x04FEF2 idle_air_sum_second_calc. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0D6464]  f32  idle_air_sum_second_idle_air_hot_limit_step_down
+          0 (stock the same). Use: [87D0] = max(([87D0] - this), [87A8]) in 0x04FEF2 idle_air_sum_second_calc; returns max(([87D0] - this), [87A8]) in 0x04FEF2 idle_air_sum_second_calc. [87D0] = idle_air_hot_limit, [87A8] = idle_air_pedal_part. Read from the bytes only.  [bytes]
+  [0D6468]  f32  idle_air_sum_second_idle_air_hot_limit_step_up
+          0 (stock the same). Use: [87D0] = min(([87D0] + this), [87A8]) in 0x04FEF2 idle_air_sum_second_calc. [87D0] = idle_air_hot_limit, [87A8] = idle_air_pedal_part. Read from the bytes only.  [bytes]
+  [0D8A30]  u8   knock_cal_copy_cam_0_angle_step_1_value
+          0 (stock the same). Use: [8DC0] = this in 0x058800 knock_cal_copy. [8DC0] = cam_0_angle_step_1. Changing it changes the result in the emulator.  [B1]
+  [0D8A31]  u8   knock_cal_copy_cam_1_angle_step_1_value
+          6 (stock the same). Use: [8DC2] = this in 0x058800 knock_cal_copy. [8DC2] = cam_1_angle_step_1. Changing it changes the result in the emulator.  [B1]
+  [0D8A32]  u8   knock_cal_copy_cam_0_angle_step_2_value
+          12 (stock the same). Use: [8DC1] = this in 0x058800 knock_cal_copy. [8DC1] = cam_0_angle_step_2. Changing it changes the result in the emulator.  [B1]
+  [0D8A33]  u8   knock_cal_copy_cam_1_angle_step_2_value
+          18 (stock the same). Use: [8DC3] = this in 0x058800 knock_cal_copy. [8DC3] = cam_1_angle_step_2. Changing it changes the result in the emulator.  [B1]
+  [0D8A35]  u8   cam_clean_strokes_cam_clean_half_passes_limit_1
+          3 (stock the same). Use: [91D9] >= this in 0x062310 cam_clean_strokes. [91D9] = cam_clean_half_passes. Seen in a comparison in the emulator.  [A1]
+  [0D8A36]  u8   cam_clean_strokes_cam_clean_half_passes_limit_2
+          3 (stock the same). Use: [91D9] >= this in 0x062310 cam_clean_strokes. [91D9] = cam_clean_half_passes. Seen in a comparison in the emulator.  [A1]
+  [0D8A4F]  u8   knock_cal_copy_cam_0_pulses_expected_value
+          3 (stock the same). Use: [8DCC] = this in 0x058800 knock_cal_copy; [8DCD] = this in 0x058800 knock_cal_copy. [8DCC] = cam_0_pulses_expected. Changing it changes the result in the emulator.  [B1]
+  [0D8A50]  u8   knock_cal_copy_cam_0_count_value
+          1 (stock the same). Use: [8DC8] = this in 0x058800 knock_cal_copy; [8DC9] = this in 0x058800 knock_cal_copy. [8DC8] = cam_0_count_step. Changing it changes the result in the emulator.  [B1]
+  [0D8A66]  u16  tgv_slow_timers_tumble_valve_slow_divider_limit
+          24 (stock the same). Use: [9108] >= this in 0x0606A6 tgv_slow_timers. [9108] = tumble_valve_slow_divider. Seen in a comparison in the emulator.  [A1]
+  [0D8ABA]  u16  knock_cal_copy_throttle_sensor_1_high_limit_value
+          63675 (stock the same). Use: [8DB8] = this in 0x058800 knock_cal_copy. [8DB8] = throttle_sensor_1_high_limit_copy_8DB8. Changing it changes the result in the emulator.  [B1]
+  [0D8ABC]  u16  knock_cal_copy_throttle_sensor_1_low_limit_value
+          3539 (stock the same). Use: [8DBC] = this in 0x058800 knock_cal_copy. [8DBC] = throttle_sensor_1_low_limit_copy_8DBC. Changing it changes the result in the emulator.  [B1]
+  [0D8ABE]  u16  knock_cal_copy_throttle_sensor_2_high_limit_value
+          63675 (stock the same). Use: [8DBA] = this in 0x058800 knock_cal_copy. [8DBA] = throttle_sensor_2_high_limit_copy_8DBA. Changing it changes the result in the emulator.  [B1]
+  [0D8AC0]  u16  knock_cal_copy_throttle_sensor_2_low_limit_value
+          15073 (stock the same). Use: [8DBE] = this in 0x058800 knock_cal_copy. [8DBE] = throttle_sensor_2_low_limit_copy_8DBE. Changing it changes the result in the emulator.  [B1]
+  [0D8AC2]  u16  knock_cal_copy_pedal_window_high_value
+          62692 (stock the same). Use: [8DA8] = this in 0x058800 knock_cal_copy. [8DA8] = pedal_window_high. Changing it changes the result in the emulator.  [B1]
+  [0D8AC4]  u16  knock_cal_copy_pedal_window_low_value
+          3945 (stock the same). Use: [8DAC] = this in 0x058800 knock_cal_copy. [8DAC] = pedal_window_low. Changing it changes the result in the emulator.  [B1]
+  [0D8AC6]  u16  knock_cal_copy_pedal_sensor_2_high_limit_value
+          62692 (stock the same). Use: [8DAA] = this in 0x058800 knock_cal_copy. [8DAA] = pedal_sensor_2_high_limit_copy_8DAA. Changing it changes the result in the emulator.  [B1]
+  [0D8AC8]  u16  knock_cal_copy_pedal_sensor_2_low_limit_value
+          3945 (stock the same). Use: [8DAE] = this in 0x058800 knock_cal_copy. [8DAE] = pedal_sensor_2_low_limit_copy_8DAE. Changing it changes the result in the emulator.  [B1]
+  [0D8AE0]  f32  knock_cal_copy_tumble_valve_1_scale_copy_value
+          31.9444 (stock the same). Use: [8DD0] = this in 0x058800 knock_cal_copy; [8DD4] = this in 0x058800 knock_cal_copy. [8DD0] = tumble_valve_1_scale_copy_8DD0. Changing it changes the result in the emulator.  [B1]
+  [0D8AE4]  f32  knock_cal_copy_tumble_valve_1_offset_copy_value
+          0 (stock the same). Use: [8DD8] = this in 0x058800 knock_cal_copy; [8DDC] = this in 0x058800 knock_cal_copy. [8DD8] = tumble_valve_1_offset_copy_8DD8. Changing it changes the result in the emulator.  [B1]
+  [0D8AE8]  f32  knock_cal_copy_pedal_sensor_1_scale_copy_value
+          6.6 (stock the same). Use: [8DA0] = this in 0x058800 knock_cal_copy. [8DA0] = pedal_sensor_1_scale_copy_8DA0. Changing it changes the result in the emulator.  [B1]
+  [0D8AEC]  f32  knock_cal_copy_pedal_sensor_2_scale_copy_value
+          6.6 (stock the same). Use: [8DA4] = this in 0x058800 knock_cal_copy. [8DA4] = pedal_sensor_2_scale_copy_8DA4. Changing it changes the result in the emulator.  [B1]
+  [0D8B00]  f32  cam_clean_start_cam_duty_ch0_f32_value
+          95 (stock the same). Use: [91C4] = this in 0x0622F0 cam_clean_start; [91C8] = this in 0x0622F0 cam_clean_start. [91C4] = cam_duty_ch0_f32. Changing it changes the result in the emulator.  [B1]
+  [0D8B04]  f32  cam_duty_select_cam_duty_ch0_f32_value_high
+          9.36 (stock the same). Use: [91C4] = limit(this, 9.36 to 99.998) in 0x061FEA cam_duty_select; [91C8] = limit(this, 9.36 to 99.998) in 0x061FEA cam_duty_select. [91C4] = cam_duty_ch0_f32. Changing it changes the result in the emulator.  [B1]
+  [0D9310]  u8   fan_calm_cruise_limit_high
+          165 (stock the same). Use: this = -91 in 0x059080 fan_calm_cruise. Changing it changes the result in the emulator.  [B1]
+  [0D9311]  u8   fan_calm_cruise_limit_low
+          0 (stock the same). Use: this = 90 in 0x059080 fan_calm_cruise. Read from the bytes only.  [bytes]
+  [0D9312]  u8   fan_coasting_level_fan_level_for_coasting_value
+          2 (stock the same). Use: [8E08] = this in 0x058CA4 fan_coasting_level; returns this or 0 or [8E04] or [8E0D] in 0x058CA4 fan_coasting_level. [8E08] = fan_level_for_coasting. Changing it changes the result in the emulator.  [B1]
+  [0D9314]  u16  fan_calm_cruise_fan_calm_slow_passes_limit
+          0 (stock the same). Use: [8E22] >= this in 0x059080 fan_calm_cruise. [8E22] = fan_calm_slow_passes. Seen in a comparison in the emulator.  [A1]
+  [0D9316]  u16  fan_calm_cruise_fan_calm_wait_after_ac_value
+          156 (stock the same). Use: [8E24] = this in 0x059080 fan_calm_cruise. [8E24] = fan_calm_wait_after_ac. Changing it changes the result in the emulator.  [B1]
+  [0D9318]  u16  fan_calm_cruise_fan_calm_wait_after_load_value
+          0 (stock the same). Use: [8E26] = this in 0x059080 fan_calm_cruise; [8E28] = this in 0x059080 fan_calm_cruise. [8E26] = fan_calm_wait_after_load. Changing it changes the result in the emulator.  [B1]
+  [0D931A]  u16  fan_calm_cruise_fan_calm_load_passes_limit
+          219 (stock the same). Use: [8E2A] >= this in 0x059080 fan_calm_cruise. [8E2A] = fan_calm_load_passes. Seen in a comparison in the emulator.  [A1]
+  [0D931C]  u16  fan_coasting_level_coasting_passes_limit
+          1 (stock the same). Use: [8E20] >= this in 0x058CA4 fan_coasting_level. [8E20] = coasting_passes. Changing it changes the result in the emulator.  [B1]
+  [0D931E]  u16  fan_coasting_level_fan_passes_since_coasting_limit_high
+          63 (stock the same). Use: [8E02] >= this in 0x058CA4 fan_coasting_level. [8E02] = fan_passes_since_coasting_ended. Changing it changes the result in the emulator.  [B1]
+  [0D9320]  u16  fan_coasting_level_fan_passes_since_coasting_limit_low
+          0 (stock the same). Use: [8E04] >= this in 0x058CA4 fan_coasting_level. [8E04] = fan_passes_since_coasting_began. Seen in a comparison in the emulator.  [A1]
+  [0D9322]  u16  fan_level_out_fan_level_1_passes_limit
+          95 (stock the same). Use: [8E00] >= this in 0x058F08 fan_level_out. [8E00] = fan_level_1_passes. Seen in a comparison in the emulator.  [A1]
+  [0D9324]  f32  fan_level_rx514_temperature_limit_low
+          119 (stock the same). Use: this > [5EC4] in 0x058AC2 fan_level. [5EC4] = rx514_temperature. Seen in a comparison in the emulator.  [A1]
+  [0D9328]  f32  fan_level_rx514_temperature_limit_high
+          120 (stock the same). Use: this > [5EC4] in 0x058AC2 fan_level. [5EC4] = rx514_temperature. Seen in a comparison in the emulator.  [A1]
+  [0D9364]  f32  fan_calm_cruise_speed_limit_1
+          40 (stock the same). Use: this > [65FC] in 0x059080 fan_calm_cruise. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D9368]  f32  fan_calm_cruise_speed_limit_2
+          45 (stock the same). Use: this > [65FC] in 0x059080 fan_calm_cruise. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D936C]  f32  fan_calm_cruise_speed_limit_3
+          90 (stock the same). Use: this > [65FC] in 0x059080 fan_calm_cruise. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D9370]  f32  fan_calm_cruise_speed_limit_4
+          105 (stock the same). Use: this > [65FC] in 0x059080 fan_calm_cruise. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D9374]  f32  fan_calm_cruise_outside_air_estimate_cell_limit_low
+          32 (stock the same). Use: this > [2270] in 0x059080 fan_calm_cruise. [2270] = outside_air_estimate_cell. Seen in a comparison in the emulator.  [A1]
+  [0D9378]  f32  fan_calm_cruise_outside_air_estimate_cell_limit_high
+          35 (stock the same). Use: this > [2270] in 0x059080 fan_calm_cruise. [2270] = outside_air_estimate_cell. Seen in a comparison in the emulator.  [A1]
+  [0D937C]  f32  fan_calm_cruise_rpm_limit_low
+          2500 (stock the same). Use: this > [6624] in 0x059080 fan_calm_cruise. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D9380]  f32  fan_calm_cruise_rpm_limit_high
+          3000 (stock the same). Use: this > [6624] in 0x059080 fan_calm_cruise. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D9384]  f32  fan_calm_cruise_load_limit_1
+          1 (stock the same). Use: this > [63F8] in 0x059080 fan_calm_cruise. [63F8] = engine_load. Seen in a comparison in the emulator.  [A1]
+  [0D9388]  f32  fan_calm_cruise_load_limit_2
+          1.2 (stock the same). Use: this > [63F8] in 0x059080 fan_calm_cruise. [63F8] = engine_load. Seen in a comparison in the emulator.  [A1]
+  [0D938C]  f32  fan_calm_cruise_load_limit_3
+          1 (stock the same). Use: this > [63F8] in 0x059080 fan_calm_cruise. [63F8] = engine_load. Seen in a comparison in the emulator.  [A1]
+  [0D9390]  f32  fan_calm_cruise_intake_air_temp_limit_low
+          35 (stock the same). Use: this > [6364] in 0x059080 fan_calm_cruise. [6364] = intake_air_temp. Seen in a comparison in the emulator.  [A1]
+  [0D9394]  f32  fan_calm_cruise_intake_air_temp_limit_high
+          40 (stock the same). Use: this > [6364] in 0x059080 fan_calm_cruise. [6364] = intake_air_temp. Seen in a comparison in the emulator.  [A1]
+  [0D9398]  f32  fan_coasting_level_speed_limit_low
+          16 (stock the same). Use: this > [65FC] in 0x058CA4 fan_coasting_level. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D939C]  f32  fan_coasting_level_speed_limit_high
+          20 (stock the same). Use: this > [65FC] in 0x058CA4 fan_coasting_level. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D93A0]  f32  fan_coasting_level_rpm_limit_low
+          800 (stock the same). Use: this > [6624] in 0x058CA4 fan_coasting_level. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D93A4]  f32  fan_coasting_level_rpm_limit_high
+          1100 (stock the same). Use: this > [6624] in 0x058CA4 fan_coasting_level. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D93A8]  f32  fan_coasting_level_coolant_limit_low
+          89 (stock the same). Use: this > [6350] in 0x058CA4 fan_coasting_level. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D93AC]  f32  fan_coasting_level_coolant_limit_high
+          90 (stock the same). Use: this > [6350] in 0x058CA4 fan_coasting_level. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D93B0]  u8   air_pump_valve_request_air_pump_on_passes_short_limit
+          10 (stock the same). Use: [8E76] >= this in 0x059FB4 air_pump_valve_request. [8E76] = air_pump_on_passes_short. Seen in a comparison in the emulator.  [A1]
+  [0D93B1]  u8   air_pump_start_block_limit_low
+          1 (stock the same). Use: this = 0 in 0x05A066 air_pump_start_block_check. Changing it changes the result in the emulator.  [B1]
+  [0D93B2]  u8   sai_pump_time_used_air_pump_runs_this_start_limit
+          1 (stock the same). Use: [3664] >= this in 0x059564 sai_pump_time_used. [3664] = air_pump_runs_this_start. Seen in a comparison in the emulator.  [A1]
+  [0D93B4]  u16  sai_pump_time_used_air_pump_time_1_limit
+          3125 (stock the same). Use: [365C] >= this in 0x059564 sai_pump_time_used. [365C] = air_pump_time_1. Seen in a comparison in the emulator.  [A1]
+  [0D93B6]  u16  sai_pump_test_run_air_pump_test_passes_limit
+          313 (stock the same). Use: [8E40] >= this in 0x059B42 sai_pump_test_run. [8E40] = air_pump_test_passes. Seen in a comparison in the emulator.  [A1]
+  [0D93B8]  u16  air_pump_start_block_fuel_cut_passes_limit
+          313 (stock the same). Use: [8E74] >= this in 0x05A066 air_pump_start_block_check. [8E74] = fuel_cut_passes_8E74. Seen in a comparison in the emulator.  [A1]
+  [0D93BA]  u16  air_pump_start_block_limit_high
+          78 (stock the same). Use: 0x0BEA98() > this in 0x05A066 air_pump_start_block_check. Changing it changes the result in the emulator.  [B1]
+  [0D93BC]  u16  sai_pump_output_air_pump_on_passes_limit
+          31 (stock the same). Use: [8E56] >= this in 0x059C3A sai_pump_output. [8E56] = air_pump_on_passes_8E56. Seen in a comparison in the emulator.  [A1]
+  [0D93BE]  u16  air_pump_valve_sequencer_passes_since_air_valve_1_limit
+          3 (stock the same). Use: [8E82] >= this in 0x05A498 air_pump_valve_sequencer; [8E84] >= this in 0x05A498 air_pump_valve_sequencer. [8E82] = passes_since_air_valve_1_opened. Seen in a comparison in the emulator.  [A1]
+  [0D93C0]  f32  sai_pump_conditions_battery_limit
+          10.9 (stock the same). Use: this > [4130] in 0x059862 sai_pump_conditions; (this - 2) > [4130] in 0x059862 sai_pump_conditions. [4130] = battery_voltage. Seen in a comparison in the emulator.  [A1]
+  [0D93C4]  f32  sai_pump_conditions_battery_margin
+          2 (stock the same). Use: (10.9 - this) > [4130] in 0x059862 sai_pump_conditions. [4130] = battery_voltage. Changing it changes the result in the emulator.  [B1]
+  [0D93C8]  f32  sai_pump_conditions_coldest_temp_since_start_limit_1
+          3 (stock the same). Use: 3 or this > [682C] in 0x059862 sai_pump_conditions. [682C] = coldest_temp_since_start_cell. Read from the bytes only.  [bytes]
+  [0D93CC]  f32  sai_pump_conditions_coldest_temp_since_start_limit_2
+          3 (stock the same). Use: this or 3 > [682C] in 0x059862 sai_pump_conditions. [682C] = coldest_temp_since_start_cell. Read from the bytes only.  [bytes]
+  [0D93D0]  f32  sai_pump_conditions_coldest_temp_since_start_limit_3
+          120 (stock the same). Use: this > [682C] in 0x059862 sai_pump_conditions. [682C] = coldest_temp_since_start_cell. Seen in a comparison in the emulator.  [A1]
+  [0D93D4]  f32  sai_pump_time_limits_air_pump_rise_expected_limit
+          5 (stock the same). Use: [68D0] > this in 0x0596F8 sai_pump_time_limits. [68D0] = air_pump_rise_expected_running. Seen in a comparison in the emulator.  [A1]
+  [0D93D8]  f32  sai_cold_soak_flag_coolant_at_engine_stop_limit_1
+          25 (stock the same). Use: this > ([3654] - [8E38]) in 0x0597D4 sai_cold_soak_flag. [3654] = coolant_at_engine_stop, [8E38] = sai_coolant_at_start. Changing it changes the result in the emulator.  [B1]
+  [0D93DC]  f32  sai_cold_soak_flag_coolant_at_engine_stop_limit_2
+          25 (stock the same). Use: this > ([3654] - [8E38]) in 0x0597D4 sai_cold_soak_flag. [3654] = coolant_at_engine_stop, [8E38] = sai_coolant_at_start. Changing it changes the result in the emulator.  [B1]
+  [0D93E0]  f32  sai_valve_window_sai_coolant_at_start_limit_low
+          0 (stock the same). Use: this > [8E38] in 0x059AE2 sai_valve_window. [8E38] = sai_coolant_at_start. Seen in a comparison in the emulator.  [A1]
+  [0D93E4]  f32  sai_valve_window_sai_coolant_at_start_limit_high
+          60 (stock the same). Use: this > [8E38] in 0x059AE2 sai_valve_window. [8E38] = sai_coolant_at_start. Seen in a comparison in the emulator.  [A1]
+  [0D93E8]  f32  sai_valve_time_left_speed_limit
+          4 (stock the same). Use: this > [65FC] in 0x0599FE sai_valve_time_left. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D93EC]  f32  air_pump_valve_request_battery_limit
+          10.9 (stock the same). Use: this > [4130] in 0x059FB4 air_pump_valve_request; (this - 2) > [4130] in 0x059FB4 air_pump_valve_request. [4130] = battery_voltage. Seen in a comparison in the emulator.  [A1]
+  [0D93F0]  f32  air_pump_valve_request_battery_margin
+          2 (stock the same). Use: (10.9 - this) > [4130] in 0x059FB4 air_pump_valve_request. [4130] = battery_voltage. Changing it changes the result in the emulator.  [B1]
+  [0D93F4]  f32  air_pump_valve_request_air_pump_rise_expected_limit
+          60 (stock the same). Use: [68E4] > this in 0x059FB4 air_pump_valve_request. [68E4] = air_pump_rise_expected. Seen in a comparison in the emulator.  [A1]
+  [0D93F8]  f32  air_pump_start_block_air_pump_airflow_limit_margin
+          5 (stock the same). Use: ([8E6C] - this) > [63C4] in 0x05A066 air_pump_start_block_check. [8E6C] = air_pump_airflow_limit, [63C4] = mass_airflow_gps. Changing it changes the result in the emulator.  [B1]
+  [0D93FC]  f32  air_pump_start_block_outside_pressure_kept_mmhg_margin
+          100 (stock the same). Use: ([2200] - [620C]) > ([8E70] + this) in 0x05A066 air_pump_start_block_check. [2200] = outside_pressure_kept_mmhg, [620C] = manifold_pressure, [8E70] = air_pump_vacuum_limit. Changing it changes the result in the emulator.  [B1]
+  [0D97E4]  u16  device_bit_off_sequence_key_off_passes_shutdown_limit_high
+          6 (stock the same). Use: [8E9C] >= this in 0x05AB44 device_bit_off_sequence. [8E9C] = key_off_passes_shutdown. Seen in a comparison in the emulator.  [A1]
+  [0D97E6]  u16  ignition_off_flag_32ms_key_off_passes_limit
+          6 (stock the same). Use: [8EFE] >= this in 0x05CE9C ignition_off_flag_32ms. [8EFE] = key_off_passes. Seen in a comparison in the emulator.  [A1]
+  [0D97E8]  u16  device_bit_off_sequence_key_off_passes_shutdown_limit_low
+          0 (stock the same). Use: [8E9C] >= this in 0x05AB44 device_bit_off_sequence. [8E9C] = key_off_passes_shutdown. Seen in a comparison in the emulator.  [A1]
+  [0D97EC]  u8   reinit_request_ack_scan_tool_setting_000_value
+          4 (stock the same). Use: [8F0B] = this in 0x05D032 reinit_request_ack. [8F0B] = scan_tool_setting_000. Changing it changes the result in the emulator.  [B1]
+  [0D97F0]  u8   scan_reply_rom_byte_number_1
+          138 (stock the same). Use: returns this in 0x05D1E0 scan_reply_rom_byte_D97F0. Changing it changes the result in the emulator.  [B1]
+  [0D97F1]  u8   scan_reply_rom_byte_number_2
+          18 (stock the same). Use: returns this in 0x05D1E6 scan_reply_rom_byte_D97F1. Changing it changes the result in the emulator.  [B1]
+  [0D97F2]  u8   scan_reply_rom_byte_number_3
+          88 (stock the same). Use: returns this in 0x05D1EC scan_reply_rom_byte_D97F2. Changing it changes the result in the emulator.  [B1]
+  [0D97F3]  u8   scan_reply_rom_byte_number_4
+          112 (stock the same). Use: returns this in 0x05D1F2 scan_reply_rom_byte_D97F3. Changing it changes the result in the emulator.  [B1]
+  [0D97F4]  u8   scan_reply_rom_byte_number_5
+          7 (stock the same). Use: returns this in 0x05D1F8 scan_reply_rom_byte_D97F4. Changing it changes the result in the emulator.  [B1]
+  [0D9858]  u8   starter_key_on_starter_tries_left_value
+          3 (stock the same). Use: [36C6] = this in 0x05F89C starter_key_on. [36C6] = starter_tries_left. Changing it changes the result in the emulator.  [B1]
+  [0D985A]  u16  starter_output_control_starter_on_passes_limit
+          1250 (stock the same). Use: [9062] >= this in 0x05F954 starter_output_control. [9062] = starter_on_passes. Seen in a comparison in the emulator.  [A1]
+  [0D985C]  u16  starter_output_control_starter_on_no_request_passes_limit
+          25 (stock the same). Use: [9060] >= this in 0x05F954 starter_output_control. [9060] = starter_on_no_request_passes. Seen in a comparison in the emulator.  [A1]
+  [0D985E]  u16  starter_no_pulse_flag_crank_no_cam_pulse_passes_limit
+          63 (stock the same). Use: [9064] >= this in 0x05FE08 starter_no_pulse_flag. [9064] = crank_no_cam_pulse_passes. Seen in a comparison in the emulator.  [A1]
+  [0D9860]  u16  starter_output_control_starter_second_output_left_limit
+          6 (stock the same). Use: [36C2] > this in 0x05F954 starter_output_control; [36C2] = this in 0x05F89C starter_key_on. [36C2] = starter_second_output_left. Seen in a comparison in the emulator.  [A1]
+  [0D9862]  u16  starter_output_control_passes_since_second_starter_limit
+          13 (stock the same). Use: [906E] >= this in 0x05F954 starter_output_control. [906E] = passes_since_second_starter_output. Seen in a comparison in the emulator.  [A1]
+  [0D9864]  u16  starter_engine_runs_passes_over_rpm_starter_limit
+          0 (stock the same). Use: [906A] >= this in 0x05FE7C starter_engine_runs. [906A] = passes_over_1000_rpm_starter. Seen in a comparison in the emulator.  [A1]
+  [0D9866]  u16  starter_switch_held_flag_starter_switch_held_passes_limit
+          63 (stock the same). Use: [906C] >= this in 0x05FFEE starter_switch_held_flag. [906C] = starter_switch_held_passes. Seen in a comparison in the emulator.  [A1]
+  [0D9868]  u16  starter_second_output_engine_runs_passes_starter_limit
+          0 (stock the same). Use: [9078] >= this in 0x060044 starter_second_output; [9074] = this in 0x060044 starter_second_output. [9078] = engine_runs_passes_starter. Seen in a comparison in the emulator.  [A1]
+  [0D986A]  u16  starter_second_output_starter_second_output_passes_limit
+          375 (stock the same). Use: [9076] >= this in 0x060044 starter_second_output. [9076] = starter_second_output_passes. Changing it changes the result in the emulator.  [B1]
+  [0D9A3E]  u16  rev_output_smoothing_pick_rev_output_passes_since_limit
+          625 (stock the same). Use: [9090] >= this in 0x060392 rev_output_smoothing_pick. [9090] = rev_output_passes_since_shift. Seen in a comparison in the emulator.  [A1]
+  [0D9AC4]  u8   cruise_blend_weight_limit
+          0 (stock the same). Use: this >= 1 in 0x06114E cruise_blend_weight_step; this > 4 in 0x06114E cruise_blend_weight_step. Changing it changes the result in the emulator.  [B1]
+  [0D9AC6]  u16  tgv_first_position_tumble_closing_travel_passes_limit_high
+          400 (stock the same). Use: [90AE] >= this in 0x060AC4 tgv_first_position. [90AE] = tumble_closing_travel_passes. Seen in a comparison in the emulator.  [A1]
+  [0D9AC8]  u16  tgv_first_position_tumble_closing_travel_passes_limit_low
+          49 (stock the same). Use: [90AE] >= this in 0x060AC4 tgv_first_position. [90AE] = tumble_closing_travel_passes. Seen in a comparison in the emulator.  [A1]
+  [0D9ACA]  u16  tgv_first_position_tumble_opening_travel_passes_limit
+          575 (stock the same). Use: [90AC] >= this in 0x060AC4 tgv_first_position. [90AC] = tumble_opening_travel_passes. Seen in a comparison in the emulator.  [A1]
+  [0D9ACC]  u16  tgv_command_from_cruise_tumble_opening_travel_passes_limit
+          13 (stock the same). Use: [90AC] >= this in 0x060C04 tgv_command_from_cruise. [90AC] = tumble_opening_travel_passes. Read from the bytes only.  [bytes]
+  [0D9ACE]  u16  tgv_command_from_cruise_tgv_open_hold_time_limit
+          100 (stock the same). Use: [90B6] > this in 0x060C04 tgv_command_from_cruise. [90B6] = tgv_open_hold_time. Changing it changes the result in the emulator.  [B1]
+  [0D9AD0]  u16  cruise_maps_valve_tumble_closing_travel_passes_limit
+          25 (stock the same). Use: [90AE] >= this in 0x0611EC cruise_maps_valve_permit; [9106] >= this in 0x0611EC cruise_maps_valve_permit. [90AE] = tumble_closing_travel_passes. Seen in a comparison in the emulator.  [A1]
+  [0D9AD2]  u16  tgv_slow_timers_tgv_relief_pulse_time_limit
+          1 (stock the same). Use: [90B8] >= this in 0x0606A6 tgv_slow_timers. [90B8] = tgv_relief_pulse_time. Read from the bytes only.  [bytes]
+  [0D9AD4]  u16  cruise_maps_neutral_timer_cruise_maps_neutral_edge_value_high
+          375 (stock the same). Use: [90B0] = this in 0x060E50 cruise_maps_neutral_timer. [90B0] = cruise_maps_neutral_edge_passes. Changing it changes the result in the emulator.  [B1]
+  [0D9AD6]  u16  cruise_maps_neutral_timer_cruise_maps_neutral_edge_value_low
+          250 (stock the same). Use: [90B0] = this in 0x060E50 cruise_maps_neutral_timer. [90B0] = cruise_maps_neutral_edge_passes. Changing it changes the result in the emulator.  [B1]
+  [0D9AD8]  u16  cruise_maps_arm_cruise_maps_wait_passes_limit
+          250 (stock the same). Use: [90B2] >= this in 0x0610E6 cruise_maps_arm. [90B2] = cruise_maps_wait_passes. Seen in a comparison in the emulator.  [A1]
+  [0D9ADA]  u16  cruise_maps_arm_cruise_maps_passes_since_limit
+          375 (stock the same). Use: [90B4] >= this in 0x0610E6 cruise_maps_arm. [90B4] = cruise_maps_passes_since_left. Seen in a comparison in the emulator.  [A1]
+  [0D9ADC]  u16  tgv_key_off_sequence_tumble_opening_travel_passes_limit
+          25 (stock the same). Use: [90AC] >= this in 0x061294 tgv_key_off_sequence. [90AC] = tumble_opening_travel_passes. Seen in a comparison in the emulator.  [A1]
+  [0D9AE0]  f32  tgv_motor_duty_out_limit
+          4.2 (stock the same). Use: 100 > ([9094] * [9098]) or this in 0x06089C tgv_motor_duty_out. [9094] = tgv_motor_duty, [9098] = tumble_motor_duty_factor. Changing it changes the result in the emulator.  [B1]
+  [0D9AE4]  f32  tgv_at_stop_flags_tgv_sensor_1_fresh_margin_high
+          36 (stock the same). Use: [6468] > ([21BC] - this) in 0x060912 tgv_at_stop_flags; [646C] > ([21C4] - this) in 0x060912 tgv_at_stop_flags. [6468] = tgv_sensor_1_fresh, [21BC] = tumble_valve_open_end_1. Changing it changes the result in the emulator.  [B1]
+  [0D9AE8]  f32  tgv_at_stop_flags_tgv_sensor_1_fresh_margin_low
+          35 (stock the same). Use: [6468] > ([21BC] - this) in 0x060912 tgv_at_stop_flags; [646C] > ([21C4] - this) in 0x060912 tgv_at_stop_flags. [6468] = tgv_sensor_1_fresh, [21BC] = tumble_valve_open_end_1. Changing it changes the result in the emulator.  [B1]
+  [0D9AEC]  f32  tgv_at_stop_flags_tumble_valve_closed_end_1_margin_low
+          -10 (stock the same). Use: ([21AC] + this) > [6468] in 0x060912 tgv_at_stop_flags; ([21B4] + this) > [646C] in 0x060912 tgv_at_stop_flags. [21AC] = tumble_valve_closed_end_1, [6468] = tgv_sensor_1_fresh. Changing it changes the result in the emulator.  [B1]
+  [0D9AF0]  f32  tgv_at_stop_flags_tumble_valve_closed_end_1_margin_high
+          -5 (stock the same). Use: ([21AC] + this) > [6468] in 0x060912 tgv_at_stop_flags; ([21B4] + this) > [646C] in 0x060912 tgv_at_stop_flags. [21AC] = tumble_valve_closed_end_1, [6468] = tgv_sensor_1_fresh. Changing it changes the result in the emulator.  [B1]
+  [0D9AF4]  f32  tgv_near_closed_flag_tumble_valve_closed_end_1_margin_low
+          1 (stock the same). Use: ([21AC] + this) > [6468] in 0x0609DA tgv_near_closed_flag; ([21B4] + this) > [646C] in 0x0609DA tgv_near_closed_flag. [21AC] = tumble_valve_closed_end_1, [6468] = tgv_sensor_1_fresh. Changing it changes the result in the emulator.  [B1]
+  [0D9AF8]  f32  tgv_near_closed_flag_tumble_valve_closed_end_1_margin_high
+          2 (stock the same). Use: ([21AC] + this) > [6468] in 0x0609DA tgv_near_closed_flag; ([21B4] + this) > [646C] in 0x0609DA tgv_near_closed_flag. [21AC] = tumble_valve_closed_end_1, [6468] = tgv_sensor_1_fresh. Changing it changes the result in the emulator.  [B1]
+  [0D9AFC]  f32  tgv_first_position_tgv_motor_duty_value_1
+          12.5 (stock the same). Use: [9094] = this in 0x060AC4 tgv_first_position. [9094] = tgv_motor_duty. Changing it changes the result in the emulator.  [B1]
+  [0D9B00]  f32  tgv_first_position_tgv_motor_duty_value_2
+          35 (stock the same). Use: [9094] = 15 or this or 15 in 0x060AC4 tgv_first_position; [9094] = this in 0x060C04 tgv_command_from_cruise. [9094] = tgv_motor_duty. Changing it changes the result in the emulator.  [B1]
+  [0D9B04]  f32  tgv_first_position_tgv_motor_duty_value_3
+          15 (stock the same). Use: [9094] = 15 or 35 or this in 0x060AC4 tgv_first_position; [9094] = this in 0x060C04 tgv_command_from_cruise. [9094] = tgv_motor_duty. Read from the bytes only.  [bytes]
+  [0D9B08]  f32  tgv_first_position_tgv_motor_duty_value_4
+          15 (stock the same). Use: [9094] = this or 35 or 15 in 0x060AC4 tgv_first_position; [9094] = this in 0x060C04 tgv_command_from_cruise. [9094] = tgv_motor_duty. Changing it changes the result in the emulator.  [B1]
+  [0D9B0C]  f32  tgv_first_position_tgv_motor_duty_value_5
+          15 (stock the same). Use: [9094] = this in 0x060AC4 tgv_first_position. [9094] = tgv_motor_duty. Changing it changes the result in the emulator.  [B1]
+  [0D9B10]  f32  tgv_command_from_cruise_rpm_for_cruise_maps_limit_low
+          2900 (stock the same). Use: this > [90E8] in 0x060C04 tgv_command_from_cruise. [90E8] = rpm_for_cruise_maps. Seen in a comparison in the emulator.  [A1]
+  [0D9B14]  f32  tgv_command_from_cruise_rpm_for_cruise_maps_limit_high
+          3000 (stock the same). Use: this > [90E8] in 0x060C04 tgv_command_from_cruise. [90E8] = rpm_for_cruise_maps. Seen in a comparison in the emulator.  [A1]
+  [0D9B18]  f32  tgv_command_from_cruise_tgv_motor_duty_value
+          12.5 (stock the same). Use: [9094] = this or [90CC] in 0x060C04 tgv_command_from_cruise. [9094] = tgv_motor_duty, [90CC] = tumble_hold_duty_from_lower_valve. Read from the bytes only.  [bytes]
+  [0D9B1C]  f32  cruise_maps_valve_tgv_cycles_per_km_limit
+          6.25 (stock the same). Use: this > [90A0] in 0x0611EC cruise_maps_valve_permit. [90A0] = tgv_cycles_per_km. Seen in a comparison in the emulator.  [A1]
+  [0D9B20]  f32  tgv_fault_park_tgv_motor_duty_value
+          12.5 (stock the same). Use: [9094] = this in 0x0613C0 tgv_fault_park. [9094] = tgv_motor_duty. Changing it changes the result in the emulator.  [B1]
+  [0D9B24]  f32  tgv_start_open_wanted_cruise_decision_coolant_limit_low
+          -40 (stock the same). Use: this > [90E0] in 0x061468 tgv_start_open_wanted. [90E0] = cruise_decision_coolant. Seen in a comparison in the emulator.  [A1]
+  [0D9B28]  f32  tgv_start_open_wanted_cruise_decision_coolant_limit_high
+          120 (stock the same). Use: this > [90E0] in 0x061468 tgv_start_open_wanted. [90E0] = cruise_decision_coolant. Seen in a comparison in the emulator.  [A1]
+  [0D9B2C]  f32  cruise_maps_arm_speed_for_cruise_maps_limit
+          4 (stock the same). Use: this > [90EC] in 0x0610E6 cruise_maps_arm. [90EC] = speed_for_cruise_maps. Seen in a comparison in the emulator.  [A1]
+  [0D9B30]  f32  cruise_condition_dwell_cruise_decision_coolant_limit
+          -40 (stock the same). Use: this > [90E0] in 0x060ECC cruise_condition_dwell. [90E0] = cruise_decision_coolant. Seen in a comparison in the emulator.  [A1]
+  [0D9B34]  f32  cruise_condition_dwell_airflow_for_cruise_maps_limit_low
+          45 (stock the same). Use: this > [90F0] in 0x060ECC cruise_condition_dwell. [90F0] = airflow_for_cruise_maps. Seen in a comparison in the emulator.  [A1]
+  [0D9B38]  f32  cruise_condition_dwell_airflow_for_cruise_maps_limit_high
+          50 (stock the same). Use: this > [90F0] in 0x060ECC cruise_condition_dwell. [90F0] = airflow_for_cruise_maps. Seen in a comparison in the emulator.  [A1]
+  [0D9B3C]  f32  cruise_condition_dwell_cruise_maps_intake_air_limit_margin
+          1 (stock the same). Use: ([90FC] + this) > [90E4] in 0x060ECC cruise_condition_dwell. [90FC] = cruise_maps_intake_air_limit, [90E4] = intake_air_for_cruise_maps. Changing it changes the result in the emulator.  [B1]
+  [0D9B40]  f32  cruise_blend_weight_cruise_map_blend_weight_step_up
+          0.008 (stock the same). Use: [90A8] = limit(([90A8] + this), 0 to 1) in 0x06114E cruise_blend_weight_step; returns limit(([90A8] + this), 0 to 1) in 0x06114E cruise_blend_weight_step. [90A8] = cruise_map_blend_weight. Changing it changes the result in the emulator.  [B1]
+  [0D9B44]  f32  cruise_blend_weight_cruise_map_blend_weight_step_down
+          0.008 (stock the same). Use: ([90A8] - this) in 0x06114E cruise_blend_weight_step; limit(([90A8] + 0.008) or ([90A8] - this), 0 to 1) in 0x06114E cruise_blend_weight_step. [90A8] = cruise_map_blend_weight. Changing it changes the result in the emulator.  [B1]
+  [0D9B48]  f32  tgv_moves_per_km_tgv_km_kept_limit
+          100 (stock the same). Use: near(max(([36D0] + ((([9100] / 1000) / 3600) * 64)), this), 0, +-0.01) = 0 in 0x060608 tgv_moves_per_km; [90A0] = min(((([36C8] + (1 + 1)) / (1 + 1)) / max(([36D0] + ((([9100] / 1000) / 3600) * 64)), this)), 100) in 0x060608 tgv_moves_per_km. [36D0] = tgv_km_kept, [9100] = tgv_km_remainder. Changing it changes the result in the emulator.  [B1]
+  [0D9B4C]  f32  tgv_key_off_sequence_coolant_at_wake_limit
+          -40 (stock the same). Use: this > [217C] in 0x061294 tgv_key_off_sequence. [217C] = coolant_at_wake. Seen in a comparison in the emulator.  [A1]
+  [0D9B50]  f32  tgv_key_off_sequence_tgv_motor_duty_value
+          25.1 (stock the same). Use: [9094] = this in 0x061294 tgv_key_off_sequence. [9094] = tgv_motor_duty. Changing it changes the result in the emulator.  [B1]
+  [0D9E5C]  u8   cam_duty_select_limit
+          0 (stock the same). Use: this = 0 in 0x061FEA cam_duty_select. Changing it changes the result in the emulator.  [B1]
+  [0D9E5D]  u8   cam_feedback_terms_limit
+          1 (stock the same). Use: this = 1 in 0x0623FE cam_feedback_terms. Changing it changes the result in the emulator.  [B1]
+  [0D9E5E]  u8   cam_target_runner_limit
+          0 (stock the same). Use: this = 1 in 0x06291E cam_target_runner; this = 2 in 0x06291E cam_target_runner. Changing it changes the result in the emulator.  [B1]
+  [0D9E5F]  u8   cam_target_cam_gate_speed_passes_limit
+          0 (stock the same). Use: [927B] >= this in 0x06297E cam_target_permit. [927B] = cam_gate_speed_passes. Changing it changes the result in the emulator.  [B1]
+  [0D9E60]  u8   cam_hold_duty_learn_limit
+          0 (stock the same). Use: this = 0 in 0x062F08 cam_hold_duty_learn. Read from the bytes only.  [bytes]
+  [0D9E61]  u8   cam_p_term_ch0_limit
+          0 (stock the same). Use: this = 0 in 0x063150 cam_p_term_ch0. Changing it changes the result in the emulator.  [B1]
+  [0D9E62]  u8   cam_valve_gain_correct_limit
+          0 (stock the same). Use: this = 0 in 0x0633F8 cam_valve_gain_correct. Changing it changes the result in the emulator.  [B1]
+  [0D9E63]  u8   cam_zero_flag_store_limit
+          0 (stock the same). Use: this = 1 in 0x061F02 cam_zero_flag_store. Changing it changes the result in the emulator.  [B1]
+  [0D9E64]  u16  cam_enable_state_run_passes_limit_low
+          125 (stock the same). Use: [67EC] >= this in 0x061522 cam_enable_state. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0D9E66]  u16  cam_target_from_maps_run_passes_limit
+          1250 (stock the same). Use: [67EC] >= this in 0x062C42 cam_target_from_maps. [67EC] = passes_since_cranking. Read from the bytes only.  [bytes]
+  [0D9E68]  u16  cam_hold_duty_learn_cam_steady_target_passes_limit
+          63 (stock the same). Use: [92A8] > this in 0x062F08 cam_hold_duty_learn. [92A8] = cam_steady_target_passes. Read from the bytes only.  [bytes]
+  [0D9E6A]  u16  cam_duty_window_latch_cam_duty_window_count_limit
+          438 (stock the same). Use: [9132] >= this in 0x061652 cam_duty_window_latch. [9132] = cam_duty_window_count. Seen in a comparison in the emulator.  [A1]
+  [0D9E6C]  u16  cam_enable_state_run_passes_limit_high
+          1250 (stock the same). Use: [67EC] >= this in 0x061522 cam_enable_state. [67EC] = passes_since_cranking. Seen in a comparison in the emulator.  [A1]
+  [0D9E6E]  u16  cam_enable_state_passes_since_50_c_cam_limit
+          10 (stock the same). Use: [9130] >= this in 0x061522 cam_enable_state. [9130] = passes_since_50_c_cam. Seen in a comparison in the emulator.  [A1]
+  [0D9E70]  u16  cam_zero_steady_count_cams_still_passes_limit
+          63 (stock the same). Use: [91B8] > this in 0x061DA0 cam_zero_steady_count. [91B8] = cams_still_passes. Read from the bytes only.  [bytes]
+  [0D9E72]  u16  cam_zero_done_count_cam_rest_agree_passes_limit
+          63 (stock the same). Use: [91BA] > this in 0x061E70 cam_zero_done_count. [91BA] = cam_rest_agree_passes. Changing it changes the result in the emulator.  [B1]
+  [0D9E74]  u16  cam_duty_select_passes_cams_dropped_limit
+          63 (stock the same). Use: [91D4] >= this in 0x061FEA cam_duty_select. [91D4] = passes_cams_dropped. Seen in a comparison in the emulator.  [A1]
+  [0D9E78]  f32  cam_enable_limits_coolant_limit_1
+          0 (stock the same). Use: this > [6350] in 0x0616F0 cam_enable_limits. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D9E7C]  f32  cam_enable_limits_coolant_limit_2
+          5 (stock the same). Use: this > [6350] in 0x0616F0 cam_enable_limits. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D9E80]  f32  cam_enable_limits_coolant_limit_3
+          110 (stock the same). Use: this > [6350] in 0x0616F0 cam_enable_limits. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D9E84]  f32  cam_enable_limits_coolant_limit_4
+          115 (stock the same). Use: this > [6350] in 0x0616F0 cam_enable_limits. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D9E88]  f32  cam_enable_limits_rpm_limit_1
+          200 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D9E8C]  f32  cam_enable_limits_rpm_limit_2
+          300 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D9E90]  f32  cam_enable_limits_rpm_limit_3
+          8500 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0D9E94]  f32  cam_enable_limits_rpm_limit_4
+          8600 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0D9E98]  f32  cam_duty_select_cam_duty_ch0_f32_value_low
+          0 (stock the same). Use: [91C4] = this in 0x061FEA cam_duty_select; [91C8] = this in 0x061FEA cam_duty_select. [91C4] = cam_duty_ch0_f32. Read from the bytes only.  [bytes]
+  [0D9E9C]  f32  cam_feedback_terms_intake_air_temp_limit
+          90 (stock the same). Use: this > [6364] in 0x0623FE cam_feedback_terms. [6364] = intake_air_temp. Changing it changes the result in the emulator.  [B1]
+  [0D9EA0]  f32  cam_feedback_conditions_rpm_limit_low
+          500 (stock the same). Use: [6624] > this in 0x06273A cam_feedback_conditions; [6624] > (this - 50) in 0x06273A cam_feedback_conditions. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D9EA4]  f32  cam_feedback_conditions_rpm_margin_high
+          50 (stock the same). Use: [6624] > (500 - this) in 0x06273A cam_feedback_conditions. [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0D9EA8]  f32  cam_feedback_conditions_cam_target_from_maps_mixed_limit_low
+          2 (stock the same). Use: [924C] > this in 0x06273A cam_feedback_conditions. [924C] = cam_target_from_maps_mixed. Seen in a comparison in the emulator.  [A1]
+  [0D9EAC]  f32  cam_feedback_conditions_cam_target_from_maps_mixed_limit_high
+          3 (stock the same). Use: [924C] > this in 0x06273A cam_feedback_conditions. [924C] = cam_target_from_maps_mixed. Seen in a comparison in the emulator.  [A1]
+  [0D9EB0]  f32  cam_feedback_conditions_rpm_limit_high
+          3000 (stock the same). Use: this > [6624] in 0x06273A cam_feedback_conditions; (this - 0) > [6624] in 0x06273A cam_feedback_conditions. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D9EB4]  f32  cam_feedback_conditions_rpm_margin_low
+          0 (stock the same). Use: (3000 - this) > [6624] in 0x06273A cam_feedback_conditions. [6624] = rpm. Changing it changes the result in the emulator.  [B1]
+  [0D9EB8]  f32  cam_feedback_terms_cam_1_error_limit
+          0.5 (stock the same). Use: |[9184] - 0| > this in 0x0623FE cam_feedback_terms; |[9188] - 0| > this in 0x0623FE cam_feedback_terms. [9184] = cam_1_error. Changing it changes the result in the emulator.  [B1]
+  [0D9EBC]  f32  cam_feedback_terms_cam_1_error_speed_limit
+          0.5 (stock the same). Use: |[919C] - 0| > this in 0x0623FE cam_feedback_terms; |[91A0] - 0| > this in 0x0623FE cam_feedback_terms. [919C] = cam_1_error_speed. Changing it changes the result in the emulator.  [B1]
+  [0D9EC0]  f32  cam_feedback_terms_speed_limit
+          4 (stock the same). Use: this > [65FC] in 0x0623FE cam_feedback_terms. [65FC] = vehicle_speed_kmh. Changing it changes the result in the emulator.  [B1]
+  [0D9EC4]  f32  cam_feedback_terms_cam_error_part_0_factor
+          1 (stock the same). Use: [91E0] = (([91E8] + [91F0]) * this) in 0x0623FE cam_feedback_terms; [91E4] = (([91EC] + [91F4]) * this) in 0x0623FE cam_feedback_terms. [91E0] = cam_error_part_0, [91E8] = cam_1_duty_from_error, [91F0] = cam_1_duty_from_error_speed. Changing it changes the result in the emulator.  [B1]
+  [0D9EC8]  f32  cam_target_runner_cam_target_ch0_f32_value
+          0 (stock the same). Use: [9244] = this in 0x06291E cam_target_runner; [9248] = 0 or this in 0x06291E cam_target_runner. [9244] = cam_target_ch0_f32. Read from the bytes only.  [bytes]
+  [0D9ECC]  f32  cam_target_runner_cam_target_ch1_f32_value
+          0 (stock the same). Use: [9248] = this or 0 in 0x06291E cam_target_runner. [9248] = cam_target_ch1_f32. Read from the bytes only.  [bytes]
+  [0D9ED0]  f32  cam_target_lag_stage_cam_1_target_scaled_factor
+          1 (stock the same). Use: [9250] = (0 + [9244] * this) in 0x062BB8 cam_target_lag_stage. [9250] = cam_1_target_scaled, [9244] = cam_target_ch0_f32. Changing it changes the result in the emulator.  [B1]
+  [0D9ED4]  f32  cam_target_lag_stage_cam_1_target_scaled_value
+          0 (stock the same). Use: [9250] = (this + [9244] * 1) in 0x062BB8 cam_target_lag_stage. [9250] = cam_1_target_scaled, [9244] = cam_target_ch0_f32. Changing it changes the result in the emulator.  [B1]
+  [0D9ED8]  f32  cam_target_lag_stage_cam_2_target_scaled_factor
+          1 (stock the same). Use: [9254] = (0 + [9248] * this) in 0x062BB8 cam_target_lag_stage. [9254] = cam_2_target_scaled, [9248] = cam_target_ch1_f32. Changing it changes the result in the emulator.  [B1]
+  [0D9EDC]  f32  cam_target_lag_stage_cam_2_target_scaled_value
+          0 (stock the same). Use: [9254] = (this + [9248] * 1) in 0x062BB8 cam_target_lag_stage. [9254] = cam_2_target_scaled, [9248] = cam_target_ch1_f32. Changing it changes the result in the emulator.  [B1]
+  [0D9EE0]  f32  cam_target_lag_stage_cam_target_lagged_ch0_f32_smoothing
+          1 (stock the same). Use: [9230] = smooth([9250], [9230], this) in 0x062BB8 cam_target_lag_stage. [9230] = cam_target_lagged_ch0_f32, [9250] = cam_1_target_scaled. Changing it changes the result in the emulator.  [B1]
+  [0D9EE4]  f32  cam_target_lag_stage_cam_2_target_in_use_smoothing
+          1 (stock the same). Use: [9234] = smooth([9254], [9234], this) in 0x062BB8 cam_target_lag_stage. [9234] = cam_2_target_in_use, [9254] = cam_2_target_scaled. Changing it changes the result in the emulator.  [B1]
+  [0D9EE8]  f32  cam_target_lag_stage_cam_1_target_smoothed_smoothing
+          0.96875 (stock the same). Use: [9238] = smooth([9230], [9238], this) in 0x062BB8 cam_target_lag_stage; [923C] = smooth([9234], [923C], this) in 0x062BB8 cam_target_lag_stage. [9238] = cam_1_target_smoothed, [9230] = cam_target_lagged_ch0_f32. Changing it changes the result in the emulator.  [B1]
+  [0D9EEC]  f32  cam_target_from_maps_colder_of_start_and_intake_limit
+          119 (stock the same). Use: this > [925C] in 0x062C42 cam_target_from_maps. [925C] = colder_of_start_and_intake_air. Seen in a comparison in the emulator.  [A1]
+  [0D9EF0]  f32  cam_target_from_maps_speed_limit_low
+          4 (stock the same). Use: this > [65FC] in 0x062C42 cam_target_from_maps. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator.  [A1]
+  [0D9EF4]  f32  cam_target_from_maps_rpm_limit_low
+          8000 (stock the same). Use: this > [6624] in 0x062C42 cam_target_from_maps. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D9EF8]  f32  cam_target_from_maps_rpm_limit_high
+          8200 (stock the same). Use: this > [6624] in 0x062C42 cam_target_from_maps. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0D9EFC]  f32  cam_target_from_maps_speed_limit_high
+          300 (stock the same). Use: this > [65FC] in 0x062C42 cam_target_from_maps. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0D9F00]  f32  cam_target_from_maps_cam_target_ch1_f32_value
+          0 (stock the same). Use: [9248] = this in 0x062C42 cam_target_from_maps. [9248] = cam_target_ch1_f32. Read from the bytes only.  [bytes]
+  [0D9F04]  f32  cam_target_from_maps_cam_target_raw_value
+          0 (stock the same). Use: [9240] = this in 0x062C42 cam_target_from_maps. [9240] = cam_target_raw. Changing it changes the result in the emulator.  [B1]
+  [0D9F08]  f32  cam_target_from_maps_cam_target_from_maps_mixed_value
+          0 (stock the same). Use: [924C] = (this + [9240] * [9260]) in 0x062C42 cam_target_from_maps. [924C] = cam_target_from_maps_mixed, [9240] = cam_target_raw, [9260] = cam_target_coolant_factor. Changing it changes the result in the emulator.  [B1]
+  [0D9F0C]  f32  cam_target_speed_limit_1
+          0 (stock the same). Use: this > [65FC] in 0x06297E cam_target_permit. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "under".  [A1]
+  [0D9F10]  f32  cam_target_speed_limit_2
+          0 (stock the same). Use: this > [65FC] in 0x06297E cam_target_permit. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the answer is never "under".  [A1]
+  [0D9F14]  f32  cam_target_pedal_limit
+          100 (stock the same). Use: this > [64D8] in 0x06297E cam_target_permit. [64D8] = accel_pedal. Seen in a comparison in the emulator.  [A1]
+  [0D9F18]  f32  cam_target_rpm_limit
+          10000 (stock the same). Use: this > [6624] in 0x06297E cam_target_permit. [6624] = rpm. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "under".  [A1]
+  [0D9F1C]  f32  cam_target_zero_standing_speed_limit
+          -10 (stock the same). Use: [65FC] > this in 0x062A46 cam_target_zero_standing_check. [65FC] = vehicle_speed_kmh. Seen in a comparison in the emulator. No real reading gets there, so the answer is always "over".  [A1]
+  [0D9F20]  f32  cam_target_zero_hot_stop_coolant_at_engine_stop_limit
+          40 (stock the same). Use: this > ([3654] - [8E38]) in 0x062A8E cam_target_zero_hot_stop_check. [3654] = coolant_at_engine_stop, [8E38] = sai_coolant_at_start. Changing it changes the result in the emulator.  [B1]
+  [0D9F24]  f32  cam_hold_duty_learn_cam_target_lagged_ch0_f32_limit_high
+          3 (stock the same). Use: [9230] > this in 0x062F08 cam_hold_duty_learn; [9234] > this in 0x062F08 cam_hold_duty_learn. [9230] = cam_target_lagged_ch0_f32. Seen in a comparison in the emulator.  [A1]
+  [0D9F28]  f32  cam_hold_duty_learn_cam_target_lagged_ch0_f32_limit_low
+          2 (stock the same). Use: this > |[9230] - [9298]| in 0x062F08 cam_hold_duty_learn; this > |[9234] - [929C]| in 0x062F08 cam_hold_duty_learn. [9230] = cam_target_lagged_ch0_f32, [9298] = cam_1_target_smoothed_last_pass. Read from the bytes only.  [bytes]
+  [0D9F2C]  f32  cam_hold_duty_learn_cam_position_ch0_f32_limit
+          2 (stock the same). Use: this > |[9164] - [92A0]| in 0x062F08 cam_hold_duty_learn; this > |[9168] - [92A4]| in 0x062F08 cam_hold_duty_learn. [9164] = cam_position_ch0_f32, [92A0] = cam_1_angle_last_pass. Read from the bytes only.  [bytes]
+  [0D9F30]  f32  cam_hold_duty_learn_cam_hold_duty_ch0_f32_limit
+          0.1 (stock the same). Use: |[9288] - [91C4]| > this in 0x062F08 cam_hold_duty_learn; |[928C] - [91C8]| > this in 0x062F08 cam_hold_duty_learn. [9288] = cam_hold_duty_ch0_f32, [91C4] = cam_duty_ch0_f32. Read from the bytes only.  [bytes]
+  [0D9F34]  f32  cam_hold_duty_learn_cam_hold_duty_learned_0_smoothing
+          0.01171 (stock the same). Use: [9280] = limit(smooth(([9280] + [91E0]), [9280], this), 24.4 to 52.8) in 0x062F08 cam_hold_duty_learn; [9284] = limit(smooth(([9284] + [91E4]), [9284], this), 24.4 to 52.8) in 0x062F08 cam_hold_duty_learn. [9280] = cam_hold_duty_learned_0, [91E0] = cam_error_part_0. Read from the bytes only.  [bytes]
+  [0D9F38]  f32  cam_hold_duty_learn_cam_hold_duty_learned_0_floor
+          24.4 (stock the same). Use: [9280] = limit(smooth(([9280] + [91E0]), [9280], 0.01171), this to 52.8) in 0x062F08 cam_hold_duty_learn; [9284] = limit(smooth(([9284] + [91E4]), [9284], 0.01171), this to 52.8) in 0x062F08 cam_hold_duty_learn. [9280] = cam_hold_duty_learned_0, [91E0] = cam_error_part_0. Read from the bytes only.  [bytes]
+  [0D9F3C]  f32  cam_hold_duty_learn_cam_hold_duty_learned_0_ceiling
+          52.8 (stock the same). Use: [9280] = limit(smooth(([9280] + [91E0]), [9280], 0.01171), 24.4 to this) in 0x062F08 cam_hold_duty_learn; [9284] = limit(smooth(([9284] + [91E4]), [9284], 0.01171), 24.4 to this) in 0x062F08 cam_hold_duty_learn. [9280] = cam_hold_duty_learned_0, [91E0] = cam_error_part_0. Read from the bytes only.  [bytes]
+  [0D9F40]  f32  cam_hold_duty_start_cam_hold_duty_learned_0_value
+          40 (stock the same). Use: [9280] = this in 0x062EEC cam_hold_duty_start; [9284] = this in 0x062EEC cam_hold_duty_start. [9280] = cam_hold_duty_learned_0. Changing it changes the result in the emulator.  [B1]
+  [0D9F44]  f32  cam_p_term_ch0_cam_1_error_limit_low
+          -5 (stock the same). Use: this > [9184] in 0x063150 cam_p_term_ch0; this > [9188] in 0x0631FC cam_p_term_ch1. [9184] = cam_1_error. Seen in a comparison in the emulator.  [A1]
+  [0D9F48]  f32  cam_p_term_ch0_cam_1_error_limit_high
+          5 (stock the same). Use: [9184] > this in 0x063150 cam_p_term_ch0; [9188] > this in 0x0631FC cam_p_term_ch1. [9184] = cam_1_error. Seen in a comparison in the emulator.  [A1]
+  [0D9F4C]  f32  cam_p_term_ch0_cam_error_fast_ch0_limit_low
+          -5 (stock the same). Use: this > [92BC] in 0x063150 cam_p_term_ch0; this > [92C0] in 0x0631FC cam_p_term_ch1. [92BC] = cam_error_fast_ch0. Seen in a comparison in the emulator.  [A1]
+  [0D9F50]  f32  cam_p_term_ch0_cam_error_fast_ch0_limit_high
+          5 (stock the same). Use: [92BC] > this in 0x063150 cam_p_term_ch0; [92C0] > this in 0x0631FC cam_p_term_ch1. [92BC] = cam_error_fast_ch0. Seen in a comparison in the emulator.  [A1]
+  [0D9F54]  f32  cam_p_term_ch0_cam_1_quick_part_raw_factor
+          1.25 (stock the same). Use: [92B4] = ([92BC] * this) or ([92BC] * this or 1.5) in 0x063150 cam_p_term_ch0. [92B4] = cam_1_quick_part_raw, [92BC] = cam_error_fast_ch0. Changing it changes the result in the emulator.  [B1]
+  [0D9F58]  f32  cam_p_term_ch1_cam_2_quick_part_raw_factor
+          1.25 (stock the same). Use: [92B8] = ([92C0] * this) or ([92C0] * this or 1.5) in 0x0631FC cam_p_term_ch1. [92B8] = cam_2_quick_part_raw, [92C0] = cam_2_error_fast_part. Changing it changes the result in the emulator.  [B1]
+  [0D9F5C]  f32  cam_p_term_ch0_cam_1_quick_part_raw_value
+          1.5 (stock the same). Use: [92B4] = ([92BC] * 1.25) or ([92BC] * 1.25 or this) in 0x063150 cam_p_term_ch0. [92B4] = cam_1_quick_part_raw, [92BC] = cam_error_fast_ch0. Changing it changes the result in the emulator.  [B1]
+  [0D9F60]  f32  cam_p_term_ch1_cam_2_quick_part_raw_value
+          1.5 (stock the same). Use: [92B8] = ([92C0] * 1.25) or ([92C0] * 1.25 or this) in 0x0631FC cam_p_term_ch1. [92B8] = cam_2_quick_part_raw, [92C0] = cam_2_error_fast_part. Read from the bytes only.  [bytes]
+  [0D9F64]  f32  cam_p_term_ch0_cam_1_quick_duty_factor
+          1 (stock the same). Use: [92AC] = ((([92B4] * [92D0]) * [92D4]) * this) in 0x063150 cam_p_term_ch0. [92AC] = cam_1_quick_duty, [92B4] = cam_1_quick_part_raw, [92D0] = cam_2_quick_duty_rpm_factor. Changing it changes the result in the emulator.  [B1]
+  [0D9F68]  f32  cam_p_term_ch1_cam_2_quick_duty_factor
+          1 (stock the same). Use: [92B0] = ((([92B8] * [92D0]) * [92D4]) * this) in 0x0631FC cam_p_term_ch1. [92B0] = cam_2_quick_duty, [92B8] = cam_2_quick_part_raw, [92D0] = cam_2_quick_duty_rpm_factor. Changing it changes the result in the emulator.  [B1]
+  [0D9F6C]  f32  cam_error_split_ch0_cam_error_slow_ch0_smoothing
+          0.6 (stock the same). Use: [92C4] = limit(smooth([9184], [92C4], this), 0 to [9184]) in 0x0632A8 cam_error_split_ch0. [92C4] = cam_error_slow_ch0, [9184] = cam_1_error. Changing it changes the result in the emulator.  [B1]
+  [0D9F70]  f32  cam_error_split_ch1_cam_2_error_slow_part_smoothing
+          0.6 (stock the same). Use: [92C8] = limit(smooth([9188], [92C8], this), 0 to [9188]) in 0x063312 cam_error_split_ch1. [92C8] = cam_2_error_slow_part, [9188] = cam_2_error. Changing it changes the result in the emulator.  [B1]
+  [0D9F74]  f32  cam_valve_gain_correct_cam_1_valve_current_error_limit_1
+          0 (stock the same). Use: [92F8] > this in 0x0633F8 cam_valve_gain_correct; [92FC] > this in 0x0633F8 cam_valve_gain_correct. [92F8] = cam_1_valve_current_error. Seen in a comparison in the emulator.  [A1]
+  [0D9F78]  f32  cam_valve_gain_correct_cam_1_valve_current_error_limit_2
+          0 (stock the same). Use: this > [92F8] in 0x0633F8 cam_valve_gain_correct; this > [92FC] in 0x0633F8 cam_valve_gain_correct. [92F8] = cam_1_valve_current_error. Seen in a comparison in the emulator.  [A1]
+  [0D9F7C]  f32  cam_valve_gain_correct_cam_valve_1_gain_ceiling
+          16 (stock the same). Use: [92E0] = limit(1, 0 to this) in 0x0633F8 cam_valve_gain_correct; [92E4] = limit(1, 0 to this) in 0x0633F8 cam_valve_gain_correct. [92E0] = cam_valve_1_gain. Changing it changes the result in the emulator.  [B1]
+  [0D9F80]  f32  cam_valve_gain_correct_cam_valve_1_gain_floor
+          0 (stock the same). Use: [92E0] = limit(1, this to 16) in 0x0633F8 cam_valve_gain_correct; [92E4] = limit(1, this to 16) in 0x0633F8 cam_valve_gain_correct. [92E0] = cam_valve_1_gain. Changing it changes the result in the emulator.  [B1]
+  [0D9F84]  f32  cam_valve_gain_correct_cam_valve_1_gain_factor
+          1 (stock the same). Use: [92E8] = (table 0AF808 * this) or table 0AF808 in 0x0633F8 cam_valve_gain_correct; [92EC] = (table 0AF7F4 * this) or table 0AF7F4 in 0x0633F8 cam_valve_gain_correct. [92E8] = cam_valve_1_gain_step. Changing it changes the result in the emulator.  [B1]
+  [0D9F88]  f32  cam_valve_current_error_cam_valve_1_current_smoothed_smoothing
+          0.35 (stock the same). Use: [92F0] = smooth([643C], [92F0], this) in 0x0634F2 cam_valve_current_error; [92F4] = smooth([6448], [92F4], this) in 0x0634F2 cam_valve_current_error. [92F0] = cam_valve_1_current_smoothed, [643C] = avcs_valve_1_current. Changing it changes the result in the emulator.  [B1]
+  [0D9F8C]  f32  cam_valve_expected_current_cam_valve_1_current_expected_step_up
+          0 (stock the same). Use: [9300] = ([9308] + this) in 0x063550 cam_valve_expected_current; [9304] = ([930C] + this) in 0x063550 cam_valve_expected_current. [9300] = cam_valve_1_current_expected, [9308] = cam_valve_1_current_table_value. Changing it changes the result in the emulator.  [B1]
+  [0D9F90]  f32  cam_duty_window_latch_cam_duty_ch0_f32_limit_high
+          56 (stock the same). Use: [91C4] > this in 0x061652 cam_duty_window_latch; [91C8] > this in 0x061652 cam_duty_window_latch. [91C4] = cam_duty_ch0_f32. Seen in a comparison in the emulator.  [A1]
+  [0D9F94]  f32  cam_duty_window_latch_cam_duty_ch0_f32_limit_low
+          18 (stock the same). Use: this > [91C4] in 0x061652 cam_duty_window_latch; this > [91C8] in 0x061652 cam_duty_window_latch. [91C4] = cam_duty_ch0_f32. Seen in a comparison in the emulator.  [A1]
+  [0D9F98]  f32  cam_enable_limits_rpm_limit_5
+          500 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D9F9C]  f32  cam_enable_limits_rpm_limit_6
+          600 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D9FA0]  f32  cam_enable_limits_rpm_limit_7
+          1100 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D9FA4]  f32  cam_enable_limits_rpm_limit_8
+          1200 (stock the same). Use: this > [6624] in 0x0616F0 cam_enable_limits. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D9FA8]  f32  cam_enable_state_coolant_limit_low
+          50 (stock the same). Use: [6350] > this in 0x061522 cam_enable_state; this > [6350] in 0x061626 cam_warm_pass_count. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D9FAC]  f32  cam_enable_state_coolant_limit_high
+          100 (stock the same). Use: [6350] > this in 0x061522 cam_enable_state. [6350] = coolant_temp. Seen in a comparison in the emulator.  [A1]
+  [0D9FB0]  f32  cam_enable_state_speed_limit
+          2 (stock the same). Use: this > [65FC] in 0x061522 cam_enable_state. [65FC] = vehicle_speed_kmh. Read from the bytes only.  [bytes]
+  [0D9FB4]  f32  cam_angle_smooth_rpm_limit
+          8000 (stock the same). Use: this > [6624] in 0x0618A8 cam_angle_smooth. [6624] = rpm. Read from the bytes only.  [bytes]
+  [0D9FB8]  f32  cam_angle_smooth_cam_angle_0_limit
+          150 (stock the same). Use: a cell = limit(([44D4] + ?), 0 to this) or limit(?, 0 to this) in 0x0618A8 cam_angle_smooth. [44D4] = cam_angle_0. Changing it changes the result in the emulator.  [B1]
+  [0D9FBC]  f32  cam_angle_smooth_limit_1
+          0.5 (stock the same). Use: a cell = smooth(?, ?, this) in 0x0618A8 cam_angle_smooth. Changing it changes the result in the emulator.  [B1]
+  [0D9FC0]  f32  cam_angle_smooth_limit_2
+          0.9375 (stock the same). Use: a cell = smooth(?, ?, this) or smooth(?, ?, this or 0.9375) in 0x0618A8 cam_angle_smooth. Changing it changes the result in the emulator.  [B1]
+  [0D9FC4]  f32  cam_angle_smooth_limit_3
+          0.9375 (stock the same). Use: a cell = smooth(?, ?, 0.9375) or smooth(?, ?, 0.9375 or this) in 0x0618A8 cam_angle_smooth. Changing it changes the result in the emulator.  [B1]
+  [0D9FC8]  f32  cam_angle_smooth_limit_4
+          -20 (stock the same). Use: a cell = limit((? - ?), this to 20) in 0x0618A8 cam_angle_smooth; returns limit((? - ?), this to 20) in 0x0618A8 cam_angle_smooth. Changing it changes the result in the emulator.  [B1]
+  [0D9FCC]  f32  cam_angle_smooth_limit_5
+          20 (stock the same). Use: a cell = limit((? - ?), -20 to this) in 0x0618A8 cam_angle_smooth; returns limit((? - ?), -20 to this) in 0x0618A8 cam_angle_smooth. Changing it changes the result in the emulator.  [B1]
+  [0D9FD0]  f32  cam_angle_above_zero_limit
+          0.9375 (stock the same). Use: a cell = smooth(?, ?, this) in 0x061968 cam_angle_above_zero; returns smooth(?, ?, this) in 0x061968 cam_angle_above_zero. Changing it changes the result in the emulator.  [B1]
+  [0D9FD4]  f32  cam_error_from_target_limit
+          0.9375 (stock the same). Use: a cell = smooth(?, ?, this) in 0x0619E0 cam_error_from_target; returns smooth(?, ?, this) in 0x0619E0 cam_error_from_target. Changing it changes the result in the emulator.  [B1]
+  [0D9FD8]  f32  cam_zero_rpm_flag_limit_low
+          1100 (stock the same). Use: this > [6624] in 0x061F3C cam_zero_rpm_flag. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D9FDC]  f32  cam_zero_rpm_flag_limit_high
+          1200 (stock the same). Use: this > [6624] in 0x061F3C cam_zero_rpm_flag. [6624] = rpm. Seen in a comparison in the emulator.  [A1]
+  [0D9FE0]  f32  cam_zero_learn_cam_1_angle_smoothed_limit
+          50 (stock the same). Use: this > [914C] in 0x061C20 cam_zero_learn; this > [9150] in 0x061C20 cam_zero_learn. [914C] = cam_1_angle_smoothed. Seen in a comparison in the emulator.  [A1]
+  [0D9FE4]  f32  cam_zero_learn_cam_angle_lagged_ch0_f32_limit_low
+          -0.2 (stock the same). Use: ([9154] - [36D8]) > this in 0x061C20 cam_zero_learn; ([9158] - [36E0]) > this in 0x061C20 cam_zero_learn. [9154] = cam_angle_lagged_ch0_f32, [36D8] = cam_zero_learned_ch0. Changing it changes the result in the emulator.  [B1]
+  [0D9FE8]  f32  cam_zero_learn_cam_angle_lagged_ch0_f32_limit_high
+          0.2 (stock the same). Use: this > ([9154] - [36D8]) in 0x061C20 cam_zero_learn; this > ([9158] - [36E0]) in 0x061C20 cam_zero_learn. [9154] = cam_angle_lagged_ch0_f32, [36D8] = cam_zero_learned_ch0. Changing it changes the result in the emulator.  [B1]
+  [0D9FEC]  f32  cam_zero_learn_cam_zero_learned_ch0_floor
+          0 (stock the same). Use: [36D8] = limit(smooth([9154], [36D8], 0.1875), this to 50) in 0x061C20 cam_zero_learn; [36E0] = limit(smooth([9158], [36E0], 0.1875), this to 50) in 0x061C20 cam_zero_learn. [36D8] = cam_zero_learned_ch0, [9154] = cam_angle_lagged_ch0_f32. Changing it changes the result in the emulator.  [B1]
+  [0D9FF0]  f32  cam_zero_learn_cam_zero_learned_ch0_ceiling
+          50 (stock the same). Use: [36D8] = limit(smooth([9154], [36D8], 0.1875), 0 to this) in 0x061C20 cam_zero_learn; [36E0] = limit(smooth([9158], [36E0], 0.1875), 0 to this) in 0x061C20 cam_zero_learn. [36D8] = cam_zero_learned_ch0, [9154] = cam_angle_lagged_ch0_f32. Changing it changes the result in the emulator.  [B1]
+  [0D9FF4]  f32  cam_zero_learn_cam_zero_learned_ch0_smoothing
+          0.1875 (stock the same). Use: [36D8] = limit(smooth([9154], [36D8], this), 0 to 50) in 0x061C20 cam_zero_learn; [36E0] = limit(smooth([9158], [36E0], this), 0 to 50) in 0x061C20 cam_zero_learn. [36D8] = cam_zero_learned_ch0, [9154] = cam_angle_lagged_ch0_f32. Changing it changes the result in the emulator.  [B1]
+  [0D9FF8]  f32  cam_zero_learn_cam_angle_lagged_ch0_f32_smoothing
+          0.1875 (stock the same). Use: smooth([9154], [36D8], this) in 0x061C20 cam_zero_learn; smooth([9158], [36E0], this) in 0x061C20 cam_zero_learn. [9154] = cam_angle_lagged_ch0_f32, [36D8] = cam_zero_learned_ch0. Changing it changes the result in the emulator.  [B1]
+  [0D9FFC]  f32  cam_zero_reset_cam_zero_learned_ch0_value
+          30 (stock the same). Use: [36D8] = this in 0x061B3C cam_zero_reset. [36D8] = cam_zero_learned_ch0. Changing it changes the result in the emulator.  [B1]
+  [0DA000]  f32  cam_zero_reset_cam_zero_learned_ch1_value
+          30 (stock the same). Use: [36E0] = this in 0x061B3C cam_zero_reset. [36E0] = cam_zero_learned_ch1. Changing it changes the result in the emulator.  [B1]
+  [0DA004]  f32  cam_zero_steady_count_cam_1_angle_change_limit
+          1 (stock the same). Use: |[915C] - 0| > this in 0x061DA0 cam_zero_steady_count; |[9160] - 0| > this in 0x061DA0 cam_zero_steady_count. [915C] = cam_1_angle_change. Read from the bytes only.  [bytes]
+  [0DA008]  f32  cam_zero_done_count_cam_angle_lagged_ch0_f32_limit_low
+          -0.5 (stock the same). Use: ([9154] - [36D8]) > this in 0x061E70 cam_zero_done_count; ([9158] - [36E0]) > this in 0x061E70 cam_zero_done_count. [9154] = cam_angle_lagged_ch0_f32, [36D8] = cam_zero_learned_ch0. Changing it changes the result in the emulator.  [B1]
+  [0DA00C]  f32  cam_zero_done_count_cam_angle_lagged_ch0_f32_limit_high
+          0.5 (stock the same). Use: this > ([9154] - [36D8]) in 0x061E70 cam_zero_done_count; this > ([9158] - [36E0]) in 0x061E70 cam_zero_done_count. [9154] = cam_angle_lagged_ch0_f32, [36D8] = cam_zero_learned_ch0. Changing it changes the result in the emulator.  [B1]
+  [0DA010]  f32  cam_duty_park_cam_duty_ch0_f32_value
+          9.36 (stock the same). Use: [91C4] = this in 0x061FD4 cam_duty_park; [91C8] = this in 0x061FD4 cam_duty_park. [91C4] = cam_duty_ch0_f32. Changing it changes the result in the emulator.  [B1]
+  [0DA014]  f32  cam_duty_select_cam_duty_ch0_f32_ceiling
+          99.998 (stock the same). Use: [91C4] = limit((([9288] + [91E0]) + [92AC]), 9.36 to this) in 0x061FEA cam_duty_select; [91C8] = limit((([928C] + [91E4]) + [92B0]), 9.36 to this) in 0x061FEA cam_duty_select. [91C4] = cam_duty_ch0_f32, [9288] = cam_hold_duty_ch0_f32, [91E0] = cam_error_part_0. Changing it changes the result in the emulator.  [B1]
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x0621DA..0x062202  20 instructions  rom AE5L600L 20g rev 20.19c.bin
+0621DA: 4F22  sts.l pr,@-r15
+0621DC: D60D  mov.l @(0x062214),r6          ; = 0xFFFF9127 RAM
+0621DE: 6260  mov.b @r6,r2
+0621E0: 2228  tst r2,r2
+0621E2: 8B03  bf 0x0621EC
+0621E4: E200  mov #0,r2
+0621E6: D12C  mov.l @(0x062298),r1          ; = 0xFFFF91D4 RAM
+0621E8: A008  bra 0x0621FC
+0621EA: 2121  mov.w r2,@r1
+0621EC: D22B  mov.l @(0x06229C),r2          ; = 0x000BE554 ROM
+0621EE: D12A  mov.l @(0x062298),r1          ; = 0xFFFF91D4 RAM
+0621F0: 6611  mov.w @r1,r6
+0621F2: 646D  extu.w r6,r4
+0621F4: 420B  jsr @r2                       ; -> 0x0BE554
+0621F6: E501  mov #1,r5
+0621F8: D127  mov.l @(0x062298),r1          ; = 0xFFFF91D4 RAM
+0621FA: 2101  mov.w r0,@r1
+0621FC: 4F26  lds.l @r15+,pr
+0621FE: 000B  rts
+062200: 0009  nop
+;   pool 0x062214: .long 0xFFFF9127  RAM
+;   pool 0x062298: .long 0xFFFF91D4  RAM
+;   pool 0x06229C: .long 0x000BE554  ROM
+
+; function 0x059FB4..0x05A066  89 instructions  rom AE5L600L 20g rev 20.19c.bin
+; GBR is set once in this function: 0xFFFF8E64
+059FB4: 2FE6  mov.l r14,@-r15
+059FB6: 4F22  sts.l pr,@-r15
+059FB8: FFEB  fmov.s fr14,@-r15
+059FBA: FFFB  fmov.s fr15,@-r15
+059FBC: 4F13  stc.l gbr,@-r15
+059FBE: D078  mov.l @(0x05A1A0),r0          ; = 0xFFFF8E64 RAM
+059FC0: 401E  ldc r0,gbr                    ; GBR = 0xFFFF8E64
+059FC2: 7FF4  add #-12,r15
+059FC4: D277  mov.l @(0x05A1A4),r2          ; = 0xFFFF4130 RAM
+059FC6: FE28  fmov.s @r2,fr14
+059FC8: D277  mov.l @(0x05A1A8),r2          ; = 0xFFFF68E4 RAM
+059FCA: FF28  fmov.s @r2,fr15
+059FCC: D277  mov.l @(0x05A1AC),r2          ; = 0x000299F0 ROM
+059FCE: 420B  jsr @r2                       ; -> 0x0299F0
+059FD0: 0009  nop
+059FD2: 2F00  mov.b r0,@r15
+059FD4: D676  mov.l @(0x05A1B0),r6          ; = 0xFFFF8E46 RAM
+059FD6: 6660  mov.b @r6,r6
+059FD8: D276  mov.l @(0x05A1B4),r2          ; = 0x000D93EC CAL
+059FDA: F828  fmov.s @r2,fr8
+059FDC: F8E5  fcmp/gt fr14,fr8
+059FDE: 8902  bt 0x059FE6
+059FE0: E001  mov #1,r0
+059FE2: A008  bra 0x059FF6
+059FE4: C014  mov.b r0,@(20,gbr)            ; gbr+20 = 0xFFFF8E78
+059FE6: F828  fmov.s @r2,fr8
+059FE8: D273  mov.l @(0x05A1B8),r2          ; = 0x000D93F0 CAL
+059FEA: F928  fmov.s @r2,fr9
+059FEC: F891  fsub fr9,fr8
+059FEE: F8E5  fcmp/gt fr14,fr8
+059FF0: 8B01  bf 0x059FF6
+059FF2: E000  mov #0,r0
+059FF4: C014  mov.b r0,@(20,gbr)            ; gbr+20 = 0xFFFF8E78
+059FF6: 6E6C  extu.b r6,r14
+059FF8: 60E3  mov r14,r0
+059FFA: 8801  cmp/eq #1,r0
+059FFC: 8B06  bf 0x05A00C
+059FFE: D26F  mov.l @(0x05A1BC),r2          ; = 0x000D93F4 CAL
+05A000: F828  fmov.s @r2,fr8
+05A002: FF85  fcmp/gt fr8,fr15
+05A004: 8904  bt 0x05A010
+05A006: E001  mov #1,r0
+05A008: A002  bra 0x05A010
+05A00A: C019  mov.b r0,@(25,gbr)            ; gbr+25 = 0xFFFF8E7D
+05A00C: E000  mov #0,r0
+05A00E: C019  mov.b r0,@(25,gbr)            ; gbr+25 = 0xFFFF8E7D
+05A010: 60E3  mov r14,r0
+05A012: 8801  cmp/eq #1,r0
+05A014: 8F05  bf/s 0x05A022
+05A016: E000  mov #0,r0
+05A018: D669  mov.l @(0x05A1C0),r6          ; = 0x000BE53C ROM
+05A01A: E501  mov #1,r5
+05A01C: C412  mov.b @(18,gbr),r0            ; gbr+18 = 0xFFFF8E76
+05A01E: 460B  jsr @r6                       ; -> 0x0BE53C
+05A020: 640C  extu.b r0,r4
+05A022: C012  mov.b r0,@(18,gbr)            ; gbr+18 = 0xFFFF8E76
+05A024: C414  mov.b @(20,gbr),r0            ; gbr+20 = 0xFFFF8E78
+05A026: 8801  cmp/eq #1,r0
+05A028: 8B14  bf 0x05A054
+05A02A: 62F0  mov.b @r15,r2
+05A02C: 2228  tst r2,r2
+05A02E: 8B11  bf 0x05A054
+05A030: C419  mov.b @(25,gbr),r0            ; gbr+25 = 0xFFFF8E7D
+05A032: 1F01  mov.l r0,@(4,r15)
+05A034: 600C  extu.b r0,r0
+05A036: 8801  cmp/eq #1,r0
+05A038: 890A  bt 0x05A050
+05A03A: 60E3  mov r14,r0
+05A03C: 8801  cmp/eq #1,r0
+05A03E: 8B09  bf 0x05A054
+05A040: C412  mov.b @(18,gbr),r0            ; gbr+18 = 0xFFFF8E76
+05A042: 1F02  mov.l r0,@(8,r15)
+05A044: 660C  extu.b r0,r6
+05A046: D55F  mov.l @(0x05A1C4),r5          ; = 0x000D93B0 CAL
+05A048: 6250  mov.b @r5,r2
+05A04A: 652C  extu.b r2,r5
+05A04C: 3653  cmp/ge r5,r6
+05A04E: 8B01  bf 0x05A054
+05A050: A001  bra 0x05A056
+05A052: E001  mov #1,r0
+05A054: E000  mov #0,r0
+05A056: C000  mov.b r0,@(0,gbr)             ; gbr+0 = 0xFFFF8E64
+05A058: 7F0C  add #12,r15
+05A05A: 4F17  ldc.l @r15+,gbr
+05A05C: FFF9  fmov.s @r15+,fr15
+05A05E: FEF9  fmov.s @r15+,fr14
+05A060: 4F26  lds.l @r15+,pr
+05A062: 000B  rts
+05A064: 6EF6  mov.l @r15+,r14
+;   pool 0x05A1A0: .long 0xFFFF8E64  RAM
+;   pool 0x05A1A4: .long 0xFFFF4130  RAM
+;   pool 0x05A1A8: .long 0xFFFF68E4  RAM
+;   pool 0x05A1AC: .long 0x000299F0  ROM
+;   pool 0x05A1B0: .long 0xFFFF8E46  RAM
+;   pool 0x05A1B4: .long 0x000D93EC  CAL
+;   pool 0x05A1B8: .long 0x000D93F0  CAL
+;   pool 0x05A1BC: .long 0x000D93F4  CAL
+;   pool 0x05A1C0: .long 0x000BE53C  ROM
+;   pool 0x05A1C4: .long 0x000D93B0  CAL
