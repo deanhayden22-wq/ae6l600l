@@ -129,6 +129,7 @@ LIMITS
 ====================================================================================================================
 - Five gates did not reach their flag in the random runs (misfire, front sensor stuck, front sensor response twice, P013F) and the P0420 gate was
   not run to its flag either.  For these the step flag -> code rests on the item named in the output.
+  Since run, all hold: item 1770, gates_to_their_flag_trace.txt.
 - In service mode 0xA5 some tests skip the list (08D23C).  The table is for normal mode.
 - A test can wait for a stored code by another way, for example through a fault byte (item 138).  Not searched here.
 - The list numbers of the readiness byte (0A7B32, 0A76A2) are not tests and are left out.

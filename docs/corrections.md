@@ -21653,7 +21653,7 @@ Trace: `disassembly/analysis/which_code_hides_which_trace.txt`. Script: `scripts
 * **21 lists that hold codes are asked by nothing found,** and six only feed the readiness byte of the scan tool.
 * Lists and switches are the same in 20.19e, f and g. Nothing in the tune moves.
 
-Not settled: for six gates the last step, flag to code, rests on the older item named in the trace, because the random runs did not reach the flag.
+Not settled: for six gates the last step, flag to code, rests on the older item named in the trace, because the random runs did not reach the flag. **Since run, all hold (item 1770).**
 
 ---
 
@@ -22185,3 +22185,11 @@ Trace: `disassembly/analysis/position_lost_outputs_trace.txt`. Script: `scripts/
 * **Rare:** only 4 of the 30 teeth can do it (item 1725). A bang with byte `0xFFFF4192` under 255 afterwards points to the crank sensor or its wire (inferred).
 
 Not covered: how the coil itself stands 100 ms. No tune number is involved.
+## 1770. The six fault-test gates that were only read hold: a stored code alone keeps each test quiet — **CONFIRMS items 1134 and 1601; EMULATION; ANSWERS plan row 1824; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/gates_to_their_flag_trace.txt`. Checks: `scripts/trace/gates_to_their_flag.py`.
+
+* **P0420, P2195 / P2196, P014C to P015B and P013F** were brought to the point where the test may run. One stored code from their list then switches each off, all else equal.
+* **Misfire and the front sensor response test** had been run that way before (items 323 and 254), as had the other points of item 1134 (item 1144).
+* **The page `docs/which-code-hides-which.md` holds** for these tests too.
+* Limits measured just under and just over are in the trace. No tune number is involved.

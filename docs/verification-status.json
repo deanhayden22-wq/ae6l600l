@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 13:48",
+ "generated": "2027-01-02 13:51",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 1073
+  "disassembly_corpus_files": 1072
  },
  "taxonomy": [
   {
@@ -56972,7 +56972,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/position_lost_outputs_trace.txt ..."
+     "detail": "4 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/start_up_chip_driver_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -76656,7 +76656,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "16 file(s): disassembly/analysis/knock_acquisition_trace.txt, disassembly/analysis/knock_baseline_tracking_trace.txt, disassembly/analysis/knock_counters_trace.txt ..."
+     "detail": "15 file(s): disassembly/analysis/knock_acquisition_trace.txt, disassembly/analysis/knock_baseline_tracking_trace.txt, disassembly/analysis/knock_counters_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
