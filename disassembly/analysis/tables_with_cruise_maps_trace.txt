@@ -1,0 +1,44 @@
+====================================================================================================================
+THE SAME WITH THE CRUISE MAPS IN USE
+====================================================================================================================
+Date           : 2027-01-01 (Batch 65 row 467, corrections item 663)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/emu_what_tables_move_more.py cruisemaps
+Builds on      : items 222, 662
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 467): the runs of item 662 used mostly the Non-Cruise maps. What moves with the tumble valves shut ([90A8] = 0)?
+
+SHORT ANSWER: 27 tables. The "Cruise" versions act and every "Non-Cruise" one is without effect, so the two sets do not mix once the blend is done.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+20.19e in the whole running program. Every table or number with a definition, trouble code switches left out (316), is raised and lowered by a tenth of its largest value, one at a time. The highest and lowest value of the watched outputs is compared with an untouched copy. Stored ROM sums are corrected. Here: 5th gear, 2400 rpm, load 0.45, 80 km/h, light pedal.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: acting here: Cruise base timing and its reference twin, knock advance, cam map, load compensation, minimum enrichment, throttle plate target, coolant timing B.
+- OBSERVED: no Non-Cruise table moves any output in this state.
+- OBSERVED: nothing moves that did not already move in item 662.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- A tenth of the largest value is a lot for small cells of the same table.
+- Cylinder 1 is watched. Dead time and the tables of cylinders 2 to 4 therefore do not show; see item 668.
+- The 1.0 s in which the maps blend was not tried; there both sets act.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

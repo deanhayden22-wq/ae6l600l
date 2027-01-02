@@ -15616,3 +15616,13 @@ Trace: `disassembly/analysis/what_each_table_moves_trace.txt`. Script: `scripts/
 * **Boost:** a tenth on a boost target compensation does as much as a tenth on "Target Boost_".
 * **Timing:** raising only one of the base timing twins does nothing. Lowering one takes 5.3° out. Edit both (item 127).
 * **Not visible here:** dead time and the tables of cylinders 2 to 4; see item 668.
+
+---
+
+## 663. With the tumble valves shut only the "Cruise" maps act; no "Non-Cruise" map moves anything — **ANSWERS plan row 467; CONFIRMS items 151 and 222; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/tables_with_cruise_maps_trace.txt`. Script: `scripts/trace/emu_what_tables_move_more.py cruisemaps`.
+
+* **27 tables act** at 2400 rpm and load 0.45, among them the Cruise timing pair, knock advance, cam, load compensation and throttle plate target.
+* **For an edit:** below the switch point of item 151 change the Cruise map, above it the Non-Cruise one. Changing both is safe.
+* **Not tried:** the second in which the two are blended.
