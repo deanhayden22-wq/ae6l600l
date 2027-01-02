@@ -1,0 +1,54 @@
+====================================================================================================================
+THE FUNCTIONS THE CENSUS STILL COUNTS AS UNREAD
+====================================================================================================================
+Date           : 2027-01-01 (Batch 67 row 490, corrections item 682)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/count_unread.py (a count, no pass/fail checks); listings of 0x003B14 and 0x003B2A with fn_dump.py
+Builds on      : items 371, 455, 458; docs/corrections.md
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 490): is anything outside the lock code still unread?
+
+SHORT ANSWER: no. 109 of 5095 functions are under 90 % analysed, 3.0 % of the code. 107 of them are anti-theft or access-lock code, left alone on purpose. The other two are kernel
+helpers that item 455 has named and described.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The refreshed census was grouped by address. Of the five functions of the row, the callers and the tables that point at them were looked up. No lock code was decoded.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+    0x001D7C to 0x001E90    3 functions   130 instructions  start program: unscrambling of a loaded program (access protection)
+    0x003800 to 0x003C00    2 functions    82 instructions  kernel helpers: read and named, item 455
+    0x008990 to 0x009900   25 functions  1522 instructions  anti-theft
+    0x011D64 to 0x011E40    7 functions   106 instructions  anti-theft
+    0x0261B2 to 0x0263B0    5 functions   254 instructions  anti-theft
+    0x04B288 to 0x04F200   48 functions  5786 instructions  anti-theft
+    0x057A88 to 0x057FD0   15 functions   497 instructions  access request on the serial line
+    0x05CD7C to 0x05CE10    2 functions    65 instructions  access request
+    0x099E64 to 0x099FE0    2 functions   183 instructions  access request (service 0x27) over CAN
+    in no group: none
+    109 of 5095 functions, 8625 of 286174 instructions (3.0 %)
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: 0x003B2A is a copy of up to 64 bytes in long words. 0x003B14 jumps into it at the place for the length. The census counts the steps as case labels, so it shows 68 %.
+- OBSERVED: 0x001D7C and 0x001DE0 are called only from 0x001C6E and 0x001E62, the unscrambling of a loaded program (item 371 left them out on purpose).
+- OBSERVED: 0x099E64 stands in the command table for service 0x27, the request for more access. 0x0262BE lies in the anti-theft part 0x0261B2 to 0x0263B0.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- "Analysed" means listed in a checked file that says what it does. Most was read by one reader.
+- What the lock code does is not stated and was not looked at.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

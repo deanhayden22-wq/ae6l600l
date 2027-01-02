@@ -15856,3 +15856,13 @@ Trace: `disassembly/analysis/timing_steepness_trace.txt`. Script: `scripts/trace
 * **What it means on the road:** at steady light cruise a small change of load moves timing by 1 to 2°. Such a swing in a log is this, not knock.
 * **If it should be smoother:** let the activation table come in over load 0.4 to 0.8 instead. Not proposed, only the lever.
 * **Against rpm** nothing is steeper than 0.7° per 100 rpm, and 20.19g adds no steep place.
+
+---
+
+## 682. Outside the anti-theft and access-lock code no function is left unread — **ANSWERS plan row 490; AGREES with item 455; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/unread_functions_trace.txt`. Script: `scripts/trace/count_unread.py`.
+
+* **Left:** 109 of 5,095 functions, 3.0 % of the code. 107 are lock code: `0x001D7C`, `0x001DE0`, `0x001E62`, `0x008990` to `0x0098FF`, `0x011D64` to `0x011E3F`, `0x0261B2` to `0x0263AF`, `0x04B288` to `0x04F1FF`, `0x057A88` to `0x057FCF`, `0x05CD7C`, `0x05CDC6`, `0x099E64`, `0x099FB2`.
+* **The other two,** `0x0038F4` and `0x003B2A`, are kernel helpers with a name and a description (item 455).
+* **For the plan:** rows of the kind "read this function" are used up. What is left is measuring, and the car.

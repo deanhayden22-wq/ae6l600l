@@ -869,7 +869,7 @@ the journal on another model. About 3 hours.
 | 487 | ✓ **Steep places in the finished timing** — done 2027-01-01 (batch 67) | base timing plus knock advance and compensations, as the program works them out, 20.19e and 20.19g | item 681: load 0.5 to 0.6 at every rpm, about 3 degrees per 0.1 load with warm intake air: base map and intake air correction meet there; nothing steep against rpm; 20.19g adds none |
 | 488 | **Does the comparison command catch a bad edit?** (batch 67) | `scripts/compare_on_engine.py`, `scripts/check_tune.py`; files with a planted mistake in memory | Base timing without its twin, one of the 18 forbidden tables, a wrong injector scaling: a tool that stays silent on these would mislead. |
 | 489 | **The tables in a hot restart** (batch 67) | start at coolant 90 C and intake air 60 C, whole program | Items 662 to 664 start at 0, 20 and 50 C. Which tables act in the first minute after a fuel stop? |
-| 490 | **The last unread functions outside the lock code** (batch 67) | `0x0262BE`, `0x099E64`, `0x001DE0`, `0x001D7C`, `0x003B2A` | The census lists them as not analysed. Triage: say what each is, or that it belongs to the anti-theft and access-lock code and stays unread. |
+| 490 | ✓ **The last unread functions outside the lock code** — done 2027-01-01 (batch 67) | `0x0262BE`, `0x099E64`, `0x001DE0`, `0x001D7C`, `0x003B2A` | item 682: nothing outside the lock code is unread: 107 of the 109 are anti-theft or access lock, left alone on purpose; 0x003B2A was named in item 455 |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
