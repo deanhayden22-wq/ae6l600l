@@ -901,7 +901,7 @@ the journal on another model. About 3 hours.
 | 519 | ✓ **Cold start without its timing retard** — done 2027-01-02 (batch 71) | `0x0AAF5C`, the cold-start retard tables, P050E (item 707) | item 714: no code with the retard gone or halved; airflow a third lower, idle within about 50 rpm; P050E is not judged under 5 degrees asked and passes with half |
 | 520 | ✓ **Signs of a slow front sensor in the logs** — done 2027-01-02 (batch 71) | item 705; existing logs | item 715: no: 3 to 5 % peak to peak in every tune from May to December, no growth; no sign of a sensor getting slower |
 | 521 | ✓ **From the rev limit to the last injection** — done 2027-01-02 (batch 71) | limiter `0x03B6DC` region, injector driver | item 716: 1 to 5 ms, 2 to 50 rpm over; all four injectors at once; fuel back at about 6670 rpm but only under 9.67 psi; highest in the logs 6744 rpm |
-| 522 | **Pedal held down through a gear change** (batch 71) | limiter, clutch switch `[65D0]`, `[7EC8]`, `[805C]`, boost duty | What do fuel, timing, plate and boost do when the clutch goes down with the pedal flat, and can a code set? |
+| 522 | ✓ **Pedal held down through a gear change** — done 2027-01-02 (batch 71) | limiter, clutch switch `[65D0]`, `[7EC8]`, `[805C]`, boost duty | item 717: rev limit within 0.1 s, all fuel off until boost is under 9.67 psi (0.25 to 0.7 s, by assumed boost fall); plate shut to 26 % for 0.1 s; no timing pull, no code |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

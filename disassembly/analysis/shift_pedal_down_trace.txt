@@ -1,0 +1,114 @@
+====================================================================================================================
+A GEAR CHANGE WITH THE PEDAL HELD FLAT
+====================================================================================================================
+Date           : 2027-01-02 (Batch 71 row 522, corrections item 717)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/shift_pedal_down.py (turbo model of item 478; a list, no pass/fail checks)
+Builds on      : items 435, 478, 490, 503, 716
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 522): what do fuel, timing, plate and boost do when the clutch goes down with the pedal flat?
+
+SHORT ANSWER: the engine runs into the rev limit within 0.1 s, all fuel is cut, and it stays cut until boost is under 9.67 psi: 0.25 s if boost falls fast, 0.7 s if it falls slowly. Nothing in the program handles such a shift, and no code sets.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+3rd to 4th at 6000 rpm in 20.19e, clutch down for 0.35 s. With the pedal flat engine speed climbs 8000 rpm per second. During a cut boost falls by 10 or 30 psi per second. All three numbers are assumed.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+    pedal lifted: highest rpm 6000, highest boost 18.0 psi, full cut 0 ms in all, codes ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']
+         0 ms  6000 rpm  17.2 psi | timing  15.4 cut  0 plate 86.0 duty 58.1 fuel factor 1.34 lift pull 0.0 tip-in pull 0.0
+        50 ms  5789 rpm   6.5 psi | timing  19.9 cut  0 plate 12.2 duty  0.0 fuel factor 0.93 lift pull 0.0 tip-in pull 0.0
+       100 ms  5579 rpm  -0.0 psi | timing  15.6 cut  0 plate 10.1 duty  0.0 fuel factor 1.21 lift pull 0.0 tip-in pull 0.0
+       150 ms  5369 rpm  -4.0 psi | timing  16.7 cut  0 plate 10.1 duty  0.0 fuel factor 1.15 lift pull 0.0 tip-in pull 0.0
+       200 ms  5159 rpm  -6.4 psi | timing  18.1 cut  0 plate 10.1 duty  0.0 fuel factor 1.10 lift pull 0.0 tip-in pull 0.0
+       300 ms  4738 rpm  -8.7 psi | timing  21.4 cut  0 plate 10.1 duty  0.0 fuel factor 1.00 lift pull 0.0 tip-in pull 0.0
+       350 ms  4528 rpm  -9.2 psi | timing  21.4 cut  0 plate 10.0 duty  0.0 fuel factor 1.03 lift pull 0.0 tip-in pull 0.0
+       400 ms  4541 rpm  -9.9 psi | timing  22.6 cut  0 plate 56.2 duty  0.0 fuel factor 1.01 lift pull 0.0 tip-in pull 0.0
+       450 ms  4554 rpm -10.5 psi | timing  24.5 cut  0 plate 86.0 duty 65.0 fuel factor 0.98 lift pull 0.0 tip-in pull 0.0
+       500 ms  4567 rpm  -9.8 psi | timing  25.9 cut  0 plate 86.0 duty 65.0 fuel factor 1.01 lift pull 0.0 tip-in pull 0.0
+       600 ms  4593 rpm  -5.6 psi | timing  24.3 cut  0 plate 86.0 duty 65.0 fuel factor 1.14 lift pull 0.0 tip-in pull 0.0
+       800 ms  4645 rpm  -0.6 psi | timing  21.3 cut  0 plate 86.0 duty 65.0 fuel factor 1.21 lift pull 0.0 tip-in pull 0.0
+      1000 ms  4697 rpm   4.4 psi | timing  20.4 cut  0 plate 86.0 duty 65.0 fuel factor 1.29 lift pull 0.0 tip-in pull 0.0
+      1500 ms  4827 rpm  16.2 psi | timing  14.4 cut  0 plate 86.0 duty 62.1 fuel factor 1.42 lift pull 0.0 tip-in pull 0.0
+      2000 ms  4957 rpm  17.8 psi | timing  12.1 cut  0 plate 86.0 duty 57.9 fuel factor 1.37 lift pull 0.0 tip-in pull 0.0
+
+    pedal flat, boost falls 10 psi/s in a cut: highest rpm 6728, highest boost 18.0 psi, full cut 735 ms in all, codes ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']
+         0 ms  6000 rpm  17.5 psi | timing  15.4 cut  0 plate 86.0 duty 58.1 fuel factor 1.34 lift pull 0.0 tip-in pull 0.0
+        50 ms  6400 rpm  17.4 psi | timing  16.6 cut  0 plate 86.0 duty 40.9 fuel factor 1.33 lift pull 0.0 tip-in pull 0.0
+       100 ms  6701 rpm  17.1 psi | timing  17.4 cut 15 plate 26.1 duty 30.0 fuel factor 1.33 lift pull 0.0 tip-in pull 0.0
+       150 ms  6551 rpm  16.6 psi | timing  17.2 cut 15 plate 29.9 duty 22.5 fuel factor 1.32 lift pull 0.0 tip-in pull 0.0
+       200 ms  6401 rpm  16.1 psi | timing  17.3 cut 15 plate 81.4 duty 22.5 fuel factor 1.31 lift pull 0.0 tip-in pull 0.0
+       300 ms  6101 rpm  15.1 psi | timing  17.4 cut 15 plate 86.0 duty 48.8 fuel factor 1.31 lift pull 0.0 tip-in pull 0.0
+       350 ms  5929 rpm  14.6 psi | timing  17.2 cut 15 plate 86.0 duty 67.2 fuel factor 1.30 lift pull 0.0 tip-in pull 0.0
+       400 ms  4679 rpm  14.1 psi | timing  14.1 cut 15 plate 86.0 duty 67.2 fuel factor 1.29 lift pull 0.0 tip-in pull 0.0
+       450 ms  4554 rpm  13.6 psi | timing  13.9 cut 15 plate 86.0 duty 65.0 fuel factor 1.28 lift pull 0.0 tip-in pull 0.0
+       500 ms  4567 rpm  13.1 psi | timing  14.2 cut 15 plate 86.0 duty 65.0 fuel factor 1.27 lift pull 0.0 tip-in pull 0.0
+       600 ms  4593 rpm  12.1 psi | timing  14.8 cut 15 plate 86.0 duty 65.0 fuel factor 1.25 lift pull 0.0 tip-in pull 0.0
+       800 ms  4645 rpm  10.1 psi | timing  15.7 cut 15 plate 86.0 duty 65.0 fuel factor 1.24 lift pull 0.0 tip-in pull 0.0
+      1000 ms  4697 rpm  14.1 psi | timing  15.1 cut  0 plate 86.0 duty 65.0 fuel factor 1.33 lift pull 0.0 tip-in pull 0.0
+      1500 ms  4827 rpm  17.9 psi | timing  11.7 cut  0 plate 86.0 duty 57.7 fuel factor 1.36 lift pull 0.0 tip-in pull 0.0
+      2000 ms  4957 rpm  18.0 psi | timing  12.0 cut  0 plate 86.0 duty 58.3 fuel factor 1.35 lift pull 0.0 tip-in pull 0.0
+
+    pedal flat, boost falls 30 psi/s in a cut: highest rpm 6728, highest boost 18.1 psi, full cut 250 ms in all, codes ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']
+         0 ms  6000 rpm  17.5 psi | timing  15.4 cut  0 plate 86.0 duty 58.1 fuel factor 1.34 lift pull 0.0 tip-in pull 0.0
+        50 ms  6400 rpm  17.4 psi | timing  16.6 cut  0 plate 86.0 duty 40.9 fuel factor 1.33 lift pull 0.0 tip-in pull 0.0
+       100 ms  6701 rpm  16.9 psi | timing  17.4 cut 15 plate 26.1 duty 30.0 fuel factor 1.33 lift pull 0.0 tip-in pull 0.0
+       150 ms  6551 rpm  15.4 psi | timing  17.7 cut 15 plate 29.9 duty 27.4 fuel factor 1.28 lift pull 0.0 tip-in pull 0.0
+       200 ms  6401 rpm  13.9 psi | timing  18.3 cut 15 plate 81.4 duty 27.4 fuel factor 1.26 lift pull 0.0 tip-in pull 0.0
+       300 ms  6101 rpm  10.9 psi | timing  18.7 cut 15 plate 86.0 duty 56.3 fuel factor 1.23 lift pull 0.0 tip-in pull 0.0
+       350 ms  6017 rpm   9.6 psi | timing  19.2 cut  0 plate 86.0 duty 70.0 fuel factor 1.22 lift pull 0.0 tip-in pull 0.0
+       400 ms  4767 rpm  10.4 psi | timing  16.3 cut  0 plate 86.0 duty 70.0 fuel factor 1.27 lift pull 0.0 tip-in pull 0.0
+       450 ms  4554 rpm  11.9 psi | timing  15.6 cut  0 plate 86.0 duty 65.0 fuel factor 1.31 lift pull 0.0 tip-in pull 0.0
+       500 ms  4567 rpm  13.4 psi | timing  15.2 cut  0 plate 86.0 duty 65.0 fuel factor 1.32 lift pull 0.0 tip-in pull 0.0
+       600 ms  4593 rpm  15.4 psi | timing  14.3 cut  0 plate 86.0 duty 63.3 fuel factor 1.35 lift pull 0.0 tip-in pull 0.0
+       800 ms  4645 rpm  17.7 psi | timing  12.3 cut  0 plate 86.0 duty 58.6 fuel factor 1.38 lift pull 0.0 tip-in pull 0.0
+      1000 ms  4697 rpm  17.8 psi | timing  11.7 cut  0 plate 86.0 duty 57.7 fuel factor 1.37 lift pull 0.0 tip-in pull 0.0
+      1500 ms  4827 rpm  17.9 psi | timing  11.7 cut  0 plate 86.0 duty 58.2 fuel factor 1.35 lift pull 0.0 tip-in pull 0.0
+      2000 ms  4957 rpm  18.0 psi | timing  12.0 cut  0 plate 86.0 duty 58.3 fuel factor 1.34 lift pull 0.0 tip-in pull 0.0
+
+    pedal flat, boost falls 30 psi/s in a cut, clutch switch not seen: highest rpm 6728, highest boost 18.0 psi, full cut 250 ms in all, codes ['P0032', 'P0038', 'P0138', 'P0340', 'P0345', 'P0462', 'P2089', 'P2093', 'U0122']
+         0 ms  6000 rpm  17.5 psi | timing  15.4 cut  0 plate 86.0 duty 58.1 fuel factor 1.34 lift pull 0.0 tip-in pull 0.0
+        50 ms  6400 rpm  17.4 psi | timing  16.6 cut  0 plate 86.0 duty 40.9 fuel factor 1.33 lift pull 0.0 tip-in pull 0.0
+       100 ms  6701 rpm  16.9 psi | timing  17.3 cut 15 plate 86.0 duty 18.9 fuel factor 1.33 lift pull 0.0 tip-in pull 0.0
+       150 ms  6551 rpm  15.4 psi | timing  18.4 cut 15 plate 37.5 duty 26.3 fuel factor 1.27 lift pull 0.0 tip-in pull 0.0
+       200 ms  6401 rpm  13.9 psi | timing  18.5 cut 15 plate 81.4 duty 26.3 fuel factor 1.26 lift pull 0.0 tip-in pull 0.0
+       300 ms  6101 rpm  10.9 psi | timing  18.7 cut 15 plate 86.0 duty 55.2 fuel factor 1.23 lift pull 0.0 tip-in pull 0.0
+       350 ms  6017 rpm   9.6 psi | timing  19.2 cut  0 plate 86.0 duty 70.0 fuel factor 1.22 lift pull 0.0 tip-in pull 0.0
+       400 ms  4767 rpm  10.3 psi | timing  16.3 cut  0 plate 86.0 duty 70.0 fuel factor 1.26 lift pull 0.0 tip-in pull 0.0
+       450 ms  4554 rpm  11.8 psi | timing  15.6 cut  0 plate 86.0 duty 65.0 fuel factor 1.31 lift pull 0.0 tip-in pull 0.0
+       500 ms  4567 rpm  13.3 psi | timing  15.3 cut  0 plate 86.0 duty 65.0 fuel factor 1.32 lift pull 0.0 tip-in pull 0.0
+       600 ms  4593 rpm  15.4 psi | timing  14.3 cut  0 plate 86.0 duty 63.1 fuel factor 1.35 lift pull 0.0 tip-in pull 0.0
+       800 ms  4645 rpm  17.5 psi | timing  12.4 cut  0 plate 86.0 duty 58.6 fuel factor 1.38 lift pull 0.0 tip-in pull 0.0
+      1000 ms  4697 rpm  17.8 psi | timing  11.7 cut  0 plate 86.0 duty 57.7 fuel factor 1.37 lift pull 0.0 tip-in pull 0.0
+      1500 ms  4827 rpm  17.9 psi | timing  11.7 cut  0 plate 86.0 duty 58.1 fuel factor 1.35 lift pull 0.0 tip-in pull 0.0
+      2000 ms  4957 rpm  18.0 psi | timing  12.0 cut  0 plate 86.0 duty 58.3 fuel factor 1.34 lift pull 0.0 tip-in pull 0.0
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: highest engine speed 6728 rpm. Full cut for 0.25 s (30 psi per second) or 0.74 s (10 psi per second), in the second case long into 4th gear.
+- OBSERVED: the plate closes to 26 to 30 % for about 0.1 s, because all three pedal maps fall between 6400 and 6700 rpm (item 503).
+- OBSERVED: timing 14 to 19 degrees all the way. No pull, since the pedal never closes.
+- OBSERVED: 0.6 s after the clutch goes down boost is 15 psi with a fast fall and 12 with a slow one. With the pedal lifted it is -6 psi then, and 16 psi after 1.5 s.
+- OBSERVED: the clutch switch changes nothing but the moment the plate closes.
+- OBSERVED: the same codes as in the run with the pedal lifted; they come from what the setup does not feed.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- How fast boost really falls in a cut is not known, since the logs hold no cut in boost.
+- The load on clutch and gearbox is not in the program, and it is the real cost of such a shift.
+- In the logs the pedal is often down again while engine speed is still falling (13 times with over 60 %), but it was lifted before the shift.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

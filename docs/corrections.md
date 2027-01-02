@@ -16414,3 +16414,21 @@ Trace: `disassembly/analysis/limiter_to_last_injection_trace.txt`. Scripts: `scr
 * **In the logs** the limit was reached twice: 6744 rpm (20.17a, 5 June) and 6681 (20.18, 12 July). Never since.
 * **Raising the limit:** count on up to 50 rpm more than the cell says, plus what the last injections add (inferred: 50 to 100 rpm in first gear).
 * **No help** against a wrong downshift: there the wheels drive the engine.
+
+---
+
+## 717. A shift with the pedal held flat runs into the rev limit, and fuel stays off until boost is under 9.67 psi: 0.25 to 0.7 s — **ANSWERS plan row 522; USES items 435 and 503; 2027-01-02; SINGLE READER; EMULATION WITH A TURBO MODEL**
+
+Trace: `disassembly/analysis/shift_pedal_down_trace.txt`. Script: `scripts/trace/shift_pedal_down.py`.
+
+| 3rd to 4th at 6000 rpm | Pedal lifted | Flat, boost falls 30 psi/s in a cut | Flat, 10 psi/s |
+|---|---|---|---|
+| highest rpm | 6000 | 6728 | 6728 |
+| all fuel off | never | 0.25 s | 0.74 s |
+| boost after 0.6 s | −6 psi | 15 psi | 12 psi, still cut |
+| boost after 1.0 s | 4 psi | 18 psi | 14 psi |
+
+* **The program has nothing made for it.** Clutch switch and gear play no part; only the normal rev limit works.
+* **No code and no timing pull.**
+* **If boost falls slowly the cut lasts into the next gear.** The cell for that is "Rev Limit Fuel Resume (Boost)" (`0x0CC518`, stock value).
+* **Not in the program:** what it does to clutch and gearbox. Not a recommendation.
