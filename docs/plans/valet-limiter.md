@@ -1,14 +1,58 @@
-# Plan: valet-mode rev limiter that survives key-off
+# Plan: valet mode that survives key-off
 
-Track B item (`docs/pipeline-plan.md`). **Stage: soft torque cap chosen 2027-01-01, see the status section. The 2026-11-15 draft bins are NOT FLASHABLE.** Written
-2026-11-15. No code is written until the verify items below are settled and the
-owner approves this file (Gate 1).
+Track B item (`docs/pipeline-plan.md`). **Stage: built on 20.19g and emulated 2027-01-02. NOT TO BE FLASHED until the overnight
+kept-RAM read has passed on the car and Dean says so.** The file name still says "limiter": that was the 2026-11-15 idea, a hard 4000 rpm cut.
 
-## Status 2027-01-01: soft torque cap chosen, one check on the car is left
+## The build (2027-01-02)
 
-**The draft bins must not be flashed.** Two of the three placeholders below are wrong, and the hard 4000 rpm cut has a
+`python3 scripts/patchbuild/valet_mode.py --gates` writes `out/valet-mode/AE5L600L 20.19g + valet mode TEST - do not flash yet.bin`,
+sha256 `1f9b7e60566b3707311f824ed43d931f5f74897c4fafbd33e68be2742e23e94d`. 20.19g itself is unchanged.
+
+What it does (Dean's choices of 2027-01-01 and 2027-01-02):
+
+- **Switch:** hold cruise CANCEL for 5.0 s (625 passes of the 8 ms task), key on, under 1 km/h. Same again to switch off. Works with the engine stopped.
+- **Driving:** the SI-DRIVE byte `[5DB5]` becomes 3, so the torque request comes from the Intelligent pedal map, capped at 200 and faded from 3600 to 4400 rpm.
+- **Parked:** under 5 mph the launch patch's cut comes at 3000 rpm instead of 4000, fuel back at 2980. That is how a neutral rev shows valet is on. Never above 5 mph.
+- **Kept:** word `56A7E701` (on) or `0FF50FF5` (off) at `0xFFFF3FD0`, its complement at `0xFFFF3FD4`. Anything else means off.
+- **Locked while moving:** what is in force is taken at the first pass after a start and then only under 1 km/h.
+- **Needs a release first:** a hold counts only if the button was seen released, with the key on, since the start, the last toggle and the last key-off.
+  CANCEL is the lowest step of the stalk's resistor ladder, under 10 % of full scale (item 217), so a dead or grounded wire reads as
+  CANCEL. Without this rule and the key test, the time the ECU stays awake after key-off could toggle the setting by itself.
+
+| where | what |
+|---|---|
+| `0x0144F0` | literal `0x00015C14` -> `0x000F1060`: TICK runs in place of the four byte clears of `0x015C14`, and does them itself |
+| `0x0F102E`-`1031` | launch detour's tail -> REV (`0x0F1114`) |
+| `0x0F1060`-`1165` | the code, 262 bytes |
+| `0xF9EE0` | Intelligent pedal map, capped. Shown in ECUFlash, so the cap can be edited there |
+| `0xFFFFB740`-`B745` | working bytes, zeroed at every start: in force, armed, what the kept word says (0 off, 1 on, 2 lost), first pass done, hold counter (uint16). Log `0xFFFFB740` and `0xFFFFB742` |
+
+Checked:
+
+- Gates 1-5, 2, 6 and 8 pass. Seven deliberately broken copies were all caught by gate 8.
+- `scripts/trace/emu_valet_mode.py` (whole program, all PASS). Valet off or lost: every RAM byte equals 20.19g in six driving states, except the
+  program's own discarded look-up of the Intelligent map. Full pedal with valet on:
+
+| rpm | torque request | throttle plate | boost target | fuel cut |
+|---|---|---|---|---|
+| 2000 | 200 | 31 % | 2.3 psi | none |
+| 3000 | 200 | 31 % | 2.8 psi | none |
+| 3500 | 200 | 32 % | 3.3 psi | none |
+| 4000 | 100 | 28 % | vacuum | none |
+| 4400 | 5 | 21 % | vacuum | none |
+
+**Known gap: cruise control can pass the cap.** Its torque floor `[60AC]` (up to 350) is applied after the pedal map. With the floor forced
+to 300 in the emulator, the request is 300 with valet on, as in 20.19g. Closing it is not built and is Dean's choice.
+
+**Not shown:** that the kept RAM survives key-off on this car; anything on the car itself; real engine torque at a request of 200.
+
+Before a flash: `keep_test.py write`, key off 15 minutes or more, `read`, then an overnight `read`. After the flash the setting reads as lost, so valet starts off.
+
+## Why the 2026-11-15 draft was replaced (written 2027-01-01)
+
+**The draft bins must not be flashed.** Its timer follows engine speed (V4; its button guess turned out right, V2), and the hard 4000 rpm cut has a
 problem nobody knew about when it was chosen. The owner chose the soft torque cap at 200 in its
-place on 2027-01-01. The rest is a proposal in the project's "Valet mode design" doc, and no ROM has been built.
+place on 2027-01-01.
 
 What later work settled (emulator runs are on 20.19g, in memory only):
 
@@ -24,8 +68,8 @@ What later work settled (emulator runs are on 20.19g, in memory only):
 - **Not shown:** a speed limit through the Intelligent throttle table `0xF8954`. Lowering it with its gates `0xF890C` and
   `0xF8930` did nothing in two sets of runs. The rest of `0x0BB9EA` is not traced.
 - **Feedback (Q5) does not work as decided.** The launch patch already cuts at 4000 rpm below 5 mph, clutch in or out
-  (`docs/rev-limit-patch.md`), so a standing rev check looks the same with valet on or off. Suggested: a lower
-  standing limit in valet mode, such as 3000 rpm.
+  (`docs/rev-limit-patch.md`), so a standing rev check looks the same with valet on or off. Hence the 3000 rpm
+  parked limit of the build.
 
 | item | result |
 |---|---|
@@ -89,7 +133,7 @@ abort        : speed > 0, or the button released before 5.0 s -> timer back to 0
 ## Draft build (2026-11-15): placeholders, not flashable
 
 The owner chose to keep going on best guesses. The bins are built and gated now,
-and each guess is a single constant in `scripts/patchbuild/valet_limiter.py`
+and each guess is a single constant in `scripts/patchbuild/valet_limiter.py` (removed 2027-01-02, in git history)
 (`PLACEHOLDERS`), so a verify result is a one-line change and a rebuild.
 
 | placeholder | value | settled by | why this guess |

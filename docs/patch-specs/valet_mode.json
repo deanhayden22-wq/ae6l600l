@@ -1,0 +1,106 @@
+{
+  "id": "valet_mode",
+  "doc": "docs/plans/valet-limiter.md",
+  "status": "DRAFT -- built on 20.19g 2027-01-02, emulated, not on the car; waits for the overnight kept-RAM read",
+  "base": "rom/AE5L600L 20g rev 20.19g.bin",
+  "claims": [
+    {
+      "id": "valet_tick_redirect",
+      "start": "0x0144F0",
+      "end": "0x0144F3",
+      "kind": "literal-redirect",
+      "note": "0x00015C14 -> 0x000F1060.  The only use of the literal is 0x0143DC; 0x015C14 has no other caller."
+    },
+    {
+      "id": "valet_hook",
+      "start": "0x0F102E",
+      "end": "0x0F1031",
+      "kind": "hook-rewrite",
+      "amends": "launch_body",
+      "note": "`fadd fr8,fr15 / mov.l @(0x0F1044),r2` -> `bra 0x0F1114 / nop`"
+    },
+    {
+      "id": "valet_body",
+      "start": "0x0F1060",
+      "end": "0x0F1165",
+      "kind": "injected-code"
+    }
+  ],
+  "ram": [
+    {
+      "id": "valet_state",
+      "start": "0xFFFF3FD0",
+      "end": "0xFFFF3FD7",
+      "evidence": "Kept block 0xFFFF3D20..3FDF: no literal, displacement or GBR reach and no access in emulator runs except the start-up clear (2027-01-01, run on 20.19g; docs/plans/valet-limiter.md V6). That it survives key-off is NOT confirmed on the car; a failed check word means valet off."
+    },
+    {
+      "id": "valet_work",
+      "start": "0xFFFFB740",
+      "end": "0xFFFFB747",
+      "evidence": "Inside 0xFFFFB720..BEFF, free by two proofs (item 472, scripts/trace/emu_free_ram.py), zeroed at every start; read 0 throughout on the 20.19g drive log."
+    }
+  ],
+  "code": [
+    {
+      "entry": "0x0F1060",
+      "kind": "call",
+      "region": [
+        "0x0F1060",
+        "0x0F1165"
+      ],
+      "note": "TICK, in place of 0x015C14.  READ (0x0F10F2) is its own subroutine."
+    },
+    {
+      "entry": "0x0F10F2",
+      "kind": "call",
+      "region": [
+        "0x0F10F2",
+        "0x0F1165"
+      ]
+    },
+    {
+      "entry": "0x03B668",
+      "kind": "call",
+      "region": [
+        "0x03B668",
+        "0x03B7C3"
+      ],
+      "exits": [
+        "0x03D2FC"
+      ],
+      "detours": {
+        "0x0F1000": "0x03B6B2"
+      },
+      "accepted": [
+        {
+          "pc": "0x03B6B2",
+          "why": "As launch_control: delay-slot r2 is dead (reloaded at 0x0F1118 before use)."
+        },
+        {
+          "pc": "0x03B6BC",
+          "why": "As launch_control: delay-slot r2 is dead; the detour always returns to 0x03B6B2."
+        }
+      ]
+    },
+    {
+      "entry": "0x0F1000",
+      "kind": "detour",
+      "region": [
+        "0x0F1000",
+        "0x0F1165"
+      ],
+      "note": "Launch detour plus REV. Same clobber set as launch_control.",
+      "exits": [
+        "0x03B6B2"
+      ],
+      "clobbers": [
+        "r0",
+        "r2",
+        "fr6",
+        "fr8",
+        "fr9",
+        "fr15"
+      ]
+    }
+  ]
+}
