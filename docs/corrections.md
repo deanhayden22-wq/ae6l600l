@@ -15533,3 +15533,17 @@ Trace: `disassembly/analysis/timing_inner_cells_trace.txt`. Emulation: `scripts/
 * **Fuel pump:** `[835C]` is the fuel flow now in l/h; `[8374]` and `[8375]` say it is over the lines for 100 % and 67 %.
 
 No lever. The rest are last values of a switch, messages to the second chip, or parts that are switched off.
+
+---
+
+## 819. 178 more cells of the throttle and idle code have a meaning now; off idle only the rise limit of the torque request touches the plate, and it is over in about a tenth of a second — **ANSWERS plan row 619; ADDS to items 120, 130, 142, 154, 219, 255, 310, 385, 412, 427, 803, 804; REPLACES names of items 444 to 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/throttle_inner_cells_trace.txt`. Emulation: `scripts/trace/emu_throttle_inner_cells.py` (72 checks, all PASS).
+
+* **What moves the plate off idle:** of these cells only the rise limit of the torque request (`[8588]` `[858C]` `[8590]` `[8594]`), and only just after the pedal goes down. 3rd gear, 3000 rpm, half pedal: free up to a request of 10, then 17 to 20 more every 8 ms.
+* **Second press:** when torque is already asked for, `0xFFFF85D8` = 1 and the steps are 2 times larger in 2nd gear, 3 times from 3rd up. So a stab from a closed pedal opens a little slower than one from part throttle. That is stock code, not a fault.
+* The limit is skipped under 3 km/h, in neutral and with the clutch pressed.
+* **Idle:** the learned air moves 0.08 after 2 s of feedback over 0.1 (`[8A28]`, `[8A2A]`); a cam off its rest for 3 s raises the idle target (`[8993]`).
+* **Cannot act on this car:** the automatic cells, the hot limit `[87D0]`, `[8578]`.
+
+Lever: the rise tables `0x0AE79C`, `0x0AE7B0`, `0x0AEF60`, `0x0AEF84` and the gear numbers `0x0D63C4`..`0x0D6430`. The whole effect is about a tenth of a second, so there is little to win. Optional log: byte `0xFFFF85D8` and float `0xFFFF8564` beside `0xFFFF8570` (request after and before the limit).
