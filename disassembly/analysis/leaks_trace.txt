@@ -1,0 +1,79 @@
+====================================================================================================================
+LEAKS BEFORE THE TURBO, AFTER IT, IN THE MANIFOLD AND IN THE EXHAUST
+====================================================================================================================
+Date           : 2027-01-02 (Batch 74 row 544, corrections item 739)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/leaks.py (25 runs, engine model of item 287; a list, no pass/fail checks)
+Builds on      : items 584, 701, 720
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 544): which readings tell the four leaks apart?
+
+SHORT ANSWER: the trims over airflow and what full pedal does. Before the turbo: the same + at every airflow, lean at full pedal. Manifold: + that is largest at idle, a little rich in boost. Turbo to throttle: trims 0, rich in boost. Exhaust: + only at idle and low flow, full pedal right.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+A 20 mm split before the turbo, a 5 mm hole between turbo and throttle, a 3 mm hole in the manifold, and an exhaust leak that makes the sensor read 6 % lean at idle and 2 % at 10 g/s. One minute at each of four airflows, then a full pull with nothing learned yet.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+
+    idle air, 850 rpm: airflow 3.5 g/s
+       none                           sensor sees +0.0 g/s | AFC +0.0 AFL +0.0 | true lambda 0.973 | load at the same pressure +0.0 % | timing 18.1
+       hose before the turbo, 20 mm   sensor sees -0.3 g/s | AFC +0.4 AFL +8.1 | true lambda 0.973 | load at the same pressure -7.8 % | timing 18.1
+       turbo to throttle, 5 mm        sensor sees +0.0 g/s | AFC +0.0 AFL +0.0 | true lambda 0.973 | load at the same pressure +0.0 % | timing 18.1
+       manifold, 3 mm                 sensor sees -1.0 g/s | AFC +25.0 AFL +9.1 | true lambda 1.002 | load at the same pressure -27.7 % | timing 18.1
+       exhaust before the sensor      sensor sees +0.0 g/s | AFC +0.3 AFL +6.1 | true lambda 0.918 | load at the same pressure +0.0 % | timing 18.1
+
+    cruise 10 g/s, 2000 rpm: airflow 10.0 g/s
+       none                           sensor sees +0.0 g/s | AFC +0.0 AFL +0.0 | true lambda 0.990 | load at the same pressure +0.0 % | timing 28.2
+       hose before the turbo, 20 mm   sensor sees -0.8 g/s | AFC +0.7 AFL +7.8 | true lambda 0.990 | load at the same pressure -7.8 % | timing 28.3
+       turbo to throttle, 5 mm        sensor sees +0.0 g/s | AFC +0.0 AFL +0.0 | true lambda 0.990 | load at the same pressure +0.0 % | timing 28.2
+       manifold, 3 mm                 sensor sees -1.0 g/s | AFC +1.4 AFL +9.6 | true lambda 0.989 | load at the same pressure -9.8 % | timing 28.3
+       exhaust before the sensor      sensor sees +0.0 g/s | AFC +0.8 AFL +0.9 | true lambda 0.971 | load at the same pressure +0.0 % | timing 28.2
+
+    cruise 28 g/s, 2800 rpm: airflow 28.0 g/s
+       none                           sensor sees +0.0 g/s | AFC +0.0 AFL +0.0 | true lambda 0.986 | load at the same pressure +0.0 % | timing 25.3
+       hose before the turbo, 20 mm   sensor sees -2.2 g/s | AFC +0.8 AFL +7.7 | true lambda 0.987 | load at the same pressure -7.8 % | timing 26.4
+       turbo to throttle, 5 mm        sensor sees +0.0 g/s | AFC +0.0 AFL +0.0 | true lambda 0.986 | load at the same pressure +0.0 % | timing 25.3
+       manifold, 3 mm                 sensor sees -0.9 g/s | AFC +0.8 AFL +2.6 | true lambda 0.987 | load at the same pressure -3.3 % | timing 25.8
+       exhaust before the sensor      sensor sees +0.0 g/s | AFC +0.0 AFL +0.0 | true lambda 0.986 | load at the same pressure +0.0 % | timing 25.3
+
+    cruise 43 g/s, 4000 rpm: airflow 43.3 g/s
+       none                           sensor sees +0.0 g/s | AFC +0.0 AFL +0.0 | true lambda 0.985 | load at the same pressure +0.0 % | timing 25.3
+       hose before the turbo, 20 mm   sensor sees -3.4 g/s | AFC +0.9 AFL +7.6 | true lambda 0.985 | load at the same pressure -7.8 % | timing 26.3
+       turbo to throttle, 5 mm        sensor sees +0.0 g/s | AFC +0.0 AFL +0.0 | true lambda 0.985 | load at the same pressure +0.0 % | timing 25.3
+       manifold, 3 mm                 sensor sees -0.9 g/s | AFC +0.9 AFL +1.2 | true lambda 0.985 | load at the same pressure -2.1 % | timing 25.6
+       exhaust before the sensor      sensor sees +0.0 g/s | AFC +0.0 AFL +0.0 | true lambda 0.985 | load at the same pressure +0.0 % | timing 25.3
+
+    full pedal 4500 rpm: airflow 180.0 g/s
+       none                           sensor sees +0.0 g/s | AFC +0.0 AFL +0.0 | true lambda 0.811 | load at the same pressure +0.0 % | timing 15.5
+       hose before the turbo, 20 mm   sensor sees -13.9 g/s | AFC +0.0 AFL +0.0 | true lambda 0.885 | load at the same pressure -7.7 % | timing 16.3
+       turbo to throttle, 5 mm        sensor sees +5.8 g/s | AFC +0.0 AFL +0.0 | true lambda 0.783 | load at the same pressure +3.2 % | timing 15.1
+       manifold, 3 mm                 sensor sees +2.1 g/s | AFC +0.0 AFL +0.0 | true lambda 0.801 | load at the same pressure +1.2 % | timing 15.4
+       exhaust before the sensor      sensor sees +0.0 g/s | AFC +0.0 AFL +0.0 | true lambda 0.811 | load at the same pressure +0.0 % | timing 15.5
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED, AFC + AFL at 3.5 / 10 / 28 / 43 g/s: before the turbo +8.5 at all four; manifold +34 / +11 / +3.4 / +2.1; turbo to throttle 0; exhaust +6.4 / +1.7 / 0 / 0.
+- OBSERVED, full pedal (0.811 when tight): before the turbo 0.885, manifold 0.801, turbo to throttle 0.783, exhaust 0.811.
+- OBSERVED, logged load at the same pressure: before the turbo -7.8 % everywhere; manifold -28 % at idle and -2 % at 43 g/s; turbo to throttle +3.2 % at full pedal.
+- OBSERVED: with the exhaust leak the engine really runs 5.7 % rich at idle.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- Hole sizes are examples; the pattern matters, not the size.
+- How much an exhaust leak moves the sensor is assumed.
+- The turbo works harder with a boost leak; duty and boost are not in this model.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

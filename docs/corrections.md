@@ -16784,3 +16784,20 @@ Trace: `disassembly/analysis/dead_cylinder_detected_trace.txt`. Script: `scripts
 
 * **Useful without a code:** byte `0xFFFF9FC9` counts rough passes. If it climbs in a steady cruise while `0xFFFF9FD1` to `0xFFFF9FD4` stay at 0, one cylinder is weak.
 * **Limit:** dips are worked out from torque and inertia, not measured.
+
+---
+
+## 739. Four leaks, four patterns: trims by airflow and the mixture at full pedal tell them apart — **ANSWERS plan row 544; EXTENDS item 584; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/leaks_trace.txt`. Script: `scripts/trace/leaks.py`.
+
+| Leak | AFC + AFL at idle / 10 / 28 / 43 g/s | Full pedal before it is learned | Load at the same pressure |
+|---|---|---|---|
+| before the turbo | +8 / +8 / +8 / +8 % | 9 % lean | −8 % everywhere |
+| turbo to throttle | 0 / 0 / 0 / 0 | 3 % rich | +3 % in boost |
+| manifold | +34 / +11 / +3 / +2 % | 1 % rich | −28 % at idle, −2 % at 43 g/s |
+| exhaust, before the sensor | +6 / +2 / 0 / 0 % | right | no change |
+
+* **The dangerous one is the hose before the turbo.** At cruise it is corrected and looks harmless; full pedal is lean until over 40 g/s has been learned (item 706).
+* **A boost leak costs no safety in the mixture** but makes it rich and the turbo work more.
+* **Sizes:** 20 mm split, 5 mm and 3 mm holes. The pattern matters, not the numbers.

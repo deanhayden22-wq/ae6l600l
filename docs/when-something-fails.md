@@ -15,9 +15,14 @@ By sensor instead of by symptom: [sensor-failures.md](sensor-failures.md).
 | Fuel stops at 4000 rpm on the road | speed signal at 0 | logged MPH | 695 |
 | Less pull, no other sign, cams at 0° | any cam code | logged avcs | 708 |
 | AFC at +25 % within seconds, rough engine | one dead cylinder | `0xFFFF9FD1` to `0xFFFF9FD4`, misfires of cylinders 1 to 4 | 322, 725 |
+| Steady cruise, `0xFFFF9FC9` climbs, no misfires | one weak cylinder | the same bytes | 738 |
 | Fuel stops for an instant, then very rich for a second | pressure sensor plug | logged MAP drops out | 469 |
 | Lean with more timing for an instant | airflow sensor plug | logged MAF(V) | 469 |
 | Lean in a press from one second on | airflow curve, air leak, injector size | AFC + AFL before the press | 720 |
+| AFC + AFL about the same + at every airflow, lean at full pedal | split hose between airflow sensor and turbo | hose; load 5 to 10 % low for the pressure | 739 |
+| AFC + AFL large at idle, small at cruise | manifold leak | idle against 40 g/s | 739 |
+| Trims 0, boost rich and hard to hold | leak between turbo and throttle | load high for the pressure | 739 |
+| AFC + AFL + only at idle and low flow, full pedal right | exhaust leak before the front sensor | wideband at idle | 739 |
 | Lean only in the first half second | tip-in fuel or a late signal | | 720, 727 |
 | Front sensor and wideband differ | front sensor drifts; 2 to 3 % gives 1 to 2 % in boost | steady cruise | 701 |
 | All learned values gone at once | weak battery while cranking, or battery taken off | learned fuel, IAM | 244, 726 |
