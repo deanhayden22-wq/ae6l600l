@@ -17020,3 +17020,14 @@ Trace: `disassembly/analysis/run_checks_2_trace.txt`. Checks: `scripts/trace/run
 
 * **Run:** `python3 scripts/trace/run_checks.py`, about 10 minutes; names as arguments run only those.
 * **Result:** all pass.
+
+---
+
+## 1228. Rising load goes with 2.5 times the knock in all driving at load 1.0 to 1.2; it explains part of the knock after a press and none of the knock after a gear change — **CAR LOGS; ANSWERS plan rows 1228 and 1233; ADDS to items 961, 1212 and 1224; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/rising_load_everywhere_trace.txt`. Checks: `scripts/trace/rising_load_everywhere.py` (2, all PASS).
+
+* **All driving:** 0.55 knocks a minute with load not rising, 2.4 when it rises by over 0.1 in 0.28 s; x 2.5 at equal place, rpm and tune (1.2 to 5.2).
+* **After a press:** x 3.9, at equal rise x 2.0 (0.7 to 5.3, 9 steps).
+* **After a gear change:** x 2.3 either way; 10 of 14 steps came with load not rising. A cause of its own (item 964).
+* **20.18 against 20.18a to c:** x 4.4 rising, x 6.2 not rising, ranges too wide to prove anything here.
