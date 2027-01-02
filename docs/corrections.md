@@ -16681,3 +16681,14 @@ Trace: `disassembly/analysis/drives_for_19g_trace.txt`. Checks: `scripts/trace/d
 * **On purpose:** 3rd gear, steady 20 to 24 % pedal, 52 to 60 mph, best on a climb. 2 to 4 s each time. More pedal leaves the zone.
 * **Mid pedal:** 14 s an hour. More knock than before means 6 events in 60 s, 10 in 120 s or 16 in 240 s.
 * **Cam cells:** 98 gear changes take about 5 hours. **Airflow curve:** one drive.
+
+---
+
+## 992. The injectors are over 90 % open at part pedal more often than at full pedal (14 s against 6 s in 52 hours), from about 4100 rpm at full boost; the mixture holds, and 20.19g adds seconds at most — **CAR LOGS; ANSWERS plan row 794; ADDS to items 630 and 902; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/injector_room_part_pedal_trace.txt`. Checks: `scripts/trace/injector_room_part_pedal.py` (4, all PASS).
+
+* **Over 90 % in 52 hours:** 13.9 s under 66 % pedal, 6.2 s at 66 % and more. Over 100 %: 1.7 and 3.1 s.
+* **From about 4100 rpm** at about 32 psi absolute. Full boost comes at half pedal.
+* **20.19g:** at most 21 s in place of 12.5 at 37 to 66 % pedal.
+* **The mixture holds:** wideband within 0.5 % of the command over 85 % duty.
