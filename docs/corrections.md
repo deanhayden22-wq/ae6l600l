@@ -21526,3 +21526,16 @@ Not settled: for six gates the last step, flag to code, rests on the older item 
 * **Without the code:** compare the logged cam angle with the map in steady driving. In the logs of 20.19e the gap is within about 2 degrees. A standing gap of more than that is the sign.
 
 Not established: a cam that moves but slowly; the change in load that a stuck cam itself makes.
+
+---
+
+## 1604. Health check: coasting gives a second value for the air past the throttle, and it says the same: 1.4 to 1.6 g/s since 20 November — **ANSWERS plan row 578; ADDS to items 757 and 762; 2027-01-02; SINGLE READER; CAR LOGS**
+
+`coasting_air_check_trace.txt`, `scripts/trace/health_check.py` (now 14 values; new word `--logs`), page [`docs/health-check.md`](health-check.md).
+
+* **Pedal closed, in gear, rpm falling:** airflow minus what the plate passes at that angle. Normal days −0.5 to +0.1 g/s (19), since 20 November 1.4 to 1.6 (5), June leak 2.6 (2).
+* **Log by log** it flags 27 of 27 logs with extra air and 0 of 61 others. The older value flags 30 of 31 and 0 of 69.
+* **It does not rescue short logs:** no log had a coasting value without the other one. It is a cross-check, not a replacement.
+* **31 December: both say LOOK** (1.8 and 1.5).
+
+Not established: hose or plate. Both values lean on the same throttle table, so a dirty or cleaned plate would move both.
