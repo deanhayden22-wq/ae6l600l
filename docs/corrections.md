@@ -16296,3 +16296,16 @@ Trace: `disassembly/analysis/hot_restart_trace.txt`. Checks: `scripts/trace/hot_
 * **From 60 s on** it is right within 1 %.
 * **Heat soak:** none in the fuel. Intake air over 110 °F gives the same as under 95 °F (uncertainty 1.5 %).
 * **For log work:** leave out the first 60 s after every start when trims are used.
+
+---
+
+## 961. A quarter of all knocks fall in the 1.5 s after a gear change, which is 3 % of the time: four times what the same rpm and pressure give, with 1.1 degrees less timing than in steady driving — **CAR LOGS; ANSWERS plan row 761; ADDS to items 903 and 931; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/knock_moments_trace.txt`. Checks: `scripts/trace/knock_moments.py` (7, all PASS).
+
+* **After a shift:** 109 of 426 knocks in 3 % of the time, 4.0 times the average of the same rpm and pressure (2.9 to 4.7). About half of that stays when the clock is moved by 20 s, so town driving as such has a share.
+* **After a press from a closed pedal:** 2.1 times.
+* **Steady pedal:** 0.7 times.
+* **Timing is not the reason:** it is 1.1° lower after a shift.
+* **Probably real knock:** 20.18 has 2.1 times as many of them, as it has in steady driving.
+* **For comparing tunes:** count knocks after shifts apart.

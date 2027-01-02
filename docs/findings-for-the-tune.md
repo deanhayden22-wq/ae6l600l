@@ -111,6 +111,7 @@ Checked against the logs, not only the program. `python3 scripts/trace/year_in_t
 | Trims used for an airflow edit | keep only rows with the front sensor over 14.2 AFR (934); leave out the first 60 s after every start, closed loop takes up to 17 % out there (960) |
 | Highway fuel | 20.19g should give about 0.7 mpg back at 75 mph and more (944) |
 | Knock by tune | 20.18 knocked 2.1 to 2.5 times as often as the others, 20.19c less than half as often (931) |
+| Knock after a shift | a quarter of all knocks fall in the 1.5 s after a gear change, 4.0 times what rpm and pressure give (961). Look there first when a cam or timing edit is judged |
 
 **Traps in the log columns**
 
