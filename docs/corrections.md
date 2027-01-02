@@ -16129,3 +16129,13 @@ Trace: `disassembly/analysis/press_speed_trace.txt`. Script: `scripts/trace/pres
 * **For the driver:** a pedal held at about 10 % before pressing on avoids the pull.
 * **For tuning tip-in:** the amount per pulse matters most in medium-fast presses, not in stabs.
 * **The pull needs small swings of engine speed.** They were the same for every press here, so a gentle press on the road may have none.
+
+---
+
+## 700. In a minute of full load nothing changes with time: there is no timer and no heat estimate, only coolant and intake air temperature act — **ANSWERS plan row 505; CONFIRMS item 645; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/full_load_minute_trace.txt`. Script: `scripts/trace/full_load_minute.py`.
+
+* **After 3 to 5 s** load, timing, fuel, plate, duty, target and cam stand still for 60 s at 3200, 4000 and 5000 rpm.
+* **Hot coolant helps twice:** at 219 °F timing is 2.8° lower and fuel 8 % richer than at 190 °F.
+* **So on a long hill or a track** the ECU does not protect against exhaust heat. The driver has to: full pedal in short pieces.

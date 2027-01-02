@@ -10,6 +10,7 @@ The other way round, which table for which effect: `which-table-for-which-effect
 How long the car really spends in each cell: `cells-used-in-logs.md` (item 673).
 What a new file does on the running program, one command: `python3 scripts/compare_on_engine.py OLD NEW` (item 674).
 Which script answers which question: `docs/emulation-tools.md` (item 691).
+Full load for a minute: the ECU has no timer and no heat estimate, only coolant and intake air act (item 700).
 After a fill with another fuel, cruise a few minutes before full pedal: item 697.
 How much timing heat takes out by table, for reading hot logs: item 692.
 What each past revision changed there: `docs/what-each-revision-changed.md` (item 685). Run `scripts/check_tune.py` as well: each of the two misses mistakes the other sees (item 684).
