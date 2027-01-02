@@ -15639,3 +15639,21 @@ Trace: `disassembly/analysis/cylinder_throttle_inner_cells_trace.txt`. Emulation
 * **Injector check:** it waits after a tip-in pulse (`[A232]`) and during a fuel cut.
 
 Lever: none. No log needed.
+
+---
+
+## 826. 122 more cells of the rear oxygen sensor tests have a meaning now: the fall time `[A48A]` and rise time `[A4D2]` show a slow rear sensor before P013A and P013B set, and the exhaust temperature estimate is open step by step — **ANSWERS plan row 626; ADDS to items 329, 347, 361, 416; REPLACES names of item 446; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/rear_sensor_inner_cells_trace.txt`. Emulation: `scripts/trace/emu_rear_sensor_inner_cells.py` (107 checks, all PASS).
+
+* **A slow rear sensor shows before the code.** Do one overrun cut of 5 s from over 1600 rpm, warm, with the rear sensor rich before it, then read:
+  - u16 `0xFFFFA48A`: fall time in passes of 32 ms. Over 26 (0.83 s) is P013A.
+  - u16 `0xFFFFA4D2`: rise time in passes of 32 ms. Over 125 (4 s) is P013B.
+  - 65535 in either = no run finished yet.
+* **P013B also sets** when the sensor stays under 0.55 V after the cut: u16 `0xFFFFA4F4` climbs to 1875.
+* **P0137, P0138, P0140 and P0141 are switched off in the tune,** so their counts lead to no code.
+* **A run is thrown away** when the voltage turns back on its way (`[A4BA]` or `[A4F9]` = 0).
+* **Exhaust temperature estimate `[A484]`** is open step by step: fuel heat, two lags, heater part, time and speed. Only these tests use it.
+* **P0606 from an output chip:** `[A43E]` and `[A440]` climb to 20 first.
+
+Lever: none. A log of the two times is optional.

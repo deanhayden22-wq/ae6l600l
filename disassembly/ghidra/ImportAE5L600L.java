@@ -22662,39 +22662,38 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2E72L, "p0140_swing_not_done_copy",
             "[TRACED] u8 pair: Copy of [2E70]. Written by 0x080AEC, 0x080AFA, 0x080BFA and 1 more. (item 812) "
             + "Trace: output_line_cells_trace.txt (corrections item 812).");
-        count += labelComment(0xFFFF2E74L, "rear_response_done_counters_out_2E74",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x081A80, 0x081C84; read by 0x081A64, "
-            + "0x081B26, 0x081EB2. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF2E78L, "rear_response_done_counters_out_2E78",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x081A80, 0x081C84; read by 0x081A64, "
-            + "0x081B26, 0x081EB2. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF2E7CL, "rear_response_done_counters_out_2E7C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x081A80, 0x081C84; read by 0x081A64, "
-            + "0x081B26, 0x081EB2. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF2E80L, "rear_response_done_counters_out_2E80",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x081A80, 0x081C84; read by 0x081A64, "
-            + "0x081B26, 0x081EB2. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF2E84L, "rear_response_ratio_pick_out_2E84",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x081A64, 0x081A80, 0x081B26 and 1 more; "
-            + "read by 0x0875E4, 0x087AD0. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFF2E88L, "rear_response_ratio_pick_out_2E88",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x081A64, 0x081A80, 0x081B26 and 1 more; "
-            + "read by 0x0875E4, 0x087AD0. Trace rear_sensor_response_trace.txt: \"CONTRACT   Boot check of "
-            + "[2E74]..[2E88]: 1 = damaged.\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections "
-            + "item 446).");
+        count += labelComment(0xFFFF2E74L, "rear_volt_change_tests_done",
+            "[TRACED] u16 pair: Kept: drives in which the fall or rise test (P013A, P013B) finished. Written "
+            + "by 0x081A80, 0x081C84. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item "
+            + "826).");
+        count += labelComment(0xFFFF2E78L, "rear_volt_change_tests_possible",
+            "[TRACED] u16 pair: Kept: drives in which it could have. Written by 0x081A80, 0x081C84. (item "
+            + "826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFF2E7CL, "rear_cut_tests_done",
+            "[TRACED] u16 pair: Kept: drives in which the fuel cut test (P013E) finished. Written by "
+            + "0x081A80, 0x081C84. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFF2E80L, "rear_cut_tests_possible",
+            "[TRACED] u16 pair: Kept: drives in which it could have. Written by 0x081A80, 0x081C84. (item "
+            + "826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFF2E84L, "rear_tests_reported_done",
+            "[TRACED] u16 pair: Kept: \"done\" of the pair with the lower share; the scan tool gets this one. "
+            + "Written by 0x081A64, 0x081A80, 0x081B26 and 1 more. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFF2E88L, "rear_tests_reported_possible",
+            "[TRACED] u16 pair: Kept: \"possible\" of the same pair. Written by 0x081A64, 0x081A80, 0x081B26 "
+            + "and 1 more. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFF2E8CL, "p0141_result",
             "[TRACED] u16 pair: kept result of P0141. (item 361) Trace: heater_check_kept_trace.txt "
             + "(corrections item 361).");
-        count += labelComment(0xFFFF2E90L, "at_08211E_081F70_out_2E90",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x081F70, 0x081FA4, 0x081FF8 and 1 more; "
-            + "read by 0x081FD8. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF2E94L, "at_08211E_081F70_out_2E94",
-            "[TRACED] u16: worked out in the writer. Written by 0x081F70, 0x081FA4, 0x081FD8 and 1 more; read "
-            + "by 0x081FF8. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFF2E96L, "at_08211E_081F70_out_2E96",
-            "[TRACED] u16: worked out in the writer. Written by 0x081F70, 0x081FA4, 0x081FF8 and 1 more; read "
-            + "by 0x081FD8. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF2E90L, "p0141_result_copy",
+            "[TRACED] u16 pair: Kept: copy of [2E8C], used to repair it. Written by 0x081F70, 0x081FA4, "
+            + "0x081FF8 and 1 more. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFF2E94L, "p0141_not_done",
+            "[TRACED] u8 pair: Kept: 0 = [2E8C] holds a result. Written by 0x081F70, 0x081FA4, 0x081FD8 and 1 "
+            + "more. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFF2E96L, "p0141_not_done_copy",
+            "[TRACED] u8 pair: Kept: copy of [2E94]. Written by 0x081F70, 0x081FA4, 0x081FF8 and 1 more. "
+            + "(item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFF2E98L, "p0037_wrong_passes",
             "[TRACED] u16 pair: Kept: 8 ms passes with the rear heater line wrong at the last P0037 "
             + "judgement. Over 1250 sets the code. Written by 0x0821C0, 0x082210, 0x082260 and 1 more. (item "
@@ -22730,9 +22729,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 pair: Kept: 1 = an output chip was found bad in the service mode. Taken over into "
             + "[2EB0] (P0606) in the next normal run, then cleared. Written by 0x08257C, 0x0825E0, 0x0825E4 and "
             + "2 more. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFF2EB4L, "at_0825E8_work_2EB4",
-            "[TRACED] u16: worked out in the writer. Written by 0x08257C, 0x0825E0, 0x0825E4 and 2 more; used "
-            + "only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFF2EB4L, "output_chip_service_good",
+            "[TRACED] u8 pair: Kept: 1 = the output chips were found good in the service mode. Taken over at "
+            + "the next normal start. Written by 0x08257C, 0x0825E0, 0x0825E4 and 2 more. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFF2EB8L, "open_spring_failed",
             "[TRACED] u8 pair: Kept: result of the opening spring test, 0 = good, 1 = failed. Written by "
             + "0x082810, 0x08284E, 0x082974. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item "
@@ -22792,16 +22792,17 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF2EECL, "p1400_service_result",
             "[TRACED] kept u8: fault seen in the service mode. (item 347) Trace: driver_chip_codes_trace.txt "
             + "(corrections item 347).");
-        count += labelComment(0xFFFF2EEEL, "p1400_check_work_2EEE",
-            "[TRACED] u16: worked out in the writer. Written by 0x084DF0, 0x084E80, 0x084F86; used only "
-            + "there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF2EEEL, "p1400_service_good",
+            "[TRACED] u8 pair: Kept: 1 = the valve line was good while off in the service mode. Written by "
+            + "0x084DF0, 0x084E80, 0x084F86. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections "
+            + "item 826).");
         count += labelComment(0xFFFF2EF0L, "p1420_service_result",
             "[TRACED] kept u8: fault seen in the service mode. (item 347) Trace: driver_chip_codes_trace.txt "
             + "(corrections item 347).");
-        count += labelComment(0xFFFF2EF2L, "p1420_check_work_2EF2",
-            "[TRACED] u16: worked out in the writer. Written by 0x084DF0, 0x084E6C, 0x084E76 and 2 more; used "
-            + "only there. Trace key_on_checks_trace.txt: \"CONTRACT   1 when one of [2EEC]..[2EF2] is damaged.\" "
-            + "(item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFF2EF2L, "p1420_service_good",
+            "[TRACED] u8 pair: Kept: 1 = the valve line was good while on in the service mode. Written by "
+            + "0x084DF0, 0x084E6C, 0x084E76 and 2 more. (item 826) Trace: rear_sensor_inner_cells_trace.txt "
+            + "(corrections item 826).");
         count += labelComment(0xFFFF2EF4L, "p0441_kept_results",
             "[TRACED] u16 pair, first of the kept vapour flow results. (item 423) Trace: "
             + "kept_cells_named_trace.txt (corrections item 423).");
@@ -42871,57 +42872,51 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA3A5L, "neutral_trip_idle_seen_second",
             "[UNVERIFIED] u8: 1 = the idle half of a trip was seen, for the second count. Written by 0x07FF6E, "
             + "0x080232. (item 825) Trace: cylinder_throttle_inner_cells_trace.txt (corrections item 825).");
-        count += labelComment(0xFFFFA3A8L, "at_08054A_08070E_work_A3A8",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x080538, 0x08070E, 0x0808C2; used only "
-            + "there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA3A8L, "p0137_time_outside_cut_ms",
+            "[UNVERIFIED] f32: Time outside fuel cuts in ms: [A3AC] x 64. Written by 0x080538, 0x08070E, "
+            + "0x0808C2. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA3AEL, "rear_o2_enable_bits",
             "[TRACED] Byte: bit 7 / bit 3 rear-O2 monitor enables, written by 0x08054A. Trace: "
             + "misfire_signal_writer_trace.txt (corrections item 143).");
-        count += labelComment(0xFFFFA3B0L, "at_08054A_08070E_work_A3B0",
-            "[TRACED] u16: worked out in the writer. Written by 0x080538, 0x08070E, 0x0808C2; used only "
-            + "there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA3B2L, "at_08054A_08070E_work_A3B2",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x080538, 0x08070E, 0x0808C2; used only "
-            + "there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA3B4L, "p0137_since_cut_timer_count_A3B4",
-            "[TRACED] u16: steps up by 1. Written by 0x080530, 0x0807F0; read by 0x08081C. Trace "
-            + "names_for_traced_functions_trace.txt: \"CONTRACT   [A3B4] := 0xFFFF.\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA3B0L, "p0137_limit_usual",
+            "[TRACED] u16: Passes of low voltage wanted, table 0x0AB5BC. 2344 (150 s) everywhere. Written by "
+            + "0x080538, 0x08070E, 0x0808C2. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections "
+            + "item 826).");
+        count += labelComment(0xFFFFA3B2L, "p0137_limit_lean_step",
+            "[UNVERIFIED] u16: The same during the lean step, table 0x0AB5C8. Also 2344. Written by 0x080538, "
+            + "0x08070E, 0x0808C2. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA3B4L, "p0137_passes_since_cut_began",
+            "[TRACED] u16: Passes of 64 ms since the last fuel cut began. Over 203 the low test no longer "
+            + "treats it as just after a cut. Written by 0x080530, 0x0807F0. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA3B6L, "p0137_fuel_cut_on",
             "[TRACED] u8: 1 = fuel cut on, as the rear sensor low test (P0137) sees it. Written by 0x080538, "
             + "0x08070E. (item 812) Trace: output_line_cells_trace.txt (corrections item 812).");
-        count += labelComment(0xFFFFA3B7L, "at_08054A_08070E_out_copy_A3B7",
-            "[UNVERIFIED] u8: copy of [A3B6] (follows it in 60% of the runs of 0x0807F0). Written by 0x0807F0; "
-            + "used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA3B7L, "p0137_fuel_cut_last",
+            "[UNVERIFIED] u8: Fuel cut at the last pass. Written by 0x0807F0. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA3B8L, "rear_o2_trim_limit",
             "[TRACED] f32 0.75 to 0.95 by rear airflow, for the rear O2 checks. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFFA3C2L, "at_08054A_08070E_work_A3C2",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x080538, 0x08070E; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA3D0L, "closed_loop_front_state_2_copy_A3D0",
-            "[TRACED] u8: copy of [7449] (follows it in 60% of the runs of 0x08054A). Written by 0x08054A; "
-            + "used only there. Trace misfire_signal_writer_trace.txt: \"Body: when 0x0584C8() == 1, the list-19 "
-            + "result == 1, [A3D0] == 1, [A3D1] == 1, u16 [9FA8] < 65535 (0x0C4944),\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA3D1L, "rear_o2_trim_enable_copy_A3D1",
-            "[TRACED] u8: copy of [7912] (follows it in 60% of the runs of 0x08054A). Written by 0x08054A; "
-            + "used only there. Trace misfire_signal_writer_trace.txt: \"Body: when 0x0584C8() == 1, the list-19 "
-            + "result == 1, [A3D0] == 1, [A3D1] == 1, u16 [9FA8] < 65535 (0x0C4944),\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA3D2L, "post_lean_step_on_copy_A3D2",
-            "[TRACED] u8: copy of [782B] (follows it in 60% of the runs of 0x08070E). Written by 0x080538, "
-            + "0x08070E; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFFA3D3L, "rear_o2_enable_A3AE_work_A3D3",
-            "[TRACED] u8: worked out in the writer. Written by 0x08054A; used only there. Trace "
-            + "misfire_signal_writer_trace.txt: \"[A3D3] == 1, byte [8E46] == 0 and ECT [6350] >= 70.0 "
-            + "(0x0C53E8; 0x0C53EC = 0.0 when 0x0582AC() == 2): bit 7\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA3D4L, "rear_o2_switch_state_store_work_A3D4",
-            "[TRACED] u8: worked out in the writer. Written by 0x0806AC; used only there. Trace "
-            + "rear_sensor_response_trace.txt: \"CONTRACT   [A3D4] := 0x00C612(0).\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA3C2L, "p0137_heater_on_passes",
+            "[UNVERIFIED] u16: Copy of [A48E] for the low test: passes since the rear heater came on. Written by "
+            + "0x080538, 0x08070E. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA3D0L, "rear_volt_test_front_ready",
+            "[TRACED] u8: Copy of [7449] for the rear sensor low and high tests: 1 = front sensor ready. "
+            + "Written by 0x08054A. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA3D1L, "rear_volt_test_trim_on",
+            "[TRACED] u8: Copy of [7912] for these tests: 1 = rear sensor trim allowed. Written by 0x08054A. "
+            + "(item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA3D2L, "p0137_lean_step_on",
+            "[TRACED] u8: Copy of [782B] for the low test. Written by 0x080538, 0x08070E. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA3D3L, "rear_volt_test_afc_in_window",
+            "[TRACED] u8: 1 = the closed loop factor [76D4] is over the floor of table 0x0AC4D4 (0.75 or "
+            + "more) and under its upper limit [7710]. Written by 0x08054A. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA3D4L, "rear_volt_test_sensor_class",
+            "[TRACED] u8: Answer of 0x00C612 for the rear sensor word; the tests go on only at 2. Written by "
+            + "0x0806AC. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA3D8L, "cut_start_rpm",
             "[TRACED] f32 rpm at the start of the lean cut. (item 329) Trace: rear_sensor_response_trace.txt "
             + "(corrections item 329).");
@@ -42931,90 +42926,83 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA3E0L, "cut_lean_passes",
             "[TRACED] u16: 64 ms passes of fuel cut with the front sensor lean. (item 329) Trace: "
             + "rear_sensor_response_trace.txt (corrections item 329).");
-        count += labelComment(0xFFFFA3E8L, "p0140_start_work_A3E8",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x080ACC; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA3ECL, "p0140_counts_clear_work_A3EC",
-            "[TRACED] u16: worked out in the writer. Written by 0x080AEC; used only there. Trace "
-            + "misfire_signal_writer_trace.txt: \"[72A2] < 3: [A3FA] = 0, u16 [A3EC] = 0.  Otherwise [A3FA] = 1 "
-            + "only when [A415] == 1, [A416] == 1, [A410] >=\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA3EEL, "p0140_counts_clear_work_A3EE",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x080AEC; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA3E8L, "p0140_lowest_volts_now",
+            "[TRACED] f32: Lowest rear voltage since the last result. Starts at 5. Written by 0x080ACC. (item "
+            + "826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA3ECL, "p0140_high_half_passes",
+            "[TRACED] u16: Passes with good conditions for the high half. 3125 let it judge. Held, not wiped, "
+            + "when conditions go bad. Written by 0x080AEC. (item 826) Trace: rear_sensor_inner_cells_trace.txt "
+            + "(corrections item 826).");
+        count += labelComment(0xFFFFA3EEL, "p0140_low_half_passes",
+            "[UNVERIFIED] u16: The same for the low half. Written by 0x080AEC. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA3F0L, "p0140_done_ratio_elem_A3F0",
             "[TRACED] u16: element of a table or record. Stored through a pointer or index in 0x080DEC; used "
             + "by 0x0875E4, 0x087AD0. (item 449) Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFFA3F2L, "p0140_counts_clear_work_A3F2",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x080AEC; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA3F3L, "p0140_counts_clear_work_A3F3",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x080AEC; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA3F2L, "p0140_lean_cuts_a",
+            "[UNVERIFIED] u8: Lean fuel cuts of 5 s begun over 1600 rpm, counted for one half of the activity "
+            + "test. Written by 0x080AEC. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item "
+            + "826).");
+        count += labelComment(0xFFFFA3F3L, "p0140_lean_cuts_b",
+            "[UNVERIFIED] u8: The same for the other half. Written by 0x080AEC. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA3FAL, "p0140_enable_a",
             "[UNVERIFIED] Byte: written by 0x080E92 (P0140 family enable). Trace: misfire_signal_writer_trace.txt "
             + "(corrections item 143).");
         count += labelComment(0xFFFFA3FBL, "p0140_enable_b",
             "[UNVERIFIED] Byte: written by 0x081240 (P0140 family enable). Trace: misfire_signal_writer_trace.txt "
             + "(corrections item 143).");
-        count += labelComment(0xFFFFA404L, "p0140_low_verdict_work_A404",
-            "[TRACED] u16: worked out in the writer. Written by 0x081120; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA406L, "p0140_high_verdict_work_A406",
-            "[TRACED] u16: worked out in the writer. Written by 0x081468; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA408L, "p0140_service_verdict_work_A408",
-            "[TRACED] u16: worked out in the writer. Written by 0x081626; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA40AL, "p0140_service_verdict_work_A40A",
-            "[UNVERIFIED] u16: the store was not reached in the runs. Written by 0x081626; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA40CL, "p0140_service_verdict_work_A40C",
-            "[UNVERIFIED] u16: the store was not reached in the runs. Written by 0x081626; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA40EL, "overrun_cut_on_copy_A40E",
-            "[TRACED] u8: copy of [7C9D] (follows it in 60% of the runs of 0x08179A). Written by 0x08179A; "
-            + "used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA40FL, "front_lean_episode_copy_A40F",
-            "[TRACED] u8: copy of [6554] (follows it in 60% of the runs of 0x08179A). Written by 0x08179A; "
-            + "used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA410L, "rear_o2_target_smoothed_copy_A410",
-            "[UNVERIFIED] 32 bit: copy of [78B8] (follows it in 100% of the runs of 0x080E92). Written by "
-            + "0x080E92; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFFA414L, "p0140_low_verdict_work_A414",
-            "[TRACED] u8: worked out in the writer. Written by 0x081120; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA415L, "closed_loop_front_state_2_copy_A415",
-            "[UNVERIFIED] u8: copy of [7449] (follows it in 60% of the runs of 0x080E92). Written by 0x080E92; "
-            + "used only there. Trace misfire_signal_writer_trace.txt: \"[72A2] < 3: [A3FA] = 0, u16 [A3EC] = 0. "
-            + "Otherwise [A3FA] = 1 only when [A415] == 1, [A416] == 1, [A410] >=\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA416L, "rear_o2_trim_enable_copy_A416",
-            "[UNVERIFIED] u8: copy of [7912] (follows it in 60% of the runs of 0x080E92). Written by 0x080E92; "
-            + "used only there. Trace misfire_signal_writer_trace.txt: \"[72A2] < 3: [A3FA] = 0, u16 [A3EC] = 0. "
-            + "Otherwise [A3FA] = 1 only when [A415] == 1, [A416] == 1, [A410] >=\" (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA417L, "p0140_enable_A3FA_work_A417",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x080E92; used only there. Trace "
-            + "misfire_signal_writer_trace.txt: \"(slot 52 = 0x0C4944), [A417] == 1, the list-18 result == 1 and "
-            + "0x0584BE() == 1, after which [A3EC] + 1\" (item 446) Trace: cells_self_tests_first_trace.txt "
-            + "(corrections item 446).");
-        count += labelComment(0xFFFFA418L, "p0140_low_arm_work_A418",
-            "[TRACED] u8: worked out in the writer. Written by 0x081038; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA41CL, "rear_response_done_counters_work_A41C",
-            "[TRACED] u8: the store was not reached in the runs. Written by 0x081C84; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA41DL, "rear_response_done_counters_work_A41D",
-            "[UNVERIFIED] u8: the store was not reached in the runs. Written by 0x081C84; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA41EL, "rear_response_done_counters_work_A41E",
-            "[UNVERIFIED] u8: the store was not reached in the runs. Written by 0x081C84; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA41FL, "rear_response_done_counters_work_A41F",
-            "[UNVERIFIED] u8: the store was not reached in the runs. Written by 0x081C84; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA404L, "p0140_highest_wanted_mv",
+            "[TRACED] u16: The highest rear voltage must reach this: 550 mV. Written by 0x081120. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA406L, "p0140_lowest_wanted_mv",
+            "[TRACED] u16: The lowest must fall to this: 150 mV. Written by 0x081468. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA408L, "p0140_service_highest_wanted_mv",
+            "[TRACED] u16: Service mode: the highest voltage wanted, mV. Written by 0x081626. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA40AL, "p0140_service_lowest_wanted_mv",
+            "[UNVERIFIED] u16: Service mode: the lowest voltage wanted, mV. Written by 0x081626. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA40CL, "p0140_service_swing_wanted_mv",
+            "[UNVERIFIED] u16: Service mode: the swing wanted, 100 mV. Written by 0x081626. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA40EL, "lean_cut_overrun_last",
+            "[TRACED] u8: Overrun cut [7C9D] at the last pass. Written by 0x08179A. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA40FL, "lean_cut_front_lean_last",
+            "[TRACED] u8: Front sensor lean [6554] at the last pass. Written by 0x08179A. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA410L, "p0140_rear_target",
+            "[UNVERIFIED] f32: Copy of [78B8]: rear voltage wanted by the trim. 0.60 V or more is needed. Written "
+            + "by 0x080E92. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA414L, "p0140_still_to_test",
+            "[TRACED] u8: 1 = P0140 is still on the list of tests to do in this drive ([ADAC] and on). "
+            + "Written by 0x081120. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA415L, "p0140_front_ready",
+            "[UNVERIFIED] u8: Copy of [7449] for the activity test. Written by 0x080E92. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA416L, "p0140_trim_on",
+            "[UNVERIFIED] u8: Copy of [7912] for the activity test. Written by 0x080E92. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA417L, "p0140_afc_in_window",
+            "[UNVERIFIED] u8: 1 = the closed loop factor is inside its window, as in [A3D3]. Written by 0x080E92. "
+            + "(item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA418L, "p0140_sensor_state",
+            "[TRACED] u8: Answer of 0x01FD7C; lean cuts count only at 2. Written by 0x081038. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA41CL, "rear_volt_change_done_counted",
+            "[TRACED] u8: 1 = this drive is counted in [2E74]. Written by 0x081C84. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA41DL, "rear_volt_change_possible_counted",
+            "[UNVERIFIED] u8: 1 = this drive is counted in [2E78]. Written by 0x081C84. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA41EL, "rear_cut_done_counted",
+            "[UNVERIFIED] u8: 1 = this drive is counted in [2E7C]. Written by 0x081C84. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA41FL, "rear_cut_possible_counted",
+            "[UNVERIFIED] u8: 1 = this drive is counted in [2E80]. Written by 0x081C84. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA420L, "p0140_ratio_pair_elem_A420",
             "[TRACED] u16: element of a table or record. Stored through a pointer or index in 0x081E14; used "
             + "by 0x081A64, 0x081B26, 0x081EB2. (item 449) Trace: small_open_questions_trace.txt (corrections "
@@ -43023,9 +43011,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u16: element of a table or record. Stored through a pointer or index in 0x081E14; used "
             + "by 0x081A64, 0x081B26, 0x081EB2. (item 449) Trace: small_open_questions_trace.txt (corrections "
             + "item 449).");
-        count += labelComment(0xFFFFA424L, "rear_response_ratio_pick_out_A424",
-            "[TRACED] u16: worked out in the writer. Written by 0x081A64, 0x081B26, 0x081EB2; read by "
-            + "0x0875E4, 0x087AD0. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA424L, "rear_tests_reported_share",
+            "[TRACED] u16: Share of the same pair, steps of 1/8192. Written by 0x081A64, 0x081B26, 0x081EB2. "
+            + "(item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA428L, "p0141_passes",
             "[TRACED] u16: 4 ms passes with the heater fault. (item 361) Trace: heater_check_kept_trace.txt "
             + "(corrections item 361).");
@@ -43035,28 +43023,29 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA430L, "rear_heater_test_on",
             "[TRACED] u8: 1 = P0037 / P0038 tests allowed. (item 347) Trace: driver_chip_codes_trace.txt "
             + "(corrections item 347).");
-        count += labelComment(0xFFFFA434L, "rear_o2_heater_duty_pct_copy_A434",
-            "[TRACED] 32 bit: copy of [8D7C] (follows it in 100% of the runs of 0x08232E). Written by "
-            + "0x08232E; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFFA438L, "rear_heater_codes_allowed_work_A438",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x0822DE; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA434L, "rear_heater_duty_for_line_test",
+            "[TRACED] f32: Copy of [8D7C], %. Written by 0x08232E. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA438L, "rear_heater_not_masked",
+            "[UNVERIFIED] u8: 1 = no other code holds the rear heater tests back. Written by 0x0822DE. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA43CL, "output_chip_check_good",
             "[TRACED] u8: 1 = the output chips were found good in this drive. Written by 0x0825E0, 0x0825E8. "
             + "(item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA43EL, "at_0825E8_work_A43E",
-            "[TRACED] u16: worked out in the writer. Written by 0x0825E0, 0x0825E4, 0x0825E8 and 1 more; used "
-            + "only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA440L, "at_0825E8_work_A440",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x0825E0, 0x0825E4, 0x0825E8 and 1 more; used "
-            + "only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA43EL, "output_chip_silent_passes",
+            "[TRACED] u16: Passes of 128 ms in a row without status from an output chip. 20 set P0606. "
+            + "Written by 0x0825E0, 0x0825E4, 0x0825E8 and 1 more. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA440L, "output_chip_bad_answer_passes",
+            "[UNVERIFIED] u16: Passes in a row with a bad answer of the output chip. 20 set P0606. Written by "
+            + "0x0825E0, 0x0825E4, 0x0825E8 and 1 more. (item 826) Trace: rear_sensor_inner_cells_trace.txt "
+            + "(corrections item 826).");
         count += labelComment(0xFFFFA444L, "open_spring_start_position",
             "[TRACED] f32: Throttle plate position at key-off pass 37, where the opening spring test starts. "
             + "Written by 0x08294A. (item 814) Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA448L, "open_spring_task_work_A448",
-            "[TRACED] u16: worked out in the writer. Written by 0x082804, 0x08284E, 0x082974; used only "
-            + "there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA448L, "open_spring_good_passes",
+            "[TRACED] u16: Key-off passes with the plate at or over its start position. Written by 0x082804, "
+            + "0x08284E, 0x082974. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA44AL, "open_spring_test_running",
             "[TRACED] u8: 1 = the opening spring test at key-off runs: from pass 37, when the plate is at its "
             + "target. Written by 0x0827FC, 0x082882. (item 814) Trace: drive_air_pump_cells_trace.txt "
@@ -43065,20 +43054,19 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = the opening spring test ended good. Its limits are 0, so it always does. "
             + "Written by 0x082804, 0x08284E, 0x082974. (item 814) Trace: drive_air_pump_cells_trace.txt "
             + "(corrections item 814).");
-        count += labelComment(0xFFFFA44CL, "setpair_2EB8_0_out_copy_A44C",
-            "[TRACED] u8: copy of [2EB8] (follows it in 60% of the runs of 0x08284E). Written by 0x082804, "
-            + "0x08284E, 0x082974; used only there. Trace names_for_traced_functions_trace.txt: \"CONTRACT   "
-            + "[A448] [A44B] [A44C] := 0.\" (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
+        count += labelComment(0xFFFFA44CL, "open_spring_test_failed",
+            "[TRACED] u8: 1 = the opening spring test failed. Cannot happen: 0 passes are wanted. Written by "
+            + "0x082804, 0x08284E, 0x082974. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections "
+            + "item 826).");
         count += labelComment(0xFFFFA450L, "rear_test_fuel_flow",
             "[TRACED] f32 fuel flow of the rear sensor test, ms x rpm / 60. (item 416) Trace: "
             + "injector_swap_sweep_trace.txt (corrections item 416).");
-        count += labelComment(0xFFFFA454L, "exhaust_temp_fuel_part_lag_A454",
-            "[UNVERIFIED] 32 bit: result of lag(). Written by 0x082D76; read by 0x082FF0. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA458L, "exhaust_temp_step1_lag_A458",
-            "[UNVERIFIED] 32 bit: result of lag(). Written by 0x082FF0; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA454L, "exhaust_temp_running_share",
+            "[UNVERIFIED] f32: 1 while the temperature estimate runs, 0 when it does not. Written by 0x082D76. "
+            + "(item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA458L, "exhaust_temp_gap",
+            "[UNVERIFIED] f32: Heat input [A45C] less [A46C], C: how far the estimate still has to go. Written by "
+            + "0x082FF0. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA45CL, "exhaust_temp_heat_input",
             "[UNVERIFIED] f32: Exhaust temperature estimate: table 0x0AB9F4 by injector time x rpm, less four "
             + "enrichment tables. 0 until [A49C] = 1. Written by 0x082D76. (item 814) Trace: "
@@ -43090,27 +43078,29 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] f32: Start of the exhaust temperature estimate: 175 C after a stop of 15 min or less "
             + "with a hot engine, else the coldest temperature since the start. Written by 0x082EC2. (item 814) "
             + "Trace: drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA468L, "exhaust_temp_step1_work_A468",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x082FF0; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA46CL, "exhaust_temp_step1_lag_A46C",
-            "[UNVERIFIED] 32 bit: result of lag(). Written by 0x082FF0; read by 0x0831AC. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA470L, "exhaust_temp_step2_work_A470",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x0831AC; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA474L, "exhaust_temp_step2_lag_A474",
-            "[UNVERIFIED] 32 bit: result of lag(). Written by 0x0831AC; read by 0x082B66, 0x082FF0, 0x0832F8. "
-            + "(item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA478L, "exhaust_temp_estimate_task_lag_A478",
-            "[UNVERIFIED] 32 bit: result of lag(). Written by 0x082B66, 0x0832F8; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA47CL, "exhaust_temp_estimate_task_work_A47C",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x082B66, 0x0832F8; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA480L, "exhaust_temp_estimate_task_table_A480",
-            "[UNVERIFIED] 32 bit: result of table 0x0AC168. Written by 0x082B66, 0x0832F8; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA468L, "exhaust_temp_lag_factor",
+            "[UNVERIFIED] f32: Lag factor used now: 0.001 in a long cut with 9 g/s or more, 0.0004 or 0.0015 "
+            + "cooling, 0.0013 warming. Written by 0x082FF0. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA46CL, "exhaust_temp_gas_part",
+            "[UNVERIFIED] f32: Estimate from fuel heat alone, C, first lag. Written by 0x082FF0. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA470L, "exhaust_temp_heater_aim",
+            "[UNVERIFIED] f32: [A46C] plus the heater part of table 0x0AC154, C. Written by 0x0831AC. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA474L, "exhaust_temp_sensor_part",
+            "[UNVERIFIED] f32: Second lag toward [A470], never under [A46C], C. Written by 0x0831AC. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA478L, "exhaust_temp_speed_lagged",
+            "[UNVERIFIED] f32: Car speed, falling slowly (factor 0.001), km/h. Written by 0x082B66, 0x0832F8. "
+            + "(item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA47CL, "exhaust_temp_before_speed",
+            "[UNVERIFIED] f32: [A474] x [A480], C, before the speed correction. [A484] is the end result. Written "
+            + "by 0x082B66, 0x0832F8. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item "
+            + "826).");
+        count += labelComment(0xFFFFA480L, "exhaust_temp_time_share",
+            "[UNVERIFIED] f32: Share by time since the start and coldest temperature, table 0x0AC168. Written by "
+            + "0x082B66, 0x0832F8. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA484L, "exhaust_temp_estimate",
             "[TRACED] f32: exhaust or catalyst temperature estimate, C (inferred). (item 329) Trace: "
             + "rear_sensor_response_trace.txt (corrections item 329).");
@@ -43147,72 +43137,72 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8: 1 = the rear heater was on with the engine running since the start; the estimate "
             + "runs. 0 with the engine stopped. Written by 0x082D76. (item 814) Trace: "
             + "drive_air_pump_cells_trace.txt (corrections item 814).");
-        count += labelComment(0xFFFFA49DL, "exhaust_temp_start_flag_A49D",
-            "[UNVERIFIED] u8: 0 or 1 (or a step from 0 to 1). Written by 0x082EC2; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA49EL, "exhaust_temp_step1_work_A49E",
-            "[TRACED] u8: worked out in the writer. Written by 0x082FF0; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4A0L, "rear_fall_verdict_work_A4A0",
-            "[TRACED] u16: worked out in the writer. Written by 0x0836CE; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4A4L, "rear_o2_volts_raw_copy_A4A4",
-            "[TRACED] 32 bit: copy of [43FC] (follows it in 100% of the runs of 0x083688). Written by "
-            + "0x082B4A, 0x0833A4, 0x083688; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4A8L, "rear_o2_at_state_start_copy_A4A8",
-            "[TRACED] 32 bit: copy of [639C] (follows it in 100% of the runs of 0x08356C). Written by "
-            + "0x08356C; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFFA4ACL, "rear_o2_heater_duty_pct_copy_A4AC",
-            "[TRACED] 32 bit: copy of [8D7C] (follows it in 100% of the runs of 0x082B4A). Written by "
-            + "0x082B4A; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFFA4B0L, "rear_heater_power_table_A4B0",
-            "[TRACED] 32 bit: result of table 0x0AF3AC. Written by 0x082E68; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4B4L, "rear_fall_after_clear_work_A4B4",
-            "[TRACED] u16: worked out in the writer. Written by 0x082AA4; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4B6L, "exhaust_temp_step1_count_A4B6",
-            "[TRACED] u16: steps up by 1. Written by 0x082FF0; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4B8L, "rear_fall_after_clear_work_A4B8",
-            "[TRACED] u8: worked out in the writer. Written by 0x082AA4; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4B9L, "rear_fall_after_clear_work_A4B9",
-            "[TRACED] u8: worked out in the writer. Written by 0x082AA4; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4BAL, "rear_fall_start_work_A4BA",
-            "[TRACED] u8: worked out in the writer. Written by 0x082A9C, 0x082AA4, 0x082ABE; used only there. "
-            + "(item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4BBL, "rear_fall_start_work_A4BB",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x082A9C, 0x082AA4, 0x082ABE; used only there. "
-            + "(item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4BCL, "rear_fall_start_work_A4BC",
-            "[TRACED] u8: worked out in the writer. Written by 0x082A9C, 0x082AA4, 0x082ABE; used only there. "
-            + "(item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4BDL, "rear_fall_start_work_A4BD",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x082A9C, 0x082AA4, 0x082ABE; used only there. "
-            + "(item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4BEL, "rear_fall_64ms_work_A4BE",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x082B4A, 0x083688; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4BFL, "rear_fall_allowed_work_A4BF",
-            "[TRACED] u8: worked out in the writer. Written by 0x082CF4; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4C0L, "rear_fall_allowed_work_A4C0",
-            "[TRACED] u8: worked out in the writer. Written by 0x082CF4; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4C2L, "exhaust_temp_step1_count_A4C2",
-            "[TRACED] u16: steps up by 1. Written by 0x082FF0; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4C8L, "rear_rise_start_work_A4C8",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x0839F8; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4CCL, "rear_rise_start_work_A4CC",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x0839F8; used only there. (item 446) "
-            + "Trace: cells_self_tests_first_trace.txt (corrections item 446).");
+        count += labelComment(0xFFFFA49DL, "exhaust_temp_start_chosen",
+            "[UNVERIFIED] u8: 1 = the start value was chosen in this drive. Written by 0x082EC2. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA49EL, "exhaust_temp_settled",
+            "[TRACED] u8: 1 always here: the wait before it is 0. Written by 0x082FF0. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4A0L, "rear_fall_limit_ms",
+            "[TRACED] u16: Longest fall time allowed: 832 ms; 2016 in the service mode. Written by 0x0836CE. "
+            + "(item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4A4L, "rear_fall_volts",
+            "[TRACED] f32: Copy of [43FC]: rear voltage for the fall test. Written by 0x082B4A, 0x0833A4, "
+            + "0x083688. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4A8L, "rear_fall_volts_at_cut",
+            "[TRACED] f32: Copy of [639C]: rear voltage when the cut began. Written by 0x08356C. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4ACL, "rear_fall_heater_duty",
+            "[TRACED] f32: Copy of [8D7C], %. Written by 0x082B4A. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4B0L, "rear_heater_full_duty",
+            "[TRACED] f32: Full rear heater duty at this battery voltage, table 0x0AF3AC. Written by "
+            + "0x082E68. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4B4L, "rear_fall_running_passes",
+            "[TRACED] u16: Passes of 32 ms in the 0.5 to 0.2 V zone so far; becomes [A488] when the voltage "
+            + "is under 0.15 V. Written by 0x082AA4. (item 826) Trace: rear_sensor_inner_cells_trace.txt "
+            + "(corrections item 826).");
+        count += labelComment(0xFFFFA4B6L, "exhaust_temp_settling_passes",
+            "[TRACED] u16: Passes of 128 ms in a row with the estimate in range. Written by 0x082FF0. (item "
+            + "826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4B8L, "rear_fall_passes_after_cut",
+            "[TRACED] u8: Passes of 64 ms since the lean cut of this run ended. Written by 0x082AA4. (item "
+            + "826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4B9L, "rear_fall_passes_still_high",
+            "[TRACED] u8: The same while the rear voltage is 0.15 V or more. Written by 0x082AA4. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4BAL, "rear_fall_run_state",
+            "[TRACED] u8: 192 = run began at 0.55 V or more, 64 = ended under 0.15 V, 0 = broken off because "
+            + "the voltage rose again. Written by 0x082A9C, 0x082AA4, 0x082ABE. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4BBL, "rear_fall_volt_zone",
+            "[UNVERIFIED] u8: 192 over 0.5 V, 128 = 0.2 to 0.5, 64 = 0.15 to 0.2, 0 = under 0.15 V. Written by "
+            + "0x082A9C, 0x082AA4, 0x082ABE. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections "
+            + "item 826).");
+        count += labelComment(0xFFFFA4BCL, "rear_fall_run_state_last",
+            "[TRACED] u8: [A4BA] at the last pass. Written by 0x082A9C, 0x082AA4, 0x082ABE. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4BDL, "rear_fall_zone_last",
+            "[UNVERIFIED] u8: [A4BB] at the last pass. Written by 0x082A9C, 0x082AA4, 0x082ABE. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4BEL, "rear_fall_still_to_test",
+            "[UNVERIFIED] u8: 1 = P013A is still on the list of tests to do in this drive. Written by 0x082B4A, "
+            + "0x083688. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4BFL, "rear_fall_not_masked",
+            "[TRACED] u8: 1 = no other code holds the fall test back. Written by 0x082CF4. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4C0L, "rear_fall_front_state",
+            "[TRACED] u8: Front sensor state for the fall test; 2 is needed. Written by 0x082CF4. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4C2L, "exhaust_temp_warming_passes",
+            "[TRACED] u16: Passes in a row in which the exhaust warms up. Written by 0x082FF0. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4C8L, "rear_rise_largest_step",
+            "[UNVERIFIED] f32: Largest change of the rear voltage in one pass of the rise, V. Written by "
+            + "0x0839F8. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4CCL, "rear_rise_smallest_step",
+            "[UNVERIFIED] f32: Smallest change, V. Over 0.1 V between both and a jump spoil the run. Written by "
+            + "0x0839F8. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA4D2L, "rear_rise_passes",
             "[TRACED] u16: 32 ms passes from 0.3 to 0.5 V; 65535 = none. (item 329) Trace: "
             + "rear_sensor_response_trace.txt (corrections item 329).");
@@ -43228,62 +43218,64 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA4DDL, "lean_step_long_select_0",
             "[TRACED] u8: no store anywhere (lower bound) -> 0; so the lean-step counter uses 234 passes, "
             + "never 2188. (item 158) Trace: lean_step_7912_trace.txt (corrections item 158).");
-        count += labelComment(0xFFFFA4DEL, "rear_rise_verdict_work_A4DE",
-            "[TRACED] u16: worked out in the writer. Written by 0x08406E; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA4E0L, "rear_o2_volts_raw_copy_A4E0",
-            "[TRACED] 32 bit: copy of [43FC] (follows it in 100% of the runs of 0x084028). Written by "
-            + "0x083AC6, 0x083B6C, 0x084028; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4E4L, "rear_o2_volts_raw_copy_A4E4",
-            "[UNVERIFIED] 32 bit: copy of [43FC] (follows it in 100% of the runs of 0x0839F8). Written by "
-            + "0x0839F8; used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item "
-            + "446).");
-        count += labelComment(0xFFFFA4ECL, "rear_heater_warm_passes_copy_A4EC",
-            "[TRACED] u16: copy of [A48C] (follows it in 100% of the runs of 0x083ADC). Written by 0x083ADC; "
-            + "used only there. (item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4EEL, "rear_rise_allowed_work_A4EE",
-            "[UNVERIFIED] u16: worked out in the writer. Written by 0x083ADC; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4F0L, "rear_rise_after_clear_work_A4F0",
-            "[TRACED] u16: worked out in the writer. Written by 0x083A18; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4F4L, "rear_rise_after_clear_work_A4F4",
-            "[TRACED] u16: worked out in the writer. Written by 0x083A18; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4F6L, "rear_rise_after_clear_work_A4F6",
-            "[TRACED] u16: worked out in the writer. Written by 0x083A18; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4F8L, "rear_rise_after_clear_work_A4F8",
-            "[TRACED] u8: worked out in the writer. Written by 0x083A18; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4F9L, "rear_rise_start_work_A4F9",
-            "[TRACED] u8: worked out in the writer. Written by 0x0839F8, 0x083A18, 0x083A34; used only there. "
-            + "(item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4FAL, "rear_rise_start_work_A4FA",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x0839F8, 0x083A18, 0x083A34; used only there. "
-            + "(item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4FBL, "rear_rise_start_work_A4FB",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x0839F8, 0x083A18, 0x083A34; used only there. "
-            + "(item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4FCL, "rear_rise_start_work_A4FC",
-            "[TRACED] u8: worked out in the writer. Written by 0x0839F8, 0x083A18, 0x083A34; used only there. "
-            + "(item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4FDL, "rear_rise_start_work_A4FD",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x0839F8, 0x083A18, 0x083A34; used only there. "
-            + "(item 446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA4FEL, "at_083ADC_084028_work_A4FE",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x083AC6, 0x084028; used only there. (item "
-            + "446) Trace: cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA502L, "rear_rise_allowed_work_A502",
-            "[TRACED] u8: worked out in the writer. Written by 0x083ADC; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA503L, "rear_rise_allowed_work_A503",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x083ADC; used only there. (item 446) Trace: "
-            + "cells_self_tests_first_trace.txt (corrections item 446).");
-        count += labelComment(0xFFFFA504L, "rear_stuck_rich_start_work_A504",
-            "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x0843AC; used only there. (item 447) "
-            + "Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA4DEL, "rear_rise_limit_ms",
+            "[TRACED] u16: Longest rise time allowed: 4000 ms; no limit (65535) in the service mode. Written "
+            + "by 0x08406E. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4E0L, "rear_rise_volts",
+            "[TRACED] f32: Copy of [43FC]: rear voltage for the rise test. Written by 0x083AC6, 0x083B6C, "
+            + "0x084028. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4E4L, "rear_rise_volts_last",
+            "[UNVERIFIED] f32: Rear voltage at the last pass. Written by 0x0839F8. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4ECL, "rear_rise_heater_warm_passes",
+            "[TRACED] u16: Copy of [A48C]. Written by 0x083ADC. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4EEL, "rear_rise_heater_on_passes",
+            "[UNVERIFIED] u16: Copy of [A48E]. Written by 0x083ADC. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4F0L, "rear_rise_running_passes",
+            "[TRACED] u16: Passes of 32 ms in the 0.3 to 0.5 V zone so far; becomes [A4D0] when the voltage "
+            + "is over 0.55 V. Written by 0x083A18. (item 826) Trace: rear_sensor_inner_cells_trace.txt "
+            + "(corrections item 826).");
+        count += labelComment(0xFFFFA4F4L, "rear_rise_passes_still_low",
+            "[TRACED] u16: Passes after the cut with good conditions and the rear still under 0.55 V. 1875 "
+            + "set P013B. Written by 0x083A18. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections "
+            + "item 826).");
+        count += labelComment(0xFFFFA4F6L, "rear_rise_passes_waiting",
+            "[TRACED] u16: Passes after the cut with good conditions. At 1875 the run ends. Written by "
+            + "0x083A18. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4F8L, "rear_rise_passes_after_cut",
+            "[TRACED] u8: Passes since the lean cut of this run ended. Written by 0x083A18. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4F9L, "rear_rise_run_state",
+            "[TRACED] u8: 64 = run began at 0.25 V or less, 192 = ended over 0.55 V, 0 = broken off because "
+            + "the voltage fell again. Written by 0x0839F8, 0x083A18, 0x083A34. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4FAL, "rear_rise_volt_zone",
+            "[UNVERIFIED] u8: 64 up to 0.3 V, 128 = 0.3 to 0.5, 192 = 0.5 to 0.55, 0 = over 0.55 V. Written by "
+            + "0x0839F8, 0x083A18, 0x083A34. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections "
+            + "item 826).");
+        count += labelComment(0xFFFFA4FBL, "rear_rise_over_quarter_volt",
+            "[UNVERIFIED] u8: 192 = rear voltage over 0.25 V, 64 = not, 0 = no run. Written by 0x0839F8, "
+            + "0x083A18, 0x083A34. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4FCL, "rear_rise_run_state_last",
+            "[TRACED] u8: [A4F9] at the last pass. Written by 0x0839F8, 0x083A18, 0x083A34. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4FDL, "rear_rise_zone_last",
+            "[UNVERIFIED] u8: [A4FA] at the last pass. Written by 0x0839F8, 0x083A18, 0x083A34. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA4FEL, "rear_rise_still_to_test",
+            "[UNVERIFIED] u8: 1 = P013B is still on the list of tests to do in this drive. Written by 0x083AC6, "
+            + "0x084028. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA502L, "rear_rise_not_masked",
+            "[TRACED] u8: 1 = no other code holds the rise test back. Written by 0x083ADC. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA503L, "rear_rise_front_state",
+            "[UNVERIFIED] u8: Front sensor state for the rise test; 2 is needed. Written by 0x083ADC. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA504L, "rear_cut_lowest_volts",
+            "[UNVERIFIED] f32: Lowest rear voltage of this cut from pass 17 on; 5 outside the test. Written by "
+            + "0x0843AC. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA508L, "rear_cut_pass_count",
             "[TRACED] u16: 32 ms passes in this fuel cut. (item 329) Trace: rear_sensor_response_trace.txt "
             + "(corrections item 329).");
@@ -43299,42 +43291,39 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFFA512L, "rear_stuck_rich_pass_flag",
             "[TRACED] u8 1 = P013E passed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
             + "329).");
-        count += labelComment(0xFFFFA514L, "rear_stuck_rich_verdict_work_A514",
-            "[TRACED] u16: worked out in the writer. Written by 0x084870; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA516L, "rear_stuck_rich_arm_work_A516",
-            "[TRACED] u16: worked out in the writer. Written by 0x0843BE, 0x08447A; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA518L, "rear_stuck_rich_arm_work_A518",
-            "[TRACED] u8: worked out in the writer. Written by 0x08447A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA519L, "overrun_cut_on_copy_A519",
-            "[TRACED] u8: copy of [7C9D] (follows it in 60% of the runs of 0x084438). Written by 0x084438; "
-            + "read by 0x08447A, 0x0846BE, 0x084748 and 1 more. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA51AL, "overrun_cut_on_copy_A51A",
-            "[TRACED] u8: copy of [7C9D] (follows it in 60% of the runs of 0x084438). Written by 0x0843AC, "
-            + "0x084438; read by 0x08447A, 0x0846BE, 0x084748 and 1 more. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA51BL, "overrun_cut_tier_copy_A51B",
-            "[TRACED] u8: copy of [7C9A] (follows it in 60% of the runs of 0x084438). Written by 0x084438; "
-            + "read by 0x0846BE. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA51CL, "rear_o2_volts_raw_copy_A51C",
-            "[UNVERIFIED] 32 bit: copy of [43FC] (follows it in 100% of the runs of 0x084438). Written by "
-            + "0x084438; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFA520L, "rear_stuck_rich_arm_work_A520",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x08447A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA521L, "rear_stuck_rich_arm_work_A521",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x08447A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA522L, "rear_stuck_rich_arm_work_A522",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x08447A; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA523L, "rear_stuck_rich_after_clear_work_A523",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x0843BE; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA514L, "rear_cut_limit_ms",
+            "[TRACED] u16: Longest time over 0.5 V allowed in a cut: 4000 ms; 8000 in the service mode. "
+            + "Written by 0x084870. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA516L, "rear_cut_plain_fuel_passes",
+            "[TRACED] u16: Passes of 32 ms in a row without enrichment. Written by 0x0843BE, 0x08447A. (item "
+            + "826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA518L, "rear_cut_plain_fuel_long",
+            "[TRACED] u8: 1 = no enrichment for 156 passes (5 s). Needed to arm the cut test. Written by "
+            + "0x08447A. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA519L, "rear_cut_overrun_now",
+            "[TRACED] u8: Overrun cut [7C9D] now. Written by 0x084438. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA51AL, "rear_cut_overrun_last",
+            "[TRACED] u8: Overrun cut at the last pass. Written by 0x0843AC, 0x084438. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA51BL, "rear_cut_tier",
+            "[TRACED] u8: Copy of [7C9A]: how many cylinders are cut; 4 is needed to count time. Written by "
+            + "0x084438. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA51CL, "rear_cut_volts",
+            "[UNVERIFIED] f32: Copy of [43FC]: rear voltage for the cut test. Written by 0x084438. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA520L, "rear_cut_still_to_test",
+            "[UNVERIFIED] u8: 1 = P013E is still on the list of tests to do in this drive. Written by 0x08447A. "
+            + "(item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA521L, "rear_cut_not_masked",
+            "[UNVERIFIED] u8: 1 = no other code holds the cut test back. Written by 0x08447A. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA522L, "rear_cut_front_state",
+            "[UNVERIFIED] u8: Front sensor state for the cut test; 2 is needed. Written by 0x08447A. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA523L, "rear_cut_fell_low",
+            "[UNVERIFIED] u8: 1 = the rear voltage was 0.5 V or less in this cut. Written by 0x0843BE. (item 826) "
+            + "Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA527L, "rear_stuck_lean_fail_flag",
             "[TRACED] u8 1 = P013F failed. (item 329) Trace: rear_sensor_response_trace.txt (corrections item "
             + "329).");
@@ -43348,16 +43337,15 @@ public class ImportAE5L600L extends GhidraScript {
     private class DecodedLabels40 {
         int apply() {
         int count = 0;
-        count += labelComment(0xFFFFA52AL, "rear_stuck_lean_task_work_A52A",
-            "[TRACED] u16: worked out in the writer. Written by 0x084AB2, 0x084CD4; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA52CL, "overrun_cut_on_copy_A52C",
-            "[TRACED] u8: copy of [7C9D] (follows it in 60% of the runs of 0x084AC2). Written by 0x084AC2; "
-            + "read by 0x084B1A. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA52DL, "overrun_cut_on_copy_A52D",
-            "[TRACED] u8: copy of [7C9D] (follows it in 60% of the runs of 0x084AC2). Written by 0x084A28, "
-            + "0x084AC2; read by 0x084B1A. (item 447) Trace: cells_self_tests_second_trace.txt (corrections "
-            + "item 447).");
+        count += labelComment(0xFFFFA52AL, "rear_lean_limit_passes",
+            "[TRACED] u16: Passes of 32 ms under 0.3 V after the cut that set P013F: 3750 (2 min). Written by "
+            + "0x084AB2, 0x084CD4. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA52CL, "rear_lean_test_overrun_now",
+            "[TRACED] u8: Overrun cut [7C9D] now. Written by 0x084AC2. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA52DL, "rear_lean_test_overrun_last",
+            "[TRACED] u8: Overrun cut at the last pass. Written by 0x084A28, 0x084AC2. (item 826) Trace: "
+            + "rear_sensor_inner_cells_trace.txt (corrections item 826).");
         count += labelComment(0xFFFFA52EL, "rear_lean_test_cut_now",
             "[UNVERIFIED] u8: 1 = any fuel cut in this 32 ms pass. Written by 0x084AC2. (item 814) Trace: "
             + "drive_air_pump_cells_trace.txt (corrections item 814).");
@@ -43365,31 +43353,34 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u8: Fuel cut flag of the last 32 ms pass. With [A52E] it shows where a cut begins and "
             + "ends. Written by 0x084A28, 0x084AC2. (item 814) Trace: drive_air_pump_cells_trace.txt "
             + "(corrections item 814).");
-        count += labelComment(0xFFFFA530L, "rear_o2_volts_raw_copy_A530",
-            "[TRACED] 32 bit: copy of [43FC] (follows it in 100% of the runs of 0x084AB2). Written by "
-            + "0x084AB2; used only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item "
-            + "447).");
-        count += labelComment(0xFFFFA534L, "rear_stuck_lean_inputs_work_A534",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x084AC2; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA535L, "rear_stuck_lean_inputs_work_A535",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x084AC2; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA536L, "rear_stuck_lean_inputs_work_A536",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x084AC2; used only there. (item 447) Trace: "
-            + "cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA538L, "p1400_check_work_A538",
-            "[TRACED] u8: worked out in the writer. Written by 0x084E80, 0x084F86; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA539L, "p1400_check_work_A539",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x084E80, 0x084F86; used only there. (item "
-            + "447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA53AL, "at_084E80_then_085068_work_A53A",
-            "[TRACED] u8: worked out in the writer. Written by 0x084E6C, 0x084E76, 0x085068 and 1 more; used "
-            + "only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
-        count += labelComment(0xFFFFA53BL, "at_084E80_then_085068_work_A53B",
-            "[UNVERIFIED] u8: worked out in the writer. Written by 0x084E6C, 0x084E76, 0x085068 and 1 more; used "
-            + "only there. (item 447) Trace: cells_self_tests_second_trace.txt (corrections item 447).");
+        count += labelComment(0xFFFFA530L, "rear_lean_test_volts",
+            "[TRACED] f32: Copy of [43FC]: rear voltage for the test after the cut. Written by 0x084AB2. "
+            + "(item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA534L, "rear_lean_still_to_test",
+            "[UNVERIFIED] u8: 1 = P013F is still on the list of tests to do in this drive. Written by 0x084AC2. "
+            + "(item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA535L, "rear_lean_not_masked",
+            "[UNVERIFIED] u8: 1 = no other code holds the test after the cut back. Written by 0x084AC2. (item "
+            + "826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA536L, "rear_lean_front_state",
+            "[UNVERIFIED] u8: Front sensor state for the test after the cut; 2 is needed. Written by 0x084AC2. "
+            + "(item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections item 826).");
+        count += labelComment(0xFFFFA538L, "p1400_service_good_passes",
+            "[TRACED] u8: Service mode: good passes in a row of the valve line while off. 20 are wanted. "
+            + "Written by 0x084E80, 0x084F86. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections "
+            + "item 826).");
+        count += labelComment(0xFFFFA539L, "p1400_service_bad_passes",
+            "[UNVERIFIED] u8: Service mode: bad passes in a row of the valve line while off. 20 are wanted. "
+            + "Written by 0x084E80, 0x084F86. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections "
+            + "item 826).");
+        count += labelComment(0xFFFFA53AL, "p1420_service_good_passes",
+            "[TRACED] u8: Service mode: good passes in a row of the valve line while on. Written by 0x084E6C, "
+            + "0x084E76, 0x085068 and 1 more. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections "
+            + "item 826).");
+        count += labelComment(0xFFFFA53BL, "p1420_service_bad_passes",
+            "[UNVERIFIED] u8: Service mode: bad passes in a row of the valve line while on. Written by 0x084E6C, "
+            + "0x084E76, 0x085068 and 1 more. (item 826) Trace: rear_sensor_inner_cells_trace.txt (corrections "
+            + "item 826).");
         count += labelComment(0xFFFFA53CL, "p0441_valve_wanted",
             "[TRACED] f32: vapour valve opening asked by the test. (item 357) Trace: "
             + "vapour_flow_test_trace.txt (corrections item 357).");
