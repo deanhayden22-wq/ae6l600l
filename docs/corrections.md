@@ -18819,7 +18819,7 @@ Trace: `disassembly/analysis/limit_pairs_trace.txt`. Emulation: `scripts/trace/e
   - Lower: "TD Activation Thresholds" both, "Feedback Correction Minimum Load" and its upper rpm, the upper rpm and load ends of the Rough and Fine Correction ranges, the lower rpm end of Fine Correction (`0x0D2F6C`).
 - **Moved apart:** the gap grows. A cut of 7200 with the resume left at 6680 rpm holds fuel off for 520 rpm.
 - **20 more pairs** have a third limit on the cell or a timer behind the flag; there a flag can stick. They are listed in the trace.
-- **Not run one by one:** pairs that go through the helper `0x0BE800` as limit and gap (the lower rpm end of Feedback Correction, the lower ends of Rough Correction, the lower load end of Fine Correction). For the helper itself the upper number decides.
+- **Not run one by one:** pairs that go through the helper `0x0BE800` as limit and gap (the lower rpm end of Feedback Correction, the lower ends of Rough Correction, the lower load end of Fine Correction). For the helper itself the upper number decides. **Run since: item 1729, the upper number decides in all of them.**
 - **Lever:** none. Rule for an edit: move both numbers by the same amount.
 ## 900. The boost-limit fuel cut near sea level, read a second time: items 358 and 418 hold; P0108 lets go as soon as pressure is normal, so wastegate duty comes back — **ANSWERS plan row 700; CONFIRMS items 358, 418 and 459; ADDS to item 478; 2027-01-01; SECOND READER; EMULATION**
 
@@ -21588,3 +21588,24 @@ Trace: `disassembly/analysis/stuck_cam_signs_trace.txt`. Scripts: `scripts/trace
 * **Idle:** no change at 5 or 8°. At 20° the target is 837 rpm instead of 800.
 
 Not established: a cam that is only slow; the air effect on boost, where the logs do not agree.
+
+## 1729. Limit pairs that use the shared helper `0x0BE800`: the upper number decides in all of them, also at the bottom ends of the knock windows (row 1720; closes an open point of item 1600)
+
+Trace: `disassembly/analysis/limit_pairs_helper_trace.txt`. Emulation: `scripts/trace/limit_pairs_helper.py` (5 checks, all PASS).
+
+- **Run one by one:** all 11 routines that call the helper, 20 calls. Each flag goes on at the upper number and off below the lower one. None flutters with the value held still.
+- **Crossed by an edit, either way:** the flag goes on and off at the upper number. The lower one does nothing.
+- **Knock limits this covers** (20.19c, same in e and g):
+
+| table | off below | on from | decides |
+|---|---|---|---|
+| Feedback Correction Range (RPM), bottom | 1100 (`0x0D2DAC`) | 1200 (`0x0D2DB0`) | 1200 |
+| Rough Correction Range (RPM), bottom | 1700 (`0x0D2EBC`) | 1800 (`0x0D2EC0`) | 1800 |
+| Rough Correction Range (Load), bottom | 0.95 (`0x0D2ECC`) | 1.00 (`0x0D2ED0`) | 1.00 |
+| Fine Correction Range (RPM), bottom | 1500 (`0x0D2F6C`) | 1600 (`0x0D2F70`) | 1600 |
+| Fine Correction Range (Load), bottom | 1.25 (`0x0D2F7C`) | 1.30 (`0x0D2F80`) | 1.30 |
+
+- **The other ends are the opposite:** at the top ends of these windows, and in "Feedback Correction Minimum Load", the lower number decides (item 1600).
+- **Fine Correction bottom rpm has two readers.** The learning window (`0x046A4A`, `[82AD]`) uses the helper: the upper number decides. A second flag (`0x0457D2`, `[824D]`) tests the lower number first: there the lower one decides (item 1600). If the two are crossed, the two flags switch at different rpm. So never cross this pair.
+- **Three pairs are stored as limit and gap:** boost-limit fuel cut (`0x0CC534`), tip-in speed trigger (`0x0D2C84`), throttle run-down (`0x0D6798`). There the off point moves along with the limit.
+- **Lever:** none new. Move both numbers by the same amount.
