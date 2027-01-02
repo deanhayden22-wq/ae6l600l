@@ -197,7 +197,7 @@ paramname = CutTier
 paramid = 0xFF7C9A
 scalingrpn = x
 
-; Tip-in pulses, goes up by one each
+; Tip-in pulses of the press in progress, up by one each; 0 again 0.18 s after the last one or when the plate closes
 paramname = TipCount
 paramid = 0xFF7C5C
 scalingrpn = x

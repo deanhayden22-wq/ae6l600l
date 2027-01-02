@@ -15,7 +15,7 @@ G = [
   (0x77C8, 'f4', 'CL_tgt', 'What does closed loop aim at?', 'about 1.0 warm', 408),
   (0x805C, 'f4', 'TipPull', 'Is the short timing drop after a pedal press the stock pull?', 'equals the drop: yes', 224),
   (0x6254, 'u1', 'TipGate', 'Is tip-in fuel free to act?', '0 with the throttle open: yes', 226),
-  (0x7C3C, 'f4', 'TipAmt', 'How much fuel does a tip-in pulse add?', 'microseconds added per pulse; TipCount goes up with each, expect about 5 on a stab', 495)]),
+  (0x7C3C, 'f4', 'TipAmt', 'How much fuel does a tip-in pulse add?', 'microseconds added per pulse; TipCount goes up with each and is 0 again 0.18 s after the last; expect about 5 on a stab', 495)]),
  ('B2', 'Normal mixed drive: load, engine speed and torque the maps use', 'Same drive, other channels.', [
   (0x63F8, 'f4', 'ECU_load', 'Which load do the tables really use?', 'expect up to 7 % above logged load', 114),
   (0x6790, 'u1', 'RpmMode', 'Do the maps read a smoothed engine speed on roll-ons?', '1 at part load: yes, compare MapRPM', 133),

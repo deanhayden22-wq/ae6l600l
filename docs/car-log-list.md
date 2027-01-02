@@ -28,7 +28,7 @@ Twenty minutes, warm engine. 13 bytes.
 | `0xFFFF77C8` | float | CL_tgt | What does closed loop aim at? | about 1.0 warm | 408 |
 | `0xFFFF805C` | float | TipPull | Is the short timing drop after a pedal press the stock pull? | equals the drop: yes | 224 |
 | `0xFFFF6254` | byte | TipGate | Is tip-in fuel free to act? | 0 with the throttle open: yes | 226 |
-| `0xFFFF7C3C` | float | TipAmt | How much fuel does a tip-in pulse add? | microseconds added per pulse; TipCount goes up with each, expect about 5 on a stab | 495 |
+| `0xFFFF7C3C` | float | TipAmt | How much fuel does a tip-in pulse add? | microseconds added per pulse; TipCount goes up with each and is 0 again 0.18 s after the last; expect about 5 on a stab | 495 |
 
 ## B2. Normal mixed drive: load, engine speed and torque the maps use
 

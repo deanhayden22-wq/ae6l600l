@@ -16946,3 +16946,14 @@ Trace: `disassembly/analysis/presses_that_knock_trace.txt`. Checks: `scripts/tra
 * **As in quiet presses:** timing and its return after the tip-in pull, mixture, fuel cut, pressure, plate, intake air, rpm.
 * **Cam** 1 degree higher in 14 of 20: chance gives that one time in nine.
 * **Left:** the knock signal itself (item 1209).
+
+---
+
+## 1222. All 27 RAM channels in `logs/logcfg.txt` are asked for with the width the ECU writes; only the comment on TipCount was wrong: it is 0 again 0.18 s after the last pulse — **ROM BYTES AND EMULATION; ANSWERS plan row 1222; ADDS to items 608 and 610; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/logcfg_types_trace.txt`. Checks: `scripts/trace/logcfg_types.py` (3, all PASS).
+
+* **Width:** right for all 27; 71 of 84 bytes used.
+* **Values** in the emulator are as the comments say.
+* **TipCount** counts one press, not the drive: 0 again 0.18 s after the last pulse. Comment corrected.
+* **Not checked:** the real ECU; no log with these channels exists yet.
