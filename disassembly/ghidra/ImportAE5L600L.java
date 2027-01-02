@@ -10686,8 +10686,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [7A54] = lag of the valve flow [69F4], gain [7A58]. (item 229) Trace: "
             + "vapour_fuel_hot_enrichment_trace.txt (corrections item 229).");
         count += labelComment(0x0003740CL, "vapour_flow_sum_3194",
-            "[DECODED] Adds [7A54] into the kept record [3194]. (item 229) Trace: "
-            + "vapour_fuel_hot_enrichment_trace.txt (corrections item 229).");
+            "[DECODED] Adds [7A54] into the kept record [3194]; starts again at 0 when the engine has run 1 s "
+            + "after more than 720 s off [8EAC]. (item 229) Trace: vapour_fuel_hot_enrichment_trace.txt "
+            + "(corrections item 229).");
         count += labelComment(0x00037450L, "vapour_drawn_keyoff_copy",
             "[DECODED] Copies [3194] to [319C] when the engine stops or at key-off; nothing reads [319C]. "
             + "(item 407) Trace: last_sensor_pieces_trace.txt (corrections item 407).");
@@ -10820,8 +10821,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "B=0x038BD2 C=0x038C50. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
             + "(corrections item 108).");
         count += labelComment(0x00038940L, "idle_balance_fuel_gate_7B62",
-            "[DECODED] [7B62]: idle control on, rpm < 900, within 100 of target, coolant >= 70, load < 0.5. "
-            + "(item 225) Trace: idle_cylinder_balance_trace.txt (corrections item 225).");
+            "[DECODED] [7B62]: idle control on, rpm < 900, within 100 of target, coolant >= 70, load < 0.5, "
+            + "and neutral or a manual car [65C5]. (item 225) Trace: idle_cylinder_balance_trace.txt "
+            + "(corrections item 225).");
         count += labelComment(0x000389C4L, "idle_balance_fuel_pick",
             "[DECODED] Finds the roughest [7B61] and steadiest [7B60] cylinder and the step [7B54] (0.001). "
             + "(item 225) Trace: idle_cylinder_balance_trace.txt (corrections item 225).");
@@ -11192,8 +11194,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [7D04] := min(100 * [5F60] / [5D98], 100). (item 221) Trace: "
             + "torque_request_cap_trace.txt (corrections item 221).");
         count += labelComment(0x0003C440L, "torque_cut_index_7D10",
-            "[DECODED] [7D10] := 8 (no cut) unless the 0x501 request bit is on and [7D04] <= 0: then 2 of 8 "
-            + "firings keep fuel. (item 221) Trace: torque_request_cap_trace.txt (corrections item 221).");
+            "[DECODED] [7D10] := 8 (no cut), always: byte [5DE0] is tested first and is 1 in every bin (item "
+            + "270). Without it: 2 of 8 firings keep fuel when the 0x501 request bit is on and [7D04] <= 0. "
+            + "(item 221) Trace: torque_request_cap_trace.txt (corrections item 221).");
         count += labelComment(0x0003C516L, "torque_cut_pattern_flags",
             "[DECODED] Per crank step: [7D10] -> cut flags [7D14]..[7D17] through 0x0AD440. (item 221) Trace: "
             + "torque_request_cap_trace.txt (corrections item 221).");

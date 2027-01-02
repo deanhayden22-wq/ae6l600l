@@ -16330,3 +16330,14 @@ Trace: `disassembly/analysis/cell_writers_trace.txt`. Checks: `scripts/trace/cel
 * **Also completed:** `[984C]` (cleared after each catalyst verdict) and `[A3AE]` (changed by the test step).
 * **Left alone:** about 75 labels that leave out a start-up or engine-stopped reset.
 * **Limit:** about 1,600 hand-written cell labels name no function and could not be tested.
+
+---
+
+## 1104. Thirty random functions of the fuel, timing and knock code read blind: no label was wrong, three were incomplete, and one of those had kept a false line on the front page — **CHECK OF THE NOTES; CORRECTS the front page line of item 221 (already corrected by item 270) and three labels; ANSWERS plan row 903; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/blind_sample_trace.txt`. Checks: `scripts/trace/blind_sample.py`.
+
+* **Result:** 27 of 30 readings said the same as the label, 3 labels were incomplete, none was wrong. So at most about 1 in 10 labels of this size is wrong (95 % bound).
+* **Front page corrected:** another control unit can lower the torque request, but it can **never cut cylinders** on this car. `0x03C440` tests byte `[5DE0]` first, and that is 1 in all 22 bins from −50 to 130 °C. Item 270 had found this; CLAUDE.md and the label had kept the old line.
+* **Two other labels completed:** `0x03740C` (the vapour flow sum restarts after 720 s with the engine off), `0x038940` (also needs neutral or a manual car).
+* **Limits:** the reader had seen some of these labels before. Functions over 130 instructions were not drawn.
