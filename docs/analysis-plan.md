@@ -997,6 +997,14 @@ the journal on another model. About 3 hours.
 | 1249 | ✓ **The old open points that name none of fuel, timing, boost or throttle** — done 2027-01-02 (batch 99) | `scripts/trace/old_open_points.py --list left`, about 180 from before item 215 | item 1249: none |
 | 1250 | ✓ **Is the lean moment deeper in one tune than another?** — done 2027-01-02 (batch 99) | items 1229, 1238: 20.17 to 20.19f at equal rise, load, rpm and a warm engine | item 1250: cannot be told; differences under 1 point do not show, and the control failed |
 | 1251 | ✓ **Do the checks of batch 99 pass together, and do the pages agree?** — done 2027-01-02 (batch 99) | `scripts/trace/run_checks.py`, `docs/knock.md`, `docs/findings-for-the-tune.md` | item 1251: 9 scripts pass; the control of 1250 failed and is reported |
+| 1252 | **Why do some logged starts of item 1244 fit the program badly with the pedal up?** (batch 100) | items 236, 1244; clutch by gear and air conditioning on or off in the replay | the input that closes the gap |
+| 1253 | **Why does every second log differ from the rest in the lean moment (the control that failed in item 1250)?** (batch 100) | item 1250: way out and back, warm-up, road, tune | a named cause, or chance |
+| 1254 | **Which number adds load-rise fuel on a cold engine only, and how much driving would it touch?** (batch 100) | item 1238, `0x0AD810`, `0x0AD82C`; minutes by coolant | is an edit worth it |
+| 1255 | **What does 20.19g change in a cold start against 20.19f?** (batch 100) | logged cold starts through both programs | size in timing, mixture, injector time and plate; nothing unexpected |
+| 1256 | **The eight RAM cells of the old open points that still have no record** (batch 100) | `0xFFFF94AD`, `78A7`, `78A8`, `9680`, `9685`, `1289`, `1290`, `1298` | writer, reader and meaning of each |
+| 1257 | **Does idle with the air conditioning on change with 20.19g?** (batch 100) | item 1252; warm idle in the whole program, `[5BE3]` on and off, 20.19c, f and g | same as before, or what to expect |
+| 1258 | **Can old logs tell when the air conditioning was on?** (batch 100) | item 1252: timing at warm idle with both states | a rule to read it from a log, or that it needs `0xFFFF5BE3` |
+| 1259 | **Do the checks of batch 100 pass together, and do the pages agree?** (batch 100) | `scripts/trace/run_checks.py`, `docs/transient-fuel.md`, `docs/findings-for-the-tune.md` | one line that says what was run and passed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
