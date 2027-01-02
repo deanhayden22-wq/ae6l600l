@@ -14,7 +14,8 @@ G = [
  ('B1', 'Normal mixed drive with lifts and shifts', 'Twenty minutes, warm engine.', [
   (0x77C8, 'f4', 'CL_tgt', 'What does closed loop aim at?', 'about 1.0 warm', 408),
   (0x805C, 'f4', 'TipPull', 'Is the short timing drop after a pedal press the stock pull?', 'equals the drop: yes', 224),
-  (0x7C3C, 'f4', 'TipAmt', 'How much fuel does a tip-in pulse add?', 'microseconds added per pulse; TipCount goes up with each and is 0 again 0.18 s after the last; expect about 5 on a stab', 495)]),
+  (0x7C3C, 'f4', 'TipAmt', 'How much fuel does a tip-in pulse add?', 'microseconds added per pulse; TipCount goes up with each and is 0 again 0.18 s after the last; expect about 5 on a stab', 495),
+  (0xAD44, 'u1', 'CodeLamp', 'Is a trouble code stored?', '1 = yes, or it was and three good drives have not passed. 0 = no code is changing timing, boost or cams; the front sensor codes can show as 0', 1707)]),
  ('B2', 'Normal mixed drive: load, engine speed and torque the maps use', 'Same drive, other channels.', [
   (0x63F8, 'f4', 'ECU_load', 'Which load do the tables really use?', 'expect up to 7 % above logged load', 114),
   (0x6790, 'u1', 'RpmMode', 'Do the maps read a smoothed engine speed on roll-ons?', '1 at part load: yes, compare MapRPM', 133),
@@ -79,8 +80,8 @@ G = [
   (0x8A50, 'f4', 'AirAC', 'What does the compressor add?', 'steps up with the compressor', 910)]),
  ('M', 'Cold drive-away, first 3 minutes', 'Overnight cold engine; once with the compressor off, once with defrost on.', [
   (0x7FBC, 'f4', 'ColdTim2', 'When does the cold-start retard end?', 'half a second after the pedal is pressed', '920, 926'),
-  (0x63D4, 'f4', 'AirSum', 'same', 'grams of air since the start', 920),
-  (0x8000, 'f4', 'ColdTim3', 'Is the second retard hidden by the compressor?', '4.92 with the compressor off, 0 with it on', '926, 938')]),
+  (0x63D4, 'f4', 'AirSum', 'same', 'grams of air since the start, held during fuel cuts', 920),
+  (0x8000, 'f4', 'ColdTim3', 'Is the second retard hidden by the compressor?', '4.92 with the compressor off, 0 with it on (ACon in logcfg.txt)', '926, 938')]),
  ('N', 'Town driving with shifts and lifts: sudden timing drops', 'Fifteen minutes, warm.', [
   (0x805C, 'f4', 'TipPull2', 'Which drops are the pull after a pedal press?', 'equals the drop: this one', 915),
   (0x8028, 'f4', 'LiftPull', 'Which are the clutch-lift pull?', 'equals the drop: this one', '462, 922'),
@@ -101,7 +102,7 @@ PARKED = [
  ('With a misfire code, before clearing', 0x259C, 'f4', 'Where did it misfire?', 'rpm; load % at `0xFFFF25A4`, coolant at `0xFFFF25AC`', 342),
  ('When logged speed stands at 6.2 mph', 0x5E40, 'u1', 'Is it the network fault?', '1 = yes; needs a restart', 388),
  ('When the CRUISE lamp blinks', 0x20DA, 'u1', 'Why is cruise refused?', 'reason number, see item 287', 333),
- ('Once, before the first RAM patch: one drive with a key-off, `logs/logcfg_ram_check.txt`', 0xB740, 'f4', 'Is the free RAM really unused?', '0, and `0xFFFFB900`, `0xFFFFBC00`, `0xFFFFBEF0` too; the file also reads five cells from `0xFFFF3D20` to `0xFFFF3FE4`, which must never change', 472),
+ ('Once, before the first RAM patch: `scripts/liveview/ram_test.py` parked, then one normal drive, then `ram_test.py drive` before switching off', 0xB740, '1,984 bytes, and 736 from `0xFFFF3D20`', 'Is the free RAM really unused, and does writing it work?', 'every line PASS. It reads every byte, so it replaces `logs/logcfg_ram_check.txt`, which watches 9 spots. Key-off survival is `keep_test.py`', 472),
  ('Warm, engine off', 0x2150, 'f4', 'Does the throttle rest position move?', 'compare on two days with `0xFFFF2158`, `0xFFFF625C`', 338),
 ]
 
@@ -142,7 +143,7 @@ def doc():
         o += [f'| `0xFFFF{a:04X}` | {({"f4": "float", "u2": "16 bit", "u1": "byte"})[t]} | {c} | {q} | {m} | {i} |' for a, t, c, q, m, i in rows] + [''] + ([AFTER[k], ''] if k in AFTER else [])
     o += ['## Drives that need no extra channel', '', '| Drive | Question | Item |', '|---|---|---|'] + [f'| {a} | {q} | {i} |' for a, q, i in PLAIN] + ['']
     o += ['## Parked reads', '', '| When | Address | Type | Question | What the answer means | Item |', '|---|---|---|---|---|---|']
-    o += [f'| {w} | `0xFFFF{a:04X}` | {({"f4": "float", "u1": "byte"})[t]} | {q} | {m} | {i} |' for w, a, t, q, m, i in PARKED]
+    o += [f'| {w} | `0xFFFF{a:04X}` | {({"f4": "float", "u1": "byte"}).get(t, t)} | {q} | {m} | {i} |' for w, a, t, q, m, i in PARKED]
     o += ['', '## Not on this list', '', 'How it feels, sensor and wiring faults, and anything a dyno or a wideband decides. Those are in `open-issues.md`.', '']
     return '\n'.join(o)
 

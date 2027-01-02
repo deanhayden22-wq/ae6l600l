@@ -10,7 +10,10 @@ By sensor instead of by symptom: [sensor-failures.md](sensor-failures.md).
 |---|---|---|---|
 | Boost stays at spring pressure, duty 0 | a code: pressure sensor, P0068, P0244 to P0246, P2257, tumble valve | read the codes | 300, 694 |
 | FBKC exactly −5.0 and about 10° less timing in boost | knock sensor or tumble valve code, not knock | read the codes | 300, 694 |
-| Open loop soon after the start of a warm engine, 10 % rich | coolant sensor code | logged coolant stands at 70 °C | 694 |
+| Open loop soon after the start of a warm engine, 10 % rich | coolant sensor code | logged coolant 248 or −40 °F: broken wire (the tables then use 158 °F, which is not logged). Coolant normal: P0116 or P0125 | 694, 1726 |
+| Logged intake air 248 or −40 °F | broken intake air wire; the tables use 68 °F | read the codes | 1726 |
+| Logged airflow 1.1 or 440.6 g/s with the engine pulling | broken airflow sensor wire | read the codes | 646, 1726 |
+| Logged pedal never over 15 %, fuel off at higher rpm | a pedal sensor; the log shows the held value, not the foot | read the codes | 467, 1726 |
 | The pull ends above 5200 rpm, plate closes to 20 % | speed sensor or network code | `0xFFFF9704`, `0xFFFF971C` | 478 |
 | Fuel stops at 4000 rpm on the road | speed signal at 0 | logged MPH | 695 |
 | Less pull, no other sign, cams at 0° | any cam code | logged avcs | 708 |

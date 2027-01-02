@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 13:04",
+ "generated": "2027-01-02 13:09",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 1069
+  "disassembly_corpus_files": 1071
  },
  "taxonomy": [
   {
@@ -27608,7 +27608,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "31 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_valve_range_cells_trace.txt ..."
+     "detail": "32 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/adc_pipeline_trace.txt, disassembly/analysis/air_valve_range_cells_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -44865,7 +44865,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/names_knock_timing_trace.txt, disassembly/analysis/second_tip_in_pull_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/names_knock_timing_trace.txt, disassembly/analysis/tipin_timing_pull_trace.txt ..."
     }
    ],
    "notes": [
@@ -45015,7 +45015,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/names_knock_timing_trace.txt, disassembly/analysis/second_tip_in_pull_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/names_knock_timing_trace.txt, disassembly/analysis/undefined_levers_press_trace.txt ..."
     }
    ],
    "notes": [
@@ -56972,7 +56972,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "5 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/lost_crank_tooth_trace.txt ..."
+     "detail": "4 file(s): disassembly/analysis/cam_signal_input_trace.txt, disassembly/analysis/crank_decoder_cold_trace.txt, disassembly/analysis/start_up_chip_driver_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -99150,7 +99150,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "11 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
+     "detail": "13 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/byte_for_stored_code_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

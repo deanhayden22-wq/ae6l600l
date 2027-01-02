@@ -16245,7 +16245,7 @@ Trace: `disassembly/analysis/every_stored_code_trace.txt`. Script: `scripts/trac
 | Codes | Effect |
 |---|---|
 | P0327, P0328 knock sensor | timing −10.3° in boost: FBKC −5.0 and the knock advance 5.27 gone; nothing at light load |
-| P0117, P0118, P0116, P0125 coolant sensor | open loop after 1.5 s, fuel +10 %, also in boost |
+| P0117, P0118, P0116, P0125 coolant sensor (what the log shows: item 1726) | open loop after 1.5 s, fuel +10 %, also in boost |
 | P0107, P0108, P0068 pressure sensor | duty 0; fuel dips for about 0.2 s (deepest at idle) |
 | P0244 to P0246, P2257 wastegate | duty 0 |
 | P0101 to P0103 airflow sensor | load from pressure (on the car too low in boost, item 646) |
@@ -21170,6 +21170,7 @@ Trace: `disassembly/analysis/blind_ignition_trace.txt`. Checks: `scripts/trace/b
 * **`0xFFFF8290` is not the last FLKC step.** As tuned nothing writes it. Do not log it (corrects item 411).
 * **Knock window:** 35° up to 3,600 rpm, 40° at 4,000, 45° at 4,400, 50° from 4,800 (corrects item 156). Two pages said the knock counters miss none; they miss one on the very next firing (item 532).
 * **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (run and seen in the logs in item 1720; each new press starts again with a whole pull).
+* **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (from the bytes; run since, item 1709).
 * **Three more wrong sentences** were about code that never runs. No tune number changes.
 
 ---
@@ -21792,3 +21793,57 @@ Trace: `disassembly/analysis/lost_crank_tooth_trace.txt`. Check: `scripts/trace/
 * **Car logs:** no dip that needs a lost tooth in 7.8 million rows. Engine speed does swing 6 to 15 % at tip-in, up as often as down: that is the drivetrain.
 
 What it would look like: engine speed 5 to 14 % low for one row at steady pedal, with normal logged timing. Byte `0xFFFF4192` under 255 shows a lost position only. Not run: the injectors, and a coil that is charging when the position is lost.
+## 1707. One byte shows a stored trouble code in a log: `0xFFFFAD44` is 1 from the first failure of 87 codes; the two-drive codes such as P0011 act on the engine only once it is on too — **ANSWERS plan row 1710; CLOSES the open point of item 1704; ADDS to items 349 and 393; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/byte_for_stored_code_trace.txt`. Script: `scripts/trace/byte_for_stored_code.py` (5 checks, all PASS).
+
+* **Log `0xFFFFAD44`** (byte, channel `CodeLamp`, now in group B1 of `docs/car-log-list.md`), or bit 7 of the standard id `0x196`. 1 = the check-engine lamp is on.
+* **At once** for 87 of the 137 codes in use. Most of those that change the engine are among them: P0108 (boost off), P0327 (timing down), the throttle codes.
+* **Only in the second failing drive** for 44, among them P0011, P0021 (cams parked), P0068 (boost off), P0101, P0171. **They also change the engine only from then on:** most effects are worked out only while this byte is 1 (item 138).
+* **So 0 in a log is a real answer:** no code is changing timing, boost or cams. Left out: the front oxygen sensor codes (P2195, P2196, P0030, P014C to P015B) and the tank vapour codes P1449, P1451 and P2404, whose bytes `0xFFFF9709` and `0xFFFF9724` are set without the lamp.
+* **1 does not mean the fault is there now.** It stays 1 when the test passes again, and until three good drives are over.
+* **`0xFFFFAF70`**, lamp and number of codes, is no use in a log: it changes only when a scan tool asks.
+* **Repaired on the way:** `docs/car-log-list.md` had two channels twice since a merge, and running its script would have lost two edits made by hand. Both agree again.
+
+Not established: no log has the channel yet.
+
+---
+
+## 1709. Every new press of the pedal brings the full tip-in timing pull again, however short the lift; only further pulls inside one press shrink — **ANSWERS plan row 1715; CONFIRMS item 1133 by running it; ADDS to items 224 and 629; 2027-01-02; SINGLE READER; EMULATION AND CAR LOGS**
+
+Trace: `disassembly/analysis/repeated_tip_in_pull_trace.txt`. Script: `scripts/trace/repeated_tip_in_pull.py` (3 checks, all PASS).
+
+* **Inside one press** the second pull is 0.3 to 0.6 of the first: 15.1, then 7.6 degrees in 2nd and 3rd gear (20.19f, quick plate).
+* **A new press** starts from the top, even after the pedal was closed for 0.02 s. On and off the pedal in traffic gets the full pull every time.
+* **In the logs** the timing drop after a lift of under 1 s is as deep as after one of over 5 s, within 1.5 degrees in 2nd, 3rd and 4th gear.
+* **20.19g** halves all of them, first and later.
+
+Not established: `0xFFFF805C` is in no log, so the depth in the logs also holds the step down from the coasting timing.
+
+---
+
+## 1726. A broken coolant or intake air wire shows in the log as 248 or −40 °F, not as the value the ECU puts in its place; a broken pedal sensor holds the logged pedal at 15 % — **CORRECTS items 694 and 1721 and the page "when something fails"; ADDS to plan row 1716; 2027-01-02; SINGLE READER; EMULATION AND CAR LOGS**
+
+Trace: `disassembly/analysis/broken_wire_in_a_log_trace.txt`. Scripts: `scripts/trace/faults_in_a_log.py` (5 checks, all PASS), `scripts/fault_modes.py --test` (12 marks, all PASS).
+
+* **Coolant:** the log reads `0xFFFF4144`, before the substitute. The tables read `0xFFFF6350`, which then holds 158 °F. The page said the log stands at 70 °C: wrong.
+* **Intake air:** the same with `0xFFFF4128`; the tables use 68 °F. So this code CAN be seen in a log (item 1721 said no).
+* **Airflow:** 1.1 or 440.6 g/s.
+* **Knock sensor:** FBKC is −5.00 only over load 0.95. Under it `0x04438C` lets it go back to 0, so light cruise shows nothing. 91 of 102 logs had enough load to tell, not all.
+* **Pedal sensor:** the logged pedal is the held value, 15 % at most. The mark "plate does not follow the pedal" cannot see it; "no fuel with the pedal down" can.
+* **In 102 logs:** none of the four new marks.
+
+Not covered: P0116 and P0125 (coolant wrong but the wire good) leave the logged coolant normal. Not tried on the car. No lever.
+
+---
+
+## 1721. Eight marks in the ordinary channels show whether a stored code is changing the engine; none is in 102 logs — **ANSWERS plan row 1716; ADDS to items 300, 467, 694 and 1707; NEW TOOL `scripts/fault_modes.py`; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/fault_modes_in_a_log_trace.txt`. Use: `python3 scripts/fault_modes.py LOG.csv`; `--test` runs the checks (8, all PASS).
+
+* **The marks:** FBKC standing at −5.00; duty 0 with boost asked for; cam at 0 under load; speed 0 while driving; plate not following the pedal; AFR standing at 14.70; CL/OL 14; warm cruise in open loop.
+* **In the logs:** none stood long enough. So no knock sensor, cam, speed, throttle or front oxygen sensor code was active where the log had the driving to show it.
+* **Pressure and wastegate codes** can be judged in 16 logs only, because duty 0 shows only when boost is asked for.
+* **Not visible:** ~~an intake air sensor code, and~~ the many codes that change nothing at the engine. (Intake air is visible: item 1726.)
+
+Not established: a real fault in a log. The search was tried on good logs with the numbers changed.
