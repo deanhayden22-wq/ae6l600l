@@ -17321,3 +17321,14 @@ Trace: `disassembly/analysis/knock_with_ac_trace.txt`. Checks: `scripts/trace/kn
 * **On:** 2 knock steps in 6 minutes at load 1.0 and more.
 * **Off:** 1 in 1 minute, from four stretches. Too little for a rate.
 * **To decide it:** log byte `0xFFFF5BE3` in summer.
+
+---
+
+## 1264. The four lines of the night fit together: about 77 addresses have two names, one pair contradicts (`[94B4]` is the side of the fuel step, not of the sensor) — **CHECK BEFORE THE MERGE AND EMULATION; ANSWERS plan row 1264; CORRECTS item 254 (`[94B4]`); 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/names_that_clash_trace.txt`. Checks: `scripts/trace/names_that_clash.py` (2, all PASS).
+
+* **Numbers and files:** no clash.
+* **About 77 addresses with two names:** nearly all say the same. Take the names of the tandem line.
+* **The one that contradicts:** `[94B4]`. Take the name from lane4; the function compares two fuel values, no sensor.
+* **After the merge:** choose in `decoded_labels.json`, then `sync_decoded_labels.py --apply`.

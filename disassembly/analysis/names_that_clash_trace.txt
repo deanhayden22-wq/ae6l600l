@@ -1,0 +1,115 @@
+====================================================================================================================
+DO THE FOUR LINES OF THE NIGHT STILL FIT TOGETHER?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 101 row 1264, corrections item 1264)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : scripts/check_lines.py, then the names of all addresses two lines named differently side by side with their comments; 0x069B10 run in the emulator.
+Builds on      : items 254, 445
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1264): clashes by name and what to do
+
+YES. NO NUMBER AND NO FILE CLASHES. ABOUT 77 ADDRESSES HAVE TWO NAMES (the full list is under OBSERVED).
+  1. NEARLY ALL SAY THE SAME in other words (throttle_counts_main / throttle_plate_counts). Take the tandem line's: they are the fuller ones, above all for the torque self-test cells [A30C] to [A325].
+  2. ONE PAIR CONTRADICTS: [94B4]. Tandem says it is the side of the front sensor, lane4 says the side of the fuel step. LANE4 IS RIGHT: 0x069B10 compares [950C] with [9510], copies of the fuel model values [76DC] and [76D8]. No sensor value goes in. Item 254 has it wrong too; lane4 corrects it.
+  3. THREE PAIRS SOUND DIFFERENT AND ARE NOT, by their comments: [7445], [8950], [8A9D].
+AFTER THE MERGE: choose by these rules in decoded_labels.json, then sync_decoded_labels.py --apply.
+LIMIT: apart from [94B4] the pairs were compared by name and comment, not decoded again.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/names_that_clash.py)
+====================================================================================================================
+         lines: origin/batch-75-rows-2027-01-02, origin/tandem-flat-tables-2027-01-02, origin/lane3-knock-with-ac-2027-01-02, origin/lane4-copies-2027-01-02
+         0X02796C: 2 tank_vent_output_drive | 4 vent_valve_output
+         0X039668: 2 rear_o2_rich_hold_check | 4 cl_hold_off_7BB0_writer
+         0X03A4FE: 2 high_load_check | 4 narrow_window_flag_7C20
+         0X05149A: 2 idle_floor_cams_timer | 4 idle_floor_7_8954
+         0X051558: 2 idle_target_low_battery_calc | 4 idle_floors_battery_and_start
+         0XFFFF412C: 2 intake_air_count_smoothed | 4 intake_air_sensor_counts
+         0XFFFF4148: 2 coolant_count_smoothed | 4 coolant_sensor_counts
+         0XFFFF5E96: 2 gearbox_byte_zero | 4 gearbox_byte_5E96_zero
+         0XFFFF6242: 2 throttle_counts_main | 4 throttle_plate_counts
+         0XFFFF6568: 2 air_pump_pressure_mmhg_copy | 4 air_pump_line_mid_pressure
+         0XFFFF658C: 2 air_pump_pressure_slow_a | 4 sai_pressure_highest_658C
+         0XFFFF6590: 2 air_pump_pressure_slow_b | 4 sai_pressure_lowest_6590
+         0XFFFF659C: 2 throttle_motor_supply_raw_mean | 4 sensor_supply_counts
+         0XFFFF659E: 2 throttle_motor_supply_raw | 4 sensor_supply_counts_raw
+         0XFFFF7445: 2 cranking_copy | 4 transient_stalled_copy
+         0XFFFF78A7: 2 closed_loop_call_counts_passes | 3 afl_gate_7448_passes
+         0XFFFF78A8: 2 closed_loop_call_counts_passes_2 | 3 afl_gate_7453_passes
+         0XFFFF7D0A: 2 torque_cut_pattern_turned | 4 torque_cut_pattern_next_7D0A
+         0XFFFF8950: 2 idle_floor_cranking | 4 idle_floor_after_start
+         0XFFFF8A21: 2 idle_rpm_off_while_steady | 4 idle_air_learn_rpm_off_target
+         0XFFFF8A9D: 2 at_no_gear_air | 4 idle_in_gear_settled
+         0XFFFF8CCC: 2 engine_turning_300rpm | 4 engine_still_turning_8CCC
+         0XFFFF8D08: 2 plate_speed_estimate_part | 4 throttle_position_filter_part
+         0XFFFF8D1A: 2 plate_speed_last_pass | 4 throttle_position_filter_old
+         0XFFFF8DA0: 1 pedal_sensor_1_scale_copy_8DA0 | 2 pedal_sensor_1_scale_copy | 3 pedal_sensor_1_scale_copy_8DA0 | 4 pedal_sensor_1_scale_copy_8DA0
+         0XFFFF8DA4: 1 pedal_sensor_2_scale_copy_8DA4 | 2 pedal_sensor_2_scale_copy | 3 pedal_sensor_2_scale_copy_8DA4 | 4 pedal_sensor_2_scale_copy_8DA4
+         0XFFFF8DAA: 1 pedal_sensor_2_high_limit_copy_8DAA | 2 pedal_sensor_2_high_limit_copy | 3 pedal_sensor_2_high_limit_copy_8DAA | 4 pedal_sensor_2_high_limit_copy_8DAA
+         0XFFFF8DAE: 1 pedal_sensor_2_low_limit_copy_8DAE | 2 pedal_sensor_2_low_limit_copy | 3 pedal_sensor_2_low_limit_copy_8DAE | 4 pedal_sensor_2_low_limit_copy_8DAE
+         0XFFFF8DB8: 1 throttle_sensor_1_high_limit_copy_8DB8 | 2 throttle_sensor_1_high_limit_copy | 3 throttle_sensor_1_high_limit_copy_8DB8 | 4 throttle_sensor_1_high_limit_copy_8DB8
+         0XFFFF8DBA: 1 throttle_sensor_2_high_limit_copy_8DBA | 2 throttle_sensor_2_high_limit_copy | 3 throttle_sensor_2_high_limit_copy_8DBA | 4 throttle_sensor_2_high_limit_copy_8DBA
+         0XFFFF8DBC: 1 throttle_sensor_1_low_limit_copy_8DBC | 2 throttle_sensor_1_low_limit_copy | 3 throttle_sensor_1_low_limit_copy_8DBC | 4 throttle_sensor_1_low_limit_copy_8DBC
+         0XFFFF8DBE: 1 throttle_sensor_2_low_limit_copy_8DBE | 2 throttle_sensor_2_low_limit_copy | 3 throttle_sensor_2_low_limit_copy_8DBE | 4 throttle_sensor_2_low_limit_copy_8DBE
+         0XFFFF8DC0: 1 cam_0_angle_step_a_8DC0 | 2 cam_0_angle_step_1 | 3 cam_0_angle_step_a_8DC0 | 4 cam_0_angle_step_1
+         0XFFFF8DC1: 1 cam_0_angle_step_b_8DC1 | 2 cam_0_angle_step_2 | 3 cam_0_angle_step_b_8DC1 | 4 cam_0_angle_step_2
+         0XFFFF8DC2: 1 cam_1_angle_step_a_8DC2 | 2 cam_1_angle_step_1 | 3 cam_1_angle_step_a_8DC2 | 4 cam_1_angle_step_1
+         0XFFFF8DC3: 1 cam_1_angle_step_b_8DC3 | 2 cam_1_angle_step_2 | 3 cam_1_angle_step_b_8DC3 | 4 cam_1_angle_step_2
+         0XFFFF8DC4: 1 cam_2_angle_step_a_8DC4 | 2 cam_2_angle_step_1 | 3 cam_2_angle_step_a_8DC4 | 4 cam_2_angle_step_1
+         0XFFFF8DC5: 1 cam_2_angle_step_b_8DC5 | 2 cam_2_angle_step_2 | 3 cam_2_angle_step_b_8DC5 | 4 cam_2_angle_step_2
+         0XFFFF8DC6: 1 cam_3_angle_step_a_8DC6 | 2 cam_3_angle_step_1 | 3 cam_3_angle_step_a_8DC6 | 4 cam_3_angle_step_1
+         0XFFFF8DC7: 1 cam_3_angle_step_b_8DC7 | 2 cam_3_angle_step_2 | 3 cam_3_angle_step_b_8DC7 | 4 cam_3_angle_step_2
+         0XFFFF8DC8: 1 cam_0_count_step_8DC8 | 2 cam_0_count_step | 3 cam_0_count_step_8DC8 | 4 cam_0_count_step
+         0XFFFF8DC9: 1 cam_1_count_step_8DC9 | 2 cam_1_count_step | 3 cam_1_count_step_8DC9 | 4 cam_1_count_step
+         0XFFFF8DCA: 1 cam_2_count_step_8DCA | 2 cam_2_count_step | 3 cam_2_count_step_8DCA | 4 cam_2_count_step
+         0XFFFF8DCB: 1 cam_3_count_step_8DCB | 2 cam_3_count_step | 3 cam_3_count_step_8DCB | 4 cam_3_count_step
+         0XFFFF8DCC: 1 cam_0_pulses_expected_8DCC | 2 cam_0_pulses_expected | 3 cam_0_pulses_expected_8DCC | 4 cam_0_pulses_expected
+         0XFFFF8DCD: 1 cam_1_pulses_expected_8DCD | 2 cam_1_pulses_expected | 3 cam_1_pulses_expected_8DCD | 4 cam_1_pulses_expected
+         0XFFFF8DCE: 1 cam_2_pulses_expected_8DCE | 2 cam_2_pulses_expected | 3 cam_2_pulses_expected_8DCE | 4 cam_2_pulses_expected
+         0XFFFF8DCF: 1 cam_3_pulses_expected_8DCF | 2 cam_3_pulses_expected | 3 cam_3_pulses_expected_8DCF | 4 cam_3_pulses_expected
+         0XFFFF8DD0: 1 tumble_valve_1_scale_copy_8DD0 | 2 tumble_valve_1_scale_copy | 3 tumble_valve_1_scale_copy_8DD0 | 4 tumble_valve_1_scale_copy_8DD0
+         0XFFFF8DD4: 1 tumble_valve_2_scale_copy_8DD4 | 2 tumble_valve_2_scale_copy | 3 tumble_valve_2_scale_copy_8DD4 | 4 tumble_valve_2_scale_copy_8DD4
+         0XFFFF8DD8: 1 tumble_valve_1_offset_copy_8DD8 | 2 tumble_valve_1_offset_copy | 3 tumble_valve_1_offset_copy_8DD8 | 4 tumble_valve_1_offset_copy_8DD8
+         0XFFFF8DDC: 1 tumble_valve_2_offset_copy_8DDC | 2 tumble_valve_2_offset_copy | 3 tumble_valve_2_offset_copy_8DDC | 4 tumble_valve_2_offset_copy_8DDC
+         0XFFFF8DF8: 2 fan_on_temp_step_1 | 4 fan_on_temp_1
+         0XFFFF94AD: 2 rear_o2_flag_conditions_value | 3 front_o2_test_collect
+         0XFFFF94B4: 2 front_test_value_under_mean | 4 front_o2_test_fuel_side_94B4
+         0XFFFF9680: 2 cam_rest_mon_vs_learned_flag | 3 cam_corr_at_reference_0
+         0XFFFFA188: 2 misfire_last_firing_counted | 4 misfire_mon_cylinder_bits_A188
+         0XFFFFA30C: 2 torque_test_01_wrong_pedal_raw | 4 self_test_result_7E664
+         0XFFFFA30D: 2 torque_test_02_wrong_pedal_percent | 4 self_test_result_7E6D2
+         0XFFFFA30E: 2 torque_test_03_wrong_final_pedal | 4 self_test_result_7E714
+         0XFFFFA30F: 2 torque_test_04_wrong_pedal_speed_factor | 4 self_test_result_7E7D0
+         0XFFFFA310: 2 torque_test_05_wrong_8604 | 4 self_test_result_7E82A
+         0XFFFFA311: 2 torque_test_06_wrong_862C | 4 self_test_result_7E864
+         0XFFFFA312: 2 torque_test_07_wrong_torque_request | 4 self_test_result_7E890
+         0XFFFFA313: 2 torque_test_08_wrong_torque_request_2 | 4 self_test_result_7E8C0
+         0XFFFFA314: 2 torque_test_09_wrong_plate_from_maps | 4 self_test_result_7E8F2
+         0XFFFFA315: 2 torque_test_10_wrong_start_plate | 4 self_test_result_7E91E
+         0XFFFFA316: 2 torque_test_11_wrong_idle_plate | 4 self_test_result_7E94A
+         0XFFFFA317: 2 torque_test_12_wrong_final_plate | 4 self_test_result_7E976
+         0XFFFFA318: 2 torque_test_13_wrong_motor_target | 4 self_test_result_7E9B4
+         0XFFFFA319: 2 torque_test_14_wrong_8634 | 4 self_test_result_7EADC
+         0XFFFFA31A: 2 torque_test_15_wrong_torque_fall | 4 self_test_result_7EB08
+         0XFFFFA31B: 2 torque_test_16_wrong_8648 | 4 self_test_result_7EB38
+         0XFFFFA31C: 2 torque_test_17_wrong_8650 | 4 self_test_result_7EB7A
+         0XFFFFA31D: 2 torque_test_18_wrong_8658 | 4 self_test_result_7EBA6
+         0XFFFFA31E: 2 torque_test_19_wrong_8660 | 4 self_test_result_7EBD2
+         0XFFFFA31F: 2 torque_test_20_wrong_gearbox_request | 4 self_test_result_7EC02
+         0XFFFFA320: 2 torque_test_21_wrong_866C | 4 self_test_result_7EC42
+         0XFFFFA321: 2 torque_test_22_wrong_cruise_request | 4 self_test_result_7EC6E
+         0XFFFFA322: 2 torque_test_23_wrong_follow_permit | 4 self_test_result_7ECAE
+         0XFFFFA323: 2 torque_test_24_wrong_plate_over_stop | 4 self_test_result_7ECD0
+         0XFFFFA324: 2 torque_test_25_wrong_follow_fault | 4 self_test_result_7ECFC
+         0XFFFFA325: 2 torque_test_26_wrong_8674 | 4 self_test_result_7EE00
+    C1 PASS 83 addresses; by lines (1 first run, 2 tandem, 3 lane3, 4 lane4): 2+4: 51, 2+3: 4, 1+2+3+4: 28
+    C2 PASS 0x069B10 compares [950C] with [9510] (copies of the fuel model values [76DC] and [76D8], item 445), no sensor: under, at, over = [1, 1, 0]
+    ALL PASS 2
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
