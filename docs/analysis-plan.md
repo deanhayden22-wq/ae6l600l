@@ -964,7 +964,7 @@ the journal on another model. About 3 hours.
 | 1216 | ✓ **Do the steps after a press come less often with less timing?** — done 2027-01-02 (batch 95) | real knock must; timing at the step against quiet presses at the same rpm, load and seconds | item 1212: cannot be told: 3 events with less timing |
 | 1217 | ✓ **What do the steps after a press cost?** — done 2027-01-02 (batch 95) | FBKC 1.4 to 2.8 degrees and how long it stays (item 286); share of presses | item 1217: 1.4 degrees for 2 s about once in two hours; no edit |
 | 1218 | ✓ **If they are noise, which number would stop them, and what else does it move?** — done 2027-01-02 (batch 95) | gate code of item 1205: blend, load border, thresholds K of item 59, spread floor | item 1218: float `0x0D2D74`, but no edit advised: a sunk threshold explains few of the steps |
-| 1219 | **Should the scoring scripts count knock by seconds after the press?** (batch 95) | scripts/score_log.py, scripts/check_19g.py; item 1205 | a new tune judged by later knock, with the first second shown apart |
+| 1219 | ✓ **Should the scoring scripts count knock by seconds after the press?** — done 2027-01-02 (batch 95) | scripts/score_log.py, scripts/check_19g.py; item 1205 | item 1219: named, not taken out: 3 of 43 incidents |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

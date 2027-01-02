@@ -5,7 +5,7 @@
 
 Reads only.  A step is a fall of FBKC by more than 0.2 or of FLKC by one full 1.0; steps within 3 s are one incident.  The verdict compares with the
 count before, chance included both ways (one in ten): "not enough yet" is the normal answer for the first hours.  Zones and numbers: items 581, 582,
-588, 589, 592, 606, 622 and 643 in docs/corrections.md; page docs/staged-20.19f.md (the December plan, item 607).  Test: scripts/trace/emu_score_log.py."""
+588, 589, 592, 606, 622, 643 and 1219 in docs/corrections.md; page docs/staged-20.19f.md (the December plan, item 607).  Test: scripts/trace/emu_score_log.py."""
 import csv,glob,math,os,sys
 NEED=('time','RPM','MPH','MAF','FBKC','FLKC','Accelerator','ECT','IAT','Trgt_Boost')
 # name, rpm, log load, mph per 1000 rpm, seconds after a closed pedal that do not count, least intake air F, minutes and incidents before, from where
@@ -40,7 +40,7 @@ def read(f,seen):
                         z=o[i]; z[0]+=dt
                         if st and t-close>=w:
                             z[1]+=1
-                            if t-last[i]>3: z[2]+=1; z[3].append((os.path.basename(f),round(t,1),round(rpm),round(L,2),round(iat)))
+                            if t-last[i]>3: z[2]+=1; z[3].append((os.path.basename(f),round(t,1),round(rpm),round(L,2),round(iat),t-close))
                             last[i]=t
             else: run=0.
             p=(t,fb,fl)
@@ -80,6 +80,8 @@ def main(a):
             print('   '+('two or more incidents: take the added timing out again (item 643)' if k>1 else 'one incident: a warning, drive no more of this zone before the log is read' if k else 'no knock: rules out more than %.1f a minute'%(ENOUGH/m)+('' if m>=ENOUGH else '; %.1f more minutes without an incident would rule out one a minute'%(ENOUGH-m))))
         if v=='not enough yet' and N:
             x,y=still(k,m,N,M); w=lambda q:'over 600' if q is None else '%.0f'%q if q>=10 else '%.1f'%q; print('   could say FEWER after %s more minutes in this zone without an incident, %s at half the old pace'%(w(x),w(y)))
-        for e in ev: print('      %s at %.1f s: %d rpm, load %.2f, intake %d F'%e)
+        for e in ev: print('      %s at %.1f s: %d rpm, load %.2f, intake %d F'%e[:5]+(', %.1f s after a press'%e[5] if e[5]<1 else ''))
+        j=sum(e[5]<1 for e in ev)
+        if j: print('   %d of %d in the first second after a press, where every tune has steps and knock or noise is open (items 1205, 1212); the count before has such steps in it too'%(j,k))
     print('full pedal with boost: %.0f s in all, longest %.1f s%s'%(full,best,'' if best>=3 else '; the pull 2500 to 5200 rpm in 3rd gear is still to be driven (545)')); return 0
 if __name__=='__main__': sys.exit(main(sys.argv[1:]))

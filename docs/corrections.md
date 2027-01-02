@@ -16925,3 +16925,13 @@ Trace: `disassembly/analysis/stop_press_flags_trace.txt`. Checks: `scripts/trace
 * **Best single number:** `0x0D2D74` (how fast the level follows) 0.02 to 0.15: a fifth of the false flags, steady running flags at 2.5 times normal instead of 2.7.
 * **Worse:** thresholds x 1.25 (3.5 times normal, most flags stay), `0x0D2D6C` x 4 (half the flags, 3.0 times).
 * **Not measured:** whether lasting knock would then be taken for normal. No edit advised: the steps cost little (item 1217) and may be real.
+
+---
+
+## 1219. `score_log.py` now names knock in the first second after a press; only 3 of 43 incidents in its zones are of that kind, so no verdict changes — **TOOL AND CAR LOGS; ANSWERS plan row 1219; ADDS to items 592 and 1205; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/score_press_steps_trace.txt`. Checks: `scripts/trace/emu_score_log.py` (9, all PASS).
+
+* **In the zones of the script:** highway 0 of 23, pull-away 2 of 17, rolling on 1 of 2.
+* **Changed:** such incidents are named and counted apart in words; numbers and verdicts stay as they were.
+* **`check_19g.py`** unchanged (item 1213).

@@ -1,0 +1,41 @@
+====================================================================================================================
+SHOULD THE SCORING SCRIPTS COUNT KNOCK BY SECONDS AFTER THE PRESS?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 95 row 1219, corrections item 1219)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : The incidents score_log.py counts in its five zones, for all logs of 20.18a to 20.19f, by seconds after the pedal left closed. Then the script was changed to name those of the first second, with one more test.
+Builds on      : items 592, 1205, 1212, 1213
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1219): a new tune judged by later knock, with the first second shown apart
+
+NAME THEM, BUT KEEP THE COUNT.
+  1. In its zones only 3 of 43 incidents fall in the first second after a press: highway 0 of 23, pull-away 2 of 17, rolling on 1 of 2, the others none. Taking them out would change no verdict.
+  2. score_log.py now writes the seconds behind such an incident and says how many there are. The numbers and verdicts are as before, so they can still be compared with the counts of earlier tunes.
+  3. check_19g.py was left as it is: item 1213 shows that tunes compare the same with and without the seconds.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/emu_score_log.py)
+====================================================================================================================
+       ten minutes, three steps in two incidents: [(10.0, 3, 2), (0.0, 0, 0), (0.0, 0, 0), (0.0, 0, 0), (0.0, 0, 0)]
+    S1 PASS highway minutes, steps and incidents
+    S2 PASS a change of the learned cell by 3 and a step 1 s after a lift do not count (11.03, 0, 0)
+    S3 PASS low and high gears apart, other rpm and load left out [(0.0, 0, 0), (0.1, 1, 1), (0.2, 1, 1), (0.0, 0, 0), (0.0, 0, 0)]
+    S4 PASS a day file made of the same logs adds nothing
+    S5 PASS a file without the columns is named and left out
+    S6 PASS a pull of 5 s is seen
+    S7 PASS an hour without an incident is called fewer
+    S9 PASS a step 0.7 s after a press is named, one at 4.5 s is not (item 1219)
+       nothing changed, 30 minutes: says FEWER in 6.5 %, MORE in 7.4 % of 4000 tries
+    S8 PASS each wrong verdict comes up less than one time in ten
+       highway: most incidents that give FEWER after minutes: 10: 0, 15: 1, 20: 2, 30: 4, 45: 7, 60: 11, 90: 18
+       pull-away: after minutes: 0.5: none, 1.0: 0, 2.0: 3, 3.0: 5, 5.0: 10
+    ALL PASS 9
+        Incidents in the first second after a press, 20.18a to 20.19f: highway 0 of 23, pull-away 2 of 17, rolling on 1 of 2, warm days 0 of 1, part pedal 0 of 0
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
