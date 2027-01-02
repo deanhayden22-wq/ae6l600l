@@ -16199,7 +16199,7 @@ Trace: `disassembly/analysis/turbo_spool_trace.txt`. Checks: `scripts/trace/turb
 
 * **Rise from 16 to 22 psi absolute:** 1.5 s in 5th gear at 3150 rpm, 1.1 s in 4th, 0.8 s in 3rd.
 * **Engine speed decides:** 10 % more rpm makes it about 35 % shorter.
-* **Over the year:** +4 % (uncertainty 9) without a temperature term, +18 % with one. Only 8 rises in December, so this is not settled. **Narrowed by item 956:** 12 % at most.
+* **Over the year:** +4 % (uncertainty 9) without a temperature term, +18 % with one. Only 8 rises in December, so this is not settled. **Narrowed by item 956:** 4 % slower, uncertainty 8.
 * **To settle it:** three full-pedal pulls in 4th gear from 2500 rpm, repeated each season.
 
 ---
@@ -16282,6 +16282,17 @@ Trace: `disassembly/analysis/duty_for_boost_trace.txt`. Checks: `scripts/trace/d
 
 * **Leak:** pressure at equal airflow −0.4 psi in winter, uncertainty 0.5. None seen.
 * **Turbo:** boost climbs 2.5 psi a second with the duty held high; December −0.2, uncertainty 0.6.
-* **Item 952 narrowed:** a loss of 18 % does not fit the December day; 12 % is the far end.
+* **Item 952 narrowed:** the December day is 4 % slower, uncertainty 8 % (**"12 % is the far end" stood here; that was too strong**). A loss of 18 % is unlikely, not ruled out.
 * **Duty is no measure of health:** the ECU adds duty when boost is short, so high duty goes with low boost.
 * **Still open:** one winter day only. The reference pulls of item 952 stay useful.
+
+---
+
+## 960. After a hot restart the mixture is 6 % rich for 30 s while closed loop takes up to 17 % out, and right within 1 % from 60 s on; hot intake air makes no difference — **CAR LOGS; ANSWERS plan row 760; ADDS to item 564; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/hot_restart_trace.txt`. Checks: `scripts/trace/hot_restart.py` (6, all PASS).
+
+* **15 to 30 s after a hot start:** 6 % richer than told; closed loop takes 14 to 17 % out.
+* **From 60 s on** it is right within 1 %.
+* **Heat soak:** none in the fuel. Intake air over 110 °F gives the same as under 95 °F (uncertainty 1.5 %).
+* **For log work:** leave out the first 60 s after every start when trims are used.

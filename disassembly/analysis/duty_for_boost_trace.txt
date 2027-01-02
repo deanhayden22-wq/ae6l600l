@@ -15,7 +15,7 @@ THE QUESTION (row 756): is there a boost leak or a tired turbo, which item 952 c
 NO SIGN OF EITHER.
   1. BOOST LEAK: pressure at equal airflow is 0.4 psi lower in November and December than in May to July, uncertainty 0.5. 12-9 alone is +0.2. 11-28 has only 4 pulls (-0.9).
   2. TURBO: with the duty held high boost climbs 2.5 psi a second in the middle. December against May to July: -0.2, uncertainty 0.6. The one December day (10 pulls) is -0.1 with an uncertainty of 0.2 from its own pulls. Air temperature, rpm, rpm gain and plate are taken into account.
-  3. ITEM 952 left a loss of up to 18 % open. This measure uses 243 pulls instead of single rises and narrows it: the December day itself is 4 % slower at most guess, and 12 % is the far end of what fits.
+  3. ITEM 952 left a loss of up to 18 % open. This measure uses 243 pulls instead of single rises and narrows it: the December day is 4 % slower, uncertainty 8 %. 18 % is unlikely, not ruled out.
   4. DUTY IS NO HEALTH SIGN in this car: it shows what the ECU wanted, not what the turbo needed. Taken at face value it would have shown a loss of 6 psi in winter that is not there.
 
 OBSERVED: logs. INFERRED: duty over 70 taken as the wastegate nearly shut. NOT SETTLED: only one winter day has enough pulls; the three reference pulls of item 952 are still the best check.

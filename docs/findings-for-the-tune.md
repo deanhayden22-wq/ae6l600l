@@ -108,7 +108,7 @@ Checked against the logs, not only the program. `python3 scripts/trace/year_in_t
 | First drives after a flash | let it idle warm for about 3.5 minutes in total, then key off once: idle air is learned then (933). Until then engine speed can dip under 600 rpm on a clutch-in (930) |
 | Quarter pedal | boost target asks for 4 to 14 psi more than the plate opening can give (929). From 4000 rpm one step of the pedal sensor moves the target by up to 2.4 psi (949) |
 | Airflow curve, 7.58 g/s at 1.48 V | stands 10 % over its neighbours; optional edit (942) |
-| Trims used for an airflow edit | keep only rows with the front sensor over 14.2 AFR (934) |
+| Trims used for an airflow edit | keep only rows with the front sensor over 14.2 AFR (934); leave out the first 60 s after every start, closed loop takes up to 17 % out there (960) |
 | Highway fuel | 20.19g should give about 0.7 mpg back at 75 mph and more (944) |
 | Knock by tune | 20.18 knocked 2.1 to 2.5 times as often as the others, 20.19c less than half as often (931) |
 
