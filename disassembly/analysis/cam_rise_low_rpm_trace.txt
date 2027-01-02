@@ -1,0 +1,46 @@
+====================================================================================================================
+UNDER 1750 RPM THE CAM NEEDS ABOUT 0.1 TO 0.2 S LONGER FOR THE SAME JUMP; THE ECU PUSHES NEARLY AS HARD, SO THE REST IS THE ENGINE
+====================================================================================================================
+Date           : 2027-01-02 (batch 113, row 1932, corrections item 1815)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin  (md5 92cae8275cd4f9b473a3a9e36efe6449); cam control is the same in stock and the tune (item 413)
+Method         : scripts/trace/cam_rise_low_rpm.py (3 checks, ALL PASS, about a minute): 945 jumps of the target in 61 logs of 20.19c, e and f, and the valve duty routines run from the ROM bytes.
+Builds on      : items 912 (how the cam follows), 413 (duty = hold duty + error part), 805 (kick), 1780 (rises by month)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1932): item 1780 found rises under 2000 rpm half as fast.  Oil pressure or the map?
+
+  MOSTLY THE MAP AND THE MOMENT, A SMALLER PART THE ENGINE.  With the target 8 degrees and more ahead and staying there:
+    1500 to 1750 rpm   27 % of the gap closed after 0.2 s, 74 % after 0.4 s, 94 % after 0.6 s
+    2000 to 2500 rpm   43 %, 97 %, 100 %
+  So the same jump takes 0.5 to 0.6 s in place of 0.4.  Half as fast, as in item 1780, is not what the cam can do there; it also counted slow changes of the target.
+  THE ECU pushes 4.1 % duty over the hold duty at 1625 rpm and 4.7 % from 2000 up, plus the same kick of 18.8 %.  That is not enough to explain it; what is left is oil pressure (inferred).
+  FOR A CAM EDIT UNDER 2000 RPM: the cam will follow it, about 0.2 s later than higher up.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  61 logs, 945 jumps of the target
+     1200 to 1500 rpm,  38 jumps: gap 10.6 degrees; closed after 0.2, 0.4, 0.6 s: 27%, 66%, 79% = 3, 6, 8 degrees | ECU push at 15 degrees error: 3.7 + kick 18.8 % duty
+     1500 to 1750 rpm,  88 jumps: gap 13.1 degrees; closed after 0.2, 0.4, 0.6 s: 27%, 74%, 94% = 4, 10, 12 degrees | ECU push at 15 degrees error: 4.1 + kick 18.8 % duty
+     1750 to 2000 rpm, 114 jumps: gap 14.6 degrees; closed after 0.2, 0.4, 0.6 s: 34%, 87%, 100% = 5, 13, 15 degrees | ECU push at 15 degrees error: 4.5 + kick 18.8 % duty
+     2000 to 2500 rpm, 269 jumps: gap 16.5 degrees; closed after 0.2, 0.4, 0.6 s: 43%, 97%, 100% = 7, 15, 17 degrees | ECU push at 15 degrees error: 4.7 + kick 18.8 % duty
+     2500 to 3000 rpm, 277 jumps: gap 16.1 degrees; closed after 0.2, 0.4, 0.6 s: 50%, 96%, 99% = 8, 15, 16 degrees | ECU push at 15 degrees error: 4.7 + kick 18.8 % duty
+     3000 to 4000 rpm, 155 jumps: gap 13.7 degrees; closed after 0.2, 0.4, 0.6 s: 44%, 93%, 102% = 6, 13, 14 degrees | ECU push at 15 degrees error: 4.7 + kick 18.8 % duty
+  L1 PASS gap 13.1 at 1500 to 1750 rpm, 16.5 at 2000 to 2500
+  L2 PASS closed after 0.2 s 27% against 43%, 0.4 s 74% against 97%, 0.6 s 94% against 100%
+  R1 PASS push over the hold duty 4.1 against 4.7 %, the kick the same
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * Soon after the start of a log the cam often stands still for 1 to 4 s with the target well ahead, also warm: most likely it has not learned its zero yet (item 127, inferred).  Of 53 such stays of 0.8 s and more in the
+    20.19c, e and f logs (side search, not in the script) 37 lie in the first minute of a log; the other 16 were not looked into.  The first minute is left out here.
+  * Two tables of the kick, 0x0AF7E0 (rpm) and 0x0AF778 (coolant), are 1.0 throughout.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * One cam, one log channel, steps of 1 degree and 40 ms.  The target is worked out from the log, not logged.
+  * Oil pressure is not logged.  That it is the reason is inferred from what is left over.

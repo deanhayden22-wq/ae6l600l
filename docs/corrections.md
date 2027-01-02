@@ -21650,7 +21650,7 @@ Trace: `disassembly/analysis/cam_rise_over_a_year_trace.txt`. Script: `scripts/t
 * **Not slower:** 50, 52, 48 in the first three folders (May, June), 53, 52, 52 in the last three (November, December). 2,109 rises after a pedal press.
 * **To watch:** no code comes for a slow cam (item 1730). In a normal warm drive this number should be over 35; under 25 means a slow cam (inferred). The script prints a new folder as one more line.
 
-Not separated: why rises under 2000 rpm are slower (oil pressure or small map values). One cam only.
+Why rises under 2000 rpm are slower: item 1815. One cam only.
 
 ---
 
@@ -21706,3 +21706,20 @@ Trace: `disassembly/analysis/batch_111_checks_trace.txt`.
 * **Done twice without knowing:** rows 1903 (items 1788, 1791) and 1906 (items 1773, 1786). They agree. Only item 1786 finds P0011 with a slow cam and pulls in a row.
 * **Two items carry the number 1790:** steady knock on `steady-weak-knock-2027-01-02`, the script for a loud cylinder on `loud-cylinder-check-2027-01-02`. Name the branch with it until the lines are joined.
 * **Corrected:** lasting knock goes quiet in a pull as fast as in steady running.
+
+---
+
+## 1815. Under 1750 rpm the cam needs 0.5 to 0.6 s for a jump that takes 0.4 s from 2000 rpm up; the ECU pushes nearly as hard, so the rest is the engine — **CAR LOGS AND EMULATION; ANSWERS plan row 1932; CLOSES the open point of item 1780; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/cam_rise_low_rpm_trace.txt`. Script: `scripts/trace/cam_rise_low_rpm.py` (3 checks, ALL PASS).
+
+| Gap closed after | 0.2 s | 0.4 s | 0.6 s |
+|---|---|---|---|
+| 1500 to 1750 rpm | 27 % | 74 % | 94 % |
+| 2000 to 2500 rpm | 43 % | 97 % | 100 % |
+
+* **945 jumps** of the target by 8° and more, warm, 20.19c, e and f.
+* **The ECU's push** over the hold duty is 4.1 % at 1625 rpm and 4.7 % from 2000, plus the same kick of 18.8 %. What is left is oil pressure (inferred).
+* **Half as fast in item 1780** was mostly slow changes of the target, not the cam.
+* **For a cam edit under 2000 rpm:** the cam follows it, up to 0.2 s later than higher up.
+* **Soon after a log starts** the cam can stand still for 1 to 4 s with the target well ahead, also warm (37 of 53 such stays; most likely its zero is not learned yet). Leave the first minute out.
