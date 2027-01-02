@@ -17547,8 +17547,7 @@ Trace: `disassembly/analysis/front_oxygen_cells_trace.txt`. Emulation: `scripts/
 * **Stuck test (P2195, P2196):** `[2368]` and `[2370]` hold the front lambda of the last test × 32768; `[2378]` the swing that proved the sensor moves.
 * **Drive counters:** `[2358]` / `[2360]` for P2196, `[235C]` / `[2364]` for P2195, `[238C]` / `[2390]` for the slow test; once per drive at most.
 * **Catalyst:** `[94B0]` = 1 when the front sensor's factor for P0420 is ready; the catalyst test waits for it.
-* **Constant:** the front sensor test swings the fuel round the AFC of the moment before it, kept in 0.9 to 1.1 (`[93E4]`; this line said 1.0, corrected by item 1612).
-* **Constant:** ~~the front sensor test always swings the fuel round lambda 1.0 (`[93E4]`)~~ **Corrected by item 1706:** it swings round the AFC factor of just before the test, 0.9 to 1.1.
+* **Constant:** the front sensor test swings the fuel round the AFC of the moment before it, kept in 0.9 to 1.1 (`[93E4]`; this line said 1.0, corrected by items 1612 and 1706).
 
 No lever. To judge the front sensor, read u16 `0xFFFF2438` once, parked, after a cruise: its delay in ms (424 is the limit), valid when byte `0xFFFF2470` is 0.
 
@@ -18823,8 +18822,7 @@ Trace: `disassembly/analysis/limit_pairs_trace.txt`. Emulation: `scripts/trace/e
   - Lower: "TD Activation Thresholds" both, "Feedback Correction Minimum Load" and its upper rpm, the upper rpm and load ends of the Rough and Fine Correction ranges, the lower rpm end of Fine Correction (`0x0D2F6C`).
 - **Moved apart:** the gap grows. A cut of 7200 with the resume left at 6680 rpm holds fuel off for 520 rpm.
 - **20 more pairs** have a third limit on the cell or a timer behind the flag; there a flag can stick. They are listed in the trace.
-- **Not run one by one:** pairs that go through the helper `0x0BE800` as limit and gap (the lower rpm end of Feedback Correction, the lower ends of Rough Correction, the lower load end of Fine Correction). For the helper itself the upper number decides. Run since: item 1728.
-- **Not run one by one:** pairs that go through the helper `0x0BE800` as limit and gap (the lower rpm end of Feedback Correction, the lower ends of Rough Correction, the lower load end of Fine Correction). For the helper itself the upper number decides. **Run since: item 1729, the upper number decides in all of them.**
+- **Not run one by one:** pairs that go through the helper `0x0BE800` as limit and gap (the lower rpm end of Feedback Correction, the lower ends of Rough Correction, the lower load end of Fine Correction). For the helper itself the upper number decides. **Run since, items 1728 and 1729: the upper number decides in all of them.**
 - **Lever:** none. Rule for an edit: move both numbers by the same amount.
 
 ---
@@ -21176,8 +21174,7 @@ Trace: `disassembly/analysis/blind_ignition_trace.txt`. Checks: `scripts/trace/b
 * **FBKC while IAM is learned:** a knock from 0 shows as **−1.4**, then −1.05, −0.7, −0.35, 0 in four passes, not −1.05 (corrects item 903).
 * **`0xFFFF8290` is not the last FLKC step.** As tuned nothing writes it. Do not log it (corrects item 411).
 * **Knock window:** 35° up to 3,600 rpm, 40° at 4,000, 45° at 4,400, 50° from 4,800 (corrects item 156). Two pages said the knock counters miss none; they miss one on the very next firing (item 532).
-* **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (run and seen in the logs in item 1720; each new press starts again with a whole pull).
-* **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (from the bytes; run since, item 1709).
+* **Tip-in timing pull:** the second pull in a window is about half the first, the third nearly nothing (run since in items 1709 and 1720, and seen in the logs; each new press starts again with a whole pull).
 * **Three more wrong sentences** were about code that never runs. No tune number changes.
 
 ---
@@ -22409,6 +22406,18 @@ Trace: `disassembly/analysis/joined_lines_pass_trace.txt`. Tools: `scripts/join_
 * **What failed:** `emu_claude_md.py` and `emu_tune_edits.py` had gaps and are mended. `emu_names_for_traced_functions.py` and `emu_old_names_in_notes.py` only ask for old wording and are left.
 * **Doubled numbers:** 1300, 1301, 1602, 1604, 1611, 1707, 1723, 1729, 1742 and 1790 on different lines, and 38 in main. Name the branch with the number until the lines are joined. Eight plan rows were answered twice.
 * **Not run on the joined copy:** the standard list of `run_checks.py`, `emu_stock_tip_in.py` to its end, and four more named in the trace.
+* **After the join of 2027-01-02** these numbers stand for two texts each in this file. They were not renumbered; name the subject with the number:
+  1300: `lean_moments`; `alarm_causes`
+  1302: `idle_airflow_bump`; `curve_bumps`
+  1602: `limits_near_driving`; `air_path_under_boost`
+  1604: `ssm_ids`; `health_check`
+  1611: `signed_cells`; `alarms_and_reviews`
+  1707: `byte_for_stored_code`; `warm_start_learned_air`
+  1723: `fault_modes_in_one_command`; `stuck_cam_signs`
+  1729: `sensor_a_little_wrong_19g`; `limit_pairs_helper`
+  1742: `disturbed_output_edge`; `one_disturbed_edge`
+  1790: `loud_cylinder`; `steady_weak_knock`
+
 ---
 
 ## 1780. The logged cam is as fast in December as in May: the fastest quarter of its rises is 37 to 53 degrees per second in every folder — **CAR LOGS; ANSWERS plan row 1902; ADDS to items 912 and 1730; 2027-01-02; SINGLE READER**

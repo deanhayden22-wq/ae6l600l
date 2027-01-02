@@ -816,18 +816,12 @@
 | `0x0C51E4` | front_o2_test_gate_limit_9 | f32 | 0.9 | same | **it** > ? | `0x0693EC` front_o2_test_gate |
 | `0x0C51E8` | front_o2_test_gate_front_half_swing_middle_limit_high | f32 | 1.05 | same | [9414] > **it** | `0x0693EC` front_o2_test_gate |
 | `0x0C51EC` | front_o2_test_gate_front_half_swing_middle_limit_low | f32 | 0.95 | same | **it** > [9414] | `0x0693EC` front_o2_test_gate |
-| `0x0C51F0` | front_o2_swing_middle_prepare_front_test_centre_lambda_ceiling | f32 | 1.1 | same | [93E4] = limit(smooth([76D4], [93E4], 1), 0.9 to **it**) | `0x069856` front_o2_swing_middle_prepare |
-| `0x0C51F4` | front_o2_swing_middle_prepare_front_test_centre_lambda_floor | f32 | 0.9 | same | [93E4] = limit(smooth([76D4], [93E4], 1), **it** to 1.1) | `0x069856` front_o2_swing_middle_prepare |
-| `0x0C51F8` | front_o2_swing_middle_prepare_front_test_centre_lambda_smoothing | f32 | 1 | same | [93E4] = limit(smooth([76D4], [93E4], **it**), 0.9 to 1.1) | `0x069856` front_o2_swing_middle_prepare |
+| `0x0C51F0` | front_o2_test_averages_front_test_fuel_centre_ceiling | f32 | 1.1 | same | [93E4] = limit(smooth([76D4], [93E4], 1), 0.9 to **it**) | `0x069856` front_o2_swing_middle_prepare |
+| `0x0C51F4` | front_o2_test_averages_front_test_fuel_centre_floor | f32 | 0.9 | same | [93E4] = limit(smooth([76D4], [93E4], 1), **it** to 1.1) | `0x069856` front_o2_swing_middle_prepare |
+| `0x0C51F8` | front_o2_test_averages_front_test_fuel_centre_smoothing | f32 | 1 | same | [93E4] = limit(smooth([76D4], [93E4], **it**), 0.9 to 1.1) | `0x069856` front_o2_swing_middle_prepare |
 | `0x0C51FC` | front_o2_swing_middle_prepare_front_o2_signal_smooth_smoothing | f32 | 0.25 | same | [93E8] = smooth([77C8], [93E8], **it**) or smooth(?, [93E8], **it**) | `0x069856` front_o2_swing_middle_prepare |
 | `0x0C5200` | front_o2_swing_middle_prepare_front_test_middle_lambda_step_up | f32 | 0 | same | [93EC] = ([93E8] + **it**) | `0x069856` front_o2_swing_middle_prepare |
 | `0x0C5204` | front_o2_swing_middle_prepare_front_target_slow_mean_smoothing | f32 | 1 | same | [93F0] = smooth([77C8], [93F0], **it**) or smooth(?, [93F0], **it**)<br>returns smooth([77C8], [93F0], **it**) or smooth(?, [93F0], **it**) | `0x069856` front_o2_swing_middle_prepare |
-| `0x0C51F0` | front_o2_test_averages_front_test_fuel_centre_ceiling | f32 | 1.1 | same | [93E4] = limit(smooth([76D4], [93E4], 1), 0.9 to **it**) | `0x069856` front_o2_test_averages |
-| `0x0C51F4` | front_o2_test_averages_front_test_fuel_centre_floor | f32 | 0.9 | same | [93E4] = limit(smooth([76D4], [93E4], 1), **it** to 1.1) | `0x069856` front_o2_test_averages |
-| `0x0C51F8` | front_o2_test_averages_front_test_fuel_centre_smoothing | f32 | 1 | same | [93E4] = limit(smooth([76D4], [93E4], **it**), 0.9 to 1.1) | `0x069856` front_o2_test_averages |
-| `0x0C51FC` | front_o2_test_averages_front_o2_signal_smooth_smoothing | f32 | 0.25 | same | [93E8] = smooth([77C8], [93E8], **it**) or smooth(?, [93E8], **it**) | `0x069856` front_o2_test_averages |
-| `0x0C5200` | front_o2_test_averages_front_test_middle_lambda_step_up | f32 | 0 | same | [93EC] = ([93E8] + **it**) | `0x069856` front_o2_test_averages |
-| `0x0C5204` | front_o2_test_averages_front_target_slow_mean_smoothing | f32 | 1 | same | [93F0] = smooth([77C8], [93F0], **it**) or smooth(?, [93F0], **it**)<br>returns smooth([77C8], [93F0], **it**) or smooth(?, [93F0], **it**) | `0x069856` front_o2_test_averages |
 | `0x0C5208` | o2test_afc_step_hold_limit_3 | f32 | 2 | same | \|? - ?\| > **it** | `0x0699AC` o2test_afc_step_hold |
 | `0x0C520C` | o2test_afc_step_hold_limit_4 | f32 | 2 | same | ? > **it** | `0x0699AC` o2test_afc_step_hold |
 | `0x0C5210` | o2test_afc_step_hold_front_test_fuel_centre_limit_low | f32 | 0 | same | [93E4] > **it** | `0x0699AC` o2test_afc_step_hold |
@@ -1808,7 +1802,7 @@
 | `[A4E8]` | rear_rise_step_last |
 | `[A4EC]` | rear_rise_heater_warm_passes |
 | `[A4EE]` | rear_rise_heater_on_passes |
-| `[A4F2]` | rear_rise_steady_passes |
+| `[A4F2]` | rear_rise_give_up_passes |
 | `[A4F4]` | rear_rise_passes_still_low |
 | `[A4F6]` | rear_rise_passes_waiting |
 | `[A4F8]` | rear_rise_passes_after_cut |

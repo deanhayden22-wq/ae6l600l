@@ -194,8 +194,6 @@ Overnight cold engine; once with the compressor off, once with defrost on. 12 by
 | `0xFFFF7FBC` | float | ColdTim2 | When does the cold-start retard end? | half a second after the pedal is pressed | 920, 926 |
 | `0xFFFF63D4` | float | AirSum | same | grams of air since the start, held during fuel cuts | 920 |
 | `0xFFFF8000` | float | ColdTim3 | Is the second retard hidden by the compressor? | 4.92 with the compressor off, 0 with it on (ACon in logcfg.txt) | 926, 938 |
-| `0xFFFF63D4` | float | AirSum | same | grams of air since the start | 920 |
-| `0xFFFF8000` | float | ColdTim3 | Is the second retard hidden by the compressor? | 4.92 with the compressor off, 0 with it on | 926, 938 |
 
 ## N. Town driving with shifts and lifts: sudden timing drops
 
@@ -225,11 +223,11 @@ Fifteen minutes, warm. 12 bytes.
 | Engine off, key on | `0xFFFF2060` | byte | Has the ECU ever had an internal fault? | 0 = none since the battery was connected; else read 12 bytes per entry from `0xFFFF2064` | 372 |
 | Engine off, key on | `0xFFFF6C4C` | byte | Has a self-test ever failed? | 128 or more = a stored fault number; `0xFFFF6C4D` is the second | 321 |
 | Right after a hard drive, before key-off | `0xFFFF5BAE` | byte | Did the ECU run out of time? 13 bytes | all 0 = never | 398 |
-| After any flash, before a drive | `0xFFFFA374` | byte | Are the code tests of this drive finished? (not P0171, P0172 and misfire) | 0 = yes | 344, 1612 |
+| After any flash, before a drive | `0xFFFFA374` | byte | Are all code tests finished? | 0 = yes | 344 |
 | With a misfire code, before clearing | `0xFFFF259C` | float | Where did it misfire? | rpm; load % at `0xFFFF25A4`, coolant at `0xFFFF25AC` | 342 |
 | When logged speed stands at 6.2 mph | `0xFFFF5E40` | byte | Is it the network fault? | 1 = yes; needs a restart | 388 |
 | When the CRUISE lamp blinks | `0xFFFF20DA` | byte | Why is cruise refused? | reason number, see item 287 | 333 |
-| Once, before the first RAM patch: one drive with a key-off, `logs/logcfg_ram_check.txt` | `0xFFFFB740` | float | Is the free RAM really unused? | 0, and `0xFFFFB900`, `0xFFFFBC00`, `0xFFFFBEF0` too; the file also reads five cells from `0xFFFF3D20` to `0xFFFF3FE4`, which must never change | 472 |
+| Once, before the first RAM patch: `scripts/liveview/ram_test.py` parked, then one normal drive, then `ram_test.py drive` before switching off | `0xFFFFB740` | 1,984 bytes, and 736 from `0xFFFF3D20` | Is the free RAM really unused, and does writing it work? | every line PASS. It reads every byte, so it replaces `logs/logcfg_ram_check.txt`, which watches 9 spots. Key-off survival is `keep_test.py` | 472 |
 | Warm, engine off | `0xFFFF2150` | float | Does the throttle rest position move? | compare on two days with `0xFFFF2158`, `0xFFFF625C` | 338 |
 
 ## Not on this list

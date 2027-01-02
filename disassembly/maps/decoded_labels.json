@@ -128676,7 +128676,7 @@
    "address": "0xFFFF94B4",
    "kind": "ram",
    "name": "front_o2_test_fuel_side_94B4",
-   "comment": "u8: 1 = half of the swing with LESS fuel (step at or below its middle), 0 = more fuel or test off. Not the sensor. Written by 0x069B10. (item 1706)",
+   "comment": "u8: 1 = half of the swing with LESS fuel (step at or below its middle), 0 = more fuel or test off. Means nothing while [94B1] = 0. Not the sensor. Written by 0x069B10. (items 1610, 1706)",
    "trace": "disassembly/analysis/front_test_two_sides_trace.txt",
    "item": 1706,
    "cluster": "front_test_two_sides",
