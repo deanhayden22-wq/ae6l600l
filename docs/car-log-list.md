@@ -191,11 +191,8 @@ Overnight cold engine; once with the compressor off, once with defrost on. 12 by
 | Address | Type | Channel | Question | What the answer means | Item |
 |---|---|---|---|---|---|
 | `0xFFFF7FBC` | float | ColdTim2 | When does the cold-start retard end? | half a second after the pedal is pressed | 920, 926 |
-| `0xFFFF63D4` | float | AirSum | same | grams of air since the start | 920 |
-| `0xFFFF8000` | float | ColdTim3 | Is the second retard hidden by the compressor? | 4.92 with the compressor off, 0 with it on | 926, 938 |
 | `0xFFFF63D4` | float | AirSum | same | grams of air since the start, held during fuel cuts | 920 |
-| `0xFFFF8000` | float | ColdTim3 | Is the second retard hidden by the compressor? | 4.92 with the compressor off, 0 with it on | 938 |
-| `0xFFFF5BE3` | byte | ACon2 | same | 1 = compressor asked for | 938 |
+| `0xFFFF8000` | float | ColdTim3 | Is the second retard hidden by the compressor? | 4.92 with the compressor off, 0 with it on | 926, 938 |
 
 ## N. Town driving with shifts and lifts: sudden timing drops
 

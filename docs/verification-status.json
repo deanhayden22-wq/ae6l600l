@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 14:22",
+ "generated": "2027-01-02 14:57",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 1073
+  "disassembly_corpus_files": 1074
  },
  "taxonomy": [
   {
@@ -17704,7 +17704,7 @@
    "evidence": [
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/ageing_front_sensor_trace.txt, disassembly/analysis/claude_md_trace.txt, disassembly/analysis/hole9_afl_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/ageing_front_sensor_trace.txt, disassembly/analysis/claude_md_trace.txt, disassembly/analysis/hole9_afl_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BYTES",
@@ -99150,7 +99150,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "11 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
+     "detail": "12 file(s): disassembly/analysis/avcs_monitors_trace.txt, disassembly/analysis/code_snapshot_values_trace.txt, disassembly/analysis/diag_tasks_raw.txt ..."
     }
    ],
    "flag": "UNMAPPED"

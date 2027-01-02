@@ -146,7 +146,7 @@ These exist because confident-but-wrong answers have been produced here before.
 hit rates, the triage-before-decode sequence, and the standing rules that each
 cost something to learn. Read it before starting a new line of analysis.
 **Part 1 (2026-11-27) is the function programme.** Its table of rows and `docs/corrections.md` (items 106 on) say what is done:
-by 2026-12-30 95.7 % of the code is analysed. Left undescribed on purpose: the anti-theft and access-lock code.
+by 2027-01-02 97.0 % of the code is analysed. Left undescribed on purpose: the anti-theft and access-lock code.
 **[`docs/findings-for-the-tune.md`](docs/findings-for-the-tune.md) is the one-page result.** Read it before a tune question.
 
 **[`docs/open-holes.md`](docs/open-holes.md)** holds the open points that need
@@ -613,7 +613,7 @@ after label-based reasoning had failed on all of them:
 3. **Decode the consumer.** A claim that survives only because nobody decoded the
    consuming function is not verified, however many artifacts repeat it.
 
-## How much of this ROM is actually known (measured 2026-08-19; code figures re-measured 2026-12-30)
+## How much of this ROM is actually known (measured 2026-08-19; code figures re-measured 2027-01-02)
 
 Quote these rather than re-deriving them, and do not confuse the layers.
 
@@ -628,9 +628,9 @@ image        1,048,576 bytes
 | layer | figure |
 |---|---|
 | code **reached by control flow** (`function_census.py`) | **286,174 instructions = 572,348 bytes in 5,095 functions** (5,146 before item 119 removed 52 false entries) — the block above is a 256-byte classifier that files FPU-dense code and literal pools under `float_data` |
-| code **analysed** — in a verified file that states what it does | **273,811 instructions = 95.7 % of code** (26.0 % after batch 6; census `analysed_pct`; the `*_raw.txt` listing dumps do not count, item 108) |
-| functions ≥90 % analysed / never listed | 4,300 / 744 of 5,095. Together 4.3 % of the code; about two thirds of it is anti-theft code left alone on purpose |
-| names settled by a trace (`decoded_labels.json`) | 4,944 functions, 7,627 RAM cells, 312 ROM addresses. Most RAM names of items 444-449 only say who writes the cell |
+| code **analysed** — in a verified file that states what it does | **277,623 instructions = 97.0 % of code** (26.0 % after batch 6; census `analysed_pct`; the `*_raw.txt` listing dumps do not count, item 108) |
+| functions ≥90 % analysed / never listed | 4,986 / 102 of 5,095. What is not analysed is 3.0 % of the code, much of it anti-theft code left alone on purpose |
+| names settled by a trace (`decoded_labels.json`) | 5,009 functions, 8,005 RAM cells, 5,652 ROM addresses. Most RAM names of items 444-449 only say who writes the cell |
 | table descriptors decoded from bytes | 1,094 |
 | …**named** by a definition | **147** |
 | …**unnamed** | **947** (open-holes #7) |

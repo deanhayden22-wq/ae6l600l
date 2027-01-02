@@ -21673,3 +21673,15 @@ Trace: `disassembly/analysis/slow_counters_trace.txt`. Checks: `scripts/trace/sl
 * **While driving or at idle** only four more act: the tumble valve fault time `[90B6]`, two cells of the throttle safety, and the small after-start fuel term `[7A1C]`.
 * **In a start** the known ones: stumble score, after-start fuel and air, a timing wait.
 * Nothing in the tune moves, and nothing needs a log.
+
+---
+
+## 1776. Today's lines pass together once joined; three checks had aged, none of them about the ROM; eleven item numbers stand for two texts — **ANSWERS plan rows 1306, 1307, 1827 and 1936; 2027-01-02; CHECK OF THE SCRIPTS AND NOTES**
+
+Trace: `disassembly/analysis/joined_lines_pass_trace.txt`. Tools: `scripts/join_lines.py --tips` / `--twice`, `scripts/trace/run_checks.py`.
+
+* **Joined in a scratch copy,** all gates are clean. Nothing was merged in the repo.
+* **Hidden failures:** 77 older scripts print FAIL but end as if all was well, so the runner counted them as passed. It no longer does. Of 73 that finished, 66 passed at once.
+* **What failed:** `emu_claude_md.py` and `emu_tune_edits.py` had gaps and are mended. `emu_names_for_traced_functions.py` and `emu_old_names_in_notes.py` only ask for old wording and are left.
+* **Doubled numbers:** 1300, 1301, 1602, 1604, 1611, 1707, 1723, 1729, 1742 and 1790 on different lines, and 38 in main. Name the branch with the number until the lines are joined. Eight plan rows were answered twice.
+* **Not run on the joined copy:** the standard list of `run_checks.py`, `emu_stock_tip_in.py` to its end, and four more named in the trace.

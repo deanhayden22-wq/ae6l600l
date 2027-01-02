@@ -1,0 +1,87 @@
+JOINED LINES: DO THE SCRIPTS PASS TOGETHER, AND WHICH NUMBERS STAND FOR TWO THINGS
+Item 1776, plan rows 1306, 1307, 1827 and 1936.  2027-01-02.  No ROM code was decoded here: this is a check of the scripts and notes.
+
+1. THE JOIN (observed)
+   All ends of today's lines were joined into origin/main in a scratch clone with scripts/join_lines.py, without
+   lane3-idle-trim-curve-shape-2027-01-02 (see 4).  scripts/check.sh there ends with "All gates clean."
+   Nothing in the repo was merged.
+   Settled by hand: scripts/after_a_drive.py.  Two lines each added something to the same place; both additions are kept.
+   Taken from the later line, to be looked at by a person: every_flag_byte.py, constants_sides.py, constants_sides_steered.py.
+   Lines where both versions now stand: corrections.md (4), car-log-list.md (2), constants/self-tests.md (3),
+   front_oxygen_cells_trace.txt (1).
+
+2. THE SCRIPTS (observed)
+   Batches 106 to 109 and their neighbours: about 35, all pass on the joined copy.
+   Batches 110 and 111: 12 run and passed on the joined copy; coil_left_on.py and three_findings_again.py were still
+   running when this was written (both pass on their own branches by their items).
+   Older scripts that print FAIL but end without an error code, so run_checks.py used to count them as passed: 77 run.
+   66 passed at once.  4 were still running when this was written: lanes_compare.py, sensor_faults_newest_19g.py,
+   start_bits_on_the_road.py, throttle_checks_newest_19g.py.  The other 7:
+     emu_claude_md.py                   numbers in CLAUDE.md were out of date; mended here, passes
+     emu_tune_edits.py                  two gaps in the script, not in the ROM: it did not know that 0x0355B8 reads the rear sensor
+                                        limits 0x0357C8 (a defined table since 2027-01-01), and it did not read the list of known
+                                        edits in docs/allocation.json.  Mended here, passes: 101 of 126 changes act, 25 do not,
+                                        the same 25 as docs/tune-edits.md lists
+     emu_names_for_traced_functions.py  asks that 50 comments still carry an old item tag; 44 do.  None is wrong.  Left
+     emu_old_names_in_notes.py          name blocks at the top of older notes are out of date; old_names_in_notes.py --apply
+                                        makes them again.  Left
+   Called without the argument it needs: emu_tables_at_real_points.py (passes with "check").
+   Slow, not failed: emu_rear_trim_copy.py (over 15 minutes on a busy computer) passes when left to finish.
+   emu_stock_tip_in.py ran over 15 minutes too and was NOT run again: open.
+   NOT run on the joined copy: the standard list of run_checks.py (about 40 scripts).
+
+3. WHAT CHANGED IN THE TOOLS
+   run_checks.py     a script that prints FAIL counts as failed; 40 minutes in place of 15
+   join_lines.py     --tips in 7 s in place of over 2 minutes; --twice; --hand FOLDER for files a person settled;
+                     a script two lines wrote no longer stops the join, it is named at the end
+
+4. NUMBERS AND ROWS THAT STAND FOR TWO THINGS (scripts/join_lines.py --twice, as of this item)
+  item numbers that stand for two texts: 11
+    38
+       main                                                 Three CL/OL tables reported as "all zeros" were read as float32 — **FIXED 2026-07-28**
+       main                                                 The cruise/non-cruise blend ratio was the wrong address, and the whole subsystem was documented in the wrong place — **FIXED 2026-07
+    1300
+       lane3-idle-trim-curve-shape-2027-01-02               Of eight lean moments since 20.18a five are real and three are mostly the wideband being 0.2 s late; 9 of 13 deep knocks come within
+       idle-airflow-bump-2027-01-02                         The 8 lean moments since 20.18a have no common map cell: 2 are only the sensor reading late, 3 are fast load rises, 3 last up to a s
+       tune-or-season-2027-01-02                            Of the 8 lean moments since 20.18a five are load rises, mostly the 0.24 s delay of the wideband; three with load held have no cause 
+    1301
+       lane3-idle-trim-curve-shape-2027-01-02               The drop in knock after 20.18 is the tune, not the season: a seventh of the hits at equal intake air and load (range 0.02 to 0.33), 
+       idle-airflow-bump-2027-01-02                         The 13 deep knock steps since 20.18a are quick doubles, 9 of them within 2.5 s of the pedal leaving closed and 7 under 25 mph; load,
+    1602
+       signed-cells-2027-01-02                              Fixed limits close to what the car does: at load 3.5 FLKC stops learning, and the logs reach 3.48 — **CAR LOGS; ANSWERS plan row 160
+       fault-memory-scan-tool-blind-2027-01-02              The air path past the throttle in a pull: at most about 4 g/s goes backwards, which makes the mixture richer, never leaner — **ANSWE
+    1604
+       signed-cells-2027-01-02                              171 RAM cells have a standard logger id; of the 67 channels on the car-log list 12 have one — **ANSWERS plan row 1602; EXTENDS item 
+       lost-crank-tooth-2027-01-02                          Health check: coasting gives a second value for the air past the throttle, and it says the same: 1.4 to 1.6 g/s since 20 November — 
+    1611
+       signed-cells-2027-01-02                              18 RAM cells are read as signed, 16 of them in the throttle motor control; none is on a log list — **ANSWERS plan row 1603; CORRECTS
+       blind-fault-tests-2-2027-01-02                       The alarms now also show injectors that are open all the time; nothing else of weight in the log reviews was missed — **ANSWERS plan
+    1707
+       broken-wire-in-a-log-2027-01-02                      One byte shows a stored trouble code in a log: `0xFFFFAD44` is 1 from the first failure of 87 codes; the two-drive codes such as P00
+       kept-values-checked-first-2027-01-02                 A warm start with too little air is almost normal if the air went slowly, and bad if it went at once; the edge is 0.7 g/s — **ANSWER
+    1723
+       limit-and-gap-pairs-2027-01-02                       `after_a_drive.py` now says whether a stored code was changing the engine; the lamp byte fits into every log only in place of anothe
+       byte-cells-cold-hot-start-2027-01-02                 A hanging cam shows only in the "avcs" column, and that column also tells on the cam that is not logged; 24 hours of logs are clean 
+    1729
+       limit-and-gap-pairs-2027-01-02                       The newest 20.19g is as tolerant of a slightly wrong sensor as 20.19f: at most 1.3 points more fuel change and 0.13 degrees more tim
+       byte-cells-cold-hot-start-2027-01-02                 Limit pairs that use the shared helper `0x0BE800`: the upper number decides in all of them, also at the bottom ends of the knock win
+    1742
+       self-tests-on-one-page-2027-01-02                    One disturbed timer value puts itself right, but a missed switch-on time can silence two coils for 0.13 s — **ANSWERS plan row 1815;
+       batch-109-checks-together-2027-01-02                 One disturbed edge costs the wastegate at most 0.29 s and an injector one injection (2027-01-02)
+    1790
+       loud-cylinder-check-2027-01-02                       A script for the next log finds a cylinder that is loud all the time, which FBKC and the knock counters cannot show (row 1901; follo
+       batch-113-rows-2027-01-02                            With knock at every firing the ECU ends with no timing taken out and the knock goes on; FBKC 0 and IAM 1 do not prove a quiet engine
+  plan rows answered by two items: 8
+    1301: item 1300 (lane3-idle-trim-curve-shape-2027-01-02), item 1301 (idle-airflow-bump-2027-01-02)
+    1303: item 1301 (lane3-idle-trim-curve-shape-2027-01-02), item 1303 (tune-or-season-2027-01-02)
+    1604: item 1610 (blind-fault-tests-2-2027-01-02), item 1706 (kept-values-checked-first-2027-01-02)
+    1715: item 1720 (lost-crank-tooth-2027-01-02), item 1709 (broken-wire-in-a-log-2027-01-02)
+    1720: item 1728 (limit-and-gap-pairs-2027-01-02), item 1729 (byte-cells-cold-hot-start-2027-01-02)
+    1816: item 1708 (kept-values-checked-first-2027-01-02), item 1753 (batch-109-checks-together-2027-01-02)
+    1903: item 1791 (codes-over-rolling-restart-2027-01-02), item 1788 (batch-113-rows-2027-01-02)
+    1906: item 1773 (slow-two-byte-counters-2027-01-02), item 1786 (loud-cylinder-check-2027-01-02)
+
+   Number 38 is doubled inside main itself since July.
+   Left out of the join: lane3-idle-trim-curve-shape-2027-01-02.  Its items 1300 to 1302 answer the same rows as
+   items 1300 to 1303 of the other lines.  Different methods, same answer: the drop in knock is the tune, not the season.
+   scripts/trace/tune_or_season.py was in neither script folder of tune-or-season-2027-01-02, whose item 1303 names it; added here.
