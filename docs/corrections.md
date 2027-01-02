@@ -21636,3 +21636,15 @@ Trace: `disassembly/analysis/highest_boost_19g_trace.txt`. Emulation with a turb
 - **No code** in any of the 24 pulls.
 - **Limit:** the gain at half pedal hangs on a guess of what a part-open plate takes away. The ceiling does not.
 - **Lever:** none needed.
+
+## 1760. Key off and on again while rolling: back within 0.2 s the engine just goes on; later the ECU restarts itself and gives fuel and spark again about 0.2 s after its program runs, at any speed (row 1822; closes an open point of item 1128)
+
+Trace: `disassembly/analysis/key_off_while_rolling_trace.txt`. Emulation: `scripts/trace/key_off_while_rolling.py` (6 checks, all PASS), 20.19c and stock.
+
+- **Key off:** fuel stops after 24 ms, spark after 0.54 s, the plate closes at once.
+- **Key back within about 0.2 s:** fuel is back in 13 to 28 ms. No restart.
+- **Later:** the ECU resets itself (item 269). The new start holds fuel and spark for 0.2 s (word `0xFFFF2220` = 25 passes), then pedal and timing are as before within 1 s.
+- **Mixture after it:** that of a hot start, pulse 12 % longer after 1 s and about a third after 5 s. A short black puff or an AFR near 11 there is normal.
+- **No code, and no learned value lost.**
+- **Not covered:** the time the reset itself takes, and whether codes set during that drive survive.
+- **Lever:** none. Do not try it on the road: the steering can lock.
