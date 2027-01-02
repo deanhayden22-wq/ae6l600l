@@ -18,7 +18,7 @@ THE QUESTION (row 45): how is the pedal zero learned, and can a bad learn shift 
      The sensor minus its zero, less a dead travel of 0.56, spread over about 12.8 units is the pedal percent [64D8] [P1].
 
   2. LEARNING (0x021416).  The zero moves DOWN only, when the pedal is let go and steady at a standstill (below 28 km/h, off again from 30),
-     by at most 0.0645 per press and release [Z1].  A quick release or a moving car teaches nothing; nor does a pedal not fully released [Z2].
+     by at most 0.0645 per press and release [Z1] (after a memory loss the first release learns it in one go, item 1139).  A quick release or a moving car teaches nothing; nor does a pedal not fully released [Z2].
      It goes back UP by 0.0322 at most once per start, and only after a full learn has been stored: [21FE] = 1 (0x02150C).
 
   3. HOW BAD CAN IT GET.  One false low reading moves the zero by 0.065, which adds about 0.5 % pedal at the same foot position [Z3]; a released
@@ -401,7 +401,7 @@ LISTING
 ;   pool 0x0218A0: .long 0xFFFF64F4  RAM
 
 ==== 0x021416 ====
-CONTRACT   pedal zero learning: [21D4], [21DC], kept maxima [21E4], [21EC]
+CONTRACT   pedal zero learning: [21D4], [21DC], kept MINIMA [21E4], [21EC] (item 1139)
 LISTING
 ; function 0x021416..0x0217C0  401 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF6490

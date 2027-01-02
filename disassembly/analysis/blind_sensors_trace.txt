@@ -1,0 +1,40 @@
+====================================================================================================================
+THE LARGE SENSOR FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 99 row 940, corrections item 1139)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 23 functions of 0x0207FA to 0x02BB10 given to two readers who had only the listing and the ROM numbers; then compared with label and trace.  What they called wrong was run here again; the [8A9D] sign was read here in the bytes (0x02B60E..0x02B61E)
+Builds on      : items 1132, 1133, 1136, 239, 240, 247, 249, 251, 153
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 940): the same blind test for the sensor functions.
+
+THE RULES STAND: throttle and pedal position, front lambda, air pump pressure, speed filters, gear, catalyst heat, cold-start checks.  13 of 23 agree completely.
+WRONG IN ONE POINT:
+  0x021416  Pedal zero: 0.0645 per release is true only after the first learning.  After a memory loss the first release learns the whole way in one go [S1].
+            And [21E4] [21EC] are kept lowest values, not highest.
+  0x0209DC  Tumble valve sensor at 0 V: "always closed" holds until the code is stored.  After that the last command counts: open reads 100 % [S2].
+  0x023EB8  Gear: [5FC0] and [6810] also differ in neutral and with a speed fault, where [6810] = 6 and [6811] = 0 [S3].
+  0x022292  [2210] and [2218] are the slow pressure and its sensor code, not offsets [S5].
+  0x02B334  One condition of the P050A test was written the wrong way round ([8A9D] = 0 permits).  The other half of the "or" is always 1, so nothing changes.
+  Cell label [67F0]: a score, not a count of passes [S4].
+THIN: 0x027E34 (the reference voltage code comes from one steady step of 0.03 V too, after 26 calls; jumps are not needed [S6]); 0x02ACD4 (the catalyst estimate at light load is 450
+  and not 310 once the engine has pulled over 390 mmHg in this drive [S7]); 0x021FE0 [S8]; 0x02796C and 0x027AB8 (two vapour outputs with scan tool pulses, read by the reader).
+
+NOT TOUCHED: the plain call lists, the odometer and the misfire memory chip.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_sensors.py)
+====================================================================================================================
+    S1 PASS pedal zero after one release, never learned before / learned before: [5.63, 6.341] / [5.73, 6.47]; kept extremes [5.3, 6.0] = minima
+    S2 PASS valve position, sensor wire at 0 V: no code yet (0, 1, 0); code stored, last command open (100, 0, 1), closed (0, 1, 0)
+    S3 PASS gear bytes [6810] [6811] at 60 km/h, 3000 rpm: in gear (3, 3), neutral (6, 0), speed fault (6, 0)
+    S4 PASS start stumble, 500 rpm short: score and flag over five passes [(300, 0), (600, 0), (900, 0), (1200, 1), (1500, 1)]
+    S5 PASS [2210] follows the pressure of 760 mmHg: 760.0; [6580] the slow sensor reading: 753.2 mmHg
+    S6 PASS reference check: fault at call (0 = never) for a steady reading after 2.625 V: {2.625: 0, 2.635: 0, 2.66: 26}
+    S7 PASS catalyst estimate after: 300 mmHg since the reset 310; 760 then 300 450; 760 then 250 280
+    S8 PASS [6568] from a highest of 800 and a lowest of 740: 770.0; [6570] 770.0
+    ALL PASS 8

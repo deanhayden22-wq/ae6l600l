@@ -24831,12 +24831,12 @@
   {
    "address": "0xFFFF6568",
    "kind": "ram",
-   "name": "pressure_copy_6568",
-   "comment": "Copy of [4108] (0x021E96), mmHg; minuend of the secondary-air pressure rise (item 155).",
-   "trace": "disassembly/analysis/iat_factor_68f4_trace.txt",
-   "item": 155,
-   "cluster": "iat_factor_68f4",
-   "decoded_name": "pressure_copy_6568"
+   "name": "air_pump_line_mid_pressure",
+   "comment": "f32 mmHg: middle of the highest [658C] and lowest [6590] slow pressure since the last pass of 0x021FE0. (item 1139)",
+   "trace": "disassembly/analysis/blind_sensors_trace.txt",
+   "item": 1139,
+   "cluster": "blind_sensors",
+   "decoded_name": "air_pump_line_mid_pressure"
   },
   {
    "address": "0xFFFF4108",
@@ -28461,12 +28461,12 @@
   {
    "address": "0x022292",
    "kind": "function",
-   "name": "sai_pressure_offsets",
-   "comment": "Kept [2210], [2218] := pressure and voltage offsets of the secondary-air pressure sensor. (item 239)",
-   "trace": "disassembly/analysis/front_afr_path_trace.txt",
-   "item": 239,
-   "cluster": "front_afr_path",
-   "decoded_name": "sai_pressure_offsets"
+   "name": "sai_pressure_slow_kept",
+   "comment": "Kept [2210] := slow absolute pressure from [4108] (lag 0.004, 400..800 mmHg), kept [2218] := the slow sensor code; [6580] := that code in mmHg. Both 760 on fault [9721]. Learned with the pump off. Not offsets. (item 1139)",
+   "trace": "disassembly/analysis/blind_sensors_trace.txt",
+   "item": 1139,
+   "cluster": "blind_sensors",
+   "decoded_name": "sai_pressure_slow_kept"
   },
   {
    "address": "0x0224DA",
@@ -29292,10 +29292,10 @@
    "address": "0x02ACD4",
    "kind": "function",
    "name": "catalyst_heat_estimate",
-   "comment": "Every 512 ms: [6B30] := slow estimate from manifold pressure [61FC], 30..800. Catalyst temperature is inferred. (item 249)",
-   "trace": "disassembly/analysis/catalyst_heat_estimate_trace.txt",
-   "item": 249,
-   "cluster": "catalyst_heat_estimate",
+   "comment": "Every 512 ms: [6B30] := slow estimate from manifold pressure [61FC], 30..800. Once the pressure has been over 390 mmHg it stays higher at light load for the rest of the drive. Catalyst temperature is inferred. (item 1139)",
+   "trace": "disassembly/analysis/blind_sensors_trace.txt",
+   "item": 1139,
+   "cluster": "blind_sensors",
    "decoded_name": "catalyst_heat_estimate"
   },
   {
@@ -29422,10 +29422,10 @@
    "address": "0x027E34",
    "kind": "function",
    "name": "adc_reference_steady_test",
-   "comment": "Kept fault [233A] := 1 after 26 calls with jumps over 0.029 V. (item 251)",
-   "trace": "disassembly/analysis/adc_self_test_trace.txt",
-   "item": 251,
-   "cluster": "adc_self_test",
+   "comment": "Kept fault [233A] := 1 on the 26th call more than 0.029 V away from the kept value [6A74]; one steady step is enough, jumps are not needed. (item 1139)",
+   "trace": "disassembly/analysis/blind_sensors_trace.txt",
+   "item": 1139,
+   "cluster": "blind_sensors",
    "decoded_name": "adc_reference_steady_test"
   },
   {
@@ -31372,10 +31372,10 @@
    "address": "0xFFFF6570",
    "kind": "ram",
    "name": "air_pump_line_pressure",
-   "comment": "f32 mmHg: copy of the secondary-air pressure [4108]. (item 275)",
-   "trace": "disassembly/analysis/air_pump_checks_trace.txt",
-   "item": 275,
-   "cluster": "air_pump_checks",
+   "comment": "f32 mmHg: [6568], smoothed 0.35 new on small changes (-10 to under 10 mmHg), at once on larger ones. (item 1139)",
+   "trace": "disassembly/analysis/blind_sensors_trace.txt",
+   "item": 1139,
+   "cluster": "blind_sensors",
    "decoded_name": "air_pump_line_pressure"
   },
   {
@@ -64051,21 +64051,21 @@
   {
    "address": "0xFFFF67F0",
    "kind": "ram",
-   "name": "start_stumble_passes",
-   "comment": "u16 passes with a stumble after the start. (item 421)",
-   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
-   "item": 421,
-   "cluster": "sensor_area_cells",
-   "decoded_name": "start_stumble_passes"
+   "name": "start_stumble_score",
+   "comment": "u16: score of an rpm stumble after the start; each pass adds table 0x0AB074 (0 up to 400 rpm short, 300 from 500). Byte [67FD] = 1 at 1000. It holds, it is not a pass count. (item 1139)",
+   "trace": "disassembly/analysis/blind_sensors_trace.txt",
+   "item": 1139,
+   "cluster": "blind_sensors",
+   "decoded_name": "start_stumble_score"
   },
   {
    "address": "0xFFFF6811",
    "kind": "ram",
    "name": "gear_estimate_raw",
-   "comment": "u8 gear from rpm over speed before its steady test. (item 421)",
-   "trace": "disassembly/analysis/sensor_area_cells_trace.txt",
-   "item": 421,
-   "cluster": "sensor_area_cells",
+   "comment": "u8: gear from speed over rpm without a steady test; 0 = neutral or speed fault, 6 = no gear fits. (item 1139)",
+   "trace": "disassembly/analysis/blind_sensors_trace.txt",
+   "item": 1139,
+   "cluster": "blind_sensors",
    "decoded_name": "gear_estimate_raw"
   },
   {
@@ -75831,12 +75831,12 @@
   {
    "address": "0x02796C",
    "kind": "function",
-   "name": "drive_data_frame_6A54",
-   "comment": "output [6A54], test requests. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "drive_data_frame_6A54"
+   "name": "vent_valve_output",
+   "comment": "[6A54] on port F bit 15: on for [A56C] or [ACE0] = 1, off while [8E98] is not 0; scan tool tests pulse it (12 passes on and off, or once 23). Vent valve of the leak test, inferred. (item 1139)",
+   "trace": "disassembly/analysis/blind_sensors_trace.txt",
+   "item": 1139,
+   "cluster": "blind_sensors",
+   "decoded_name": "vent_valve_output"
   },
   {
    "address": "0x027CCE",
@@ -85501,22 +85501,22 @@
   {
    "address": "0xFFFF658C",
    "kind": "ram",
-   "name": "sai_pressure_slow_copy_658C",
-   "comment": "32 bit: copy of [655C] (follows it in 100% of the runs). Written by 0x021E96, 0x021EF6, 0x021FE0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sai_pressure_slow_copy_658C"
+   "name": "sai_pressure_highest_658C",
+   "comment": "f32 mmHg: highest slow pressure [655C] since the last pass of 0x021FE0. Used only there. (item 1139)",
+   "trace": "disassembly/analysis/blind_sensors_trace.txt",
+   "item": 1139,
+   "cluster": "blind_sensors",
+   "decoded_name": "sai_pressure_highest_658C"
   },
   {
    "address": "0xFFFF6590",
    "kind": "ram",
-   "name": "sai_pressure_slow_copy_6590",
-   "comment": "32 bit: copy of [655C] (follows it in 100% of the runs). Written by 0x021E96, 0x021EF6, 0x021FE0; used only there. (item 444)",
-   "trace": "disassembly/analysis/cells_sensor_messages_trace.txt",
-   "item": 444,
-   "cluster": "cells_sensor_messages",
-   "decoded_name": "sai_pressure_slow_copy_6590"
+   "name": "sai_pressure_lowest_6590",
+   "comment": "f32 mmHg: lowest slow pressure [655C] since the last pass of 0x021FE0. Used only there. (item 1139)",
+   "trace": "disassembly/analysis/blind_sensors_trace.txt",
+   "item": 1139,
+   "cluster": "blind_sensors",
+   "decoded_name": "sai_pressure_lowest_6590"
   },
   {
    "address": "0xFFFF6594",

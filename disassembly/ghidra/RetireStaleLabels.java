@@ -421,6 +421,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00021D9AL, "cl_readiness_check");
         n += drop(0x00021DAEL, "return_0_stub_1DAE");
         n += drop(0x00021FE0L, "sai_pressure_rest");
+        n += drop(0x00022292L, "sai_pressure_offsets");
         n += drop(0x00022CEAL, "check_accel_pedal_idle");
         n += drop(0x00022CF4L, "check_engine_running");
         n += drop(0x00022F92L, "check_cl_active");
@@ -428,6 +429,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00024EE8L, "fn_24EE8_map_rationality_monitor");
         n += drop(0x0002528AL, "battery_iat_factors_68F0");
         n += drop(0x000278D2L, "check_maf_valid");
+        n += drop(0x0002796CL, "drive_data_frame_6A54");
         n += drop(0x000281C8L, "return_0_stub_81C8");
         n += drop(0x000281CCL, "check_sched_96A0");
         n += drop(0x000281DCL, "check_diag_mode_active");
@@ -1516,7 +1518,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF653CL, "ram_sensor_val");
         n += drop(0xFFFF6540L, "o2_sensor_conditioned");
         n += drop(0xFFFF655CL, "gbr_adc_655C");
+        n += drop(0xFFFF6568L, "pressure_copy_6568");
         n += drop(0xFFFF6578L, "gbr_adc_6578");
+        n += drop(0xFFFF658CL, "sai_pressure_slow_copy_658C");
+        n += drop(0xFFFF6590L, "sai_pressure_slow_copy_6590");
         n += drop(0xFFFF6598L, "adc_processed_temp");
         n += drop(0xFFFF659CL, "supply_volts_first_value_out_659C");
         n += drop(0xFFFF659EL, "supply_volts_adc_copy_out_659E");
@@ -1548,6 +1553,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF6790L, "rpm_input_branch_gate_6790");
         n += drop(0xFFFF67ECL, "dtc_maturation_counter_67EC");
         n += drop(0xFFFF67F0L, "gbr_adc_67F0");
+        n += drop(0xFFFF67F0L, "start_stumble_passes");
         n += drop(0xFFFF6810L, "ol_condition_selector");
         n += drop(0xFFFF6811L, "gbr_adc_6811");
         n += drop(0xFFFF6812L, "cylinder_index");
@@ -2376,7 +2382,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2312 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2318 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

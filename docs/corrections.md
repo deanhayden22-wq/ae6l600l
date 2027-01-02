@@ -9534,7 +9534,7 @@ Named 6 functions and 3 cells (cluster `front_afr_path`). What clears byte `[5C4
 
 `disassembly/analysis/pedal_zero_and_speed_cut_trace.txt`; `scripts/trace/emu_pedal_zero_and_speed_cut.py` (8 checks PASS). Same in stock, 20.19c and 20.19e.
 
-* **Zero `[21D4]`, `[21DC]`:** moves down only on a steady release at a standstill, by at most 0.0645 sensor units (about 0.5 % pedal) each time;
+* **Zero `[21D4]`, `[21DC]`:** moves down only on a steady release at a standstill, by at most 0.0645 sensor units (about 0.5 % pedal) each time (the first release after a memory loss learns it in one go, item 1139);
   up by 0.0322 at most once per start. One false low reading adds about 0.5 % pedal; a released pedal still reads 0.0.
 * **Throttle speed limit:** at 5082 rpm and over, `0x0BB9EA` cuts the pedal percent to 20 % between 228 and 230 km/h (141.6 to 142.8 mph). These are
   the defined tables "Speed Limiting ... (Throttle)" (`0xF8948`, `0xF8954`, `0xF8960`), at stock values. The factory
@@ -16817,3 +16817,17 @@ Trace: `disassembly/analysis/front_test_whole_trace.txt`. Checks: `scripts/trace
 * **What `[2438]` means:** it reads about 95 to 140 ms more than the sensor's own delay. The limit of 432 is reached at about 300 ms true delay (P015A, P015B).
 * **Optional health check:** parked after ten minutes of cruise, u16 `0xFFFF2438` in ms; a good sensor should read roughly 200 to 250 by this model.
 * **Limit of the model:** it has no cam signals, so the question "is another code stored" was answered by hand. No tune number changes.
+
+---
+
+## 1139. 23 large sensor functions read blind: the rules stand, six sentences or labels were wrong, none with an effect on the tune — **CORRECTS items 153, 239, 240, 247 and 421; EMULATION; ANSWERS plan row 940; 2027-01-02; SEPARATE READERS, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_sensors_trace.txt`. Checks: `scripts/trace/blind_sensors.py`.
+
+* **The rules stand:** 13 of 23 agree completely.
+* **Pedal zero:** 0.0645 per release holds only after the first learning; after a memory loss the first release learns it in one go (corrects item 240). `[21E4]`, `[21EC]` are kept lowest values.
+* **Tumble valve sensor at 0 V** reads "closed" until the code is stored; then the last command counts (corrects item 247; item 468 had it right).
+* **Gear:** `[6810]` = 6 and `[6811]` = 0 in neutral and with a speed fault, while `[5FC0]` goes on (adds to item 153).
+* **Names:** `[2210]`, `[2218]` are the slow pump pressure, not offsets (item 239); `[67F0]` is a score, not a count (item 421).
+* **Thin, now complete:** the reference voltage fault `[233A]` needs no jumps, one steady step of 0.03 V is enough; the catalyst estimate remembers that the engine has pulled.
+* **Checked by the reader only:** the scan tool pulses of `0x02796C` and `0x027AB8`. No tune number changes.

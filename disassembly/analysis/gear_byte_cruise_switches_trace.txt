@@ -29,7 +29,7 @@ it ([680C]..[6824]), and where the hold controller's set / resume / cancel bytes
      (B 0x0C3488.. and C 0x0C349C.. chosen by bytes [5F03] / [5FB8]; all three sets equal in every bin):
         stock    12.78  19.65  27.15  35.95  200.0
         20.19c   13.416 18.048 23.545 32.543 200.0        (20.19e the same)
-     So [5FC0] equals [6810] except above the fifth threshold or at standstill-rpm, where [6810] stops at 5 (its twin
+     So [5FC0] equals [6810] except in neutral or with a speed fault ([6810] = 6, [6811] = 0; item 1139), above the fifth threshold or at standstill-rpm, where [6810] stops at 5 (its twin
      byte [6811] = 6) and [5FC0] reads 6.  Item 145's permit "[5FC0] in 2..6" therefore means 2nd gear and up; 6 is a
      ratio above 200 km/h / 1000 rpm (clutch in at speed, in effect -- inferred).
   2. THE SWITCH BYTES (0x01871E, 0x0186C4, emulated B1) -- raw input words, bits observed, wiring not:

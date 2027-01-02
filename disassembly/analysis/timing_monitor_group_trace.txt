@@ -176,7 +176,7 @@ CONTRACT
   r1 = 0x0584D2() == 1 and 0x0582D2(108) == 1 and [67FC] == 0 and [65FC] <= 2.0 (0x0C5630) and [6BF8] > 0
   (0x0C4A5E) and 0x02F8EA() == 0 ([726C] != 1) and ([6BFC] > 94 (0x0C4A5A) or 0x0C4A5A == 0).
   [6BE5] (P050B) = [7F82] != 4 and [69E7] != 0 and [7FBC] >= 0x0AB660([6350]) and r1 and ([8F16] == 0 or >= 0xF0).
-  [6BE6] (P050A) = r1 and u16 [67EC] >= 250 (0x0C4A60) and [69E5] != 0 and ([8A9D] != 0 or 0x0AB430([6BB8]) != 0).
+  [6BE6] (P050A) = r1 and u16 [67EC] >= 250 (0x0C4A60) and [69E5] != 0 and ([8A9D] == 0 (item 1139) or 0x0AB430([6BB8]) != 0).
   [6BE7] (P050E) = ([6C00] > 1 (0x0C4A58) or byte 0x0C47BC != 0) and r1 and [6BE4] != 0 and the record-127 bit
   (status index 60 -> byte [ADE8], mask 4; 0x09A834 + 0x9EE) set.  [6BB8] = 0x003DAC(0x0AB41C([6350])).
   [emulated E1]

@@ -8576,9 +8576,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [6587], decided once: key-off state 0, battery from 7 V, both pressures within 58 "
             + "mmHg, no pressure code. (item 429) Trace: undefined_numbers_sensors_trace.txt (corrections item "
             + "429).");
-        count += labelComment(0x00022292L, "sai_pressure_offsets",
-            "[DECODED] Kept [2210], [2218] := pressure and voltage offsets of the secondary-air pressure "
-            + "sensor. (item 239) Trace: front_afr_path_trace.txt (corrections item 239).");
+        count += labelComment(0x00022292L, "sai_pressure_slow_kept",
+            "[DECODED] Kept [2210] := slow absolute pressure from [4108] (lag 0.004, 400..800 mmHg), kept "
+            + "[2218] := the slow sensor code; [6580] := that code in mmHg. Both 760 on fault [9721]. Learned "
+            + "with the pump off. Not offsets. (item 1139) Trace: blind_sensors_trace.txt (corrections item "
+            + "1139).");
         count += labelComment(0x000224DAL, "sai_pressure_offsets_stopped",
             "[DECODED] The same offsets with the engine stopped. (item 239) Trace: front_afr_path_trace.txt "
             + "(corrections item 239).");
@@ -9187,9 +9189,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00027918L, "drain_valve_pin_first",
             "[DECODED] First state of pin 0xFFFFF74E bit 15 from [ACE0]. (item 307) Trace: "
             + "small_leftovers_020000_trace.txt (corrections item 307).");
-        count += labelComment(0x0002796CL, "drive_data_frame_6A54",
-            "[DECODED] output [6A54], test requests. (item 440) Trace: names_for_traced_functions_trace.txt "
-            + "(corrections item 440).");
+        count += labelComment(0x0002796CL, "vent_valve_output",
+            "[DECODED] [6A54] on port F bit 15: on for [A56C] or [ACE0] = 1, off while [8E98] is not 0; scan "
+            + "tool tests pulse it (12 passes on and off, or once 23). Vent valve of the leak test, inferred. "
+            + "(item 1139) Trace: blind_sensors_trace.txt (corrections item 1139).");
         count += labelComment(0x00027AB8L, "boost_side_valve_output",
             "[DECODED] [6A5C] := 1 when manifold pressure is over 50 mmHg above atmospheric; drives one "
             + "output pin. (item 245) Trace: air_pressure_trace.txt (corrections item 245).");
@@ -9217,8 +9220,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Kept fault [2338] := 1 after 26 calls with [8DE8] over 0.078 V away from 2.625 V. "
             + "(item 251) Trace: adc_self_test_trace.txt (corrections item 251).");
         count += labelComment(0x00027E34L, "adc_reference_steady_test",
-            "[DECODED] Kept fault [233A] := 1 after 26 calls with jumps over 0.029 V. (item 251) Trace: "
-            + "adc_self_test_trace.txt (corrections item 251).");
+            "[DECODED] Kept fault [233A] := 1 on the 26th call more than 0.029 V away from the kept value "
+            + "[6A74]; one steady step is enough, jumps are not needed. (item 1139) Trace: "
+            + "blind_sensors_trace.txt (corrections item 1139).");
         count += labelComment(0x000280CCL, "adc_self_test_result",
             "[DECODED] [233C] := 1 (P060B) on either fault, readings saved once; [6A87] := 1 when both tests "
             + "passed. (item 251) Trace: adc_self_test_trace.txt (corrections item 251).");
@@ -9533,9 +9537,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "start, all learned values lost). (item 277) Trace: monitor_memory_check_trace.txt (corrections "
             + "item 277).");
         count += labelComment(0x0002ACD4L, "catalyst_heat_estimate",
-            "[DECODED] Every 512 ms: [6B30] := slow estimate from manifold pressure [61FC], 30..800. Catalyst "
-            + "temperature is inferred. (item 249) Trace: catalyst_heat_estimate_trace.txt (corrections item "
-            + "249).");
+            "[DECODED] Every 512 ms: [6B30] := slow estimate from manifold pressure [61FC], 30..800. Once the "
+            + "pressure has been over 390 mmHg it stays higher at light load for the rest of the drive. "
+            + "Catalyst temperature is inferred. (item 1139) Trace: blind_sensors_trace.txt (corrections item "
+            + "1139).");
         count += labelComment(0x0002B0D0L, "catalyst_hot_steady_flag",
             "[DECODED] [6B62] := 1 when [6B30] was over 450 a while, no fuel cut for ~29 s, pedal not "
             + "released over 120 s. (item 249) Trace: catalyst_heat_estimate_trace.txt (corrections item 249).");
@@ -29413,15 +29418,15 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6564L, "pressure_mmhg_copy_6564",
             "[UNVERIFIED] 32 bit: copy of [4108] (follows it in 100% of the runs). Written by 0x021E96, 0x021FE0; "
             + "used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF6568L, "pressure_copy_6568",
-            "[TRACED] Copy of [4108] (0x021E96), mmHg; minuend of the secondary-air pressure rise (item 155). "
-            + "Trace: iat_factor_68f4_trace.txt (corrections item 155).");
+        count += labelComment(0xFFFF6568L, "air_pump_line_mid_pressure",
+            "[TRACED] f32 mmHg: middle of the highest [658C] and lowest [6590] slow pressure since the last "
+            + "pass of 0x021FE0. (item 1139) Trace: blind_sensors_trace.txt (corrections item 1139).");
         count += labelComment(0xFFFF656CL, "air_pump_pressure_rise_work_656C",
             "[UNVERIFIED] 32 bit: worked out in the writer. Written by 0x021FE0; used only there. (item 444) "
             + "Trace: cells_sensor_messages_trace.txt (corrections item 444).");
         count += labelComment(0xFFFF6570L, "air_pump_line_pressure",
-            "[TRACED] f32 mmHg: copy of the secondary-air pressure [4108]. (item 275) Trace: "
-            + "air_pump_checks_trace.txt (corrections item 275).");
+            "[TRACED] f32 mmHg: [6568], smoothed 0.35 new on small changes (-10 to under 10 mmHg), at once on "
+            + "larger ones. (item 1139) Trace: blind_sensors_trace.txt (corrections item 1139).");
         count += labelComment(0xFFFF6574L, "air_pump_rise_mmhg",
             "[TRACED] Measured pressure rise of the secondary-air pump, mmHg (item 402) Trace: "
             + "small_cells_trace.txt (corrections item 402).");
@@ -29447,14 +29452,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF6588L, "pressure_agree_flag_6587_count_6588",
             "[TRACED] u8: steps up by 1. Written by 0x022230; read by 0x021F34, 0x022292. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
-        count += labelComment(0xFFFF658CL, "sai_pressure_slow_copy_658C",
-            "[UNVERIFIED] 32 bit: copy of [655C] (follows it in 100% of the runs). Written by 0x021E96, 0x021EF6, "
-            + "0x021FE0; used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
-        count += labelComment(0xFFFF6590L, "sai_pressure_slow_copy_6590",
-            "[TRACED] 32 bit: copy of [655C] (follows it in 100% of the runs). Written by 0x021E96, 0x021EF6, "
-            + "0x021FE0; used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
-            + "444).");
+        count += labelComment(0xFFFF658CL, "sai_pressure_highest_658C",
+            "[UNVERIFIED] f32 mmHg: highest slow pressure [655C] since the last pass of 0x021FE0. Used only "
+            + "there. (item 1139) Trace: blind_sensors_trace.txt (corrections item 1139).");
+        count += labelComment(0xFFFF6590L, "sai_pressure_lowest_6590",
+            "[TRACED] f32 mmHg: lowest slow pressure [655C] since the last pass of 0x021FE0. Used only there. "
+            + "(item 1139) Trace: blind_sensors_trace.txt (corrections item 1139).");
         count += labelComment(0xFFFF6594L, "copy_pressure_4108_work_6594",
             "[TRACED] u8: worked out in the writer. Written by 0x021E96, 0x021FE0; used only there. (item "
             + "444) Trace: cells_sensor_messages_trace.txt (corrections item 444).");
@@ -29939,9 +29942,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF67EEL, "seconds_since_start",
             "[TRACED] u16: 1.024 s steps since cranking ended (use in 0x0415B8 and 0x06E8E0). (item 449) "
             + "Trace: small_open_questions_trace.txt (corrections item 449).");
-        count += labelComment(0xFFFF67F0L, "start_stumble_passes",
-            "[TRACED] u16 passes with a stumble after the start. (item 421) Trace: "
-            + "sensor_area_cells_trace.txt (corrections item 421).");
+        count += labelComment(0xFFFF67F0L, "start_stumble_score",
+            "[TRACED] u16: score of an rpm stumble after the start; each pass adds table 0x0AB074 (0 up to "
+            + "400 rpm short, 300 from 500). Byte [67FD] = 1 at 1000. It holds, it is not a pass count. (item "
+            + "1139) Trace: blind_sensors_trace.txt (corrections item 1139).");
         count += labelComment(0xFFFF67F2L, "start_rpm_sum_detect_off_count_67F2",
             "[TRACED] u16: steps up by 1. Written by 0x023D60, 0x023E26; used only there. (item 444) Trace: "
             + "cells_sensor_messages_trace.txt (corrections item 444).");
@@ -29981,8 +29985,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "[0xFFFF65FC]/([0xFFFF6624]/1000) ladder against the definition tables 'Gear Determination "
             + "Thresholds A/B/C'. Not an open-loop selector. Trace: fn_042506_trace.txt (corrections item 107).");
         count += labelComment(0xFFFF6811L, "gear_estimate_raw",
-            "[TRACED] u8 gear from rpm over speed before its steady test. (item 421) Trace: "
-            + "sensor_area_cells_trace.txt (corrections item 421).");
+            "[TRACED] u8: gear from speed over rpm without a steady test; 0 = neutral or speed fault, 6 = no "
+            + "gear fits. (item 1139) Trace: blind_sensors_trace.txt (corrections item 1139).");
         count += labelComment(0xFFFF6812L, "gear_steady",
             "[TRACED] Gear estimate [6811] after it stood 0.5 s; picks the per-gear timing record (dead). "
             + "(item 297) Trace: sensor_leftovers_trace.txt (corrections item 297).");

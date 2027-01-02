@@ -14,7 +14,7 @@ ANSWER
 THE QUESTION (row 44): when is the logged AFR lagged, held or corrected, and how far can it be trusted under boost?
 
   0. THE ROW NAMED THE WRONG CODE.  0x021FE0, 0x022292 and 0x0224DA read [4108], the secondary-air pressure in mmHg, and learn its resting
-     value [2200], [2208] and its offsets [2210], [2218] with the pump off [P1].  They do not touch the oxygen sensor.  The real path is:
+     value [2200], [2208] and its slow pressure [2210], [2218] (not offsets, item 1139) with the pump off [P1].  They do not touch the oxygen sensor.  The real path is:
 
   1. 0x005376, every 1 ms: sensor voltage (A/D word [403C] x 7.63e-5) -> [40D0] -> step limit -> [40D4] -> current
          [40E0] mA = ([40D4] - zero [2050]) x 1000 / (6.9 x 200) -> lag -> 0x058902 table "Front Oxygen Sensor Scaling" -> [8DE4] -> [653C], logged.

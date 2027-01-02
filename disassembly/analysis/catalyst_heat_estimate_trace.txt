@@ -16,7 +16,7 @@ THE QUESTION (row 54): what are these "engine speed and firing statistics", and 
   1. THEY ARE NOT STATISTICS OF SPEED OR FIRING.  0x02B1DC runs every 512 ms and works from manifold pressure [61FC] (mean of crank samples, mmHg).
      Engine speed only decides whether the engine turns: under 550 rpm the pressure counts as 0.
 
-  2. [6B30] IS A SLOW ESTIMATE that settles at 30 with the engine stopped, 310 at 300 mmHg, 480 at 400, 620 at 600, 764 at 760 and 800 under boost
+  2. [6B30] IS A SLOW ESTIMATE that settles at 30 with the engine stopped, 310 at 300 mmHg (450 once the pressure has been over 390 in this drive, item 1139), 480 at 400, 620 at 600, 764 at 760 and 800 under boost
      [A1].  It takes 22 s to 90 % of a rise from idle to boost, longer for smaller steps, and minutes to fall back [A2].  It is reduced
      for the first 6 minutes or so after a start.  INFERRED: catalyst temperature in C.  The numbers, the speed and the reader fit; no byte says so.
 

@@ -30,7 +30,7 @@ THE QUESTION (row 52): what are the kept values, and can a bad one switch the Cr
      So an edit to one plane of the Tau tables may be an edit to a plane the car never uses.
 
   4. WITHOUT WORKING VALVES the plane depends on what the sensor wires do [C1]:
-       reading 0 (unplugged, low)      always "closed"     -> third plane, closed falling tables
+       reading 0 (unplugged, low)      always "closed" until a code is stored, then the last command counts (item 1139)     -> third plane, closed falling tables
        reading very high               always "open"       -> first two planes, open falling tables
        a middle reading (60)           neither, 41 %       -> treated as open
 
