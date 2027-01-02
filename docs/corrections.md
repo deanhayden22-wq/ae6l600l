@@ -17103,3 +17103,14 @@ Trace: `disassembly/analysis/late_fuel_or_walls_trace.txt`. Checks: `scripts/tra
 * **Mixture in the same rows:** 1.4, 3.7 and 7.0 % lean.
 * **Not the cause:** the lag of the ECU load (item 909).
 * **Inferred:** fuel on the port walls.
+
+---
+
+## 1238. In equal load rises the mixture is 3 % lean with a warm engine and 12.5 % under 60 C coolant; intake air makes no difference, a gear change adds 1.4 points — **CAR LOGS; ANSWERS plan rows 1238 and 1242; SUPPORTS items 927 and 1237; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/lean_rise_by_temperature_trace.txt`. Checks: `scripts/trace/lean_rise_by_temperature.py` (3, all PASS).
+
+* **Coolant:** 75 C and over 3 % lean, 60 to 75 C +2.5 points (0.9 to 4.1), under 60 C +9.6 points (5 to 12).
+* **Intake air:** 85 F and over against under 60 F +0.4 points (-0.5 to 0.8).
+* **After a gear change:** +1.4 points (0.7 to 2.4); not the main cause of knock there.
+* **Driving:** go easy on the pedal until coolant is over 140 F.

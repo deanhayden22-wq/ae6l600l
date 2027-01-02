@@ -1,0 +1,37 @@
+====================================================================================================================
+IS THE LEAN MOMENT DEEPER WITH A COOLER ENGINE OR COOLER AIR?
+====================================================================================================================
+Date           : 2027-01-02 (Batch 98 row 1238, corrections item 1238)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : stock, 20.19e, 20.19f, 20.19g
+Method         : 67,669 rows with load rising by 0.05 and more in 0.28 s, load 0.7 to 1.6, 1800 to 4500 rpm, 20.18a to 20.19f. Leanest wideband against FFB near the row, less steady rows of the same log; compared in cells of equal rise, load and rpm by coolant, by intake air, and after a gear change.
+Builds on      : items 927, 964, 1229, 1237
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1238): confirms or removes the wall explanation; which drives need more fuel
+
+A COOLER ENGINE MAKES IT DEEPER, COOLER AIR DOES NOT. THAT FITS FUEL ON THE PORT WALLS.
+  1. COOLANT, in equal rises: 75 C and over 3 % lean, 60 to 75 C 2.5 points more (0.9 to 4.1), under 60 C 9.6 points more, 12.5 % in all (5 to 12 points). The cold figures rest on 204 and 278 rows.
+  2. INTAKE AIR, warm engine: 85 F and over against under 60 F 0.4 points (-0.5 to 0.8): no difference.
+  3. AFTER A GEAR CHANGE (row 1242), warm: 5.1 % lean against 3.7 % in other rises as fast, 1.4 points more (0.7 to 2.4). Small. Most knocks after a shift come with load not rising (item 1228), so this is not their main cause.
+  4. FOR DRIVING: in the first minutes, coolant under 140 F, go easy on the pedal: the same push is four times as lean as with a warm engine. No knock was tied to that here.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/lean_rise_by_temperature.py)
+====================================================================================================================
+         67669 rising rows; coolant 59 to 205, intake air 25 to 162 as logged (F)
+         lean, warm engine (75 C and over) against 60 to 75: +3.0 % and +5.6 %: +2.5 (+0.9 to +4.1), 278 rows each
+         warm against under 60: +2.9 % and +12.5 %: +9.6 (+5.0 to +12.3), 204 rows each
+    T1 PASS second figure less first
+         warm engine, intake air 85 F and over against under 60: +3.3 % and +3.7 %: +0.4 (-0.5 to +0.8), 17264 rows each
+         85 F and over against 60 to 85: +3.3 % and +3.9 %: +0.6 (-0.2 to +1.1), 15367 rows each
+    T2 PASS second figure less first
+         other rises against the 1.5 s after a gear change, warm: +3.7 % and +5.1 %: +1.4 (+0.7 to +2.4), 768 rows each
+    T3 PASS second figure less first
+    ALL PASS 3
+
+====================================================================================================================
+FUNCTIONS (listings from scripts/mapping/fn_dump.py, 20.19c)
+====================================================================================================================
