@@ -965,6 +965,14 @@ the journal on another model. About 3 hours.
 | 1217 | ✓ **What do the steps after a press cost?** — done 2027-01-02 (batch 95) | FBKC 1.4 to 2.8 degrees and how long it stays (item 286); share of presses | item 1217: 1.4 degrees for 2 s about once in two hours; no edit |
 | 1218 | ✓ **If they are noise, which number would stop them, and what else does it move?** — done 2027-01-02 (batch 95) | gate code of item 1205: blend, load border, thresholds K of item 59, spread floor | item 1218: float `0x0D2D74`, but no edit advised: a sunk threshold explains few of the steps |
 | 1219 | ✓ **Should the scoring scripts count knock by seconds after the press?** — done 2027-01-02 (batch 95) | scripts/score_log.py, scripts/check_19g.py; item 1205 | item 1219: named, not taken out: 3 of 43 incidents |
+| 1220 | **What is different in the presses that knock, at equal seconds?** (batch 96) | items 995, 1212: timing coming back after the tip-in pull, mixture after the cut, length of the cut, pressure rise, row by row in the first second | one cause to look at, or the proof that the log shows none |
+| 1221 | **Which cylinder knocks: a reader for the new counters** (batch 96) | `KnkCnt1` to `KnkCnt4` in `logs/logcfg.txt` (items 532, 610); counters run on false flags too (item 533) | a script that names the cylinder behind each FBKC or FLKC step, tried on made-up logs, and how many steps it takes to call one cylinder worse |
+| 1222 | **Are the 20 new logger channels asked for rightly?** (batch 96) | address, type and scaling of each in `logs/logcfg.txt` against the code that writes the cell; request length | the first 20.19g log is not spoiled by a wrong type |
+| 1223 | **Which open points of the old traces are answered by now?** (batch 96) | 155 "NOT ESTABLISHED" lists in `disassembly/analysis/`, `decoded_labels.json` | the points that are really left, in three groups: code, log, wiring |
+| 1224 | **What comes just before a knock step on the highway?** (batch 96) | 69 single steps of item 974; pedal, pressure, timing and rpm in the second before, against other moments of the same drive | a trigger, or plain chance |
+| 1225 | **Does the page for the first 20.19g drives still hold after items 1205 to 1219?** (batch 96) | `docs/first-drives-20.19g.md`, `docs/next-steps-with-the-car.md`, `docs/knock.md` | one page without old advice |
+| 1226 | **One page of results of items 956 to 1219** (batch 96) | item 955 did this for 900 to 954 | what matters for the car and the tune, in order, each with its item |
+| 1227 | **Do the checks of batches 95 and 96 pass together?** (batch 96) | `scripts/trace/run_checks.py` (item 1211) | one line that says what was run and passed |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
