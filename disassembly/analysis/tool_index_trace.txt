@@ -1,0 +1,52 @@
+====================================================================================================================
+WHICH SCRIPT ANSWERS WHICH QUESTION
+====================================================================================================================
+Date           : 2027-01-01 (Batch 68 row 496, corrections item 691)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : the real 20.19f (md5 45d10ecbe5f87e04f62bd8796f1bcc1a) and both files named 20.19g, by commit: a78722c and a21d01e (rebuilt)
+Method         : scripts/trace/find_tool.py; the page docs/emulation-tools.md
+Builds on      : items 547, 661, 662, 674, 679
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 496): 758 scripts lie in scripts/. How does one find the right one?
+
+SHORT ANSWER: with one page, docs/emulation-tools.md, and one command, scripts/trace/find_tool.py. The page also lists eight traps that have given a wrong answer before.
+
+====================================================================================================================
+METHOD
+====================================================================================================================
+The command searches the first lines of all scripts. --used counts which modules the others build on.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+     191  scripts/trace/emu_requested_torque.py         Emulation check for the requested-torque chain: ROM function 0x0BCEA4 (pedal -> requested torque),
+     130  scripts/trace/emu_torque_self_tests.py        Corrections item 301: the 26 comparisons of 0x07E31C (pair 5 to the second chip, P0606), the throttle-following test 0
+     100  scripts/sh2e_emu.py                           SH-2E (SH7058) instruction-level emulator -- flash-safety gate 8 of docs/pipeline-plan.md.
+      87  scripts/defs.py                               defs.py - load and RESOLVE the RomRaider/ECUFlash definition XMLs for AE5L600L.
+      78  scripts/desc_types.py                         Calibration descriptor typecodes -- THE single source of truth.
+      77  scripts/trace/emu_editor_limits.py            Item 450 (plan row 261): values outside the limits that the definitions declare.  Writes docs/editor-limits.md with --
+      62  scripts/trace/emu_knock_whole_program.py      Row 286: knock put into the whole program (byte [81BA], once per half turn): how fast FBKC, FLKC and IAM answer and co
+      57  scripts/trace/whole_car.py                    The whole program (fast_emu.py) with a simple car around it: sensors as converter counts, a throttle plate that follow
+      54  scripts/rom_checksum.py                       Validate (and, into a NEW file, repair) the AE5L600L checksum table.
+      34  scripts/sh2e_disasm.py                        SH-2E disassembler for the AE5L600L ROM (Renesas SH7058).
+      31  scripts/mapping/function_census.py            Function-level census of the ROM, derived from bytes.
+      22  scripts/trace/log_replay.py                   Feeds a car log to the whole program (fast_emu.py) and returns, per log row, the logged and the calculated value of ea
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+- OBSERVED: all but 2 of the scripts say in their first lines what they do.
+- OBSERVED: most used are emu_requested_torque.py, emu_torque_self_tests.py, sh2e_emu.py, defs.py and desc_types.py.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+- The page is a choice, not a complete list.
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+No new function.

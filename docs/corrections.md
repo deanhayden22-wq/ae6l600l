@@ -15983,3 +15983,15 @@ Trace: `disassembly/analysis/small_sensor_errors_trace.txt`. Script: `scripts/tr
 | battery −0.5 V | +64 µs of injector time |
 
 * **For a highway log:** if the same road is open loop on one day and closed on the next, a few per cent in the airflow reading are enough.
+
+---
+
+## 691. `docs/emulation-tools.md` says which script answers which question; `find_tool.py` searches the rest — **ANSWERS plan row 496; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/tool_index_trace.txt`.
+
+```
+python3 scripts/trace/find_tool.py boost spool
+```
+
+* **On the page:** commands for a tune file, for a log and for a new experiment, and eight traps (warm-up of 45 s, same starting moment, living network, cranking flag ...).
