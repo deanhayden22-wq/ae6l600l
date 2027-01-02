@@ -26562,10 +26562,10 @@
    "address": "0x03B810",
    "kind": "function",
    "name": "speed_signal_suspect_7CD3",
-   "comment": "[7CD3] := 1 when speed reads 0 but the engine is loaded in gear for 1 s, or speed falls 50 km/h within 1 s; 0 at speed >= 1. (item 223)",
-   "trace": "disassembly/analysis/five_fuel_cuts_trace.txt",
-   "item": 223,
-   "cluster": "five_fuel_cuts",
+   "comment": "[7CD3] := 1 when the engine was loaded in gear (1000 to 2000 rpm, load 0.46) for 1 s IN TOTAL with speed 0, or speed falls to under 1 km/h by 50 km/h or more within 1 s with rpm hardly changed; 0 at speed >= 1. (item 1148)",
+   "trace": "disassembly/analysis/blind_medium_open_loop_trace.txt",
+   "item": 1148,
+   "cluster": "blind_medium_open_loop",
    "decoded_name": "speed_signal_suspect_7CD3"
   },
   {
@@ -27401,12 +27401,12 @@
   {
    "address": "0x03A4FE",
    "kind": "function",
-   "name": "high_load_flag_7C20",
-   "comment": "[7C20] := 1 after 18750 calls over load 5.0 and 301 km/h. (item 232)",
-   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
-   "item": 232,
-   "cluster": "neutral_fuel_terms",
-   "decoded_name": "high_load_flag_7C20"
+   "name": "narrow_window_flag_7C20",
+   "comment": "[7C20] := 1 after 18750 calls with load 4.9 to 5.0 AND speed 300 to 301 km/h: a window, not \"over\". Above either limit the count is cleared. (item 1148)",
+   "trace": "disassembly/analysis/blind_medium_open_loop_trace.txt",
+   "item": 1148,
+   "cluster": "blind_medium_open_loop",
+   "decoded_name": "narrow_window_flag_7C20"
   },
   {
    "address": "0x037CA0",
@@ -59982,20 +59982,20 @@
    "address": "0x036C48",
    "kind": "function",
    "name": "post_start_7A14_count_and_limit",
-   "comment": "Counts [7A1C] after the start; copies [7A18] to [7A14], limited once [67EC] is long enough with the pedal pressed. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
+   "comment": "Counts [7A1C] after the start, at once to 188 when the start term [7374] is 0 and the front sensor is ready; copies [7A18] to [7A14], at most 0.15 from [67EC] = 624 with the pedal pressed. (item 1148)",
+   "trace": "disassembly/analysis/blind_medium_open_loop_trace.txt",
+   "item": 1148,
+   "cluster": "blind_medium_open_loop",
    "decoded_name": "post_start_7A14_count_and_limit"
   },
   {
    "address": "0x036D14",
    "kind": "function",
    "name": "post_start_7A14_step_down",
-   "comment": "[7A18] less a step per call, not below its floor. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
+   "comment": "[7A18] less 0.01 per call from count 188 on. Floor 0.2 (0x0CC24C) while the front sensor is not ready, no code is stored for it and [67EC] < 11250 (90 s); else 0. Less 0.30 at once with [7C18] = 1. (item 1148)",
+   "trace": "disassembly/analysis/blind_medium_open_loop_trace.txt",
+   "item": 1148,
+   "cluster": "blind_medium_open_loop",
    "decoded_name": "post_start_7A14_step_down"
   },
   {
@@ -60022,10 +60022,10 @@
    "address": "0x037E70",
    "kind": "function",
    "name": "injector_factor_part_7AC0",
-   "comment": "[7AC0] = 1.0 after a start or a cut, then stepped; a factor of a product that is 0. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
+   "comment": "[7AC0]: at the end of a cut 0.0 with gate [7ADC] = 0 (normal) or 1.0 with [7ADC] = 1; otherwise held, both steps are 0.0. A factor of a product that is 0. (item 1148)",
+   "trace": "disassembly/analysis/blind_medium_open_loop_trace.txt",
+   "item": 1148,
+   "cluster": "blind_medium_open_loop",
    "decoded_name": "injector_factor_part_7AC0"
   },
   {
@@ -60652,10 +60652,10 @@
    "address": "0x039D1C",
    "kind": "function",
    "name": "cl_target_max_by_rear_trim_7BDC",
-   "comment": "Upper limit [7BDC] of the closed-loop target, 0.95 or 1.05, and flag [7BE2] (hole9_identity). (item 410)",
-   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
-   "item": 410,
-   "cluster": "names_fuel_cut",
+   "comment": "Upper limit [7BDC] of the closed-loop target while accelerating: first pass 0.95, then down 0.1 per pass to table 0x0AD348 by intake air (0.85 at 10 C and under, 0.95 from 20 C); afterwards up 0.0005 per 8 ms, 1.05 from 0.98 on. (item 1148)",
+   "trace": "disassembly/analysis/blind_medium_open_loop_trace.txt",
+   "item": 1148,
+   "cluster": "blind_medium_open_loop",
    "decoded_name": "cl_target_max_by_rear_trim_7BDC"
   },
   {
@@ -61002,10 +61002,10 @@
    "address": "0xFFFF7BE2",
    "kind": "ram",
    "name": "cl_target_max_low",
-   "comment": "1 = the limit is 0.95. No closed-loop enable. (item 410)",
-   "trace": "disassembly/analysis/names_fuel_cut_trace.txt",
-   "item": 410,
-   "cluster": "names_fuel_cut",
+   "comment": "1 = the limit [7BDC] is lowered (0.95, then 0.85 to 0.95 by intake air). No closed-loop enable. (item 1148)",
+   "trace": "disassembly/analysis/blind_medium_open_loop_trace.txt",
+   "item": 1148,
+   "cluster": "blind_medium_open_loop",
    "decoded_name": "cl_target_max_low"
   },
   {

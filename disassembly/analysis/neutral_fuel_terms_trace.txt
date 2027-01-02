@@ -27,7 +27,7 @@ THE QUESTION (row 37): how large can [7AE4] (added to AFC and AFL in every pulse
      0x03A350 counts events with a cylinder term over 1.0; the term cannot reach 1.0 and the limit of the count is 65535 [D1].
 
   3. OFF [B1] [C1] [E1]
-     [7C1C]    a term for load over 5.0 and over 301 km/h for 18750 calls; its steps and its cap are 0.
+     [7C1C]    a term for load 4.9 to 5.0 and 300 to 301 km/h for 18750 calls (item 1148); its steps and its cap are 0.
      [7C04] [7C05] [7BEC]   want [7BE4] over 100 and lambda under 0.
      [7ADC]    gate of the factor [7AB4]; wants 119 C with no airflow and no speed.  The factor is 1 anyway (injector_path_trace.txt).
      [7ADD] [7ADE]   count to 2 after cranking and after a fuel cut [F1].

@@ -10672,12 +10672,14 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 2: rts; nop -- empty function Member parameters: . Shape-matched and "
             + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x00036C48L, "post_start_7A14_count_and_limit",
-            "[DECODED] Counts [7A1C] after the start; copies [7A18] to [7A14], limited once [67EC] is long "
-            + "enough with the pedal pressed. (item 409) Trace: names_open_loop_trace.txt (corrections item "
-            + "409).");
+            "[DECODED] Counts [7A1C] after the start, at once to 188 when the start term [7374] is 0 and the "
+            + "front sensor is ready; copies [7A18] to [7A14], at most 0.15 from [67EC] = 624 with the pedal "
+            + "pressed. (item 1148) Trace: blind_medium_open_loop_trace.txt (corrections item 1148).");
         count += labelComment(0x00036D14L, "post_start_7A14_step_down",
-            "[DECODED] [7A18] less a step per call, not below its floor. (item 409) Trace: "
-            + "names_open_loop_trace.txt (corrections item 409).");
+            "[DECODED] [7A18] less 0.01 per call from count 188 on. Floor 0.2 (0x0CC24C) while the front "
+            + "sensor is not ready, no code is stored for it and [67EC] < 11250 (90 s); else 0. Less 0.30 at "
+            + "once with [7C18] = 1. (item 1148) Trace: blind_medium_open_loop_trace.txt (corrections item "
+            + "1148).");
         count += labelComment(0x00036E60L, "hot_enrichment_start_value",
             "[DECODED] [7A20] and [7A38] = f32 0x0CC288 or 0x0CC284 by the manual/automatic byte (both 0.1). "
             + "(item 406) Trace: two_names_trace.txt (corrections item 406).");
@@ -10798,8 +10800,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [7ADC] := 1 only at 119 C with no airflow and no speed. (item 232) Trace: "
             + "neutral_fuel_terms_trace.txt (corrections item 232).");
         count += labelComment(0x00037E70L, "injector_factor_part_7AC0",
-            "[DECODED] [7AC0] = 1.0 after a start or a cut, then stepped; a factor of a product that is 0. "
-            + "(item 409) Trace: names_open_loop_trace.txt (corrections item 409).");
+            "[DECODED] [7AC0]: at the end of a cut 0.0 with gate [7ADC] = 0 (normal) or 1.0 with [7ADC] = 1; "
+            + "otherwise held, both steps are 0.0. A factor of a product that is 0. (item 1148) Trace: "
+            + "blind_medium_open_loop_trace.txt (corrections item 1148).");
         count += labelComment(0x00037F00L, "iat_ect_soak_blend_7AB8",
             "[DECODED] [7AB8] = ([31AC] x 0x0CC2FC + [31A4] x 0x0CC2F4) / 0x0CC300 via 0x0BE628; all three 0 "
             + "-> 0.0. Trace: iat_in_fuelling_trace.txt (corrections item 149).");
@@ -10988,8 +10991,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "0/1/2; for any other byte value [7BE1] = 0 with no compare (not SIG = 0). Trace: "
             + "ol_enrichment_trace.txt (corrections item 120).");
         count += labelComment(0x00039D1CL, "cl_target_max_by_rear_trim_7BDC",
-            "[DECODED] Upper limit [7BDC] of the closed-loop target, 0.95 or 1.05, and flag [7BE2] "
-            + "(hole9_identity). (item 410) Trace: names_fuel_cut_trace.txt (corrections item 410).");
+            "[DECODED] Upper limit [7BDC] of the closed-loop target while accelerating: first pass 0.95, then "
+            + "down 0.1 per pass to table 0x0AD348 by intake air (0.85 at 10 C and under, 0.95 from 20 C); "
+            + "afterwards up 0.0005 per 8 ms, 1.05 from 0.98 on. (item 1148) Trace: "
+            + "blind_medium_open_loop_trace.txt (corrections item 1148).");
         count += labelComment(0x00039E0CL, "call_039E20_then_039E4A",
             "[DECODED] Shape class 4: call A, then tail-branch to B Member parameters: A=0x039E20 B=0x039E4A. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -11043,9 +11048,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0003A4A8L, "high_load_term_7C1C_off",
             "[DECODED] [7C1C] term for long high load; steps and cap 0. (item 232) Trace: "
             + "neutral_fuel_terms_trace.txt (corrections item 232).");
-        count += labelComment(0x0003A4FEL, "high_load_flag_7C20",
-            "[DECODED] [7C20] := 1 after 18750 calls over load 5.0 and 301 km/h. (item 232) Trace: "
-            + "neutral_fuel_terms_trace.txt (corrections item 232).");
+        count += labelComment(0x0003A4FEL, "narrow_window_flag_7C20",
+            "[DECODED] [7C20] := 1 after 18750 calls with load 4.9 to 5.0 AND speed 300 to 301 km/h: a "
+            + "window, not \"over\". Above either limit the count is cleared. (item 1148) Trace: "
+            + "blind_medium_open_loop_trace.txt (corrections item 1148).");
         count += labelComment(0x0003A5E4L, "tipin_factor_start",
             "[DECODED] Tip-in factor D start values. (item 410) Trace: names_fuel_cut_trace.txt (corrections "
             + "item 410).");
@@ -11151,9 +11157,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Full fuel cut from the second call after ignition [65BD] falls. (item 223) Trace: "
             + "five_fuel_cuts_trace.txt (corrections item 223).");
         count += labelComment(0x0003B810L, "speed_signal_suspect_7CD3",
-            "[DECODED] [7CD3] := 1 when speed reads 0 but the engine is loaded in gear for 1 s, or speed "
-            + "falls 50 km/h within 1 s; 0 at speed >= 1. (item 223) Trace: five_fuel_cuts_trace.txt "
-            + "(corrections item 223).");
+            "[DECODED] [7CD3] := 1 when the engine was loaded in gear (1000 to 2000 rpm, load 0.46) for 1 s "
+            + "IN TOTAL with speed 0, or speed falls to under 1 km/h by 50 km/h or more within 1 s with rpm "
+            + "hardly changed; 0 at speed >= 1. (item 1148) Trace: blind_medium_open_loop_trace.txt "
+            + "(corrections item 1148).");
         count += labelComment(0x0003B8E6L, "cut_parked_rev_limit_7CD5",
             "[DECODED] Car stopped, pedal down, warm: full cut after 30 s at 5600 rpm, 70 s at 4000 or 300 s "
             + "at 2600, until pedal release. (item 223) Trace: five_fuel_cuts_trace.txt (corrections item 223).");
@@ -33397,8 +33404,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] u8 = NOT([7BD4] > |[664C]|) (0x039B1E); read by 0x039D1C, 0x013D58, 0x042F48, 0x02487C "
             + "Trace: ol_enrichment_trace.txt (corrections item 120).");
         count += labelComment(0xFFFF7BE2L, "cl_target_max_low",
-            "[TRACED] 1 = the limit is 0.95. No closed-loop enable. (item 410) Trace: "
-            + "names_fuel_cut_trace.txt (corrections item 410).");
+            "[TRACED] 1 = the limit [7BDC] is lowered (0.95, then 0.85 to 0.95 by intake air). No closed-loop "
+            + "enable. (item 1148) Trace: blind_medium_open_loop_trace.txt (corrections item 1148).");
         count += labelComment(0xFFFF7BE3L, "write_7BE0_enable_work_7BE3",
             "[UNVERIFIED] u8: worked out in the writer. Written by 0x0399FE; used by 0x0399FE. (item 449) Trace: "
             + "small_open_questions_trace.txt (corrections item 449).");

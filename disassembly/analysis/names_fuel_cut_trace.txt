@@ -349,7 +349,7 @@ LISTING
 ;   pool 0x039BE4: .long 0xFFFF7BDC  RAM
 
 ==== 0x039D1C ====
-CONTRACT   Upper limit [7BDC] of the closed-loop target, 0.95 or 1.05, and flag [7BE2] (hole9_identity).
+CONTRACT   Upper limit [7BDC] of the closed-loop target, 1.05 or, while accelerating, 0.85 to 0.95 by intake air (item 1148), and flag [7BE2] (hole9_identity).
 LISTING
 ; function 0x039D1C..0x039DCC  88 instructions  rom AE5L600L 20g rev 20.19c.bin
 039D1C: 2FE6  mov.l r14,@-r15

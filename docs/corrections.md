@@ -9417,7 +9417,7 @@ Named 4 functions and 2 cells (cluster `cl_target_helpers`); "cl_afr_bound" and 
 * **`[7AE4]`** is a trim by number of trips. Its mode byte `0x0CBBFC` is 0 and its four targets are 0. Only its kept trip count `[31B8]` still runs.
 * **`[7A78 + 4i]`** (cited from `ffb_cl_side_trace.txt`): up to +0.8 and +0.6 of the basic fuel on two cylinders, only at rough hot idle 0.6 to 60 s
   after a start. Not on the road.
-* **Off as well:** `[7C1C]` (load over 5.0 at over 301 km/h, amount 0), `[7C04]` / `[7C05]` / `[7BEC]`, the event counts `[7C10 + 2i]`, the gate `[7ADC]`.
+* **Off as well:** `[7C1C]` (load 4.9 to 5.0 at 300 to 301 km/h, item 1148, amount 0), `[7C04]` / `[7C05]` / `[7BEC]`, the event counts `[7C10 + 2i]`, the gate `[7ADC]`.
 
 Named 8 functions and 3 cells (cluster `neutral_fuel_terms`); "fuel_enrichment_C" on `[7AE4]` was wrong.
 
@@ -12782,7 +12782,7 @@ Trace: `disassembly/analysis/after_start_fuel_trace.txt`. Check: `scripts/trace/
 
 (Base fuel in AFR at idle, from the first turn of the starter.)
 
-* **Hot restart:** coolant from 79 °C (`0x0CC234`) and intake air from 0 °C give `0xFFFF7A14` = 0.30 (`0x0CC244`), full for about 10 s, gone before 40 s, at most 0.15 with the pedal pressed a little later. The logs show the jump between 76 and 83 °C.
+* **Hot restart:** coolant from 79 °C (`0x0CC234`) and intake air from 0 °C give `0xFFFF7A14` = 0.30 (`0x0CC244`), full for about 10 s, gone before 40 s (if the front sensor is not ready, 0.20 of it stays up to 90 s, item 1148), at most 0.15 with the pedal pressed a little later. The logs show the jump between 76 and 83 °C.
 * **So a rich mixture in the first half minute after a hot restart is asked for by the program.** It says nothing about the injectors or the MAF table.
 * **When to judge fuel from a log:** 40 s after a start from 35 °C or more; from colder, only when the engine is warm.
 * **Correction of item 469:** a MAP drop-out of 20 ms at full pedal gives up to 1.9 times the fuel for 1.1 s, not 2.7 times. That run was made seconds after a start. Items 467, 470 and 474 were run again: same results, except that a coolant sensor fault costs no timing at cruise.
@@ -16914,3 +16914,14 @@ Trace: `disassembly/analysis/blind_medium_fuel_trace.txt`. Checks: `scripts/trac
 * **17 of 21 agree** with what was written. Nothing that feeds a tune number was wrong.
 * **Corrected:** `0x02E968` compares the kept block, it does not write it. `0x02F57E`: over 800 rpm (or 500 passes of cranking) is a condition for the restart mark, it does not end it.
 * **Added:** with the battery under 11.0 V (`0x0CC5F0`) the last start is forgotten after 2 s with the key off at any coolant, not after up to 60 s. The next crank then uses the first-start fuel tables.
+
+---
+
+## 1148. 23 medium open loop and fuel cut functions read blind: 17 agree, two sentences were wrong, four were incomplete; after a hot restart 20 % extra fuel can stay up to 90 seconds — **CORRECTS items 232 and 409; EMULATION; ANSWERS plan row 949; 2027-01-02; SEPARATE READER, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_medium_open_loop_trace.txt`. Checks: `scripts/trace/blind_medium_open_loop.py`.
+
+* **17 of 23 agree.** The two wrong sentences (`0x03A4FE`, `0x037E70`) have no effect on the car.
+* **After a hot restart** the extra fuel `0xFFFF7A14` goes down to 0.20 and stays there until the front sensor is ready, 90 s at most. With a ready sensor it goes to 0.
+* **Accelerating with cold intake air:** the limit of the closed-loop target `0xFFFF7BDC` goes to 0.85 at 10 °C and under, 0.95 from 20 °C; it needs 2.1 s or 0.5 s to come back.
+* **Speed signal suspect `[7CD3]`:** several short clutch slips at standstill add up to the 1 s. Driving off clears it.

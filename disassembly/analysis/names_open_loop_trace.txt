@@ -817,7 +817,7 @@ LISTING
 ;   DESC 0x0AC648 1D uint8 x16 data 0..0
 
 ==== 0x037E70 ====
-CONTRACT   [7AC0] = 1.0 after a start or a cut, then stepped; a factor of a product that is 0.
+CONTRACT   [7AC0] = 0.0 after a cut with [7ADC] = 0, 1.0 with [7ADC] = 1, else held (item 1148); a factor of a product that is 0.
 LISTING
 ; function 0x037E70..0x037F00  72 instructions  rom AE5L600L 20g rev 20.19c.bin
 ; GBR is set once in this function: 0xFFFF7AC0

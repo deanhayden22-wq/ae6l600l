@@ -1,0 +1,40 @@
+====================================================================================================================
+THE MEDIUM OPEN LOOP, TRANSIENT FUEL AND FUEL CUT FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 101 row 949, corrections item 1148)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 23 functions of 0x036AB2 to 0x03B810 given to one reader who had only the listing and the ROM numbers, then compared with label and trace.  The six that did not agree were run here
+Builds on      : items 223, 232, 409, 410, 487
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 949): is a description wrong in the medium-size open loop, transient fuel and fuel cut functions?
+
+AGREE (17): 0x036AB2 0x036E86 0x036F76 0x03726A 0x037604 0x037ABA 0x037B74 0x037DD2 0x038076 0x039316 0x03952C 0x039668 0x03988E 0x039E6E 0x03A230 0x03A350 0x03A8C8.
+
+WRONG (2, no effect on the car)
+  0x03A4FE  "over load 5.0 and 301 km/h": it is a narrow window, load 4.9 to 5.0 and 300 to 301 km/h [O1].
+  0x037E70  "1.0 after a cut": normally 0.0; 1.0 only with [7ADC] = 1 [O6].
+
+INCOMPLETE (4)
+  0x036D14  the after-start fuel stops at 0.20 while the front sensor is not ready, for at most 90 s after the start [O2].
+  0x036C48  with a ready front sensor and a spent start term the 6 s wait is skipped [O3].
+  0x039D1C  while accelerating with cold intake air the closed loop target is limited to 0.85, not 0.95; 2.1 s to get back (0.5 s from 20 C) [O4].
+  0x03B810  the 1 s of "loaded, but speed 0" is a total over several short slips; only moving the car clears it.  A fall in speed counts only when it ends under 1 km/h [O5].
+
+WHAT IT MEANS ON THE CAR (inferred)
+  A rich reading in the first 90 s after a hot restart can be this term.  Log 0xFFFF7A14 to tell.
+  In winter a richer closed loop target during light acceleration is the code, not the sensor.  Log 0xFFFF7BDC.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_medium_open_loop.py)
+====================================================================================================================
+    O1 PASS (load, km/h) -> [7C20] on the 18750th call: {(4.95, 300.5): 1, (6.0, 310.0): 0, (5.01, 301.5): 0, (4.95, 310.0): 0, (6.0, 300.5): 0}
+    O2 PASS after-start fuel [7A18] after 40 steps: {'not_ready': 0.2, 'ready': 0.0, 'code_stored': 0.0, 'after_90_s': 0.0, 'from_0_1': 0.2}
+    O3 PASS count [7A1C] after one pass, by (front sensor state, start term [7374]): {(0, 0.0): 1, (0, 0.1): 1, (2, 0.0): 188, (2, 0.1): 1}
+    O4 PASS limit [7BDC] on passes 1 to 3, then passes of 8 ms until it is 1.05 again, by intake air C: {0.0: ([0.95, 0.85, 0.85], 262), 10.0: ([0.95, 0.85, 0.85], 262), 20.0: ([0.95, 0.95, 0.95], 62), 40.0: ([0.95, 0.95, 0.95], 62)}
+    O5 PASS short loads of 0.16 s at standstill: set after (loaded passes, all passes) (125, 1325); speed falls from 120 km/h to -> set: {0.0: 1, 0.9: 1, 1.0: 0, 40.0: 0, 60.0: 0}
+    O6 PASS [7AC0] from 0.5 after one pass, by (gate [7ADC], case): {(0, 'cut just ended'): 0.0, (0, 'otherwise'): 0.5, (1, 'cut just ended'): 1.0, (1, 'otherwise'): 0.5}
+    ALL PASS 6
