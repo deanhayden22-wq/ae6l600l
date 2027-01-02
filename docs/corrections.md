@@ -17484,3 +17484,15 @@ Trace: `disassembly/analysis/batch_104_checks_trace.txt`. Checks: `scripts/trace
 
 * **Run:** 6 scripts, all pass.
 * **Page:** `docs/findings-for-the-tune.md`.
+
+---
+
+## 1300. Of eight lean moments since 20.18a five are real and three are mostly the wideband being 0.2 s late; 9 of 13 deep knocks come within 2.5 s of the pedal opening again, 12 times the usual rate — **CAR LOGS; ANSWERS plan rows 1300 and 1301; ADDS to items 1205, 1212 and 1292; 2027-01-02**
+
+Trace: `disassembly/analysis/alarm_causes_trace.txt`. Checks: `scripts/trace/alarm_causes.py` (3, all PASS).
+
+* **Lean, sensor delay:** the alarm compares the wideband with the command of the same row. With 0.20 to 0.24 s taken out, 8-8, 8-14 (first) and 8-22 (second) fall under the limit.
+* **Lean, real:** three with load rising fast (7-15, 8-14, 8-22). Two with no cause in the logged channels: 7-17 no. 2 (2358 rpm, load 1.32) and 7-19 (3681 rpm, 17.8 psi).
+* **Knock:** 15.3 an hour within 2.5 s of a closed pedal, 1.3 later, at load 0.9 to 1.6 and 1500 to 3500 rpm. Windows of 1.5, 4 and 6 s say the same.
+* **Not in common:** rpm, intake air and mixture.
+* **Limit:** FBKC steps only while `0xFFFF8234` is 1, and moving load helps to set it, so part of the difference can be how knock is reported. Knock or noise stays open (item 1209).

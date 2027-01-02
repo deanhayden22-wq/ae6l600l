@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 05:21",
+ "generated": "2027-01-02 11:15",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 788
+  "disassembly_corpus_files": 789
  },
  "taxonomy": [
   {
@@ -79284,7 +79284,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/fn_032204_trace.txt, disassembly/analysis/fn_0448F4_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/alarm_causes_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/fn_032204_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
