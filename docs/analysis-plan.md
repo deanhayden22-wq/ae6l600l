@@ -965,6 +965,14 @@ the journal on another model. About 3 hours.
 | 953 | ✓ **The points of tonight's blind readings that were only read** — done 2027-01-02 (batch 101) | items 1139, 1140, 1141 and 1145: every point marked "read" or "not run" | item 1152: 4 of 4 read points of items 1140 and 1141 hold; those of item 1145 stay "read" |
 | 954 | ✓ **The same wrong sentence in other places** — done 2027-01-02 (batch 101) | every sentence corrected by items 1139 to 1145 and by rows 948 to 952, searched in all pages and labels | item 1153: 5 copies found and marked; none of the 16 old statements stands unmarked now |
 | 955 | ✓ **The medium sensor functions read blind** — done 2027-01-02 (batch 101) | functions of 100 to 200 instructions in `0x020000` to `0x02DFFF` not drawn yet | item 1154: 39 of 48 agree, 4 wrong (pedal start, front sensor flags, tumble valve ends, catalyst-hot flag), 5 thin |
+| 956 | **The rest of the tuned area read blind: fuel, closed loop, fuel cuts, knock** (batch 102) | the 46 functions over 60 instructions in `0x02E000` to `0x046FFF` that no blind reader has had yet | the tune rests on this area. After this row every function over 60 instructions there has been read twice |
+| 957 | **The rest of idle, torque and throttle read blind** (batch 102) | the 32 functions over 60 instructions in `0x050000` to `0x057FFF` not drawn yet | as row 956 |
+| 958 | **The rest of the cam and spark driver functions read blind** (batch 102) | 20 functions over 60 instructions in `0x047000` to `0x047FFF` and `0x061000` to `0x063FFF` not drawn yet | as row 956 |
+| 959 | **The rest of air conditioning, network, cruise and pedal code read blind** (batch 102) | the 27 functions over 100 instructions in `0x010000` to `0x01FFFF` not drawn yet | as row 956. Cruise and boost both live here |
+| 960 | **The same area, functions of 60 to 100 instructions** (batch 102) | 44 functions in `0x010000` to `0x01FFFF` | as row 956 |
+| 961 | **The "over / under" statements that were not reached** (batch 102) | `docs/constants/`: 275 of 1,249 statements of item 1146 | they sit behind a sum, a counter step or a helper. Are their directions right too? |
+| 962 | **The fault test points that are still only read** (batch 102) | item 1145: `0x068F62`, `0x07BF3C`, `0x0693EC`, `0x06CE8A`, `0x07B2D2` and cell `[A188]` | a reader's claim is not proof. Do they hold when the code runs? |
+| 963 | **The small sensor and output functions read blind** (batch 102) | 20 functions of 60 to 100 instructions in `0x020000` to `0x02DFFF` and 32 over 60 in `0x058000` to `0x060FFF` | as row 956 |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise
