@@ -16108,3 +16108,15 @@ Trace: `disassembly/analysis/small_question_routines_trace.txt`. Emulation: `scr
 - **Scan tool tests:** the seven settings drive one output per bit, most of them only with the engine stopped; see `docs/ssm-writable-settings.md`. The names of the air valves, fan and compressor are inferred there.
 - **Anti-theft:** six of the routines belong to that code. Their names say so and nothing more.
 - **Lever:** none.
+
+---
+
+## 862. 167 routines below `0x030000` named after their job (row 662)
+
+Trace: `disassembly/analysis/routines_below_030000_trace.txt`. Emulation: `scripts/trace/emu_routines_below_030000.py` (13 checks, all PASS).
+
+- **Old words that were wrong or too wide:** `hold_ctl` = cruise control; `afl_limit_inputs` (`0x026FA8`) looks up two limits for the share of tank vapour, not for learned fuel; `idle`/`lookup`/`latch` names now say what is looked up.
+- **Cruise control:** demand `0x019D3E` is at most 320 N.m of torque request, the torque floor `0x019F8E` at most 350.
+- **Long cranking** (`0x02FB96`): after 38 to 116 passes of 128 ms the cranking fuel falls step by step to 30 %.
+- **Not proven:** that the pin `0x011880` toggles feeds an outside watchdog.
+- **Lever:** none new.
