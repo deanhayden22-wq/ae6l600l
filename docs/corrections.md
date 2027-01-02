@@ -17031,3 +17031,14 @@ Trace: `disassembly/analysis/rising_load_everywhere_trace.txt`. Checks: `scripts
 * **After a press:** x 3.9, at equal rise x 2.0 (0.7 to 5.3, 9 steps).
 * **After a gear change:** x 2.3 either way; 10 of 14 steps came with load not rising. A cause of its own (item 964).
 * **20.18 against 20.18a to c:** x 4.4 rising, x 6.2 not rising, ranges too wide to prove anything here.
+
+---
+
+## 1229. While load rises on the highway timing is as in steady driving, but the mixture is up to 4 % lean, more the faster it rises: the best candidate for the knock of item 1224, not proven — **CAR LOGS; ANSWERS plan rows 1229 and 1230; ADDS to items 927 and 1224; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/lean_while_rising_trace.txt`. Checks: `scripts/trace/lean_while_rising.py` (2, all PASS).
+
+* **Timing:** 0.00 degrees different from steady driving at equal rpm and load.
+* **Mixture against FFB:** 0.8 % lean with load rising 0.02 to 0.05 in 0.28 s, 2.3 % at 0.05 to 0.1, 3.9 % over 0.1; 1 to 2 % rich about 0.3 s later.
+* **Candidate, not proof:** rises that knocked were no leaner than others as fast.
+* **Inferred:** fuel on the port walls, as in item 927; stock alike. `0x0CBE20` would fill the gap; not a proposal.
