@@ -4876,7 +4876,7 @@ LISTING
 ;   pool 0x02E48C: .long 0xFFFF7234  RAM
 
 ==== 0x02E968 ====
-CONTRACT   writes the kept block step by step while the chip is free.
+CONTRACT   compares the kept block with the chip and marks the words that differ (item 1147; "writes" stood here).
 LISTING
 ; function 0x02E968..0x02EA40  108 instructions  rom AE5L600L 20g rev 20.19c.bin
 02E968: 2FC6  mov.l r12,@-r15

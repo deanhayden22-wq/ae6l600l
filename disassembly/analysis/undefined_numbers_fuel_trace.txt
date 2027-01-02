@@ -25,7 +25,7 @@ FUNCTIONS
 ====================================================================================================================
 
 ==== 0x02F57E ====
-CONTRACT   Marks a restart soon after a stop in the kept pair [3158]..: engine over 800 rpm, or [72C6] = 500 passes of cranking, ends it.
+CONTRACT   Marks a restart soon after a stop in the kept pair [3158]..: engine over 800 rpm, or [72C6] = 500 passes of cranking, is one of the two conditions (item 1147; "ends it" stood here).
 LISTING
 ; function 0x02F57E..0x02F640  97 instructions  rom AE5L600L 20g rev 20.19c.bin
 02F57E: 2FB6  mov.l r11,@-r15

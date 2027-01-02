@@ -1,0 +1,36 @@
+====================================================================================================================
+THE MEDIUM FUEL AND CLOSED LOOP FUNCTIONS READ BLIND
+====================================================================================================================
+Date           : 2027-01-02 (Batch 101 row 948, corrections item 1147)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : 20.19c only
+Method         : 21 functions of 0x02E1A2 to 0x035E88 given to one reader who had only the listing and the ROM numbers, then compared with label and trace.  The four that did not agree were run here
+Builds on      : items 227, 230, 424, 440
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 948): is a description wrong in the medium-size fuel and closed loop functions?
+
+AGREE (17): 0x02E1A2 0x02E394 0x02E45C 0x02E67C 0x02E8C0 0x02F22A 0x02F494 0x02FDE0 0x03076E 0x031F98 0x03297A 0x033A22 0x033D1C 0x033FCE 0x0342A8 0x03580C 0x0358A0.
+
+WRONG (2 labels)
+  0x02E968  "writes the kept block": it only compares and marks [M4].  0x02EB02 writes.
+  0x02F57E  "over 800 rpm ends it": over 800 rpm is one of the two conditions FOR the restart mark [M2].
+
+INCOMPLETE (2)
+  0x02F768  forgets the last start after 2 s at any coolant when the battery is under 11.0 V (0x0CC5F0) [M1].
+  0x035E88  also moves the kept rear trim itself when it is near its end [M3].  The rear trim is switched off in this tune.
+
+WHAT IT MEANS ON THE CAR (inferred)
+  A cold engine that did not catch, with a tired battery: after 2 s with the key off the ECU uses the fuel tables of a first start again.
+  Key off for 2 s therefore gives the same result as key off for a minute.
+
+====================================================================================================================
+OBSERVED: what the check script printed (scripts/trace/blind_medium_fuel.py)
+====================================================================================================================
+    M1 PASS key off: passes of 32 ms until the last start is forgotten, by (coolant C, battery V): {(-10.0, 12.5): 1875, (-10.0, 10.5): 63, (20.0, 12.5): 1875, (20.0, 10.5): 63, (60.0, 12.5): 63, (60.0, 10.5): 63, (90.0, 12.5): 63, (90.0, 10.5): 63}
+    M2 PASS ([315A], [315C]) after the run, restart mark [3158] at the next crank: {'ran over 800 rpm': ((1, 1), 1), 'cranked 500 passes': ((1, 1), 1), 'cranked shortly': ((1, 0), 0), 'ran, [7E50] never set': ((0, 1), 0)}
+    M3 PASS kept rear trim [318C] before: (after, [7944]) {-0.03: (-0.028, -0.038), -0.02: (-0.02, -0.03), -0.005: (-0.005, -0.005), 0.0: (0.0, 0.0), 0.005: (0.005, 0.005), 0.02: (0.02, 0.03), 0.03: (0.038, 0.048)}
+    M4 PASS 0x02E968 reads six chip words and marks the ones that differ; marks, [7264] = nothing to write: same ([0, 0, 0, 0, 0, 0], 1), one different ([0, 0, 1, 0, 0, 0], 0)
+    ALL PASS 4

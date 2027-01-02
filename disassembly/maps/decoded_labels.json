@@ -27222,10 +27222,10 @@
    "address": "0x02F768",
    "kind": "function",
    "name": "start_history_clear",
-   "comment": "Clears kept [3158..3160] after 63 to 1875 passes of 32 ms with the key off. (item 230)",
-   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
-   "item": 230,
-   "cluster": "cranking_fuel",
+   "comment": "Clears the kept [3158]..[3160] with the key off: after 1875 passes of 32 ms (60 s) cold, 63 (2 s) warm, by coolant; with the battery under 11.0 V after 63 passes at any coolant. (item 1147)",
+   "trace": "disassembly/analysis/blind_medium_fuel_trace.txt",
+   "item": 1147,
+   "cluster": "blind_medium_fuel",
    "decoded_name": "start_history_clear"
   },
   {
@@ -60112,10 +60112,10 @@
    "address": "0x035E88",
    "kind": "function",
    "name": "ctl7904_filter_start",
-   "comment": "Seeds [7944] from the kept [318C]. (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
+   "comment": "Start value [7944] from the kept [318C], 0.01 further out when that is 0.01 or more; the kept value itself is moved when over 0.028 (to 0.038) or under -0.024 (to -0.028). (item 1147)",
+   "trace": "disassembly/analysis/blind_medium_fuel_trace.txt",
+   "item": 1147,
+   "cluster": "blind_medium_fuel",
    "decoded_name": "ctl7904_filter_start"
   },
   {
@@ -65912,10 +65912,10 @@
    "address": "0x02F57E",
    "kind": "function",
    "name": "short_restart_flags",
-   "comment": "Marks a restart soon after a stop in the kept pair [3158]..: engine over 800 rpm, or [72C6] = 500 passes of cranking, ends it. (item 424)",
-   "trace": "disassembly/analysis/undefined_numbers_fuel_trace.txt",
-   "item": 424,
-   "cluster": "undefined_numbers_fuel",
+   "comment": "Kept [315A] := 1 when [7E50] = 1, kept [315C] := 1 when rpm is over 800 or after 500 passes of cranking. At the next crank [3158] := 1 (restart) only if both are 1, else 0. The time limit is in 0x02F768. (item 1147)",
+   "trace": "disassembly/analysis/blind_medium_fuel_trace.txt",
+   "item": 1147,
+   "cluster": "blind_medium_fuel",
    "decoded_name": "short_restart_flags"
   },
   {
@@ -75861,12 +75861,12 @@
   {
    "address": "0x02E968",
    "kind": "function",
-   "name": "eeprom_kept_block_write_step",
-   "comment": "writes the kept block step by step while the chip is free. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "eeprom_kept_block_write_step"
+   "name": "eeprom_kept_block_compare_step",
+   "comment": "Builds the six words of the kept block, reads chip words 483 to 488 and marks in [725D + i] which ones differ; writes nothing to the chip (0x02EB02 does). No difference: [7264] = 1, nothing to write. Gives up after 6 busy passes. (item 1147)",
+   "trace": "disassembly/analysis/blind_medium_fuel_trace.txt",
+   "item": 1147,
+   "cluster": "blind_medium_fuel",
+   "decoded_name": "eeprom_kept_block_compare_step"
   },
   {
    "address": "0x02EA98",

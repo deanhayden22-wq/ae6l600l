@@ -9851,9 +9851,11 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Copies the high byte of word [3154] into [7268] when the value:~value pair is "
             + "consistent, else rebuilds the word from [7268]. Then dispatches phases A/B/C on gate byte [8E98] "
             + "!= 0. Trace: fns_03D856_02EB02_trace.txt (corrections item 114).");
-        count += labelComment(0x0002E968L, "eeprom_kept_block_write_step",
-            "[DECODED] writes the kept block step by step while the chip is free. (item 440) Trace: "
-            + "names_for_traced_functions_trace.txt (corrections item 440).");
+        count += labelComment(0x0002E968L, "eeprom_kept_block_compare_step",
+            "[DECODED] Builds the six words of the kept block, reads chip words 483 to 488 and marks in [725D "
+            + "+ i] which ones differ; writes nothing to the chip (0x02EB02 does). No difference: [7264] = 1, "
+            + "nothing to write. Gives up after 6 busy passes. (item 1147) Trace: blind_medium_fuel_trace.txt "
+            + "(corrections item 1147).");
         count += labelComment(0x0002EA98L, "eeprom_cam_angles_pack",
             "[DECODED] packs the two learned cam angles for writing. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
@@ -9937,9 +9939,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [726E] := 1 when the test connector [65C1] is joined. (item 244) Trace: "
             + "kept_memory_checks_trace.txt (corrections item 244).");
         count += labelComment(0x0002F57EL, "short_restart_flags",
-            "[DECODED] Marks a restart soon after a stop in the kept pair [3158]..: engine over 800 rpm, or "
-            + "[72C6] = 500 passes of cranking, ends it. (item 424) Trace: undefined_numbers_fuel_trace.txt "
-            + "(corrections item 424).");
+            "[DECODED] Kept [315A] := 1 when [7E50] = 1, kept [315C] := 1 when rpm is over 800 or after 500 "
+            + "passes of cranking. At the next crank [3158] := 1 (restart) only if both are 1, else 0. The time "
+            + "limit is in 0x02F768. (item 1147) Trace: blind_medium_fuel_trace.txt (corrections item 1147).");
         count += labelComment(0x0002F6E0L, "start_kind_72A1",
             "[DECODED] While cranking: 0 first start, 1 key cycled after a run, 2 stalled and cranked again. "
             + "(item 230) Trace: cranking_fuel_trace.txt (corrections item 230).");
@@ -9947,8 +9949,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Kept [3160] := 1 once running; kept [315E] := 1 when the key is off with the engine "
             + "stopped. (item 230) Trace: cranking_fuel_trace.txt (corrections item 230).");
         count += labelComment(0x0002F768L, "start_history_clear",
-            "[DECODED] Clears kept [3158..3160] after 63 to 1875 passes of 32 ms with the key off. (item 230) "
-            + "Trace: cranking_fuel_trace.txt (corrections item 230).");
+            "[DECODED] Clears the kept [3158]..[3160] with the key off: after 1875 passes of 32 ms (60 s) "
+            + "cold, 63 (2 s) warm, by coolant; with the battery under 11.0 V after 63 passes at any coolant. "
+            + "(item 1147) Trace: blind_medium_fuel_trace.txt (corrections item 1147).");
         count += labelComment(0x0002F83EL, "cranking_flags_set",
             "[DECODED] [72C8] [726C] [726F]..[7272] := 1. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
@@ -10565,8 +10568,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [7951] and [7952] from the count [7948]. (item 409) Trace: names_open_loop_trace.txt "
             + "(corrections item 409).");
         count += labelComment(0x00035E88L, "ctl7904_filter_start",
-            "[DECODED] Seeds [7944] from the kept [318C]. (item 409) Trace: names_open_loop_trace.txt "
-            + "(corrections item 409).");
+            "[DECODED] Start value [7944] from the kept [318C], 0.01 further out when that is 0.01 or more; "
+            + "the kept value itself is moved when over 0.028 (to 0.038) or under -0.024 (to -0.028). (item "
+            + "1147) Trace: blind_medium_fuel_trace.txt (corrections item 1147).");
         count += labelComment(0x00035F22L, "ctl7904_write_7944",
             "[DECODED] [7944] = fr4 when r4 is 0. (item 409) Trace: names_open_loop_trace.txt (corrections "
             + "item 409).");

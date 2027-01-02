@@ -26,7 +26,7 @@ THE QUESTION (row 35): what sets the fuel in the first seconds, which cells surv
      0 = first start           -> table A (D with the tumble valves starting open)
      1 = key switched off and on again after the engine had run, inside the memory time -> B (E)
      2 = stalled, cranked again with the key still on -> C (F)
-     The memory time is counted with the key off: 2 s at 50 C and up, 60 s at 40 C and down.  So a warm restart is nearly always "first start".
+     The memory time is counted with the key off: 2 s at 50 C and up, 60 s at 40 C and down; with the battery under 11.0 V always 2 s (item 1147).  So a warm restart is nearly always "first start".
      At 10 C the three give 34, 16.8 and 9.6 ms.  This settles the open remark in the definition text about the switching condition.
 
   3. LONG CRANK AND FLOODING

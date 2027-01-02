@@ -16904,3 +16904,13 @@ Trace: `disassembly/analysis/lists_again_trace.txt`. Checks: `scripts/trace/list
 * **33 of 62 cells** now have the routine that fills them (table in the trace). The output driver states `0xFFFF97F3`..`9801` (injectors, coils, valves) come from `0x072F5E`: 0, 1 or 2 per line.
 * **29 left:** 8 showed only a 0, 21 no store at all. By their names they are answer lengths for the scan tool, wake-up timer tries and "unit heard" marks.
 * A search that finds no store does not prove there is none. No tune number changes.
+
+---
+
+## 1147. 21 medium fuel functions read blind: 17 agree, two labels were wrong, two were incomplete; a weak battery makes the ECU forget the last start after 2 seconds — **CORRECTS item 424 and a label of item 440; EMULATION; ANSWERS plan row 948; 2027-01-02; SEPARATE READER, CHECKED BY RUNNING**
+
+Trace: `disassembly/analysis/blind_medium_fuel_trace.txt`. Checks: `scripts/trace/blind_medium_fuel.py`.
+
+* **17 of 21 agree** with what was written. Nothing that feeds a tune number was wrong.
+* **Corrected:** `0x02E968` compares the kept block, it does not write it. `0x02F57E`: over 800 rpm (or 500 passes of cranking) is a condition for the restart mark, it does not end it.
+* **Added:** with the battery under 11.0 V (`0x0CC5F0`) the last start is forgotten after 2 s with the key off at any coolant, not after up to 60 s. The next crank then uses the first-start fuel tables.
