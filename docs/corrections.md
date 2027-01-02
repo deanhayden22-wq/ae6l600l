@@ -16487,3 +16487,16 @@ Trace: `disassembly/analysis/which_byte_says_why_trace.txt`. Emulation: `scripts
 - **Kept values:** some are stored with their inverse behind them. The value comes first, so a u16 read at the address is right: `0x0BE9B0` packs 424 as `01A8FE57`.
 - **Limit:** the meanings come from the code and the emulator. Few were watched on the car.
 - **Lever:** none. Nothing needs a log today.
+
+---
+
+## 886. 228 tables without a definition hold one value in every cell; most hand that value on as it is, so their input does not matter (row 686)
+
+Trace: `disassembly/analysis/flat_tables_trace.txt`. Emulation: `scripts/trace/emu_flat_tables.py` (2 checks, all PASS).
+
+**New page: `docs/flat-tables.md`.** 228 tables without a definition that hold one value, not 0, in every cell (the all-zero ones are item 719).
+
+- **Same in stock, 20.19c and 20.19e:** the tune did not flatten them. The car maker did.
+- **What the value is:** 114 hand it to a cell as it is, 19 use it as a factor, 15 as a limit or one part of several. For 80 no effect was seen in the runs; the page shows a dash.
+- **Not confirmed:** 18 of the 182 tables that were reached did not move the cell their label names when the value was doubled. Items 873 to 880 had bent the value in another way. Most likely a limit hides it (inferred).
+- **Lever:** none proposed. The page says which cell moves first if one were ever filled, not what the engine would do. None was tried on the car.
