@@ -18819,7 +18819,7 @@ Trace: `disassembly/analysis/limit_pairs_trace.txt`. Emulation: `scripts/trace/e
   - Lower: "TD Activation Thresholds" both, "Feedback Correction Minimum Load" and its upper rpm, the upper rpm and load ends of the Rough and Fine Correction ranges, the lower rpm end of Fine Correction (`0x0D2F6C`).
 - **Moved apart:** the gap grows. A cut of 7200 with the resume left at 6680 rpm holds fuel off for 520 rpm.
 - **20 more pairs** have a third limit on the cell or a timer behind the flag; there a flag can stick. They are listed in the trace.
-- **Not run one by one:** pairs that go through the helper `0x0BE800` as limit and gap (the lower rpm end of Feedback Correction, the lower ends of Rough Correction, the lower load end of Fine Correction). For the helper itself the upper number decides.
+- **Not run one by one:** pairs that go through the helper `0x0BE800` as limit and gap (the lower rpm end of Feedback Correction, the lower ends of Rough Correction, the lower load end of Fine Correction). For the helper itself the upper number decides. Run since: item 1728.
 - **Lever:** none. Rule for an edit: move both numbers by the same amount.
 ## 900. The boost-limit fuel cut near sea level, read a second time: items 358 and 418 hold; P0108 lets go as soon as pressure is normal, so wastegate duty comes back — **ANSWERS plan row 700; CONFIRMS items 358, 418 and 459; ADDS to item 478; 2027-01-01; SECOND READER; EMULATION**
 
@@ -21653,3 +21653,26 @@ Trace: `disassembly/analysis/front_limits_rest_trace.txt`. Checks: `scripts/trac
 * **Tip-in fuel at 0.85** was run to the last step of the number in item 121.
 
 Not run: flash voltages.
+
+---
+
+## 1728. In the knock-correction limits with a gap the upper number counts when the two cross — **ANSWERS plan row 1720; CLOSES the open point of item 1600; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/limit_and_gap_pairs_trace.txt`. Checks: `scripts/trace/limit_and_gap_pairs.py` (25, all PASS).
+
+* **Lower ends of Feedback Correction (rpm), Rough and Fine Correction (rpm and load):** on at the upper number, off at the lower one.
+* **Only the lower number raised over the upper:** it does nothing more; on and off both at the upper number.
+* **Only the upper number lowered under the lower:** on and off both at the new upper number, so the range does grow, but without a gap.
+* **For an edit:** move both by the same amount, as item 1600 says.
+
+---
+
+## 1729. The newest 20.19g is as tolerant of a slightly wrong sensor as 20.19f: at most 1.3 points more fuel change and 0.13 degrees more timing — **CHECK OF AN EDIT; ANSWERS plan row 1721; CLOSES an open point of item 1121; ADDS to item 470; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/sensor_a_little_wrong_19g_trace.txt`. Checks: `scripts/trace/sensor_a_little_wrong_19g.py` (2, PASS).
+
+* **The airflow sensor is the one that matters,** in both files: 1.5 % of voltage is 4 to 5 % of fuel under load, 5 % low is 13 to 18 % lean.
+* **Pressure, intake air, coolant, battery:** the same in both files; no fuel change under load over 1 %.
+* **No code** comes from any of these errors.
+
+Not established: the correction by the front oxygen sensor in cruise, which would hide part of it.
