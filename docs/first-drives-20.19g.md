@@ -25,7 +25,7 @@ One command for everything, short answer first (item 1276):
 python3 scripts/after_a_drive.py "logs/<folder>"
 ```
 
-It runs the scripts below and looks at the warm idle. Log with the `logs/logcfg.txt` of item 1277: it now has the air conditioning, throttle-closed, neutral and clutch switches, at the same speed.
+It starts with what means stop and look (boost over 20 psi, FBKC at −2.8, learning under 1.0, lean under load, duty off under boost, coolant over 225 °F; item 1292). Then it runs the scripts below and looks at the warm idle. Log with the `logs/logcfg.txt` of item 1277: it now has the air conditioning, throttle-closed, neutral and clutch switches, at the same speed.
 
 ```bash
 python3 scripts/check_19g.py "logs/<folder>"

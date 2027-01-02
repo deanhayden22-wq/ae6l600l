@@ -17436,3 +17436,12 @@ Trace: `disassembly/analysis/alarms_in_logs_trace.txt`. Checks: `scripts/trace/a
 * **20.18a to 20.19f (42 h):** knock 0.3 and lean 0.2 an hour. **20.15 to 20.18 (10 h):** 3.6 and 4.2.
 * **Boost twice,** both in one pull on 8-8 in 20.19c, as that tune asked. From 20.19e on 18.3 psi is asked.
 * **Limits** come from the pages or were chosen here; they are not the ECU's.
+
+---
+
+## 1299. The checks of batch 105 pass together; the first-drive page names the alarms — **CHECK OF THE CHECKS; ANSWERS plan rows 1297, 1298 and 1299; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/batch_105_checks_trace.txt`. Checks: `scripts/trace/run_checks.py` (5 scripts, all PASS).
+
+* **Run:** 5 scripts, all pass.
+* **Page:** `docs/first-drives-20.19g.md`.

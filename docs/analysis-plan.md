@@ -1034,9 +1034,9 @@ the journal on another model. About 3 hours.
 | 1294 | ✓ **Does the one command show it first?** — done 2027-01-02 (batch 105) | `scripts/after_a_drive.py` | item 1292: yes, first |
 | 1295 | ✓ **Does each alarm fire when it should, and only then?** — done 2027-01-02 (batch 105) | a calm log made by rule, each one put in and just missed | item 1292: six of six, none false |
 | 1296 | ✓ **Was the boost of 8-8 over its target?** — done 2027-01-02 (batch 105) | `docs/tune-state.md`, the target of 20.19c | item 1292: as asked: that tune asked for about 22 psi |
-| 1297 | **Does the first-drive page name the alarms?** (batch 105) | `docs/first-drives-20.19g.md` | one line |
-| 1298 | **Do the four lines still fit together?** (batch 105) | `scripts/check_lines.py` | clashes, or none |
-| 1299 | **Do the checks of batch 105 pass together?** (batch 105) | `scripts/trace/run_checks.py` | one line that says what was run and passed |
+| 1297 | ✓ **Does the first-drive page name the alarms?** — done 2027-01-02 (batch 105) | `docs/first-drives-20.19g.md` | item 1299: yes |
+| 1298 | ✓ **Do the four lines still fit together?** — done 2027-01-02 (batch 105) | `scripts/check_lines.py` | item 1299: numbers, rows and files fit; only names clash |
+| 1299 | ✓ **Do the checks of batch 105 pass together?** — done 2027-01-02 (batch 105) | `scripts/trace/run_checks.py` | item 1299: 5 scripts pass |
 
 Rows 9 to 16 are batch 8, added 2026-12-26, and rows 17 to 24 are batch 9, added 2026-12-28, under this heading because the
 overnight job reads this table. They are leads from the census and earlier items' open points, not findings: if a row's premise

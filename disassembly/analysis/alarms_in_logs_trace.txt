@@ -18,7 +18,7 @@ YES: scripts/alarms.py, AND after_a_drive.py SHOWS IT FIRST (row 1294).
   3. IN 2026 (row 1293): 20.15 to 20.18, 10 hours: knock 3.6 an hour, lean 4.2 an hour. 20.18a to 20.19f, 42 hours: knock 0.3, lean 0.2, boost twice. Never: duty off, IAM under 1, too hot.
   4. THE TWO BOOST HITS are one pull on 8-8 in 20.19c (row 1296). 22.3 psi was as asked: that tune asked for about 22 there. From 20.19e on about 18.3 is asked, so over 20 psi now means too much. 22.3 is also where the pressure sensor ends, so the true figure may have been higher.
 THE LIMITS are taken from the pages (boost, FBKC) or chosen by me (the rest). They are not the ECU's.
-LIMIT: boost uses outside pressure as logged once a minute.
+LIMIT: logged outside pressure moves in steps of 0.14 psi, so boost is right to about that (corrected under item 1299).
 
 ====================================================================================================================
 OBSERVED: what the check script printed (scripts/trace/alarms_check.py)
