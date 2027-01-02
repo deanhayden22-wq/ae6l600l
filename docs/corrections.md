@@ -15800,3 +15800,14 @@ Trace: `disassembly/analysis/knock_comes_back_trace.txt`. Script: `scripts/trace
 
 * **What sets it:** "Fine Correction Advance Delay" and "... Value" for FLKC (IAM follows), "Feedback Correction Negative Advance Delay" and "... Value" for FBKC. Half the delay is half the time.
 * **In a log:** FLKC that stays low longer than this in one cell means new knock is coming in, or the engine keeps leaving the cell.
+
+---
+
+## 678. The car crosses the plate step at the torque cap about six times an hour, mostly in short pedal stabs; no hunting there — **ANSWERS plan row 483; FOLLOWS item 676; 2027-01-01; SINGLE READER; LOGS**
+
+Trace: `disassembly/analysis/plate_step_in_logs_trace.txt`. Script: `scripts/trace/plate_jump_in_logs.py`.
+
+* **94 crossings in 16.3 hours:** 75 stabs of under 0.7 s (downshifts, inferred), 19 others, mostly pulls.
+* **Pedal:** over 2800 rpm always 75 % or more. Under that, four touches at 42 to 47 % pedal; the plate stayed under 48 %.
+* **In a pull,** easing the pedal from 75 to 69 % closes the plate from 100 to about 62 to 74 %. Between those two pedal positions there is little to hold on to.
+* **No edit needed** on this evidence.
