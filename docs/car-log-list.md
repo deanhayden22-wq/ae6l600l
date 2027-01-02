@@ -69,7 +69,7 @@ Same drive, other channels. 13 bytes.
 | Address | Type | Channel | Question | What the answer means | Item |
 |---|---|---|---|---|---|
 | `0xFFFF9184` | float | CamErr | How well do the cams follow? | near 0 when steady: good. A lasting error late in the drive: that cam or valve is slow | 413 |
-| `0xFFFF9288` | float | CamHold | same | hold duty, compare early and late in the drive | 413 |
+| `0xFFFF9288` | float | CamHold | same | hold duty, from the engine start through the first two cam rises: does it go from 40 to about 45? | 413, 1850 |
 | `0xFFFF9FC9` | byte | Rough | Does the engine come near the misfire limit? | counts in 200 turns; 0 is good | 331 |
 | `0xFFFF9FD1` | byte | Mis1 | Misfires of cylinder 1 | 0 is good | 322 |
 | `0xFFFF9FD2` | byte | Mis2 | cylinder 2 | 0 is good | 322 |

@@ -216,3 +216,6 @@ Sessions queued, not yet built:
 Yes, in the logs of 20.19c and 20.19e: steady, the median error is within 1 degree and 95 % of the samples are within 2 degrees. While the target moves the cam is about 0.24 s
 behind. Pulling away it is sometimes 1 to 3 s late. The program does not correct timing or fuel for a late cam. Check a new cam map with
 `python3 scripts/trace/cam_following_in_logs.py`.
+
+The late ones are the first rise after an engine start (76 % of them over 0.6 s, middle 1.4 s); later rises are prompt. The hold duty begins at 40 % on every start and this
+cam seems to need about 45 % (item 1850; log `0xFFFF9288` to settle it).

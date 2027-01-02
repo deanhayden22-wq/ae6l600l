@@ -21737,3 +21737,23 @@ Trace: `disassembly/analysis/constants_formulas_air_trace.txt`. Script: `scripts
 * **Old check that tested nothing:** `constants_sides.py` finds no entry since the pages have a name column, and still passes. Item 1781 mended it on two other branches.
 
 Branches are forced, so this proves the sum, not that the car gets there. No lever.
+
+---
+
+## 1850. The first cam rise after every engine start comes 1 to 3 s late, later ones never: the ECU starts from a hold duty of 40 % and this cam seems to need about 45 — **CAR LOGS AND WHOLE PROGRAM; ANSWERS plan row 1951; CORRECTS item 1815 on the reason; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/cam_first_rise_trace.txt`. Script: `scripts/trace/cam_first_rise.py` (3 checks, ALL PASS).
+
+| 61 logs, warm engine | Times | Until the cam moves | Over 0.6 s |
+|---|---|---|---|
+| first rise after a start | 66 | 1.44 s | 76 % |
+| later, cam down under 10 s | 1,794 | 0.16 s | 3 % |
+| later, cam down over a minute | 17 | 0.24 s | 0 % |
+
+* **The program does the same.** Hold duty `[9288]` is set to 40 % at every start and learned only with the target above 3°. With a cam that needs 44 to 48 % the first rise takes 1.1 to 2.8 s, the second 0.13 s. At 42 % or less the first is quick too.
+* **Inferred: this cam needs about 45 %.** Oil that ran out of the cam gear while parked would look the same.
+* **In a log:** a cam standing still at the first pull-away is normal here, no fault, and says nothing about a cam map.
+* **Only a log settles it:** f32 `0xFFFF9288` from the start through the first two rises. 40 going to about 45 means the start number; staying near 40 means oil.
+* **Of the 16 stays** row 1951 asked about, 13 are first rises. Three (0.8 to 1.1 s, 5 to 14 s after a rise) stay unexplained.
+* **Item 1815** (branch `cam-rise-low-rpm-2027-01-02`) said the cam zero was not learned yet; its own text there still says so.
+* **No edit proposed.** `0x0D9F40` = 44 would remove the delay if the reading is right.

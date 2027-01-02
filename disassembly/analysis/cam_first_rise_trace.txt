@@ -1,0 +1,60 @@
+====================================================================================================================
+THE FIRST CAM RISE AFTER EVERY ENGINE START IS SLOW, WARM OR NOT: THE ECU BEGINS WITH A HOLD DUTY OF 40 % AND THIS CAM SEEMS TO NEED ABOUT 45 %
+====================================================================================================================
+Date           : 2027-01-02 (batch 115, row 1951, corrections item 1850)
+Reference bin  : rom/AE5L600L 20g rev 20.19e.bin  (md5 8218227088515ae8565b136be6377e73); the start number 0x0D9F40 = 40 is the same in stock and the tune (item 869)
+Method         : scripts/trace/cam_first_rise.py (3 checks, ALL PASS, about three minutes): 61 logs of 20.19c, e and f, and the whole program with the cam model of emu_cam_whole_program.py.
+Builds on      : items 413 and 1140 (hold duty: starts at 40 %, learned only with the target above 3 degrees), 1815 (the stays; on branch cam-rise-low-rpm-2027-01-02), 140 (ceiling 52.8)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1951): 16 stays of the cam with its target well ahead were not in the first minute of a log.  Which condition held it?
+
+  NONE.  IT IS THE FIRST RISE AFTER AN ENGINE START, whenever that comes: in 13 of the 16 the cam had not been up once since the start (of the engine or
+  of the log); the other three, 0.8 to 1.1 s long, came 5 to 14 s after a rise and have no explanation here.
+  OBSERVED in the logs: the first rise takes 1.4 s in the middle before the cam moves at all, and 76 % take over 0.6 s.  Every later rise takes 0.2 s, also after more than a minute at idle (3 % or less over 0.6 s).
+  OBSERVED in the program: 0x062EEC sets the hold duty [9288] to 40 % at every start, and it is learned only while the target is above 3 degrees, so never at idle.  If the cam really needs 42 % or less, the first rise is as quick as the
+    others.  At 44 % and more the valve is opened too little, the cam stands until the ECU has learned the difference, and the second rise is quick: the picture of the logs.
+  INFERRED: this cam needs about 45 %.  The model's cam speed per % of duty is assumed, and the hold duty is in no log.  Oil that has run out of the cam gear while the engine stood would also make only the first rise slow.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  61 logs: seconds until the cam moves
+     first time after a start: 66 times, middle 1.44 s, slowest tenth from 2.76 s, over 0.6 s 76%
+     later, cam down for 0 to 10 s: 1794 times, middle 0.16 s, slowest tenth from 0.32 s, over 0.6 s 3%
+     later, cam down for 10 to 60 s: 308 times, middle 0.20 s, slowest tenth from 0.40 s, over 0.6 s 3%
+     later, cam down for 60 to 9999 s: 17 times, middle 0.24 s, slowest tenth from 0.32 s, over 0.6 s 0%
+  program: first number, true hold duty | first rise: hold duty then, seconds until the cam moves, most over its target | second rise
+     40, 36 | 40.0 %, 0.07 s, 3.7 | 36.3 %, 0.12 s, 0.7
+     40, 40 | 40.0 %, 0.11 s, 0.0 | 40.0 %, 0.13 s, 0.0
+     40, 42 | 40.0 %, 0.17 s, 0.0 | 41.9 %, 0.13 s, 0.0
+     40, 43 | 40.0 %, 0.26 s, 0.0 | 42.9 %, 0.13 s, 0.0
+     40, 44 | 40.0 %, 1.10 s, 0.0 | 43.8 %, 0.13 s, 0.0
+     40, 45 | 40.0 %, 1.79 s, 0.0 | 44.9 %, 0.13 s, 0.0
+     40, 46 | 40.0 %, 2.11 s, 0.0 | 45.8 %, 0.13 s, 0.0
+     40, 48 | 40.0 %, 2.76 s, 0.0 | 47.7 %, 0.13 s, 0.0
+     44, 36 | 44.0 %, 0.06 s, 14.2 | 36.4 %, 0.12 s, 0.7
+     44, 40 | 44.0 %, 0.07 s, 3.7 | 40.3 %, 0.12 s, 0.7
+     44, 44 | 44.0 %, 0.11 s, 0.0 | 44.0 %, 0.13 s, 0.0
+     44, 46 | 44.0 %, 0.17 s, 0.0 | 45.9 %, 0.13 s, 0.0
+     44, 48 | 44.0 %, 1.10 s, 0.0 | 47.8 %, 0.13 s, 0.0
+  L1 PASS over 0.6 s: 76% of first rises, 3% of later ones at most
+  E1 PASS first rise slow from true 44 up, prompt to 42; second rise always prompt
+     the middle of the logs, 1.44 s, is reached at a true hold duty of about 45 %
+  E2 PASS with 44 as first number: true 36: 0.06 s, 14.2 over, true 40: 0.07 s, 3.7 over, true 44: 0.11 s, 0.0 over, true 46: 0.17 s, 0.0 over, true 48: 1.10 s, 0.0 over
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * In a log: a cam that stands still for 1 to 3 s at the first pull-away after a start is normal for this car.  It is not a fault and says nothing about a cam map.
+  * What it costs: timing and fuel do not look at the cam (item 289 and its script), so for that second the engine runs with less cam than mapped.  Nothing else.
+  * Number 0x0D9F40 = 44 would take it away if the reading is right, with up to 3.7 degrees too much for a moment if the true value is 40, and 14 if it is 36.  Not worth a change before the hold duty has been logged once.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * The split between the 40 % and oil that has run out needs one log: f32 0xFFFF9288 (CamHold, on the list in docs/car-log-list.md) from the start through the first two rises.  If it goes from 40 to about 45 during the
+    first rise, it is the 40 %.  If it stays near 40, it is the oil.
+  * The target is worked out from the log, not logged.  One cam of two is in the logs.
