@@ -16352,3 +16352,17 @@ Trace: `disassembly/analysis/never_always_trace.txt`. Checks: `scripts/trace/nev
 * **Tables:** 17 of 311 are never read. 15 were on `docs/tables-without-effect.md`; the other two are for an automatic gearbox (`0x0D2A8C`, `0x0D29AE`) and are now added. Another 7 (FBKC and FLKC steps) were not reached either, but the logs show them working.
 * **Corrected:** that page gave `[5DB5]` as 1. It is 0, and then byte `[5DB8]` decides between the torque maps. That one is always 0 too, so the Sport map and Limit A are used, as the notes say. `[A224]` does have a writer.
 * **New tool:** `never_always.py`. A random search finds what is reached, so this is strong evidence, not proof.
+
+---
+
+## 1106. A log request of 25 four-byte values can hold an injector open for 0.24 s or restart the ECU: one byte, always 0xE8, goes to a register chosen by the 25th value; today's logging cannot do it — **ANSWERS plan row 905; SETTLES the open part of item 386; ANSWERS plan row 905; 2027-01-01; SINGLE READER**
+
+Trace: `disassembly/analysis/stray_log_byte_trace.txt`. Checks: `scripts/trace/stray_log_byte.py`.
+
+* **Today's logging cannot do it:** it asks for single bytes. This is about F4 tags only.
+* **What is written:** one byte per request, always `0xE8`, at `0xFFFFB45A` + the top half of the 25th value.
+* **The worst case:** a 25th value of 28.75 to 29.75 (a timing of 29 degrees, for example) hits the open time of one injector. If it is open at that moment it stays open for 0.24 s.
+* **Other values:** 20.75 to 21.25, 14.4 to 14.5 and five small ranges below 4.3 hit a timer that must stay in step, and the ECU restarts (item 365). 21.25 to 22.25, 23.25 to 24.25 and 30.75 to 31.75 hit one coil.
+* **How likely:** 10 to 22 % of the possible values of coolant, timing, airflow, intake air and battery voltage hit something; rpm and pressure never.
+* **Rule, unchanged:** single-byte items, or at most 22 four-byte items.
+* **Assumed:** that the chip accepts a single byte in a 16-bit timer register. Not checked in the chip manual.
