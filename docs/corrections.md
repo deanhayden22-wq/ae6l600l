@@ -16623,3 +16623,15 @@ Trace: `disassembly/analysis/new_ground_19g_trace.txt`. Checks: `scripts/trace/n
 * **At the timing 20.19g will give, or more:** 24 seconds in all, none over 2 seconds in a cell.
 * **The third with the most timing** (4° over the map) was as quiet as the rest. Hot air: 0.7 minutes, none.
 * **No knock in 3.3 minutes** only says less than about one a minute. Item 643 still asks for 2.5 minutes with the new tune.
+
+---
+
+## 987. The new mid pedal of 20.19g acts only 14 s an hour, but where the car knocks most: at 37 to 66 % pedal and 2600 to 5000 rpm 15 events in 365 s since 20.18a, 148 an hour against 32 elsewhere under load, all single steps — **CAR LOGS AND BINS; ANSWERS plan row 789; WATCH AFTER THE FLASH; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/mid_pedal_19g_trace.txt`. Checks: `scripts/trace/mid_pedal_19g.py` (9, all PASS).
+
+* **How often:** 14 s in an hour, mostly passing through on a press (0.4 s in the middle).
+* **Knock there since 20.18a:** 15 events in 365 s, 3.2 expected from the other driving under load; in 12 of 72 logs.
+* **When:** mostly 0.5 to 2 s after the press, while boost rises. **How bad:** single steps of 1.4°, none grew.
+* **20.19g makes the same moment harder twice:** more plate and half the tip-in timing pull. Look here first after the first drive; `check_19g.py` prints it.
+* **If it rises clearly:** put the 31 pedal cells back first.

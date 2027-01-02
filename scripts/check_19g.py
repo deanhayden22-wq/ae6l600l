@@ -46,7 +46,7 @@ def read(f, plant=False):
 
 def one(a):
     """One log: lists of raw readings for every line of the report."""
-    f, plant = a; R = read(f, plant); o = {k: [] for k in ('curve', 'mix', 'cam', 'zone', 'press', 'plate', 'after', 'hot', 'shift', 'rq', 'mid')}; o['zone'] = []; cut = None; shut = -99
+    f, plant = a; R = read(f, plant); o = {k: [] for k in ('curve', 'mix', 'cam', 'zone', 'press', 'plate', 'after', 'hot', 'shift', 'rq', 'mid', 'edit')}; o['zone'] = []; cut = None; shut = -99
     for i in range(20, len(R) - 45):
         x = R[i]; l = x[maf] * 60 / max(x[rpm], 1); w = R[i - 12:i + 1]
         if x[ped] < .5: shut = x[t]
@@ -60,6 +60,7 @@ def one(a):
         if R[i - 1][ped] < .5 <= x[ped] and x[rpm] > 1800 and x[mph] > 8 and max(y[ped] for y in R[i:i + 15]) > 30 and min(y[ped] for y in R[i + 2:i + 30]) > 12: z = [y[tim] for y in R[i:i + 38]]; k = z.index(min(z[:20])); o['press'].append((max(z[k:]) - z[k] if k else 0, sum(R[j][fb] - R[j - 1][fb] < -.9 for j in range(i, i + 25))))
         if 42 <= x[ped] < 72 and 2400 <= x[rpm] < 3300 and max(y[ped] for y in w) - min(y[ped] for y in w) < 5: o['plate'].append(((int(x[ped] // 6), int(x[rpm] // 300)), x[plate]))
         if 38 <= x[ped] < 66 and 2900 <= x[rpm] < 4700 and max(y[ped] for y in w) - min(y[ped] for y in w) < 3: a, b = torque(RQ_OLD, x[rpm], x[ped]), torque(RQ_NEW, x[rpm], x[ped]); o['rq'].append((x[rqt] - a, b - a))
+        if 37 <= x[ped] < 66 and 2600 <= x[rpm] < 5000 and x[mph] > 8: o['edit'].append(x[fb] - R[i - 1][fb] < -.9)
         if 3000 <= x[rpm] < 3800 and 2 <= l < 3.3: o['mid'].append(x[fb] - R[i - 1][fb] < -.9 or x[fl] - R[i - 1][fl] < -.9)
         if x[ipw] == 0: cut = x[t] if cut is None else cut
         elif cut is not None:
@@ -95,6 +96,7 @@ def report(D, B, out=print):
     h = D['hot']; line(8, 'radiator fans, standing warm', len(h) > 3000, f'coolant {md(h) if h else 0:.0f} F in the middle, {100 * sum(x >= 203 for x in h) / max(len(h), 1):.0f} % of the time at 203 or more (8 % before), highest {max(h or [0]):.0f}; forecast: hardly ever over 202', ('AS FORECAST' if sum(x >= 203 for x in h) < .01 * len(h) else 'as before') if h else '')
     q = D['rq']; line(10, 'torque request at 38 to 66 % pedal, 2900 to 4700 rpm, is it the FOURTH file', len(q) > 40, f'logged RQTQ {md(u for u, v in q) if q else 0:+.1f} against the map of 20.19f ({len(q)} rows), forecast {md(v for u, v in q) if q else 0:+.1f}', call(sum(u for u, v in q), 0, sum(v for u, v in q)) if q else '')
     out(f'     knock steps at 3000 to 3800 rpm, load 2.0 to 3.3: {sum(D["mid"])} in {len(D["mid"]) * .04:.0f} s; 20.19c to f 4 in 43 s. If it knocks there, put the 31 pedal cells back first (docs/tune-state.md)')
+    e = D['edit']; out(f'     knock steps at 37 to 66 % pedal, 2600 to 5000 rpm, where the new pedal acts: {sum(e)} in {len(e) * .04:.0f} s, {3600 * sum(e) / max(len(e) * .04, 1):.0f} an hour; 20.18a to 20.19f 148 an hour (item 987)')
     out(f'9  knock after gear changes in the cam cells of item 968: {sum(D["shift"])} in {len(D["shift"])} rows; 20.18a to 20.19c 0.5, 20.19e and f 1.8, 20.18 15 per 1000 rows'); return r
 
 
