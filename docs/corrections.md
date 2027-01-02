@@ -15636,3 +15636,14 @@ Trace: `disassembly/analysis/tables_on_a_cold_engine_trace.txt`. Script: `script
 * **Driving at 40 °C:** 32 tables act, all of them known from the warm engine.
 * **Start at 0 or 50 °C:** "Cranking Fuel Injector Pulse Width A" with its four factors; `Table_Post_Start_Enrich` High_Speed Start_1A, Start_2A and Low_Speed 2A; "Base Timing Idle A" and "B (Neutral)"; "Idle Speed Target A".
 * **No effect at 0, 20 or 50 °C:** the B and C cranking tables.
+
+---
+
+## 665. Six of the 22 knock control tables change the answer to a knock directly; the rest are limits and borders — **ANSWERS plan row 469; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/tables_of_the_knock_control_trace.txt`. Script: `scripts/trace/emu_what_tables_move_more.py knock`.
+
+* **Acting:** "Advance Multiplier (Initial)", its "Step Value", "Feedback Correction Retard Value", "Fine Correction Retard Value", "Fine Correction Advance Delay", "Fine Correction Range (Load)".
+* **Untouched 20.19e, one knock and then five:** at 4400 rpm and load 1.8 FLKC −4.05 and IAM 0.75; at 3500 rpm and load 1.2 FBKC −7.0.
+* **Careful with "Fine Correction Range (Load)":** lowered a little, a knock at load 1.2 goes to FLKC (kept) instead of FBKC (gone after a while).
+* **Not tried:** recovery over minutes, and the knock signal itself.
