@@ -41,8 +41,8 @@ Checked:
 | 4000 | 100 | 28 % | vacuum | none |
 | 4400 | 5 | 21 % | vacuum | none |
 
-**Known gap: cruise control can pass the cap.** Its torque floor `[60AC]` (up to 350) is applied after the pedal map. With the floor forced
-to 300 in the emulator, the request is 300 with valet on, as in 20.19g. Closing it is not built and is Dean's choice.
+**Cruise control can pass the cap, and stays that way (Dean, 2027-01-02).** Its torque floor `[60AC]` (up to 350) is applied after the pedal map. With the floor forced
+to 300 in the emulator, the request is 300 with valet on, as in 20.19g. Nothing is built to stop it.
 
 **Not shown:** that the kept RAM survives key-off on this car; anything on the car itself; real engine torque at a request of 200.
 
