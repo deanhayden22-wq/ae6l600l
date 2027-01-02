@@ -21598,3 +21598,15 @@ Row 1810; adds to item 932. `disassembly/analysis/richer_step_end_trace.txt`, `s
 * **Needs a log:** f32 `0xFFFF43FC` and u16 `0xFFFF7824`, to see how often the rear sensor ends it.
 
 ---
+
+## 1740. Everything the ECU has learned is checked at key-on before anything writes it again; of the unchecked bytes only one can undo something learned, the idle air — **ANSWERS plan row 1816; CLOSES an open point of item 1708; EMULATION; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/kept_values_checked_trace.txt`. Checks: `scripts/trace/kept_values_checked.py` (6 checks, all pass): every one of the 8,192 kept bytes damaged alone.
+
+* **Order:** the check `0x04793C` comes before every writer of kept memory. One exception: the wake-up count `0xFFFF3694` of the tank leak test.
+* **Noticed:** 4,863 bytes, among them IAM, FLKC, fuel learning, idle air, throttle zero, cam rest angle and the stored codes.
+* **Repaired:** 616 bytes. Each number has two check words; one damaged check word is put right and nothing is lost.
+* **Not noticed:** byte `0xFFFF3440`. Damaged from 1 to 0 it sets the learned idle air to 0 at the next learning pass; the ECU then learns it again. The rest are spare copies, counters and the distance, which is read again from the memory chip.
+* **No lever, nothing to log.** A value damaged while the engine runs is another case (item 1708).
+
+---
