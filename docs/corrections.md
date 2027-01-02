@@ -17002,6 +17002,8 @@ Trace: `disassembly/analysis/air_past_throttle_trace.txt`. Script: `scripts/trac
 
 ## 752. Since 20 November air goes past the throttle again: 1.2 to 1.8 g/s, about half the June leak — **ANSWERS plan row 557; FOLLOWS item 744; 2027-01-02; SINGLE READER; CAR LOGS**
 
+> **Second proof:** the same extra air shows while coasting: item 762.
+
 Trace: `disassembly/analysis/air_past_throttle_in_logs_trace.txt`. Scripts: `scripts/trace/plate_or_bypass.py`, `scripts/trace/past_throttle_by_log.py`.
 
 | Drives | More air than in summer at the same throttle | Warm idle throttle |
@@ -17119,3 +17121,18 @@ Trace: `disassembly/analysis/rear_trim_at_zero_trace.txt`. Check: `scripts/trace
 * **Tune:** the trim is always 0, so the byte stays 0, even with −25 % and any number of misfires.
 * **When it would matter:** only with learned fuel at −9 % or lower. The logs are far from that (item 741). After an injector or fuel change it could be: then a rich, misfiring cold start does not help itself.
 * **All other readers:** P219A (item 742), P2096 / P2097 (off), P2195 / P2196 (still work), scan-tool values.
+
+---
+
+## 762. Coasting shows the same extra air as idle: 0.8 to 1.4 g/s more at the same throttle since November — **ANSWERS plan row 567; SECOND PROOF of item 752; 2027-01-02; SINGLE READER; CAR LOGS**
+
+Trace: `disassembly/analysis/air_past_throttle_coasting_trace.txt`. Script: `scripts/trace/coast_in_logs.py`.
+
+| Closed pedal, in gear, 2800 to 3200 rpm | Throttle | Airflow |
+|---|---|---|
+| 21 June to August | 8.6 % | 9.3 g/s |
+| Since 20 November | 8.6 % | 10.5 |
+| 13 and 15 June, leak | 9.0 % | 12.1 |
+
+* **In driving it does nothing you would feel:** intake pressure while coasting is up by 0.2 psi at most.
+* **Why still look:** the same path is under boost in a pull. Then air can go backwards through it, or oil vapour forwards.
