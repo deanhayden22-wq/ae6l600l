@@ -13,7 +13,7 @@ have an answer. Which table each rev changed, and whether the program uses it: `
 | "AFC accel enrichment had expired" | AFC is the closed loop trim. Extra fuel on rising load is a term of its own, `[73B4]` | 111, 560 |
 | `0xCC4EC` is a decel tier boundary | Right: rpm borders that choose the cell of the delay tables | 103, 113 |
 | 20.17: "Timing Comp Per Gear", 5th gear | Multiplied by 0.0: no effect. Setting the factor to 1 would add 9 to 13 degrees | 128, 524 |
-| 20.18: "Post-Transient Knock Window A/B Length" `0xD29C4` | Not a knock window: a length in a timing term that has never been seen to work on the car (`[7FBC]`) | 103, 111 |
+| 20.18: "Post-Transient Knock Window A/B Length" `0xD29C4` | Not a knock window: how long the cold-start retard `[7FBC]` waits after the pedal is let go, 4.4 s in place of 0. Works only in the first half minute after a cold start | 103, 111, 464, 1240 |
 | 20.18: "Tau Input A Rising Load Activation" | The rows are not load. Row 2 works in normal driving, row 3 only with the tumble valves shut, row 1 never | 433 |
 | 20.19b/c: undecoded bytes at `0xD7E4C` to `0xD7E74` | "Idle Airflow Min Target Decel Adder (RPM x ECT)": the air at closed pedal, so the rev hang lever | 130 |
 | 20.19: undecoded bytes `0xD328D` to `0xD5BED` | "Timing Compensation A (IAT)" and "Knock Correction Advance Max Non-Cruise" | |

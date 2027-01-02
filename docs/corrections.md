@@ -6784,7 +6784,7 @@ when ECT `[6350]` > 70.0 or a coolant-table test on `[63D4]` fails. **So `[7FBC]
 while `[69E6]` == 1 and before the latch trips; whether that ever happens on the car is NOT established**
 (power-on contents of `[7FF4]`/`[7FBC]`/`[69E6]`, and when `0x047C40` runs, decide it). The 20.19c change
 `0x0D29C4` = 438 (window B, which blocks increments after a 0→1 edge of byte `[85D7]`) may therefore change
-nothing in practice. Log `0xFFFF69E6`, `0xFFFF7FF4` and `0xFFFF7FBC` to settle it.
+nothing in practice. Log `0xFFFF69E6`, `0xFFFF7FF4` and `0xFFFF7FBC` to settle it. *(Settled by items 464 and 1240: it rises after every cold start, and the 438 does act.)*
 
 ### The `0xFFFF8EDC` gate: written at most once per reset, on a warm start
 
@@ -17125,3 +17125,15 @@ Trace: `disassembly/analysis/more_load_rise_fuel_trace.txt`. Checks: `scripts/tr
 * **At 0.05:** 2.7, 5.5 and 10.2 %; the added fuel stays over half its peak for about 0.9 s, so it would end rich.
 * **Gentle driving:** hardly any change. **Cold engine:** 23 % at 0.05, too much.
 * **Whether it would cut knock** is not known.
+
+---
+
+## 1240. The tuned number 0x0D29C4 (438 since 20.18) does work on this car: after a cold start the 20 degree catalyst retard waits 4.4 s after each pedal release, up to 4 degrees less retard for 14 s — **EMULATION OF A LOGGED START; ANSWERS plan row 1240; SETTLES the open point of items 103, 111 and 464; CORRECTS `docs/tune-state.md`; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/window_b_works_trace.txt`. Checks: `scripts/trace/emu_window_b.py` (3, all PASS).
+
+* **Cold start, pedal pressed:** the press sets the retard `[7FBC]` to 0; stock builds it up again at once, 438 waits about 4.4 s.
+* **Size:** up to 4.1 degrees less retard, over 1 degree for 13.8 s. **No pedal or warm start:** no effect.
+* **No reason to change it.** It is not a knock window.
+* **Old points read:** 50 that name fuel, timing, boost or throttle; the other 49 are settled or no matter for the tune. About 180 others were not read.
+* **Log to confirm:** f32 `0xFFFF7FBC`, byte `0xFFFF85D7` in a cold start with one pedal press.
