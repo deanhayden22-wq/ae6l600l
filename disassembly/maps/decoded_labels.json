@@ -183411,6 +183411,1326 @@
    "item": 880,
    "cluster": "self_test_table_names",
    "decoded_name": "desc_scan_load_full_air_by_rpm"
+  },
+  {
+   "address": "0xFFFF2016",
+   "kind": "ram",
+   "name": "vin_copy_1_copy",
+   "comment": "u8: Copy of [2004]. No direct reader found. Written by 0x02E45C. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "vin_copy_1_copy"
+  },
+  {
+   "address": "0xFFFF2028",
+   "kind": "ram",
+   "name": "vin_copy_1_copy_2",
+   "comment": "u8: Copy of [2004]. No direct reader found. Written by 0x02E050, 0x02E1A2, 0x02E45C. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "vin_copy_1_copy_2"
+  },
+  {
+   "address": "0xFFFF206C",
+   "kind": "ram",
+   "name": "trap_log_entries_2",
+   "comment": "u8: Entries added to the trap log. = ([206C] + 1). No direct reader found. Written by 0x01076A, 0x010B2A. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "trap_log_entries_2"
+  },
+  {
+   "address": "0xFFFF219C",
+   "kind": "ram",
+   "name": "fuel_level_average_value",
+   "comment": "f32: Worked out in 0x01FAFC fuel_level_average. = [637C]. No direct reader found. Written by 0x01FA78, 0x01FAFC. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "fuel_level_average_value"
+  },
+  {
+   "address": "0xFFFF2340",
+   "kind": "ram",
+   "name": "adc_self_test_result_value",
+   "comment": "f32: Worked out in 0x0280CC adc_self_test_result. = [6A64]. No direct reader found. Written by 0x027C20, 0x0280CC. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "adc_self_test_result_value"
+  },
+  {
+   "address": "0xFFFF2C00",
+   "kind": "ram",
+   "name": "misfire_tables_set_neutral_value",
+   "comment": "u16: Worked out in 0x07C6A4 misfire_tables_set_neutral. = 15 or 63. No direct reader found. Written by 0x07C6A4, 0x07C994. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "misfire_tables_set_neutral_value"
+  },
+  {
+   "address": "0xFFFF2C9C",
+   "kind": "ram",
+   "name": "misfire_tables_set_neutral_value_2",
+   "comment": "u16: Worked out in 0x07C6A4 misfire_tables_set_neutral. = 15 or 63. No direct reader found. Written by 0x07C6A4, 0x07C994. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "misfire_tables_set_neutral_value_2"
+  },
+  {
+   "address": "0xFFFF3060",
+   "kind": "ram",
+   "name": "rear_trim_code_rpm",
+   "comment": "f32: Engine speed kept when a rear trim code (P2096 / P2097) was set. = [6624]. Test: 375 > /[6624] - it/. Written by 0x08C326, 0x08C374, 0x08C3D0. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_code_rpm"
+  },
+  {
+   "address": "0xFFFF3068",
+   "kind": "ram",
+   "name": "rear_trim_code_load",
+   "comment": "f32: Load kept when a rear trim code was set. = ([AF73] * 0.392157 + 0). Test: 20 > /([AF73] * 0.392157 + 0) - it/. Written by 0x08C326, 0x08C374, 0x08C3D0. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_code_load"
+  },
+  {
+   "address": "0xFFFF3070",
+   "kind": "ram",
+   "name": "rear_trim_code_coolant",
+   "comment": "f32: Coolant kept when a rear trim code was set; -40 = none. = -40 or [6350]. Test: 71 > it. Written by 0x08C326, 0x08C374, 0x08C3D0. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_code_coolant"
+  },
+  {
+   "address": "0xFFFF31E8",
+   "kind": "ram",
+   "name": "vapour_step_save_at_key_off_value",
+   "comment": "f32: Worked out in 0x03CF96 vapour_step_save_at_key_off. = [31E0]. No direct reader found. Written by 0x03CCA4, 0x03CF96. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "vapour_step_save_at_key_off_value"
+  },
+  {
+   "address": "0xFFFF3478",
+   "kind": "ram",
+   "name": "leak_test_key_off_check_value",
+   "comment": "f32: Worked out in 0x0914B6 leak_test_key_off_check. = [637C]. No direct reader found. Written by 0x09139A, 0x0914B6. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "leak_test_key_off_check_value"
+  },
+  {
+   "address": "0xFFFF3810",
+   "kind": "ram",
+   "name": "code_memory_save_copy_value",
+   "comment": "f32: Worked out in 0x09F952 code_memory_save_copy. = [3800]. No direct reader found. Written by 0x09F952. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "code_memory_save_copy_value"
+  },
+  {
+   "address": "0xFFFF4000",
+   "kind": "ram",
+   "name": "ram_tests_value",
+   "comment": "f32: Worked out in 0x010290 reset_ram_tests. = [0000] or [0020]. No direct reader found. Written by 0x010290, 0x010398. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "ram_tests_value"
+  },
+  {
+   "address": "0xFFFF40F7",
+   "kind": "ram",
+   "name": "front_sensor_ohms_wait",
+   "comment": "u8: Counts down to the next resistance reading of the front sensor. = ([40F7] + -1). No direct reader found. Written by 0x005004. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "front_sensor_ohms_wait"
+  },
+  {
+   "address": "0xFFFF41F4",
+   "kind": "ram",
+   "name": "coils_and_dwell_cleared",
+   "comment": "u8: Only ever set to 0 (in 0x0083B8 coils_and_dwell_clear). Written by 0x0083B8, 0x0084D8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "coils_and_dwell_cleared"
+  },
+  {
+   "address": "0xFFFF41F5",
+   "kind": "ram",
+   "name": "coils_and_dwell_cleared_2",
+   "comment": "u8: Only ever set to 0 (in 0x0083B8 coils_and_dwell_clear). Written by 0x0083B8, 0x0084D8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "coils_and_dwell_cleared_2"
+  },
+  {
+   "address": "0xFFFF4210",
+   "kind": "ram",
+   "name": "coils_and_dwell_cleared_3",
+   "comment": "f32: Only ever set to 0 (in 0x0083B8 coils_and_dwell_clear). Written by 0x0083B8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "coils_and_dwell_cleared_3"
+  },
+  {
+   "address": "0xFFFF429B",
+   "kind": "ram",
+   "name": "injector_timers_init_cleared",
+   "comment": "u8: Only ever set to 0 (in 0x009860 injector_timers_init). Written by 0x009860. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "injector_timers_init_cleared"
+  },
+  {
+   "address": "0xFFFF429C",
+   "kind": "ram",
+   "name": "injector_timers_init_cleared_2",
+   "comment": "u8: Only ever set to 0 (in 0x009860 injector_timers_init). Written by 0x009860. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "injector_timers_init_cleared_2"
+  },
+  {
+   "address": "0xFFFF43EC",
+   "kind": "ram",
+   "name": "pwm_blocked_channels_step_passes",
+   "comment": "u8: Passes counted in 0x00C3DA pwm_blocked_channels_step; back to 0 when its condition ends. No direct reader found. Written by 0x00C3DA. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "pwm_blocked_channels_step_passes"
+  },
+  {
+   "address": "0xFFFF43F4",
+   "kind": "ram",
+   "name": "pwm_blocked_channels_step_flag",
+   "comment": "u8: 1 or 0, set in 0x00C3DA pwm_blocked_channels_step. No direct reader found. Written by 0x00C3DA. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "pwm_blocked_channels_step_flag"
+  },
+  {
+   "address": "0xFFFF43F8",
+   "kind": "ram",
+   "name": "cam_valve_pwm_init_cleared",
+   "comment": "u8: Only ever set to 0 (in 0x00BF80 cam_valve_pwm_init). Written by 0x00BF80. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "cam_valve_pwm_init_cleared"
+  },
+  {
+   "address": "0xFFFF4510",
+   "kind": "ram",
+   "name": "cam_angle_measure_flag",
+   "comment": "u8: 1 or 0, set in 0x00D940 cam_angle_measure. No direct reader found. Written by 0x00D7BC, 0x00D8D0, 0x00D940. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "cam_angle_measure_flag"
+  },
+  {
+   "address": "0xFFFF451C",
+   "kind": "ram",
+   "name": "cam_angle_measure_value",
+   "comment": "u8: Worked out in 0x00D940 cam_angle_measure. = 3. No direct reader found. Written by 0x00D7BC, 0x00D8D0, 0x00D940. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "cam_angle_measure_value"
+  },
+  {
+   "address": "0xFFFF5BC4",
+   "kind": "ram",
+   "name": "spare_timers_step_a_value",
+   "comment": "f32: Worked out in 0x010E12 spare_timers_step_a. = (? + [5BC4]). No direct reader found. Written by 0x010E12. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "spare_timers_step_a_value"
+  },
+  {
+   "address": "0xFFFF5BCC",
+   "kind": "ram",
+   "name": "spare_timers_step_b_value",
+   "comment": "f32: Worked out in 0x010F4C spare_timers_step_b. = (? + [5BCC]). No direct reader found. Written by 0x010F4C. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "spare_timers_step_b_value"
+  },
+  {
+   "address": "0xFFFF5C18",
+   "kind": "ram",
+   "name": "front_o2_heater_duty_value_2",
+   "comment": "f32: Worked out in 0x012B16 front_o2_heater_duty. No direct reader found. Written by 0x012B16. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "front_o2_heater_duty_value_2"
+  },
+  {
+   "address": "0xFFFF5C1C",
+   "kind": "ram",
+   "name": "front_o2_heater_duty_value_3",
+   "comment": "f32: Worked out in 0x012B16 front_o2_heater_duty. = (min(table 0AA820, [5C50]) * [5C54]). Test: it > smooth([5C10], [5C14], 1 (0x0C0398 front_o2_heater_duty_limit_low)). Written by 0x012B16. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "front_o2_heater_duty_value_3"
+  },
+  {
+   "address": "0xFFFF5C30",
+   "kind": "ram",
+   "name": "front_o2_heater_output_value",
+   "comment": "f32: Worked out in 0x012EBE front_o2_heater_output. = ([5C10] - [5C5C]). Test: 20 (0x0C03BC front_o2_heater_pedal_stop_limit_low) > it. Written by 0x012EBE. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "front_o2_heater_output_value"
+  },
+  {
+   "address": "0xFFFF5C42",
+   "kind": "ram",
+   "name": "front_o2_full_heat_time_passes",
+   "comment": "u16: Passes counted in 0x013040 front_o2_full_heat_time; back to 0 when its condition ends. No direct reader found. Written by 0x013040. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "front_o2_full_heat_time_passes"
+  },
+  {
+   "address": "0xFFFF5C49",
+   "kind": "ram",
+   "name": "front_o2_heater_duty_flag",
+   "comment": "u8: 1 or 0, set in 0x012B16 front_o2_heater_duty. No direct reader found. Written by 0x012B16. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "front_o2_heater_duty_flag"
+  },
+  {
+   "address": "0xFFFF5C64",
+   "kind": "ram",
+   "name": "front_o2_heater_duty_passes",
+   "comment": "u16: Passes counted in 0x012B16 front_o2_heater_duty; back to 0 when its condition ends. Test: it >= 234 (0x0C0356 front_o2_heater_duty_limit_high). Written by 0x012B16. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "front_o2_heater_duty_passes"
+  },
+  {
+   "address": "0xFFFF5C6C",
+   "kind": "ram",
+   "name": "front_o2_heater_duty_flag_2",
+   "comment": "u8: 1 or 0, set in 0x012B16 front_o2_heater_duty. Test: it = 1. Written by 0x012B16. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "front_o2_heater_duty_flag_2"
+  },
+  {
+   "address": "0xFFFF5C6D",
+   "kind": "ram",
+   "name": "front_o2_heater_duty_flag_3",
+   "comment": "u8: 1 or 0, set in 0x012B16 front_o2_heater_duty. Test: it = 1. Written by 0x012B16. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "front_o2_heater_duty_flag_3"
+  },
+  {
+   "address": "0xFFFF5C6E",
+   "kind": "ram",
+   "name": "front_o2_heater_duty_value_4",
+   "comment": "u8: Worked out in 0x012B16 front_o2_heater_duty. No direct reader found. Written by 0x012B16. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "front_o2_heater_duty_value_4"
+  },
+  {
+   "address": "0xFFFF62C4",
+   "kind": "ram",
+   "name": "plate_1_sample_newest_copy",
+   "comment": "f32: Copy of [62B0]. No direct reader found. Written by 0x01EBE0. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "plate_1_sample_newest_copy"
+  },
+  {
+   "address": "0xFFFF6556",
+   "kind": "ram",
+   "name": "front_o2_hot_flags_flag",
+   "comment": "u8: 1 or 0, set in 0x021B64 front_o2_hot_flags. Test: it = 1. Written by 0x021B64. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "front_o2_hot_flags_flag"
+  },
+  {
+   "address": "0xFFFF6557",
+   "kind": "ram",
+   "name": "front_o2_hot_flags_flag_2",
+   "comment": "u8: 1 or 0, set in 0x021B64 front_o2_hot_flags. Test: it = 1. Written by 0x021B64. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "front_o2_hot_flags_flag_2"
+  },
+  {
+   "address": "0xFFFF6558",
+   "kind": "ram",
+   "name": "front_o2_hot_flags_flag_3",
+   "comment": "u8: 1 or 0, set in 0x021B64 front_o2_hot_flags. Test: it = 1. Written by 0x021B64. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "front_o2_hot_flags_flag_3"
+  },
+  {
+   "address": "0xFFFF6688",
+   "kind": "ram",
+   "name": "rpm_histories_shift_copy",
+   "comment": "f32: Copy of [6684]. No direct reader found. Written by 0x0238B2. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rpm_histories_shift_copy"
+  },
+  {
+   "address": "0xFFFF66C0",
+   "kind": "ram",
+   "name": "rpm_histories_shift_copy_2",
+   "comment": "f32: Copy of [66BC]. No direct reader found. Written by 0x0238B2. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rpm_histories_shift_copy_2"
+  },
+  {
+   "address": "0xFFFF6784",
+   "kind": "ram",
+   "name": "cyl_speed_loss_none_cleared",
+   "comment": "u8: Only ever set to 0 (in 0x0239F2 cyl_speed_loss_none). Written by 0x0239F2. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "cyl_speed_loss_none_cleared"
+  },
+  {
+   "address": "0xFFFF67D0",
+   "kind": "ram",
+   "name": "half_turn_time_us_copy",
+   "comment": "f32: Copy of [67CC]. No direct reader found. Written by 0x0232A6. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "half_turn_time_us_copy"
+  },
+  {
+   "address": "0xFFFF6956",
+   "kind": "ram",
+   "name": "hard_stop_record_copy",
+   "comment": "u8: Copy of [6955]. No direct reader found. Written by 0x025D4A. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "hard_stop_record_copy"
+  },
+  {
+   "address": "0xFFFF6965",
+   "kind": "ram",
+   "name": "hard_stop_record_copy_2",
+   "comment": "u8: Copy of [6964]. No direct reader found. Written by 0x025D4A. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "hard_stop_record_copy_2"
+  },
+  {
+   "address": "0xFFFF6974",
+   "kind": "ram",
+   "name": "hard_stop_record_copy_3",
+   "comment": "u8: Copy of [6973]. No direct reader found. Written by 0x025D4A. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "hard_stop_record_copy_3"
+  },
+  {
+   "address": "0xFFFF6983",
+   "kind": "ram",
+   "name": "hard_stop_record_copy_4",
+   "comment": "u8: Copy of [6982]. No direct reader found. Written by 0x025D4A. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "hard_stop_record_copy_4"
+  },
+  {
+   "address": "0xFFFF6992",
+   "kind": "ram",
+   "name": "hard_stop_record_copy_5",
+   "comment": "u8: Copy of [6991]. No direct reader found. Written by 0x025D4A. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "hard_stop_record_copy_5"
+  },
+  {
+   "address": "0xFFFF69A1",
+   "kind": "ram",
+   "name": "hard_stop_record_copy_6",
+   "comment": "u8: Copy of [69A0]. No direct reader found. Written by 0x025D4A. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "hard_stop_record_copy_6"
+  },
+  {
+   "address": "0xFFFF6A68",
+   "kind": "ram",
+   "name": "adc_self_test_start_value",
+   "comment": "f32: Worked out in 0x027C20 adc_self_test_start. = -1. No direct reader found. Written by 0x027C20. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "adc_self_test_start_value"
+  },
+  {
+   "address": "0xFFFF6A70",
+   "kind": "ram",
+   "name": "adc_reference_steady_test_copy",
+   "comment": "f32: Copy of [6A6C]. No direct reader found. Written by 0x027E34. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "adc_reference_steady_test_copy"
+  },
+  {
+   "address": "0xFFFF6AE4",
+   "kind": "ram",
+   "name": "ecu_test_second_chip_answers_passes",
+   "comment": "u8: Passes counted in 0x02A46C ecu_test_second_chip_answers; back to 0 when its condition ends. No direct reader found. Written by 0x02A46C. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "ecu_test_second_chip_answers_passes"
+  },
+  {
+   "address": "0xFFFF6AF7",
+   "kind": "ram",
+   "name": "ecu_test_second_chip_answers_value",
+   "comment": "u8: Worked out in 0x02A46C ecu_test_second_chip_answers. No direct reader found. Written by 0x02A46C. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "ecu_test_second_chip_answers_value"
+  },
+  {
+   "address": "0xFFFF6B0D",
+   "kind": "ram",
+   "name": "ecu_test_ten_steps_flag",
+   "comment": "u8: 1 or 0, set in 0x02A1BC ecu_test_ten_steps. No direct reader found. Written by 0x02A1BC. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "ecu_test_ten_steps_flag"
+  },
+  {
+   "address": "0xFFFF725D",
+   "kind": "ram",
+   "name": "eeprom_kept_block_write_step_flag",
+   "comment": "u8: 1 or 0, set in 0x02E968 eeprom_kept_block_write_step. No direct reader found. Written by 0x02E968. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "eeprom_kept_block_write_step_flag"
+  },
+  {
+   "address": "0xFFFF7465",
+   "kind": "ram",
+   "name": "post_cut_hold_count_flag",
+   "comment": "u8: 1 or 0, set in 0x031A6A post_cut_hold_count. No direct reader found. Written by 0x031A6A. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "post_cut_hold_count_flag"
+  },
+  {
+   "address": "0xFFFF7466",
+   "kind": "ram",
+   "name": "post_cut_hold_count_flag_2",
+   "comment": "u8: 1 or 0, set in 0x031A6A post_cut_hold_count. No direct reader found. Written by 0x031A6A. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "post_cut_hold_count_flag_2"
+  },
+  {
+   "address": "0xFFFF7469",
+   "kind": "ram",
+   "name": "overrun_cut_tier_copy",
+   "comment": "u8: Copy of [7C9A]. No direct reader found. Written by 0x031A6A. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "overrun_cut_tier_copy"
+  },
+  {
+   "address": "0xFFFF746C",
+   "kind": "ram",
+   "name": "post_cut_hold_count_value",
+   "comment": "f32: Worked out in 0x031A6A post_cut_hold_count. Test: 0 (0x0CBEB8 post_cut_hold_count_limit_4) > it. Written by 0x031A6A. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "post_cut_hold_count_value"
+  },
+  {
+   "address": "0xFFFF7470",
+   "kind": "ram",
+   "name": "post_cut_hold_count_copy",
+   "comment": "u8: Copy of [7466]. Test: it = 1. Written by 0x031A6A. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "post_cut_hold_count_copy"
+  },
+  {
+   "address": "0xFFFF7471",
+   "kind": "ram",
+   "name": "post_cut_hold_count_flag_3",
+   "comment": "u8: 1 or 0, set in 0x031A6A post_cut_hold_count. No direct reader found. Written by 0x031A6A. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "post_cut_hold_count_flag_3"
+  },
+  {
+   "address": "0xFFFF7488",
+   "kind": "ram",
+   "name": "afc_model_operating_point_value",
+   "comment": "f32: Worked out in 0x031DB4 afc_model_operating_point. = ([7484] * [7474]). No direct reader found. Written by 0x031DB4. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_model_operating_point_value"
+  },
+  {
+   "address": "0xFFFF748C",
+   "kind": "ram",
+   "name": "afc_model_pole_delay_coeffs_value",
+   "comment": "f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = ([7474] / [7480]). No direct reader found. Written by 0x031F98. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_model_pole_delay_coeffs_value"
+  },
+  {
+   "address": "0xFFFF7490",
+   "kind": "ram",
+   "name": "afc_model_pole_delay_coeffs_value_2",
+   "comment": "f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = 0x03286C(). No direct reader found. Written by 0x031F98. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_model_pole_delay_coeffs_value_2"
+  },
+  {
+   "address": "0xFFFF7494",
+   "kind": "ram",
+   "name": "afc_model_pole_delay_coeffs_value_3",
+   "comment": "f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = [7478]. Test: it > 1, ? >= (it + 3). Written by 0x031F98. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_model_pole_delay_coeffs_value_3"
+  },
+  {
+   "address": "0xFFFF7498",
+   "kind": "ram",
+   "name": "afc_model_pole_delay_coeffs_value_4",
+   "comment": "f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = ([747C] + [7494] * -[7474]). No direct reader found. Written by 0x031F98. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_model_pole_delay_coeffs_value_4"
+  },
+  {
+   "address": "0xFFFF749C",
+   "kind": "ram",
+   "name": "afc_model_pole_delay_coeffs_value_5",
+   "comment": "f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = (([7474] - [7498]) / [7480]). No direct reader found. Written by 0x031F98. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_model_pole_delay_coeffs_value_5"
+  },
+  {
+   "address": "0xFFFF74A0",
+   "kind": "ram",
+   "name": "afc_model_pole_delay_coeffs_value_6",
+   "comment": "f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = (1 - 0x03286C()). No direct reader found. Written by 0x031F98. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_model_pole_delay_coeffs_value_6"
+  },
+  {
+   "address": "0xFFFF74A4",
+   "kind": "ram",
+   "name": "afc_model_pole_delay_coeffs_value_7",
+   "comment": "f32: Worked out in 0x031F98 afc_model_pole_delay_coeffs. = ((1 - [7490]) - [74A0]). No direct reader found. Written by 0x031F98. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_model_pole_delay_coeffs_value_7"
+  },
+  {
+   "address": "0xFFFF74A8",
+   "kind": "ram",
+   "name": "afc_target_pole_coeffs_value",
+   "comment": "f32: Worked out in 0x032042 afc_target_pole_coeffs. = (1 (0x0CBEC8 afc_target_pole_coeffs_factor) * [7488]). No direct reader found. Written by 0x032042. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_target_pole_coeffs_value"
+  },
+  {
+   "address": "0xFFFF74AC",
+   "kind": "ram",
+   "name": "afc_target_pole_coeffs_value_2",
+   "comment": "f32: Worked out in 0x032042 afc_target_pole_coeffs. = ([74A8] * (1 + 1)). No direct reader found. Written by 0x032042. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_target_pole_coeffs_value_2"
+  },
+  {
+   "address": "0xFFFF74B0",
+   "kind": "ram",
+   "name": "afc_target_pole_coeffs_value_3",
+   "comment": "f32: Worked out in 0x032042 afc_target_pole_coeffs. = ((0x03286C() * (1 - (((1 + -1 (0x0CBEC8 afc_target_pole_coeffs_factor) * 1 (0x0CBEC8 afc_target_pole_coeffs_factor)) * ([7488] * [7488])) / (1 + 1)))) * -2). No direct reader found. Written by 0x032042. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_target_pole_coeffs_value_3"
+  },
+  {
+   "address": "0xFFFF74B4",
+   "kind": "ram",
+   "name": "afc_target_pole_coeffs_value_4",
+   "comment": "f32: Worked out in 0x032042 afc_target_pole_coeffs. = 0x03286C(). No direct reader found. Written by 0x032042. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_target_pole_coeffs_value_4"
+  },
+  {
+   "address": "0xFFFF74B8",
+   "kind": "ram",
+   "name": "afc_controller_coeff_polynomial_value",
+   "comment": "f32: Worked out in 0x0320AC afc_controller_coeff_polynomial. = ((([74B0] + [74B4]) + 1) / ([74A0] + [74A4])). No direct reader found. Written by 0x0320AC. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_controller_coeff_polynomial_value"
+  },
+  {
+   "address": "0xFFFF74C8",
+   "kind": "ram",
+   "name": "state_block_of_cleared",
+   "comment": "f32: Only ever set to 0 (in 0x031C9C reset_state_block_of_0x032204). Written by 0x031C9C. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "state_block_of_cleared"
+  },
+  {
+   "address": "0xFFFF74CC",
+   "kind": "ram",
+   "name": "afc_controller_coeff_polynomial_value_2",
+   "comment": "f32: Worked out in 0x0320AC afc_controller_coeff_polynomial. = ((-1 - [74B0]) - [7490]). No direct reader found. Written by 0x0320AC. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_controller_coeff_polynomial_value_2"
+  },
+  {
+   "address": "0xFFFF7578",
+   "kind": "ram",
+   "name": "state_block_update_value",
+   "comment": "f32: Worked out in 0x032204 ptr_table_state_block_update_0x032204. = [7570] or (? - (1 / ([7624] + 1))). No direct reader found. Written by 0x032204. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "state_block_update_value"
+  },
+  {
+   "address": "0xFFFF757C",
+   "kind": "ram",
+   "name": "state_block_update_value_2",
+   "comment": "f32: Worked out in 0x032204 ptr_table_state_block_update_0x032204. No direct reader found. Written by 0x031C9C, 0x032204. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "state_block_update_value_2"
+  },
+  {
+   "address": "0xFFFF7624",
+   "kind": "ram",
+   "name": "state_block_update_value_3",
+   "comment": "f32: Worked out in 0x032204 ptr_table_state_block_update_0x032204. = (((? * [7624]) + ? * ?) + ? * ?). No direct reader found. Written by 0x032204. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "state_block_update_value_3"
+  },
+  {
+   "address": "0xFFFF7628",
+   "kind": "ram",
+   "name": "state_block_update_value_4",
+   "comment": "f32: Worked out in 0x032204 ptr_table_state_block_update_0x032204. No direct reader found. Written by 0x032204. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "state_block_update_value_4"
+  },
+  {
+   "address": "0xFFFF762C",
+   "kind": "ram",
+   "name": "state_block_update_value_5",
+   "comment": "f32: Worked out in 0x032204 ptr_table_state_block_update_0x032204. = (1 / [7574]). No direct reader found. Written by 0x032204. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "state_block_update_value_5"
+  },
+  {
+   "address": "0xFFFF7734",
+   "kind": "ram",
+   "name": "load_x_injector_scaling_copy",
+   "comment": "f32: Copy of [7348]. No direct reader found. Written by 0x032AA8, 0x032E28. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "load_x_injector_scaling_copy"
+  },
+  {
+   "address": "0xFFFF77B7",
+   "kind": "ram",
+   "name": "afc_lo_bound_update_flag",
+   "comment": "u8: 1 or 0, set in 0x032E28 afc_lo_bound_update. No direct reader found. Written by 0x032E28. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "afc_lo_bound_update_flag"
+  },
+  {
+   "address": "0xFFFF77E0",
+   "kind": "ram",
+   "name": "cl_target_vapour_term_calc_value",
+   "comment": "f32: Worked out in 0x033D1C cl_target_vapour_term_calc. No direct reader found. Written by 0x033D1C. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "cl_target_vapour_term_calc_value"
+  },
+  {
+   "address": "0xFFFF78A7",
+   "kind": "ram",
+   "name": "closed_loop_call_counts_passes",
+   "comment": "u8: Passes counted in 0x034DD6 closed_loop_call_counts; back to 0 when its condition ends. Test: it >= 128 (0x0CBBE4 learned_fuel_steady_limit_1). Written by 0x034DD6. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "closed_loop_call_counts_passes"
+  },
+  {
+   "address": "0xFFFF78A8",
+   "kind": "ram",
+   "name": "closed_loop_call_counts_passes_2",
+   "comment": "u8: Passes counted in 0x034DD6 closed_loop_call_counts; back to 0 when its condition ends. Test: it >= 128 (0x0CBBE5 learned_fuel_steady_limit_2). Written by 0x034DD6. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "closed_loop_call_counts_passes_2"
+  },
+  {
+   "address": "0xFFFF78BC",
+   "kind": "ram",
+   "name": "rear_trim_target_gain",
+   "comment": "f32: Worked out in 0x035340 rear_o2_step_direction. = 0.995 (0x0CC0EC rear_o2_step_direction_value_1) or 0.98 (0x0CC0F0 rear_o2_step_direction_value_2). No direct reader found. Written by 0x035340. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_target_gain"
+  },
+  {
+   "address": "0xFFFF78C0",
+   "kind": "ram",
+   "name": "rear_trim_step_term",
+   "comment": "f32: Worked out in 0x035340 rear_o2_step_direction. No direct reader found. Written by 0x035340. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_step_term"
+  },
+  {
+   "address": "0xFFFF78C4",
+   "kind": "ram",
+   "name": "rear_trim_p_gain",
+   "comment": "f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = ((-1.25 (0x0CC0FC ctl7904_gain_and_window_select_factor_low) * table 0AC558) * table 0AC56C) or ((0 (0x0CC100 ctl7904_gain_and_window_select_factor_high) * table 0AC580) * table 0AC594). No direct reader found. Written by 0x0353BC. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_p_gain"
+  },
+  {
+   "address": "0xFFFF78C8",
+   "kind": "ram",
+   "name": "rear_trim_i_gain",
+   "comment": "f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = -0.001 (0x0CC0B0 ctl7904_init_tail_divisor) or -0.001 (0x0CC104 ctl7904_gain_and_window_select_value_low). No direct reader found. Written by 0x0353BC. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_i_gain"
+  },
+  {
+   "address": "0xFFFF78CC",
+   "kind": "ram",
+   "name": "rear_trim_p_low_limit",
+   "comment": "f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = table 0ACF3C or table 0ACF8C. No direct reader found. Written by 0x0353BC. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_p_low_limit"
+  },
+  {
+   "address": "0xFFFF78D0",
+   "kind": "ram",
+   "name": "rear_trim_p_high_limit",
+   "comment": "f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = table 0ACF50 or table 0ACFA0. No direct reader found. Written by 0x0353BC. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_p_high_limit"
+  },
+  {
+   "address": "0xFFFF78D4",
+   "kind": "ram",
+   "name": "ctl7904_gain_and_window_select_value",
+   "comment": "f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = table 0ACF64 or table 0ACFB4. No direct reader found. Written by 0x0353BC. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "ctl7904_gain_and_window_select_value"
+  },
+  {
+   "address": "0xFFFF78D8",
+   "kind": "ram",
+   "name": "ctl7904_gain_and_window_select_value_2",
+   "comment": "f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = 0.07 (0x0CC108 ctl7904_gain_and_window_select_value_high) or 0. No direct reader found. Written by 0x0353BC. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "ctl7904_gain_and_window_select_value_2"
+  },
+  {
+   "address": "0xFFFF78DC",
+   "kind": "ram",
+   "name": "ctl7904_gain_and_window_select_value_3",
+   "comment": "f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. = max([78D4], [78D8]). No direct reader found. Written by 0x0353BC. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "ctl7904_gain_and_window_select_value_3"
+  },
+  {
+   "address": "0xFFFF78E0",
+   "kind": "ram",
+   "name": "ctl7904_gain_and_window_select_value_4",
+   "comment": "f32: Worked out in 0x0353BC ctl7904_gain_and_window_select. No direct reader found. Written by 0x0353BC. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "ctl7904_gain_and_window_select_value_4"
+  },
+  {
+   "address": "0xFFFF78E4",
+   "kind": "ram",
+   "name": "rear_trim_volts_error",
+   "comment": "f32: Target error less the sensor error. = ((([792C] - [78B8]) * [78BC]) - ([78B4] - [78B8])). Test: 0 > it. Written by 0x0355B8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_volts_error"
+  },
+  {
+   "address": "0xFFFF78E8",
+   "kind": "ram",
+   "name": "rear_trim_volts_error_used",
+   "comment": "f32: Worked out in 0x0355B8 rear_trim_controller. = [78E4]. No direct reader found. Written by 0x0355B8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_volts_error_used"
+  },
+  {
+   "address": "0xFFFF78EC",
+   "kind": "ram",
+   "name": "rear_trim_volts_error_lag",
+   "comment": "f32: Worked out in 0x0355B8 rear_trim_controller. = smooth([78E4], [78E8], 0.25 (0x0CC10C rear_trim_controller_smoothing)). No direct reader found. Written by 0x0355B8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_volts_error_lag"
+  },
+  {
+   "address": "0xFFFF78F0",
+   "kind": "ram",
+   "name": "rear_trim_controller_value",
+   "comment": "f32: Worked out in 0x0355B8 rear_trim_controller. = table 0AD004 or table 0AD02C. No direct reader found. Written by 0x0355B8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_controller_value"
+  },
+  {
+   "address": "0xFFFF78F4",
+   "kind": "ram",
+   "name": "rear_trim_controller_value_2",
+   "comment": "f32: Worked out in 0x0355B8 rear_trim_controller. No direct reader found. Written by 0x0355B8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_controller_value_2"
+  },
+  {
+   "address": "0xFFFF78F8",
+   "kind": "ram",
+   "name": "rear_trim_p_term",
+   "comment": "f32: Worked out in 0x0355B8 rear_trim_controller. = limit(([78E8] * [78C4]), [78CC] to [78D0]). No direct reader found. Written by 0x0355B8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_p_term"
+  },
+  {
+   "address": "0xFFFF78FC",
+   "kind": "ram",
+   "name": "rear_trim_controller_value_3",
+   "comment": "f32: Worked out in 0x0355B8 rear_trim_controller. No direct reader found. Written by 0x0355B8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_controller_value_3"
+  },
+  {
+   "address": "0xFFFF7900",
+   "kind": "ram",
+   "name": "rear_trim_wanted",
+   "comment": "f32: Worked out in 0x0355B8 rear_trim_controller. = (([78F8] + ([78C8] * ([7908] + [78E8]))) + [78C0]). Test: it > [7930], [7934] > it. Written by 0x0355B8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_wanted"
+  },
+  {
+   "address": "0xFFFF7908",
+   "kind": "ram",
+   "name": "rear_trim_i_sum",
+   "comment": "f32: Worked out in 0x034F28 ctl7904_init_tail. = ([7904] / -0.001 (0x0CC0B0 ctl7904_init_tail_divisor)) or ([318C] / -0.001 (0x0CC0B0 ctl7904_init_tail_divisor)) or (? / -0.001 (0x0CC0B0 ctl7904_init_tail_divisor)). No direct reader found. Written by 0x034F28, 0x034F94, 0x0355B8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_i_sum"
+  },
+  {
+   "address": "0xFFFF790C",
+   "kind": "ram",
+   "name": "rear_trim_centre_copy",
+   "comment": "f32: Copy of [318C]. No direct reader found. Written by 0x034F28. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_centre_copy"
+  },
+  {
+   "address": "0xFFFF7930",
+   "kind": "ram",
+   "name": "rear_trim_controller_value_4",
+   "comment": "f32: Worked out in 0x0355B8 rear_trim_controller. Test: [7900] > it. Written by 0x0355B8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_controller_value_4"
+  },
+  {
+   "address": "0xFFFF7934",
+   "kind": "ram",
+   "name": "rear_trim_controller_value_5",
+   "comment": "f32: Worked out in 0x0355B8 rear_trim_controller. Test: it > [7900]. Written by 0x0355B8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_controller_value_5"
+  },
+  {
+   "address": "0xFFFF794A",
+   "kind": "ram",
+   "name": "rear_trim_filter_and_vote_passes",
+   "comment": "u16: Passes counted in 0x0359A4 rear_trim_filter_and_vote; back to 0 when its condition ends. Test: it >= 156 (0x0CBC56 rear_trim_filter_and_vote_limit_3), it = 156 (0x0CBC56 rear_trim_filter_and_vote_limit_3). Written by 0x0359A4. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_filter_and_vote_passes"
+  },
+  {
+   "address": "0xFFFF794E",
+   "kind": "ram",
+   "name": "rear_trim_filter_and_vote_passes_2",
+   "comment": "u8: Passes counted in 0x0359A4 rear_trim_filter_and_vote; back to 0 when its condition ends. Test: it >= 1 (0x0CBBF0 rear_trim_filter_and_vote_limit_1). Written by 0x0359A4. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_filter_and_vote_passes_2"
+  },
+  {
+   "address": "0xFFFF794F",
+   "kind": "ram",
+   "name": "rear_trim_filter_and_vote_passes_3",
+   "comment": "u8: Passes counted in 0x0359A4 rear_trim_filter_and_vote; back to 0 when its condition ends. Test: it >= 1 (0x0CBBF1 rear_trim_filter_and_vote_limit_2). Written by 0x0359A4. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "rear_trim_filter_and_vote_passes_3"
+  },
+  {
+   "address": "0xFFFF7AE8",
+   "kind": "ram",
+   "name": "neutral_fuel_target_value",
+   "comment": "f32: Worked out in 0x03802E neutral_fuel_target. = 0 (0x0CC33C neutral_fuel_target_value_1) or 0 (0x0CC340 neutral_fuel_target_value_2). No direct reader found. Written by 0x03802E. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "neutral_fuel_target_value"
+  },
+  {
+   "address": "0xFFFF7AF1",
+   "kind": "ram",
+   "name": "trip_trim_off_store_passes",
+   "comment": "u8: Passes counted in 0x038076 trip_trim_off_store; back to 0 when its condition ends. Test: it >= 32 (0x0CBBFD trip_trim_off_store_limit_high). Written by 0x038076. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "trip_trim_off_store_passes"
+  },
+  {
+   "address": "0xFFFF7DA9",
+   "kind": "ram",
+   "name": "angle_scheduler_4ch_flag",
+   "comment": "u8: 1 or 0, set in 0x03D856 angle_scheduler_4ch. No direct reader found. Written by 0x03D856, 0x03DB16. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "angle_scheduler_4ch_flag"
+  },
+  {
+   "address": "0xFFFF7DAA",
+   "kind": "ram",
+   "name": "angle_scheduler_4ch_value",
+   "comment": "u8: Worked out in 0x03D856 angle_scheduler_4ch. No direct reader found. Written by 0x03D856, 0x03DB16. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "angle_scheduler_4ch_value"
+  },
+  {
+   "address": "0xFFFF7DAB",
+   "kind": "ram",
+   "name": "angle_scheduler_4ch_flag_2",
+   "comment": "u8: 1 or 0, set in 0x03D856 angle_scheduler_4ch. No direct reader found. Written by 0x03D856, 0x03DB16. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "angle_scheduler_4ch_flag_2"
+  },
+  {
+   "address": "0xFFFF7DAC",
+   "kind": "ram",
+   "name": "angle_scheduler_4ch_value_2",
+   "comment": "u16: Worked out in 0x03D856 angle_scheduler_4ch. = ((? + ?) + 1). No direct reader found. Written by 0x03D856. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "angle_scheduler_4ch_value_2"
+  },
+  {
+   "address": "0xFFFF7DAE",
+   "kind": "ram",
+   "name": "sched_records_flag6_set_flag",
+   "comment": "u8: 1 or 0, set in 0x03D698 sched_records_flag6_set. No direct reader found. Written by 0x03D698, 0x03D856. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "sched_records_flag6_set_flag"
+  },
+  {
+   "address": "0xFFFF7DAF",
+   "kind": "ram",
+   "name": "angle_scheduler_4ch_cleared",
+   "comment": "u8: Only ever set to 0 (in 0x03D856 angle_scheduler_4ch). Written by 0x03D856, 0x03DB16. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "angle_scheduler_4ch_cleared"
+  },
+  {
+   "address": "0xFFFF7DB0",
+   "kind": "ram",
+   "name": "injector_records_init_value",
+   "comment": "f32: Worked out in 0x03D7F0 injector_records_init. No direct reader found. Written by 0x03D7F0. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "injector_records_init_value"
+  },
+  {
+   "address": "0xFFFF7DB4",
+   "kind": "ram",
+   "name": "injector_records_init_cleared",
+   "comment": "u8: Only ever set to 0 (in 0x03D7F0 injector_records_init). Written by 0x03D7F0. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "injector_records_init_cleared"
+  },
+  {
+   "address": "0xFFFF8099",
+   "kind": "ram",
+   "name": "idle_balance_timing_gate_value_2",
+   "comment": "u8: Worked out in 0x042A78 idle_balance_timing_gate. = 255 (0x0D2985 idle_balance_timing_gate_value). Written by 0x042A78. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "idle_balance_timing_gate_value_2"
+  },
+  {
+   "address": "0xFFFF81D4",
+   "kind": "ram",
+   "name": "knock_range_lo_copy",
+   "comment": "u8: Copy of [8DB0]. No direct reader found. Written by 0x043FE0. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "knock_range_lo_copy"
+  },
+  {
+   "address": "0xFFFF82C0",
+   "kind": "ram",
+   "name": "spark_mode_change_value",
+   "comment": "u8: Worked out in 0x04767C spark_mode_change. = argument r5 or [82C0]. No direct reader found. Written by 0x0471E8, 0x047468, 0x04767C. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "spark_mode_change_value"
+  },
+  {
+   "address": "0xFFFF82C1",
+   "kind": "ram",
+   "name": "spark_driver_step_value",
+   "comment": "u8: Worked out in 0x0471E8 spark_driver_step. No direct reader found. Written by 0x0471E8, 0x047468. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "spark_driver_step_value"
+  },
+  {
+   "address": "0xFFFF82C2",
+   "kind": "ram",
+   "name": "spark_groups_arm_flag",
+   "comment": "u8: 1 or 0, set in 0x046CD0 spark_groups_arm. No direct reader found. Written by 0x046CD0, 0x0471E8. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "spark_groups_arm_flag"
+  },
+  {
+   "address": "0xFFFF82C9",
+   "kind": "ram",
+   "name": "spark_driver_step_flag",
+   "comment": "u8: 1 or 0, set in 0x0471E8 spark_driver_step. No direct reader found. Written by 0x0471E8, 0x047468. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "spark_driver_step_flag"
+  },
+  {
+   "address": "0xFFFF87FC",
+   "kind": "ram",
+   "name": "idle_air_manual_state_1_valves_closed_copy",
+   "comment": "f32: Copy of [87F8]. Test: (it + 0.5 (0x0D647C base_idle_air_choose_margin)) or (? + 0.5 (0x0D647C base_idle_air_choose_margin)) > ?. Written by 0x050222. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "idle_air_manual_state_1_valves_closed_copy"
+  },
+  {
+   "address": "0xFFFF8824",
+   "kind": "ram",
+   "name": "idle_air_auto_state_1_valves_closed_copy",
+   "comment": "f32: Copy of [8800]. Test: (it + 0.5 (0x0D647C base_idle_air_choose_margin)) or (? + 0.5 (0x0D647C base_idle_air_choose_margin)) > ?. Written by 0x050222. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "idle_air_auto_state_1_valves_closed_copy"
+  },
+  {
+   "address": "0xFFFF8898",
+   "kind": "ram",
+   "name": "base_idle_air_choose_value",
+   "comment": "f32: Worked out in 0x050222 base_idle_air_choose. = table 0AE940. No direct reader found. Written by 0x050222. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "base_idle_air_choose_value"
+  },
+  {
+   "address": "0xFFFF88C0",
+   "kind": "ram",
+   "name": "base_idle_air_choose_value_4",
+   "comment": "f32: Worked out in 0x050222 base_idle_air_choose. = table 0AEA30. No direct reader found. Written by 0x050222. (item 882)",
+   "trace": "disassembly/analysis/sensor_fuel_last_cells_trace.txt",
+   "item": 882,
+   "cluster": "sensor_fuel_last_cells",
+   "decoded_name": "base_idle_air_choose_value_4"
   }
  ]
 }

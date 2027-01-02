@@ -16438,3 +16438,15 @@ Trace: `disassembly/analysis/stores_behind_labels_trace.txt`. Emulation: `script
 - **No direct store found:** 10 cells: older crank speed windows, moved by a block copy, and two bench values of the throttle. They keep their tag.
 - **Left out on purpose:** 30 cells of the anti-theft and access-lock code.
 - **Lever:** none new.
+
+---
+
+## 882. 132 RAM cells of sensors, fuel, idle and timing that had no name at all are named (row 682)
+
+Trace: `disassembly/analysis/sensor_fuel_last_cells_trace.txt`. Emulation: `scripts/trace/emu_sensor_fuel_last_cells.py` (2 checks, all PASS).
+
+- **Names:** most names say which routine writes the cell and what kind of cell it is. They do not claim more than that.
+- **Limits:** where a counter is compared with a number, the label gives the number, its address and its value.
+- **Seen in the emulator:** 99 of 132. The rest say "bytes" in the trace.
+- **Left out on purpose:** cells of the anti-theft and access-lock code.
+- **Lever:** none new.
