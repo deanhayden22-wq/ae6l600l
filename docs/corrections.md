@@ -17544,7 +17544,7 @@ Trace: `disassembly/analysis/front_oxygen_cells_trace.txt`. Emulation: `scripts/
 * **Stuck test (P2195, P2196):** `[2368]` and `[2370]` hold the front lambda of the last test × 32768; `[2378]` the swing that proved the sensor moves.
 * **Drive counters:** `[2358]` / `[2360]` for P2196, `[235C]` / `[2364]` for P2195, `[238C]` / `[2390]` for the slow test; once per drive at most.
 * **Catalyst:** `[94B0]` = 1 when the front sensor's factor for P0420 is ready; the catalyst test waits for it.
-* **Constant:** the front sensor test always swings the fuel round lambda 1.0 (`[93E4]`).
+* **Constant:** ~~the front sensor test always swings the fuel round lambda 1.0 (`[93E4]`)~~ **Corrected by item 1706:** it swings round the AFC factor of just before the test, 0.9 to 1.1.
 
 No lever. To judge the front sensor, read u16 `0xFFFF2438` once, parked, after a cruise: its delay in ms (424 is the limit), valid when byte `0xFFFF2470` is 0.
 
@@ -21533,3 +21533,17 @@ Trace: `disassembly/analysis/first_start_after_repair_trace.txt`. Script: `scrip
 * **Fuel:** nothing to unlearn, the sensor measured the extra air.
 
 Not settled: whether the car shows it. Log f32 `0xFFFF345C`, `0xFFFF8998`, `0xFFFF8A14`, u16 `0xFFFF346C`, byte `0xFFFF3470` at warm idle after the repair.
+
+---
+
+## 1706. In the front oxygen sensor test both values behind `0xFFFF94B4` are fuel, not the sensor; the test swings round the AFC of the moment — **ANSWERS plan row 1604; CORRECTS item 810 ("always round lambda 1.0"); REPLACES names of items 439, 810 and 839; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/front_test_two_sides_trace.txt`. Script: `scripts/trace/front_test_two_sides.py` (5 checks, all PASS).
+
+* **`[76DC]` is the fuel step:** the middle +3 % or -3 %, 1.0 when the test is off. AFC becomes this value.
+* **`[76D8]` is the middle** it steps round. `[950C]` and `[9510]` are copies of the two.
+* **`[94B4]`** = 1 in the half with less fuel, 0 in the half with more. The sensor reading moves none of them; its copy is `[9504]`.
+* **The middle is not fixed:** `0x069856` takes the logged AFC just before the test (0.9 to 1.1) and holds it. Only without closed loop is it 1.0. Item 810 had not run that routine.
+* **In a log** the test should show as AFC jumping 3 % either side of where it was, about once a second (inferred).
+
+No lever, and the same in stock, 20.19e and 20.19g.

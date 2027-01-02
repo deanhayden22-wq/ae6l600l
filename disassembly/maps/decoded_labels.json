@@ -71285,22 +71285,22 @@
   {
    "address": "0xFFFF76D8",
    "kind": "ram",
-   "name": "afc_model_out_a",
-   "comment": "f32 closed loop model output, read by 0x067A00. (item 439)",
-   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
-   "item": 439,
-   "cluster": "cells_fuel_timing_names",
-   "decoded_name": "afc_model_out_a"
+   "name": "front_test_fuel_middle",
+   "comment": "f32: middle of the fuel swing in the front sensor test = [93E4] + [9418]; a fuel factor, not a sensor value. Taken over only when the phase changes. Written by 0x032204. (item 1706)",
+   "trace": "disassembly/analysis/front_test_two_sides_trace.txt",
+   "item": 1706,
+   "cluster": "front_test_two_sides",
+   "decoded_name": "front_test_fuel_middle"
   },
   {
    "address": "0xFFFF76DC",
    "kind": "ram",
-   "name": "afc_model_out_b",
-   "comment": "f32 closed loop model output, read by 0x067A00. (item 439)",
-   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
-   "item": 439,
-   "cluster": "cells_fuel_timing_names",
-   "decoded_name": "afc_model_out_b"
+   "name": "front_test_fuel_step",
+   "comment": "f32: commanded fuel factor in the front sensor test = [76D8] +3 % (phase 0) or -3 % (phase 1); 1.0 when the test is off. Goes to AFC [76D4]. Written by 0x032204. (item 1706)",
+   "trace": "disassembly/analysis/front_test_two_sides_trace.txt",
+   "item": 1706,
+   "cluster": "front_test_two_sides",
+   "decoded_name": "front_test_fuel_step"
   },
   {
    "address": "0xFFFF7718",
@@ -100765,12 +100765,12 @@
   {
    "address": "0xFFFF93E4",
    "kind": "ram",
-   "name": "front_test_centre_lambda",
-   "comment": "f32: Lambda round which the fuel is swung in the front sensor test. Always 1.0: nothing else writes it. Written by 0x067034, 0x067136. (item 810)",
-   "trace": "disassembly/analysis/front_oxygen_cells_trace.txt",
-   "item": 810,
-   "cluster": "front_oxygen_cells",
-   "decoded_name": "front_test_centre_lambda"
+   "name": "front_test_fuel_centre",
+   "comment": "f32: fuel factor round which the front sensor test swings: the last AFC [76D4] before the test, 0.9 to 1.1, then held; 1.0 without closed loop. Written by 0x069856, 1.0 at start by 0x067034 / 0x067136. (item 1706)",
+   "trace": "disassembly/analysis/front_test_two_sides_trace.txt",
+   "item": 1706,
+   "cluster": "front_test_two_sides",
+   "decoded_name": "front_test_fuel_centre"
   },
   {
    "address": "0xFFFF93EC",
@@ -101375,22 +101375,22 @@
   {
    "address": "0xFFFF950C",
    "kind": "ram",
-   "name": "loop_model_value_a_front_test",
-   "comment": "f32: Closed loop model value [76DC] for the swing test. Written by 0x067A00. (item 839)",
-   "trace": "disassembly/analysis/cruise_cam_self_test_cells_trace.txt",
-   "item": 839,
-   "cluster": "cruise_cam_self_test_cells",
-   "decoded_name": "loop_model_value_a_front_test"
+   "name": "front_test_fuel_step_copy_950C",
+   "comment": "f32: copy of the commanded fuel step [76DC]. Written by 0x067A00. (item 1706)",
+   "trace": "disassembly/analysis/front_test_two_sides_trace.txt",
+   "item": 1706,
+   "cluster": "front_test_two_sides",
+   "decoded_name": "front_test_fuel_step_copy_950C"
   },
   {
    "address": "0xFFFF9510",
    "kind": "ram",
-   "name": "loop_model_value_b_front_test",
-   "comment": "f32: Closed loop model value [76D8] for the swing test. Written by 0x067A00. (item 839)",
-   "trace": "disassembly/analysis/cruise_cam_self_test_cells_trace.txt",
-   "item": 839,
-   "cluster": "cruise_cam_self_test_cells",
-   "decoded_name": "loop_model_value_b_front_test"
+   "name": "front_test_fuel_middle_copy_9510",
+   "comment": "f32: copy of the swing middle [76D8]. Written by 0x067A00. (item 1706)",
+   "trace": "disassembly/analysis/front_test_two_sides_trace.txt",
+   "item": 1706,
+   "cluster": "front_test_two_sides",
+   "decoded_name": "front_test_fuel_middle_copy_9510"
   },
   {
    "address": "0xFFFF9514",
@@ -128676,10 +128676,10 @@
    "address": "0xFFFF94B4",
    "kind": "ram",
    "name": "front_o2_test_fuel_side_94B4",
-   "comment": "u8: 1 = the fuel step is on its low side. Written by 0x069B10. (item 1145)",
-   "trace": "disassembly/analysis/blind_faults_trace.txt",
-   "item": 1145,
-   "cluster": "blind_faults",
+   "comment": "u8: 1 = half of the swing with LESS fuel (step at or below its middle), 0 = more fuel or test off. Not the sensor. Written by 0x069B10. (item 1706)",
+   "trace": "disassembly/analysis/front_test_two_sides_trace.txt",
+   "item": 1706,
+   "cluster": "front_test_two_sides",
    "decoded_name": "front_o2_test_fuel_side_94B4"
   },
   {
@@ -137505,12 +137505,12 @@
   {
    "address": "0x0C5298",
    "kind": "rom",
-   "name": "ptr_table_state_block_update_afc_model_out_a_step_up",
-   "comment": "f32: 0 (stock the same). Use: [76D8] = ((? + ?) + this) in 0x032204 ptr_table_state_block_update_0x032204. [76D8] = afc_model_out_a. Changing it changes the result in the emulator. (item 865)",
+   "name": "ptr_table_state_block_update_front_test_fuel_middle_step_up",
+   "comment": "f32: 0 (stock the same). Use: [76D8] = ((? + ?) + this) in 0x032204 ptr_table_state_block_update_0x032204. [76D8] = front_test_fuel_middle. Changing it changes the result in the emulator. (item 865)",
    "trace": "disassembly/analysis/fuel_number_names_trace.txt",
    "item": 865,
    "cluster": "fuel_number_names",
-   "decoded_name": "ptr_table_state_block_update_afc_model_out_a_step_up"
+   "decoded_name": "ptr_table_state_block_update_front_test_fuel_middle_step_up"
   },
   {
    "address": "0x0CBBD0",
@@ -170965,32 +170965,32 @@
   {
    "address": "0x0C51F0",
    "kind": "rom",
-   "name": "front_o2_test_averages_front_test_centre_lambda_ceiling",
-   "comment": "f32: 1.1 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], 1), 0.9 to this) in 0x069856 front_o2_test_averages. [93E4] = front_test_centre_lambda, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 871)",
+   "name": "front_o2_test_averages_front_test_fuel_centre_ceiling",
+   "comment": "f32: 1.1 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], 1), 0.9 to this) in 0x069856 front_o2_test_averages. [93E4] = front_test_fuel_centre, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "front_o2_test_averages_front_test_centre_lambda_ceiling"
+   "decoded_name": "front_o2_test_averages_front_test_fuel_centre_ceiling"
   },
   {
    "address": "0x0C51F4",
    "kind": "rom",
-   "name": "front_o2_test_averages_front_test_centre_lambda_floor",
-   "comment": "f32: 0.9 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], 1), this to 1.1) in 0x069856 front_o2_test_averages. [93E4] = front_test_centre_lambda, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 871)",
+   "name": "front_o2_test_averages_front_test_fuel_centre_floor",
+   "comment": "f32: 0.9 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], 1), this to 1.1) in 0x069856 front_o2_test_averages. [93E4] = front_test_fuel_centre, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "front_o2_test_averages_front_test_centre_lambda_floor"
+   "decoded_name": "front_o2_test_averages_front_test_fuel_centre_floor"
   },
   {
    "address": "0x0C51F8",
    "kind": "rom",
-   "name": "front_o2_test_averages_front_test_centre_lambda_smoothing",
-   "comment": "f32: 1 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], this), 0.9 to 1.1) in 0x069856 front_o2_test_averages. [93E4] = front_test_centre_lambda, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 871)",
+   "name": "front_o2_test_averages_front_test_fuel_centre_smoothing",
+   "comment": "f32: 1 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], this), 0.9 to 1.1) in 0x069856 front_o2_test_averages. [93E4] = front_test_fuel_centre, [76D4] = afc_correction. Changing it changes the result in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "front_o2_test_averages_front_test_centre_lambda_smoothing"
+   "decoded_name": "front_o2_test_averages_front_test_fuel_centre_smoothing"
   },
   {
    "address": "0x0C51FC",
@@ -171045,22 +171045,22 @@
   {
    "address": "0x0C5210",
    "kind": "rom",
-   "name": "o2test_afc_step_hold_front_test_centre_lambda_limit_low",
-   "comment": "f32: 0 (stock the same). Use: [93E4] > this in 0x0699AC o2test_afc_step_hold. [93E4] = front_test_centre_lambda. Seen in a comparison in the emulator. (item 871)",
+   "name": "o2test_afc_step_hold_front_test_fuel_centre_limit_low",
+   "comment": "f32: 0 (stock the same). Use: [93E4] > this in 0x0699AC o2test_afc_step_hold. [93E4] = front_test_fuel_centre. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "o2test_afc_step_hold_front_test_centre_lambda_limit_low"
+   "decoded_name": "o2test_afc_step_hold_front_test_fuel_centre_limit_low"
   },
   {
    "address": "0x0C5214",
    "kind": "rom",
-   "name": "o2test_afc_step_hold_front_test_centre_lambda_limit_high",
-   "comment": "f32: 2 (stock the same). Use: this > [93E4] in 0x0699AC o2test_afc_step_hold. [93E4] = front_test_centre_lambda. Seen in a comparison in the emulator. (item 871)",
+   "name": "o2test_afc_step_hold_front_test_fuel_centre_limit_high",
+   "comment": "f32: 2 (stock the same). Use: this > [93E4] in 0x0699AC o2test_afc_step_hold. [93E4] = front_test_fuel_centre. Seen in a comparison in the emulator. (item 871)",
    "trace": "disassembly/analysis/self_test_number_names_trace.txt",
    "item": 871,
    "cluster": "self_test_number_names",
-   "decoded_name": "o2test_afc_step_hold_front_test_centre_lambda_limit_high"
+   "decoded_name": "o2test_afc_step_hold_front_test_fuel_centre_limit_high"
   },
   {
    "address": "0x0C5218",

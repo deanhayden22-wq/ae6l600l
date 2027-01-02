@@ -31401,19 +31401,19 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 0.95 (stock the same). Use: this > [9414] in 0x0693EC front_o2_test_gate. [9414] = "
             + "front_half_swing_middle. Changing it changes the result in the emulator. (item 871) Trace: "
             + "self_test_number_names_trace.txt (corrections item 871).");
-        count += labelComment(0x000C51F0L, "front_o2_test_averages_front_test_centre_lambda_ceiling",
+        count += labelComment(0x000C51F0L, "front_o2_test_averages_front_test_fuel_centre_ceiling",
             "[TRACED] f32: 1.1 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], 1), 0.9 to this) "
-            + "in 0x069856 front_o2_test_averages. [93E4] = front_test_centre_lambda, [76D4] = afc_correction. "
+            + "in 0x069856 front_o2_test_averages. [93E4] = front_test_fuel_centre, [76D4] = afc_correction. "
             + "Changing it changes the result in the emulator. (item 871) Trace: "
             + "self_test_number_names_trace.txt (corrections item 871).");
-        count += labelComment(0x000C51F4L, "front_o2_test_averages_front_test_centre_lambda_floor",
+        count += labelComment(0x000C51F4L, "front_o2_test_averages_front_test_fuel_centre_floor",
             "[TRACED] f32: 0.9 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], 1), this to 1.1) "
-            + "in 0x069856 front_o2_test_averages. [93E4] = front_test_centre_lambda, [76D4] = afc_correction. "
+            + "in 0x069856 front_o2_test_averages. [93E4] = front_test_fuel_centre, [76D4] = afc_correction. "
             + "Changing it changes the result in the emulator. (item 871) Trace: "
             + "self_test_number_names_trace.txt (corrections item 871).");
-        count += labelComment(0x000C51F8L, "front_o2_test_averages_front_test_centre_lambda_smoothing",
+        count += labelComment(0x000C51F8L, "front_o2_test_averages_front_test_fuel_centre_smoothing",
             "[TRACED] f32: 1 (stock the same). Use: [93E4] = limit(smooth([76D4], [93E4], this), 0.9 to 1.1) "
-            + "in 0x069856 front_o2_test_averages. [93E4] = front_test_centre_lambda, [76D4] = afc_correction. "
+            + "in 0x069856 front_o2_test_averages. [93E4] = front_test_fuel_centre, [76D4] = afc_correction. "
             + "Changing it changes the result in the emulator. (item 871) Trace: "
             + "self_test_number_names_trace.txt (corrections item 871).");
         count += labelComment(0x000C51FCL, "front_o2_test_averages_front_o2_signal_smooth_smoothing",
@@ -31438,13 +31438,13 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000C520CL, "o2test_afc_step_hold_limit_4",
             "[TRACED] f32: 2 (stock the same). Use: ? > this in 0x0699AC o2test_afc_step_hold. Read from the "
             + "bytes only. (item 871) Trace: self_test_number_names_trace.txt (corrections item 871).");
-        count += labelComment(0x000C5210L, "o2test_afc_step_hold_front_test_centre_lambda_limit_low",
+        count += labelComment(0x000C5210L, "o2test_afc_step_hold_front_test_fuel_centre_limit_low",
             "[TRACED] f32: 0 (stock the same). Use: [93E4] > this in 0x0699AC o2test_afc_step_hold. [93E4] = "
-            + "front_test_centre_lambda. Seen in a comparison in the emulator. (item 871) Trace: "
+            + "front_test_fuel_centre. Seen in a comparison in the emulator. (item 871) Trace: "
             + "self_test_number_names_trace.txt (corrections item 871).");
-        count += labelComment(0x000C5214L, "o2test_afc_step_hold_front_test_centre_lambda_limit_high",
+        count += labelComment(0x000C5214L, "o2test_afc_step_hold_front_test_fuel_centre_limit_high",
             "[TRACED] f32: 2 (stock the same). Use: this > [93E4] in 0x0699AC o2test_afc_step_hold. [93E4] = "
-            + "front_test_centre_lambda. Seen in a comparison in the emulator. (item 871) Trace: "
+            + "front_test_fuel_centre. Seen in a comparison in the emulator. (item 871) Trace: "
             + "self_test_number_names_trace.txt (corrections item 871).");
         count += labelComment(0x000C5218L, "o2test_middle_and_turn_mark_value",
             "[TRACED] f32: 0.01 (stock the same). Use: [940C] = this in 0x069C80 o2test_middle_and_turn_mark; "
@@ -31584,10 +31584,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32: 0.99 (stock the same). Use: [93C4] > 0.63 or this in 0x06A61C front_o2_verdict. "
             + "[93C4] = front_swing_share. Read from the bytes only. (item 871) Trace: "
             + "self_test_number_names_trace.txt (corrections item 871).");
-        count += labelComment(0x000C5298L, "ptr_table_state_block_update_afc_model_out_a_step_up",
+        count += labelComment(0x000C5298L, "ptr_table_state_block_update_front_test_fuel_middle_step_up",
             "[TRACED] f32: 0 (stock the same). Use: [76D8] = ((? + ?) + this) in 0x032204 "
-            + "ptr_table_state_block_update_0x032204. [76D8] = afc_model_out_a. Changing it changes the result "
-            + "in the emulator. (item 865) Trace: fuel_number_names_trace.txt (corrections item 865).");
+            + "ptr_table_state_block_update_0x032204. [76D8] = front_test_fuel_middle. Changing it changes the "
+            + "result in the emulator. (item 865) Trace: fuel_number_names_trace.txt (corrections item 865).");
         count += labelComment(0x000C529CL, "dtc_P0134_front_o2_cold_front_heater_duty_p0134_limit",
             "[TRACED] f32: 70 (stock the same). Use: this > [9564] in 0x06C2A8 dtc_P0134_front_o2_cold. "
             + "[9564] = front_heater_duty_p0134. Seen in a comparison in the emulator. (item 871) Trace: "
@@ -52906,12 +52906,14 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF76D4L, "afc_correction",
             "[TRACED] f32: Closed loop correction factor, 1.0 = none; served as scan tool item 0x009. This is "
             + "logged AFC. From item 111. (item 856) Trace: old_address_names_trace.txt (corrections item 856).");
-        count += labelComment(0xFFFF76D8L, "afc_model_out_a",
-            "[TRACED] f32 closed loop model output, read by 0x067A00. (item 439) Trace: "
-            + "cells_fuel_timing_names_trace.txt (corrections item 439).");
-        count += labelComment(0xFFFF76DCL, "afc_model_out_b",
-            "[TRACED] f32 closed loop model output, read by 0x067A00. (item 439) Trace: "
-            + "cells_fuel_timing_names_trace.txt (corrections item 439).");
+        count += labelComment(0xFFFF76D8L, "front_test_fuel_middle",
+            "[TRACED] f32: middle of the fuel swing in the front sensor test = [93E4] + [9418]; a fuel "
+            + "factor, not a sensor value. Taken over only when the phase changes. Written by 0x032204. (item "
+            + "1706) Trace: front_test_two_sides_trace.txt (corrections item 1706).");
+        count += labelComment(0xFFFF76DCL, "front_test_fuel_step",
+            "[TRACED] f32: commanded fuel factor in the front sensor test = [76D8] +3 % (phase 0) or -3 % "
+            + "(phase 1); 1.0 when the test is off. Goes to AFC [76D4]. Written by 0x032204. (item 1706) Trace: "
+            + "front_test_two_sides_trace.txt (corrections item 1706).");
         count += labelComment(0xFFFF76E0L, "r13_flag_032204",
             "[TRACED] u8: R13 byte: 1 when EN==1, FLAG==1 and R8 outside R10 +- 2^-13; 0 when FLAG==0; 0 from "
             + "0x031C9C. Trace: fn_032204_trace.txt (corrections item 108).");
@@ -60345,10 +60347,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF93E0L, "catalyst_front_sensor_factor",
             "[TRACED] f32: factor on the P0420 number from the front sensor test; its table is 1.0 "
             + "everywhere. (item 356) Trace: catalyst_test_start_trace.txt (corrections item 356).");
-        count += labelComment(0xFFFF93E4L, "front_test_centre_lambda",
-            "[TRACED] f32: Lambda round which the fuel is swung in the front sensor test. Always 1.0: nothing "
-            + "else writes it. Written by 0x067034, 0x067136. (item 810) Trace: front_oxygen_cells_trace.txt "
-            + "(corrections item 810).");
+        count += labelComment(0xFFFF93E4L, "front_test_fuel_centre",
+            "[TRACED] f32: fuel factor round which the front sensor test swings: the last AFC [76D4] before "
+            + "the test, 0.9 to 1.1, then held; 1.0 without closed loop. Written by 0x069856, 1.0 at start by "
+            + "0x067034 / 0x067136. (item 1706) Trace: front_test_two_sides_trace.txt (corrections item 1706).");
         count += labelComment(0xFFFF93E8L, "front_o2_signal_smooth",
             "[TRACED] f32 start value 1 at a reset of the front O2 checks. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
@@ -60636,8 +60638,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] byte: 0 = +3 %, 1 = -3 %. (item 254) Trace: front_sensor_test_trace.txt (corrections "
             + "item 254).");
         count += labelComment(0xFFFF94B4L, "front_o2_test_fuel_side_94B4",
-            "[TRACED] u8: 1 = the fuel step is on its low side. Written by 0x069B10. (item 1145) Trace: "
-            + "blind_faults_trace.txt (corrections item 1145).");
+            "[TRACED] u8: 1 = half of the swing with LESS fuel (step at or below its middle), 0 = more fuel "
+            + "or test off. Not the sensor. Written by 0x069B10. (item 1706) Trace: "
+            + "front_test_two_sides_trace.txt (corrections item 1706).");
         count += labelComment(0xFFFF94B5L, "front_lean_turn_found",
             "[TRACED] u8: 1 = the turn of this lean-going half swing has been found. Written by 0x067136. "
             + "(item 824) Trace: self_test_inner_cells_trace.txt (corrections item 824).");
@@ -60748,12 +60751,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9508L, "front_lambda_last_pass_swing",
             "[TRACED] f32: [9504] of the last pass. Written by 0x067034, 0x067A00. (item 839) Trace: "
             + "cruise_cam_self_test_cells_trace.txt (corrections item 839).");
-        count += labelComment(0xFFFF950CL, "loop_model_value_a_front_test",
-            "[TRACED] f32: Closed loop model value [76DC] for the swing test. Written by 0x067A00. (item 839) "
-            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
-        count += labelComment(0xFFFF9510L, "loop_model_value_b_front_test",
-            "[TRACED] f32: Closed loop model value [76D8] for the swing test. Written by 0x067A00. (item 839) "
-            + "Trace: cruise_cam_self_test_cells_trace.txt (corrections item 839).");
+        count += labelComment(0xFFFF950CL, "front_test_fuel_step_copy_950C",
+            "[TRACED] f32: copy of the commanded fuel step [76DC]. Written by 0x067A00. (item 1706) Trace: "
+            + "front_test_two_sides_trace.txt (corrections item 1706).");
+        count += labelComment(0xFFFF9510L, "front_test_fuel_middle_copy_9510",
+            "[TRACED] f32: copy of the swing middle [76D8]. Written by 0x067A00. (item 1706) Trace: "
+            + "front_test_two_sides_trace.txt (corrections item 1706).");
         count += labelComment(0xFFFF9514L, "front_lean_end_last",
             "[TRACED] f32: End value [93F4] at the last call. Written by 0x067034, 0x067136. (item 824) "
             + "Trace: self_test_inner_cells_trace.txt (corrections item 824).");
