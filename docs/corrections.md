@@ -16976,7 +16976,7 @@ Trace: `disassembly/analysis/which_cylinder_trace.txt`. Checks: `scripts/trace/e
 Trace: `disassembly/analysis/before_a_highway_step_trace.txt`. Checks: `scripts/trace/before_a_highway_step.py` (2, all PASS).
 
 * **Load 1.0 to 1.2, knocks a minute by rise in 0.3 s:** steady 0.3, 0.02 to 0.05 0.5, 0.05 to 0.1 0.9, over 0.1 1.9. Rising against not: x 2.9, chance 0.6 %.
-* **Load 1.2 and more** looks the same but proves nothing: FBKC answers there only while load moves.
+* **Load 1.2 and more** looks the same (item 563 found it first) but proves nothing: FBKC answers there only while load moves.
 * **Timing, cam and mixture** are as in other moments with load rising as fast.
 * **Inferred:** the steps in the first second after a press (item 1212) have the same cause, as load rises fast there too.
 * **Driving:** roll into the pedal. No edit follows yet. 49 steps in all, 25 in the band that counts.
@@ -17042,3 +17042,14 @@ Trace: `disassembly/analysis/lean_while_rising_trace.txt`. Checks: `scripts/trac
 * **Mixture against FFB:** 0.8 % lean with load rising 0.02 to 0.05 in 0.28 s, 2.3 % at 0.05 to 0.1, 3.9 % over 0.1; 1 to 2 % rich about 0.3 s later.
 * **Candidate, not proof:** rises that knocked were no leaner than others as fast.
 * **Inferred:** fuel on the port walls, as in item 927; stock alike. `0x0CBE20` would fill the gap; not a proposal.
+
+---
+
+## 1231. No timing term reacts to the speed of a load rise when the pedal is already open: within 0.02 degrees of a slow rise; confirms item 566 — **EMULATION; ANSWERS plan row 1231; CONFIRMS item 566; LINKS items 563, 1224 and 1228; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/rising_load_terms_trace.txt`. Checks: `scripts/trace/emu_rising_load_terms.py` (4, all PASS).
+
+* **Whole program, 20.19e and stock:** timing within 0.02 degrees of a slow rise at the same load; no term besides the maps moves.
+* **Control:** knocks put in show at once.
+* **An edit against knock in rising load** can only be less timing or less cam in the cells, steady driving included.
+* **Item 563 found the same link of knock and rising load before** items 1224 and 1228, which add the band of load 1.0 to 1.2.
