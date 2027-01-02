@@ -21,7 +21,7 @@ THE QUESTION (row 65): how many swings end the test, how slow must the sensor be
        P015A and P015B (delayed)    the average delay is 432 ms or more in BOTH directions;  one slow direction alone is not enough
        P014C and P014D (slow)       the response [9398] is below its allowed minimum [93A0]
        one of the four alone        the two directions differ a lot ([93B0], [93B4], [93B8], [93BC], [93C4])
-     The delay is counted from the fuel step to the sensor's turn in 8 ms steps, less an allowance by rpm and air flow (table 0x0ABED0).
+     The delay is counted from the fuel step to the sensor's turn in 8 ms steps, plus an amount by rpm and air flow (table 0x0ABED0; "less" corrected by item 824).
 
   3. All four codes are ON in stock and in the tune, limits unchanged.
 

@@ -15602,3 +15602,21 @@ Trace: `disassembly/analysis/snapshot_saves_cells_trace.txt`. Emulation: `script
 * **Never change on a car:** `[69D5]`, `[69D6]`, `[6A4F]`, `[6A50]` are 1; `[6909]`, `[690A]` are never set.
 
 Lever: none. Optional log for a cold start code: bytes `0xFFFF6BF0`, `0xFFFF6BF3`, `0xFFFF6BF6`, floats `0xFFFF6BC4` beside `0xFFFF6BCC`.
+
+---
+
+## 824. 248 more cells of the self tests have a meaning now; five are results in scan tool form, the rest are waits and counts that only a log shows: a count that climbs there shows a code coming before it sets — **ANSWERS plan row 624; CORRECTS the trace of item 260 (the table is added to the sensor delay, not taken off) and item 810 (four kept values are differences, not mean times); ADDS to items 272, 274, 328, 345, 811, 812, 813; REPLACES names of items 445 and 446; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/self_test_inner_cells_trace.txt`. Emulation: `scripts/trace/emu_self_test_inner_cells.py` (146 checks, all PASS).
+
+* **In scan tool form:** five cells. Limits `[9334]`, `[9336]`, `[9338]`, `[9542]` and the ratio `[978C]` (P0461). The kept results a scan app shows are in items 810 to 814.
+* **Only in a log, and useful before a code sets:**
+  - Lean or rich: bytes `0xFFFF97DC`, `0xFFFF97DD`. 39 passes make one count, 5 counts set P0171 or P0172.
+  - Cruise refuses: bytes `0xFFFF95C0` to `0xFFFF95C3` say which brake contact is late. 8 set the kept fault `[24A4]`.
+  - Cam valve wiring: bytes `0xFFFF97E8`, `0xFFFF97EA`, `0xFFFF97EC`, `0xFFFF97EE`.
+  - Fuel pump relay: byte `0xFFFF97A0`. Crank sensor: bytes `0xFFFF96A1`, `0xFFFF96A6`.
+* **Correction to the trace of item 260:** table `0x0ABED0` is added to the measured front sensor delay, not taken off. The averages and the limit stay as they were.
+* **Correction to item 810:** `[23C8]`, `[23E8]`, `[2408]`, `[2428]` hold how much longer the sensor stands still at one turn than at the other. They are not mean times.
+* **Always 0 in a log:** `[9F94]`, `[9F98]`, `[9F9C]` are filled and emptied in the same pass.
+
+Lever: none. No log needed.
