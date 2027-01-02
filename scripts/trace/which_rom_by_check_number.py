@@ -10,7 +10,7 @@ files_19g.put(M.ROMS); R=os.path.join(H,'..','..','rom')
 def every():
     o={os.path.basename(f)[:-4]:open(f,'rb').read() for f in sorted(glob.glob(R+'/*.bin'))}
     o={k:v for k,v in o.items() if len(v)==1<<20 and '20.19g' not in k}; o['20.19g, first file (commit a78722c)']=M.ROMS['20.19g first']; o['20.19g, rebuilt (commit a21d01e)']=M.ROMS['20.19g']
-    o['20.19g, third and last file (commit d22d4a1)']=subprocess.run(['git','show','d22d4a1:rom/AE5L600L 20g rev 20.19g.bin'],cwd=H,capture_output=True,check=True).stdout
+    for n,c in (('third file','d22d4a1'),('fourth file, newest on 2027-01-02','fb8cf11')): o[f'20.19g, {n} (commit {c})']=subprocess.run(['git','show',c+':rom/AE5L600L 20g rev 20.19g.bin'],cwd=H,capture_output=True,check=True).stdout
     return o
 if __name__=='__main__':
     A=every(); N={k:E.cvn(v) for k,v in A.items()}; a=sys.argv[1] if len(sys.argv)>1 else ''

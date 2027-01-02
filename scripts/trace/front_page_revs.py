@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Row 907: do the numbers on the front pages still hold in the newest file?  Front pages: CLAUDE.md, findings-for-the-tune.md, channel-index.md.
 
-    python3 scripts/trace/front_page_revs.py [file.bin]      # default: the third and last 20.19g, compared with 20.19c
+    python3 scripts/trace/front_page_revs.py [file.bin]      # default: the fourth 20.19g, compared with 20.19c
 
-Three files have had the name 20.19g. The last one (sha256 0d0d2640...) came with commit d22d4a1; it is read from git, because a branch
+Four files have had the name 20.19g. The newest (sha256 2434179d...) came with commit fb8cf11; it is read from git, because a branch
 cut earlier still has an older one in rom/.
 
 Lists every ROM address and every table name on the pages whose bytes differ between the two files: those lines must be read.
@@ -13,7 +13,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H, 
 import defs, desc_types as DT                                     # noqa: E402
 REV = ['stock', '20.19c', '20.19e', '20.19f']; NEW = '20.19g'
 B = {n: open('rom/ae5l600l.bin' if n == 'stock' else f'rom/AE5L600L 20g rev {n}.bin', 'rb').read() for n in REV}
-B[NEW] = open(sys.argv[1], 'rb').read() if len(sys.argv) > 1 else subprocess.run(['git', 'show', 'd22d4a1:rom/AE5L600L 20g rev 20.19g.bin'], capture_output=True, check=True).stdout
+B[NEW] = open(sys.argv[1], 'rb').read() if len(sys.argv) > 1 else subprocess.run(['git', 'show', 'fb8cf11:rom/AE5L600L 20g rev 20.19g.bin'], capture_output=True, check=True).stdout
 D = defs.load(); C, G = B['20.19c'], B[NEW]
 PAGES = ('CLAUDE.md', 'docs/findings-for-the-tune.md', 'docs/channel-index.md')
 if __name__ == '__main__':
