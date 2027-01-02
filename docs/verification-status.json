@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 04:08",
+ "generated": "2027-01-02 04:10",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 673
+  "disassembly_corpus_files": 674
  },
  "taxonomy": [
   {
@@ -9037,7 +9037,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "89 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
+     "detail": "90 file(s): disassembly/analysis/ad258_wot_enrichment_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -9141,7 +9141,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "241 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "242 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "VERIFIED-BOTH"
@@ -29224,7 +29224,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "26 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/cold_restart_no_spark_trace.txt ..."
+     "detail": "27 file(s): disassembly/analysis/base_timing_trace.txt, disassembly/analysis/code_names_trace.txt, disassembly/analysis/cold_restart_no_spark_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30118,7 +30118,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "31 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
+     "detail": "32 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/avcs_target_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -30642,7 +30642,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "78 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
+     "detail": "79 file(s): disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/afl_learning_trace.txt, disassembly/analysis/afl_other_readers_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31068,7 +31068,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "106 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_kept_results_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
+     "detail": "107 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_kept_results_trace.txt, disassembly/analysis/avcs_monitors_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31094,7 +31094,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "159 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
+     "detail": "160 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/accel_enrichment_analysis.txt, disassembly/analysis/accel_enrichment_raw.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31142,7 +31142,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "137 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
+     "detail": "138 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afc_coefficients_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31216,7 +31216,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "80 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pressure_trace.txt ..."
+     "detail": "81 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/afl_other_readers_trace.txt, disassembly/analysis/air_pressure_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31752,7 +31752,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "8 file(s): disassembly/analysis/idle_air_injection_helper_cells_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_040528_trace.txt ..."
+     "detail": "9 file(s): disassembly/analysis/idle_air_injection_helper_cells_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_040528_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -31774,7 +31774,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "35 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fan_key_off_helper_cells_trace.txt ..."
+     "detail": "36 file(s): disassembly/analysis/crank_monitor_thresholds_trace.txt, disassembly/analysis/diag_tasks_raw.txt, disassembly/analysis/fan_key_off_helper_cells_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32426,7 +32426,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "100 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_codes_trace.txt ..."
+     "detail": "101 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/air_pump_codes_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32536,7 +32536,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "44 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/cold_restart_no_spark_trace.txt, disassembly/analysis/cruise_sensor_cells_trace.txt ..."
+     "detail": "45 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/cold_restart_no_spark_trace.txt, disassembly/analysis/cruise_sensor_cells_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32624,7 +32624,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "12 file(s): disassembly/analysis/idle_air_sum_terms_trace.txt, disassembly/analysis/idle_cells_trace.txt, disassembly/analysis/idle_load_air_trace.txt ..."
+     "detail": "13 file(s): disassembly/analysis/idle_air_sum_terms_trace.txt, disassembly/analysis/idle_cells_trace.txt, disassembly/analysis/idle_load_air_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -32826,7 +32826,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "40 file(s): disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/air_pump_tests_trace.txt ..."
+     "detail": "41 file(s): disassembly/analysis/air_pump_checks_trace.txt, disassembly/analysis/air_pump_codes_trace.txt, disassembly/analysis/air_pump_tests_trace.txt ..."
     }
    ],
    "flag": "DISASM-ONLY"
@@ -45867,7 +45867,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "5 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt ..."
     }
    ],
    "notes": [
@@ -45892,7 +45892,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/timing_bound_040AF6_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/timing_bound_040AF6_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -45917,7 +45917,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -45942,7 +45942,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -45967,7 +45967,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -45992,7 +45992,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46017,7 +46017,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46042,7 +46042,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46067,7 +46067,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46092,7 +46092,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46117,7 +46117,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46142,7 +46142,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46167,7 +46167,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46192,7 +46192,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46217,7 +46217,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46242,7 +46242,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46267,7 +46267,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46292,7 +46292,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46317,7 +46317,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/timing_bound_040AF6_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/timing_bound_040AF6_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46342,7 +46342,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/timing_bound_040AF6_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/timing_bound_040AF6_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46392,7 +46392,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46417,7 +46417,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46442,7 +46442,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -46467,7 +46467,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46492,7 +46492,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46517,7 +46517,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46542,7 +46542,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46567,7 +46567,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46592,7 +46592,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46617,7 +46617,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46642,7 +46642,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46667,7 +46667,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46692,7 +46692,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt ..."
+     "detail": "5 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46717,7 +46717,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46742,7 +46742,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/fn_042506_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -46917,7 +46917,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/helpers_wrap_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -47017,7 +47017,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -47042,7 +47042,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -47067,7 +47067,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -47092,7 +47092,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "5 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt ..."
     }
    ],
    "notes": [
@@ -47642,7 +47642,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -47717,7 +47717,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/open_items_3to14_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/open_items_3to14_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -47742,7 +47742,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -47892,7 +47892,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -47967,7 +47967,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "5 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt ..."
     }
    ],
    "notes": [
@@ -47992,7 +47992,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "5 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt ..."
     }
    ],
    "notes": [
@@ -48017,7 +48017,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "5 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt ..."
     }
    ],
    "notes": [
@@ -48042,7 +48042,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "5 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt ..."
     }
    ],
    "notes": [
@@ -48067,7 +48067,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "5 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt ..."
     }
    ],
    "notes": [
@@ -48092,7 +48092,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/maps/descriptor_map.txt ..."
+     "detail": "5 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt ..."
     }
    ],
    "notes": [
@@ -48117,7 +48117,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "4 file(s): disassembly/analysis/ignition_timing_descriptors.txt, disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt ..."
     }
    ],
    "notes": [
@@ -48142,7 +48142,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -48167,7 +48167,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -48192,7 +48192,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -48217,7 +48217,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -48317,7 +48317,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
+     "detail": "3 file(s): disassembly/analysis/timing_knock_table_names_trace.txt, disassembly/maps/descriptor_map.txt, disassembly/maps/named_descriptors.txt"
     }
    ],
    "notes": [
@@ -66976,7 +66976,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "21 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/boost_network_cells_trace.txt, disassembly/analysis/boost_network_helper_cells_trace.txt ..."
+     "detail": "22 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/boost_network_cells_trace.txt, disassembly/analysis/boost_network_helper_cells_trace.txt ..."
     }
    ],
    "notes": [
@@ -69659,7 +69659,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "20 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/idle_air_reference_term_trace.txt, disassembly/analysis/idle_air_sum_terms_trace.txt ..."
+     "detail": "21 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/idle_air_reference_term_trace.txt, disassembly/analysis/idle_air_sum_terms_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -69676,7 +69676,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "22 file(s): disassembly/analysis/boost_network_cells_trace.txt, disassembly/analysis/boost_network_helper_cells_trace.txt, disassembly/analysis/can_transmit_set_trace.txt ..."
+     "detail": "23 file(s): disassembly/analysis/boost_network_cells_trace.txt, disassembly/analysis/boost_network_helper_cells_trace.txt, disassembly/analysis/can_transmit_set_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -69693,7 +69693,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "19 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/idle_air_reference_term_trace.txt, disassembly/analysis/idle_air_sum_terms_trace.txt ..."
+     "detail": "20 file(s): disassembly/analysis/cruise_sensor_cells_trace.txt, disassembly/analysis/idle_air_reference_term_trace.txt, disassembly/analysis/idle_air_sum_terms_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -70118,7 +70118,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "3 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/maps/disassembly.txt"
+     "detail": "4 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -70156,7 +70156,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "2 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_040528_trace.txt"
+     "detail": "3 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_040528_trace.txt, disassembly/analysis/timing_knock_table_names_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -78477,7 +78477,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt, disassembly/analysis/snapshot_saves_cells_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/sensor_air_snapshot_helper_cells_trace.txt, disassembly/analysis/snapshot_saves_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -78494,7 +78494,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_040528_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/idle_speed_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_040528_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -78511,7 +78511,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "9 file(s): disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/startup_order_trace.txt ..."
+     "detail": "10 file(s): disassembly/analysis/ignition_timing_analysis.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/startup_order_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -78528,7 +78528,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "6 file(s): disassembly/analysis/fuel_timing_knock_routine_names_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
+     "detail": "7 file(s): disassembly/analysis/fuel_timing_knock_routine_names_trace.txt, disassembly/analysis/map_switching_raw.txt, disassembly/analysis/names_for_traced_functions_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -78545,7 +78545,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "4 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_0410D4_0415B8_trace.txt, disassembly/analysis/timing_bound_040AF6_trace.txt ..."
+     "detail": "5 file(s): disassembly/analysis/map_switching_raw.txt, disassembly/analysis/timing_0410D4_0415B8_trace.txt, disassembly/analysis/timing_bound_040AF6_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -83028,7 +83028,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "19 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/fault_memory_cells_trace.txt, disassembly/analysis/fuel_knock_cells_trace.txt ..."
+     "detail": "20 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/fault_memory_cells_trace.txt, disassembly/analysis/fuel_knock_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -85375,7 +85375,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "17 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/cam_cruise_cells_trace.txt ..."
+     "detail": "18 file(s): disassembly/analysis/ac_and_fans_trace.txt, disassembly/analysis/avcs_target_trace.txt, disassembly/analysis/cam_cruise_cells_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -87351,7 +87351,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "27 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/cam_cruise_cells_trace.txt, disassembly/analysis/closed_loop_gate_bytes_trace.txt ..."
+     "detail": "28 file(s): disassembly/analysis/after_start_idle_air_trace.txt, disassembly/analysis/cam_cruise_cells_trace.txt, disassembly/analysis/closed_loop_gate_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

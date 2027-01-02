@@ -177841,6 +177841,726 @@
    "item": 874,
    "cluster": "open_loop_table_names",
    "decoded_name": "desc_closed_throttle_timing_by_load_and_rpm"
+  },
+  {
+   "address": "0x0ADC28",
+   "kind": "rom",
+   "name": "desc_idle_timing_weight_by_cold_start_retard_flat",
+   "comment": "record: Record without a definition (data 0x0D32B8). 8 cells, every cell 1. Read by 0x040528 idle_speed_timing_calc. Measured: in [7FBC] cold_start_retard; moves [7FA0] idle_timing_weight. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_idle_timing_weight_by_cold_start_retard_flat"
+  },
+  {
+   "address": "0x0ADC3C",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_1",
+   "comment": "record: Record without a definition (data 0x0D32C8). 2 cells, every cell 20.04. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6624] rpm; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_1"
+  },
+  {
+   "address": "0x0ADC50",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_worked_out_value_flat_1",
+   "comment": "record: Record without a definition (data 0x0D32D4). 2 cells, every cell 20.04. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in a value worked out in the code; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_worked_out_value_flat_1"
+  },
+  {
+   "address": "0x0ADC64",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_2",
+   "comment": "record: Record without a definition (data 0x0D32E0). 2 cells, every cell 20.04. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6624] rpm; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_2"
+  },
+  {
+   "address": "0x0ADC78",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_3",
+   "comment": "record: Record without a definition (data 0x0D32EC). 2 cells, every cell 20.04. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6624] rpm; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_3"
+  },
+  {
+   "address": "0x0ADC8C",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_4",
+   "comment": "record: Record without a definition (data 0x0D32F8). 2 cells, every cell 20.04. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6624] rpm; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_4"
+  },
+  {
+   "address": "0x0ADCA0",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_5",
+   "comment": "record: Record without a definition (data 0x0D3304). 2 cells, every cell 0. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6624] rpm; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_5"
+  },
+  {
+   "address": "0x0ADCB4",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_6",
+   "comment": "record: Record without a definition (data 0x0D3310). 2 cells, every cell 0. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6624] rpm; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_6"
+  },
+  {
+   "address": "0x0ADCC8",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_7",
+   "comment": "record: Record without a definition (data 0x0D331C). 2 cells, every cell 0. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6624] rpm; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_7"
+  },
+  {
+   "address": "0x0ADCDC",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_8",
+   "comment": "record: Record without a definition (data 0x0D3328). 2 cells, every cell 0. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6624] rpm; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_8"
+  },
+  {
+   "address": "0x0ADCF0",
+   "kind": "rom",
+   "name": "desc_timing_integrator_bound_factors_table_flat_1",
+   "comment": "record: Record without a definition (data 0x0D3334). 2 cells, every cell 20.04. Read by 0x040AF6 timing_integrator_bound_factors. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_timing_integrator_bound_factors_table_flat_1"
+  },
+  {
+   "address": "0x0ADD04",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_worked_out_value_flat_2",
+   "comment": "record: Record without a definition (data 0x0D3340). 2 cells, every cell 20.04. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in a value worked out in the code; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_worked_out_value_flat_2"
+  },
+  {
+   "address": "0x0ADD18",
+   "kind": "rom",
+   "name": "desc_timing_integrator_bound_factors_table_flat_2",
+   "comment": "record: Record without a definition (data 0x0D334C). 2 cells, every cell 20.04. Read by 0x040AF6 timing_integrator_bound_factors. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_timing_integrator_bound_factors_table_flat_2"
+  },
+  {
+   "address": "0x0ADD2C",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_9",
+   "comment": "record: Record without a definition (data 0x0D3358). 2 cells, every cell 20.04. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6624] rpm; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_9"
+  },
+  {
+   "address": "0x0ADD40",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_10",
+   "comment": "record: Record without a definition (data 0x0D3364). 2 cells, every cell 0. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6624] rpm; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_10"
+  },
+  {
+   "address": "0x0ADD54",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_11",
+   "comment": "record: Record without a definition (data 0x0D3370). 2 cells, every cell 0. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6624] rpm; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_11"
+  },
+  {
+   "address": "0x0ADD68",
+   "kind": "rom",
+   "name": "desc_timing_integrator_bound_factors_table_flat_3",
+   "comment": "record: Record without a definition (data 0x0D337C). 2 cells, every cell 0. Read by 0x040AF6 timing_integrator_bound_factors. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_timing_integrator_bound_factors_table_flat_3"
+  },
+  {
+   "address": "0x0ADD7C",
+   "kind": "rom",
+   "name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_12",
+   "comment": "record: Record without a definition (data 0x0D3388). 2 cells, every cell 0. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6624] rpm; moves [7FB0] cold_retard_cruise_factor_lag, [7FB4] cold_retard_cruise_factor. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_cruise_factor_lag_by_rpm_flat_12"
+  },
+  {
+   "address": "0x0ADD90",
+   "kind": "rom",
+   "name": "desc_cold_retard_start_coolant_by_start_coolant_1",
+   "comment": "record: Record without a definition (data 0x0D338A). 16 cells, 75 to 100. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6354] coolant_at_start; moves [7FB8] cold_retard_start_coolant_factor. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_start_coolant_by_start_coolant_1"
+  },
+  {
+   "address": "0x0ADDA4",
+   "kind": "rom",
+   "name": "desc_cold_retard_start_coolant_by_start_coolant_2",
+   "comment": "record: Record without a definition (data 0x0D339A). 16 cells, 75 to 100. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6354] coolant_at_start; moves [7FB8] cold_retard_start_coolant_factor. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_start_coolant_by_start_coolant_2"
+  },
+  {
+   "address": "0x0ADDB8",
+   "kind": "rom",
+   "name": "desc_timing_int_bound_1_by_outside_pressure_flat",
+   "comment": "record: Record without a definition (data 0x0D33C4). 6 cells, every cell 1. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6898] atm_pressure_current; moves [7FC4] timing_int_bound_1. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_timing_int_bound_1_by_outside_pressure_flat"
+  },
+  {
+   "address": "0x0ADDCC",
+   "kind": "rom",
+   "name": "desc_timing_int_bound_3_by_manifold_pressure_minus_flat",
+   "comment": "record: Record without a definition (data 0x0D33E8). 7 cells, every cell 1. Read by 0x040AF6 timing_integrator_bound_factors. Measured: in [6210] manifold_pressure_minus_outside; moves [7FD0] timing_int_bound_3. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_timing_int_bound_3_by_manifold_pressure_minus_flat"
+  },
+  {
+   "address": "0x0ADDF4",
+   "kind": "rom",
+   "name": "desc_ol_timing_retard_ramp_table_flat_1",
+   "comment": "record: Record without a definition (data 0x0D3430). 7 cells, every cell 1. Read by 0x0415B8 ol_timing_retard_ramp_step. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_ol_timing_retard_ramp_table_flat_1"
+  },
+  {
+   "address": "0x0ADE1C",
+   "kind": "rom",
+   "name": "desc_gearbox_retard_table_by_gearbox_torque_cut_pct",
+   "comment": "record: Record without a definition (data 0x0D3464). 7 cells, -20.04 to 0. Read by 0x041E00 gearbox_timing_retard_update. Measured: in [5E64] gearbox_torque_cut_pct; moves [8044] gearbox_retard_table, [803C] gearbox_timing_retard. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_gearbox_retard_table_by_gearbox_torque_cut_pct"
+  },
+  {
+   "address": "0x0ADE30",
+   "kind": "rom",
+   "name": "desc_gearbox_timing_retard_by_rpm",
+   "comment": "record: Record without a definition (data 0x0D34A0). 13 cells, 1.055 to 49.92. Read by 0x041E00 gearbox_timing_retard_update. Measured: in [6624] rpm; moves [803C] gearbox_timing_retard. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_gearbox_timing_retard_by_rpm"
+  },
+  {
+   "address": "0x0ADE44",
+   "kind": "rom",
+   "name": "desc_tipin_pull_gain_by_plate_airflow_flat_1",
+   "comment": "record: Record without a definition (data 0x0D34D0). 8 cells, every cell 0. Read by 0x042506 tip_in_pull_run. Measured: in [62F4] plate_airflow_step; moves [8060] tipin_pull_gain. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tipin_pull_gain_by_plate_airflow_flat_1"
+  },
+  {
+   "address": "0x0ADE58",
+   "kind": "rom",
+   "name": "desc_tipin_pull_gain_by_plate_airflow",
+   "comment": "record: Record without a definition (data 0x0D34F8). 8 cells, -24.96 to -15.12. Read by 0x042506 tip_in_pull_run. Measured: in [62F4] plate_airflow_step; moves [8060] tipin_pull_gain. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tipin_pull_gain_by_plate_airflow"
+  },
+  {
+   "address": "0x0ADE6C",
+   "kind": "rom",
+   "name": "desc_tipin_pull_gain_by_plate_airflow_flat_2",
+   "comment": "record: Record without a definition (data 0x0D3520). 8 cells, every cell 0. Read by 0x042506 tip_in_pull_run. Measured: in [62F4] plate_airflow_step; moves [8060] tipin_pull_gain. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tipin_pull_gain_by_plate_airflow_flat_2"
+  },
+  {
+   "address": "0x0ADE80",
+   "kind": "rom",
+   "name": "desc_tipin_pull_gain_by_worked_out_value_1",
+   "comment": "record: Record without a definition (data 0x0D3548). 8 cells, -24.96 to -15.12. Read by 0x042506 tip_in_pull_run. Measured: in a value worked out in the code; moves [8060] tipin_pull_gain. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tipin_pull_gain_by_worked_out_value_1"
+  },
+  {
+   "address": "0x0ADE94",
+   "kind": "rom",
+   "name": "desc_tipin_pull_gain_by_tipin_pull_value_flat_1",
+   "comment": "record: Record without a definition (data 0x0D3570). 8 cells, every cell -20.04. Read by 0x042506 tip_in_pull_run. Measured: in [8070] tipin_pull_value; moves [8060] tipin_pull_gain. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tipin_pull_gain_by_tipin_pull_value_flat_1"
+  },
+  {
+   "address": "0x0ADEA8",
+   "kind": "rom",
+   "name": "desc_tipin_pull_gain_by_worked_out_value_2",
+   "comment": "record: Record without a definition (data 0x0D3598). 8 cells, -24.96 to -15.12. Read by 0x042506 tip_in_pull_run. Measured: in a value worked out in the code; moves [8060] tipin_pull_gain. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tipin_pull_gain_by_worked_out_value_2"
+  },
+  {
+   "address": "0x0ADEBC",
+   "kind": "rom",
+   "name": "desc_tipin_pull_gain_by_plate_airflow_flat_3",
+   "comment": "record: Record without a definition (data 0x0D35C0). 8 cells, every cell -20.04. Read by 0x042506 tip_in_pull_run. Measured: in [62F4] plate_airflow_step; moves [8060] tipin_pull_gain. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tipin_pull_gain_by_plate_airflow_flat_3"
+  },
+  {
+   "address": "0x0ADED0",
+   "kind": "rom",
+   "name": "desc_tip_in_pull_run_table",
+   "comment": "record: Record without a definition (data 0x0D35E8). 8 cells, -24.96 to -15.12. Read by 0x042506 tip_in_pull_run. Not reached in the emulator runs: input and effect not measured. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tip_in_pull_run_table"
+  },
+  {
+   "address": "0x0ADEE4",
+   "kind": "rom",
+   "name": "desc_tipin_pull_gain_by_plate_airflow_flat_4",
+   "comment": "record: Record without a definition (data 0x0D3610). 8 cells, every cell -20.04. Read by 0x042506 tip_in_pull_run. Measured: in [62F4] plate_airflow_step; moves [8060] tipin_pull_gain. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tipin_pull_gain_by_plate_airflow_flat_4"
+  },
+  {
+   "address": "0x0ADEF8",
+   "kind": "rom",
+   "name": "desc_tipin_pull_gain_by_worked_out_value_3",
+   "comment": "record: Record without a definition (data 0x0D3638). 8 cells, -24.96 to -15.12. Read by 0x042506 tip_in_pull_run. Measured: in a value worked out in the code; moves [8060] tipin_pull_gain. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tipin_pull_gain_by_worked_out_value_3"
+  },
+  {
+   "address": "0x0ADF0C",
+   "kind": "rom",
+   "name": "desc_tipin_pull_gain_by_tipin_pull_value_flat_2",
+   "comment": "record: Record without a definition (data 0x0D3660). 8 cells, every cell 0. Read by 0x042506 tip_in_pull_run. Measured: in [8070] tipin_pull_value; moves [8060] tipin_pull_gain, [805C] tip_in_timing_pull. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tipin_pull_gain_by_tipin_pull_value_flat_2"
+  },
+  {
+   "address": "0x0ADF20",
+   "kind": "rom",
+   "name": "desc_tipin_pull_gain_by_tipin_pull_value_flat_3",
+   "comment": "record: Record without a definition (data 0x0D3688). 8 cells, every cell 0. Read by 0x042506 tip_in_pull_run. Measured: in [8070] tipin_pull_value; moves [8060] tipin_pull_gain. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tipin_pull_gain_by_tipin_pull_value_flat_3"
+  },
+  {
+   "address": "0x0ADF34",
+   "kind": "rom",
+   "name": "desc_tipin_pull_by_coolant_1",
+   "comment": "record: Record without a definition (data 0x0D3690). 16 cells, 0.2969 to 1. Read by 0x0429D2 tipin_pull_step_by_coolant. Measured: in [6350] coolant_temp; moves [806C] tipin_pull_step. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tipin_pull_by_coolant_1"
+  },
+  {
+   "address": "0x0ADF48",
+   "kind": "rom",
+   "name": "desc_tipin_pull_by_coolant_2",
+   "comment": "record: Record without a definition (data 0x0D36A0). 16 cells, 0.2969 to 1. Read by 0x0429D2 tipin_pull_step_by_coolant. Measured: in [6350] coolant_temp; moves [806C] tipin_pull_step. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_tipin_pull_by_coolant_2"
+  },
+  {
+   "address": "0x0ADFE8",
+   "kind": "rom",
+   "name": "desc_history_index_byte_by_worked_out_value_flat",
+   "comment": "record: Record without a definition (data 0x0D3964). 5 cells, every cell 0. Read by 0x043368 timing_speed_deviation_update. Measured: in a value worked out in the code; moves [80E4] history_index_byte, [80DC] timing_addend_speed_deviation. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_history_index_byte_by_worked_out_value_flat"
+  },
+  {
+   "address": "0x0AE034",
+   "kind": "rom",
+   "name": "desc_timing_int_delay_a_by_start_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0D39EA). 16 cells, every cell 6.554e+04. Read by 0x0410D4 cold_start_retard_ramp. Measured: in [6354] coolant_at_start; moves [7FD8] timing_int_delay_a. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_timing_int_delay_a_by_start_coolant_flat"
+  },
+  {
+   "address": "0x0AE040",
+   "kind": "rom",
+   "name": "desc_cold_start_retard_table_flat",
+   "comment": "record: Record without a definition (data 0x0D3A0A). 16 cells, every cell 0.16. Read by 0x0410D4 cold_start_retard_ramp. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_start_retard_table_flat"
+  },
+  {
+   "address": "0x0AE054",
+   "kind": "rom",
+   "name": "desc_cold_start_retard_by_start_coolant_flat_1",
+   "comment": "record: Record without a definition (data 0x0D3A2A). 16 cells, every cell 0.03999. Read by 0x0410D4 cold_start_retard_ramp. Measured: in [6354] coolant_at_start; moves nothing in these runs (a limit or a count). As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_start_retard_by_start_coolant_flat_1"
+  },
+  {
+   "address": "0x0AE068",
+   "kind": "rom",
+   "name": "desc_cold_start_retard_by_start_coolant_flat_2",
+   "comment": "record: Record without a definition (data 0x0D3A4A). 16 cells, every cell 0.03999. Read by 0x0410D4 cold_start_retard_ramp. Measured: in [6354] coolant_at_start; moves nothing in these runs (a limit or a count). As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_start_retard_by_start_coolant_flat_2"
+  },
+  {
+   "address": "0x0AE07C",
+   "kind": "rom",
+   "name": "desc_cold_start_retard_by_start_coolant_flat_3",
+   "comment": "record: Record without a definition (data 0x0D3A6A). 16 cells, every cell 0.022. Read by 0x0410D4 cold_start_retard_ramp. Measured: in [6354] coolant_at_start; moves nothing in these runs (a limit or a count). As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_start_retard_by_start_coolant_flat_3"
+  },
+  {
+   "address": "0x0AE090",
+   "kind": "rom",
+   "name": "desc_cold_start_retard_by_start_coolant_flat_4",
+   "comment": "record: Record without a definition (data 0x0D3A8A). 16 cells, every cell 0.022. Read by 0x0410D4 cold_start_retard_ramp. Measured: in [6354] coolant_at_start; moves nothing in these runs (a limit or a count). As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_start_retard_by_start_coolant_flat_4"
+  },
+  {
+   "address": "0x0AE0A4",
+   "kind": "rom",
+   "name": "desc_cold_retard_state_1_passes_by_start_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0D3AAA). 16 cells, every cell 6.375e+04. Read by 0x0410D4 cold_start_retard_ramp. Measured: in [6354] coolant_at_start; moves [7FDA] cold_retard_state_1_passes. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_retard_state_1_passes_by_start_coolant_flat"
+  },
+  {
+   "address": "0x0AE0B0",
+   "kind": "rom",
+   "name": "desc_cold_start_retard_by_start_coolant_flat_5",
+   "comment": "record: Record without a definition (data 0x0D3ACA). 16 cells, every cell 0. Read by 0x0410D4 cold_start_retard_ramp. Measured: in [6354] coolant_at_start; moves the answer of the routine. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_start_retard_by_start_coolant_flat_5"
+  },
+  {
+   "address": "0x0AE0C4",
+   "kind": "rom",
+   "name": "desc_cold_start_retard_by_start_coolant_flat_6",
+   "comment": "record: Record without a definition (data 0x0D3AEA). 16 cells, every cell 0. Read by 0x0410D4 cold_start_retard_ramp. Measured: in [6354] coolant_at_start; moves the answer of the routine. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_cold_start_retard_by_start_coolant_flat_6"
+  },
+  {
+   "address": "0x0AE0D8",
+   "kind": "rom",
+   "name": "desc_timing_801x_rpm_limit_by_start_coolant",
+   "comment": "record: Record without a definition (data 0x0D3B0A). 16 cells, 0 to 7e+04. Read by 0x0415B8 ol_timing_retard_ramp_step. Measured: in [6354] coolant_at_start; moves [8014] timing_801x_rpm_limit. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_timing_801x_rpm_limit_by_start_coolant"
+  },
+  {
+   "address": "0x0AE0EC",
+   "kind": "rom",
+   "name": "desc_warm_up_retard_seconds_by_start_coolant",
+   "comment": "record: Record without a definition (data 0x0D3B2A). 16 cells, 0 to 176. Read by 0x0415B8 ol_timing_retard_ramp_step. Measured: in [6354] coolant_at_start; moves [801C] warm_up_retard_seconds. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_warm_up_retard_seconds_by_start_coolant"
+  },
+  {
+   "address": "0x0AE0F8",
+   "kind": "rom",
+   "name": "desc_knock_spread_gain_steady_by_rpm_flat",
+   "comment": "record: Record without a definition (data 0x0D3B68). 7 cells, every cell 0.05. Read by 0x043D68 knock_gain_set. Measured: in [6624] rpm; moves [81C0] knock_spread_gain_steady, [8100] knock_spread_gain. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_knock_spread_gain_steady_by_rpm_flat"
+  },
+  {
+   "address": "0x0AE10C",
+   "kind": "rom",
+   "name": "desc_knock_spread_gain_rpm_change_by_rpm",
+   "comment": "record: Record without a definition (data 0x0D3B94). 7 cells, 0.05 to 0.08299. Read by 0x043D68 knock_gain_set. Measured: in [6624] rpm; moves [81C4] knock_spread_gain_rpm_change, [8100] knock_spread_gain. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_knock_spread_gain_rpm_change_by_rpm"
+  },
+  {
+   "address": "0x0AE120",
+   "kind": "rom",
+   "name": "desc_knock_probe_retard_by_rpm_flat",
+   "comment": "record: Record without a definition (data 0x0D3BE4). 16 cells, every cell 0. Read by 0x045354 knock_probe_retard_ramp. Measured: in [6624] rpm; moves the answer of the routine. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_knock_probe_retard_by_rpm_flat"
+  },
+  {
+   "address": "0x0AE158",
+   "kind": "rom",
+   "name": "desc_idle_speed_timing_low_band_by_rpm_lag_slow_change_flat",
+   "comment": "record: Record without a definition (data 0x0D3CE4). 9 cells, every cell -200. Read by 0x040528 idle_speed_timing_calc. Measured: in [663C] rpm_lag_slow_change; moves [7F88] idle_speed_timing_low_band, [7FA6] idle_speed_timing_band_low. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_idle_speed_timing_low_band_by_rpm_lag_slow_change_flat"
+  },
+  {
+   "address": "0x0AE260",
+   "kind": "rom",
+   "name": "desc_speed_change_timing_by_rpm_by_rpm_change_per_64ms",
+   "comment": "record: Record without a definition (data 0x0D3FEC). 7 cells, -2.844 to 2.844. Read by 0x043368 timing_speed_deviation_update. Measured: in [6650] rpm_change_per_64ms; moves [80E0] speed_change_timing_by_rpm_trend, [80DC] timing_addend_speed_deviation. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_speed_change_timing_by_rpm_by_rpm_change_per_64ms"
+  },
+  {
+   "address": "0x0AE284",
+   "kind": "rom",
+   "name": "desc_knock_signal_by_knock_sample_v",
+   "comment": "record: Record without a definition (data 0x0D422C). 65 cells, 0 to 304. Read by 0x043782 knock_detector. Measured: in [4304] knock_sample_v; moves [8138] knock_signal, [813C] knock_common_level. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_knock_signal_by_knock_sample_v"
+  },
+  {
+   "address": "0x0AE290",
+   "kind": "rom",
+   "name": "desc_knock_spread_now_by_rpm",
+   "comment": "record: Record without a definition (data 0x0D4358). 10 cells, 8 to 13. Read by 0x043782 knock_detector. Measured: in [6624] rpm; moves [8150] knock_spread_now, [816C]. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_knock_spread_now_by_rpm"
+  },
+  {
+   "address": "0x0AE2D8",
+   "kind": "rom",
+   "name": "desc_flkc_raised_limit_by_iam",
+   "comment": "record: Record without a definition (data 0x0D45F8). 8 cells, 0.25 to 3.75. Read by 0x04687A flkc_raised_cell_count. Measured: in [3234] iam; moves [82A4] flkc_raised_limit, [829A] flkc_cells_raised_so_far. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_flkc_raised_limit_by_iam"
+  },
+  {
+   "address": "0x0AE3A8",
+   "kind": "rom",
+   "name": "desc_idle_speed_timing_table_1",
+   "comment": "record: Record without a definition (data 0x0D4E38). 27 cells, -4.531 to 5.938. Read by 0x040528 idle_speed_timing_calc. Not reached in the emulator runs: input and effect not measured. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_idle_speed_timing_table_1"
+  },
+  {
+   "address": "0x0AE3C4",
+   "kind": "rom",
+   "name": "desc_idle_speed_timing_table_2",
+   "comment": "record: Record without a definition (data 0x0D4E84). 27 cells, -4.531 to 5.938. Read by 0x040528 idle_speed_timing_calc. Not reached in the emulator runs: input and effect not measured. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_idle_speed_timing_table_2"
+  },
+  {
+   "address": "0x0AE3E0",
+   "kind": "rom",
+   "name": "desc_idle_speed_timing_table_3",
+   "comment": "record: Record without a definition (data 0x0D4EE8). 81 cells, -5.938 to 5.938. Read by 0x040528 idle_speed_timing_calc. Not reached in the emulator runs: input and effect not measured. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_idle_speed_timing_table_3"
+  },
+  {
+   "address": "0x0AE3FC",
+   "kind": "rom",
+   "name": "desc_idle_speed_timing_table_4",
+   "comment": "record: Record without a definition (data 0x0D4F84). 81 cells, -5.938 to 5.938. Read by 0x040528 idle_speed_timing_calc. Not reached in the emulator runs: input and effect not measured. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_idle_speed_timing_table_4"
+  },
+  {
+   "address": "0x0AE418",
+   "kind": "rom",
+   "name": "desc_idle_speed_timing_term_by_rpm_and_idle_speed_target_final_1",
+   "comment": "record: Record without a definition (data 0x0D5004). 18 cells, -8.594 to 6.562. Read by 0x040528 idle_speed_timing_calc. Measured: in [6624] rpm and [6630] rpm_lag_slow x [895C] idle_speed_target_final; moves [7F74] idle_speed_timing_term, [7F9C] idle_timing_map_c. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_idle_speed_timing_term_by_rpm_and_idle_speed_target_final_1"
+  },
+  {
+   "address": "0x0AE434",
+   "kind": "rom",
+   "name": "desc_idle_speed_timing_term_by_rpm_and_idle_speed_target_final_2",
+   "comment": "record: Record without a definition (data 0x0D5044). 18 cells, -5.938 to 5. Read by 0x040528 idle_speed_timing_calc. Measured: in [6624] rpm and [6630] rpm_lag_slow x [895C] idle_speed_target_final; moves [7F74] idle_speed_timing_term, [7F9C] idle_timing_map_c. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_idle_speed_timing_term_by_rpm_and_idle_speed_target_final_2"
+  },
+  {
+   "address": "0x0AE488",
+   "kind": "rom",
+   "name": "desc_ol_timing_retard_ramp_by_throttle_plate_angle_and_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0D5120). 16 cells, 0 to 1. Read by 0x0415B8 ol_timing_retard_ramp_step. Measured: in [62DC] throttle_plate_angle x a value worked out in the code; moves nothing in these runs (a limit or a count). (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_ol_timing_retard_ramp_by_throttle_plate_angle_and_worked_out_value"
+  },
+  {
+   "address": "0x0AE4A4",
+   "kind": "rom",
+   "name": "desc_ol_timing_retard_ramp_table_flat_2",
+   "comment": "record: Record without a definition (data 0x0D5138). 32 cells, every cell 0. Read by 0x0415B8 ol_timing_retard_ramp_step. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_ol_timing_retard_ramp_table_flat_2"
+  },
+  {
+   "address": "0x0AE4C0",
+   "kind": "rom",
+   "name": "desc_ol_timing_retard_ramp_table_flat_3",
+   "comment": "record: Record without a definition (data 0x0D51A0). 32 cells, every cell 0. Read by 0x0415B8 ol_timing_retard_ramp_step. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_ol_timing_retard_ramp_table_flat_3"
+  },
+  {
+   "address": "0x0AE4DC",
+   "kind": "rom",
+   "name": "desc_ol_timing_retard_ramp_table_flat_4",
+   "comment": "record: Record without a definition (data 0x0D51E8). 16 cells, every cell 1. Read by 0x0415B8 ol_timing_retard_ramp_step. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_ol_timing_retard_ramp_table_flat_4"
+  },
+  {
+   "address": "0x0AE4F8",
+   "kind": "rom",
+   "name": "desc_ol_timing_retard_ramp_table_flat_5",
+   "comment": "record: Record without a definition (data 0x0D5240). 32 cells, every cell 0. Read by 0x0415B8 ol_timing_retard_ramp_step. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_ol_timing_retard_ramp_table_flat_5"
+  },
+  {
+   "address": "0x0AE514",
+   "kind": "rom",
+   "name": "desc_timing_term_settles_at_zero_by_rpm_and_load_flat",
+   "comment": "record: Record without a definition (data 0x0D528C). 28 cells, every cell 0. Read by 0x042ED8 settling_timing_term. Measured: in [6624] rpm x [63F8] engine_load; moves [80B4] timing_term_settles_at_zero. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_timing_term_settles_at_zero_by_rpm_and_load_flat"
+  },
+  {
+   "address": "0x0AE6B8",
+   "kind": "rom",
+   "name": "desc_knock_advance_applied_table_flat",
+   "comment": "record: Record without a definition (data 0x0D5C08). 4 cells, every cell 0. Read by 0x0459F6 knock_advance_applied_calc. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 875)",
+   "trace": "disassembly/analysis/timing_knock_table_names_trace.txt",
+   "item": 875,
+   "cluster": "timing_knock_table_names",
+   "decoded_name": "desc_knock_advance_applied_table_flat"
   }
  ]
 }
