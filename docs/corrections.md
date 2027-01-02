@@ -17011,3 +17011,12 @@ Trace: `disassembly/analysis/results_page_2_trace.txt`. Checks: `scripts/trace/r
 
 * **Page:** `docs/findings-for-the-tune.md`, section "Knock and the rest, from items 956 to 1225".
 * **Checked:** each of its 43 numbers stands in the item it names.
+
+---
+
+## 1227. The check scripts of items 995 to 1226 all pass together on one tree — **CHECK OF THE CHECKS; ANSWERS plan row 1227; FOLLOWS item 1211; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/run_checks_2_trace.txt`. Checks: `scripts/trace/run_checks.py` (the count is in OBSERVED, all PASS).
+
+* **Run:** `python3 scripts/trace/run_checks.py`, about 10 minutes; names as arguments run only those.
+* **Result:** all pass.
