@@ -88,7 +88,8 @@ What to log next, with ready channel groups: `car-log-list.md` (443).
 |---|---|
 | Fuel or knock learning gone | "clear codes" wipes AFR learning, IAM and FLKC at the next start (124); so does one damaged kept value (244) |
 | Wastegate duty 0 | a MAP, wastegate, P2257 or tumble valve code does this (300) |
-| Timing 5° lower everywhere | knock sensor code (300) |
+| Timing 10° lower under load, unchanged at cruise, FBKC fixed at −5.0 | knock sensor code: 5° off and the knock advance lost (300, 907) |
+| Runs rich at cruise, coolant shows a steady 158 °F | coolant sensor code: 70 °C and 10 % more fuel (907) |
 | Airflow sensor code, or its plug off | drive gently, no boost: load is worked out from pressure, 10 to 16 % too low in boost on this car (646, 653) |
 | Launch limiter does not work | speed signal lost: the ECU then uses 10 km/h until restart or "clear codes" (300, 388) |
 | Cruise refuses | check-engine lamp on, whatever the code (393); reason in byte `0xFFFF20DA` (287) |

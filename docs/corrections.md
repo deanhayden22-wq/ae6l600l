@@ -15669,3 +15669,16 @@ Trace: `disassembly/analysis/second_read_full_pedal_fuel_trace.txt`. Checks: `sc
 * **Learned fuel in a pull:** AFC is 0 in open loop. AFL was 0 in 287 of 376 rows with the pedal over 75 % and +0.8 % in 69.
 * **Tip-in** is stopped only by throttle at idle, cranking and a fuel cut. In full boost it gives nothing, because boost is at its target.
 * **Not enough data:** full pedal over 75 % is only 376 rows in 57 logs.
+
+---
+
+## 907. Each of the 33 fault bytes tried in the whole program: a knock sensor code costs 10.3° at full pedal and nothing at cruise, a coolant sensor code adds 10 % fuel; no fault state in 127 logs — **CAR LOGS; ANSWERS plan row 707; CONFIRMS items 300 and 487; CORRECTS the front page on the knock sensor code; ADDS to item 467; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_faults_trace.txt`. Checks: `scripts/trace/second_read_faults.py` (9, all PASS).
+
+* **Knock sensor code:** nothing at cruise, 10.3° less at full pedal: 5.0 taken off plus the 5.27 of the knock-advance table. The front page said 5° everywhere.
+* **Coolant sensor code:** 70 °C and 10 % more fuel at cruise and at full pedal. Closed loop ends. This was not written down before.
+* **Ten of 33 fault bytes** change anything in steady driving. Duty goes to 0 with four of them: MAP, tumble valves, wastegate, P2257.
+* **Hot coolant:** −2.1° at 100 °C, −3.9° from 112 °C, fuel +10 % at 102 °C and +20 % from 105 °C. Boost, torque request and throttle never change.
+* **The car was never in a fault state in the logs:** no jump onto a fallback value, no fixed −5.0, no duty 0 in boost in 3.6 million rows. Highest coolant 210 °F.
+* **Not seen here:** idle, start and shifting; the speed code (item 478).
