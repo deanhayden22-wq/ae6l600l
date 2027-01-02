@@ -16312,3 +16312,13 @@ Trace: `disassembly/analysis/self_test_number_names_trace.txt`. Emulation: `scri
 - **Correction to the tool and to items 425 and 429:** `constant_uses.py` did not follow `extu.b` on a negative offset, so 40 numbers were given the wrong cell or the wrong compared value. 37 of them are here, and 3 were on the older pages (`0x0D8A6C`, `0x0C1497`, `0x0C220A`). The emulator check of this area showed it. All texts are made again.
 - **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
 - **Lever:** none found. No number here has been tried on the car.
+
+---
+
+## 872. 178 names lose the address in them: the rest of the name already says what the cell is (row 672)
+
+Trace: `disassembly/analysis/names_without_address_trace.txt`. Emulation: `scripts/trace/emu_names_without_address.py` (3 checks, all PASS).
+
+- **How sure:** this changes names only. What each cell is was settled in the item its comment names.
+- **Kept on purpose:** spare timers, switches that are always 0 or 1, check words of the torque calculation and the area of the anti-theft code. Their address is the only thing that tells them apart.
+- **Lever:** none new.

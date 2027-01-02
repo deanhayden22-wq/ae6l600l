@@ -1,0 +1,393 @@
+====================================================================================================================
+Item 872 (plan row 672). Names that still held their own address.
+====================================================================================================================
+Date           : 2027-01-02 (Batch 78 row 672, corrections item 872)
+Reference bin  : rom/AE5L600L 20g rev 20.19c.bin   md5 92cae8275cd4f9b473a3a9e36efe6449
+Also compared  : rom/ae5l600l.bin (stock, md5 a8ea39d447f977e270e27ee670243c88) and rom/AE5L600L 20g rev 20.19e.bin
+                 (md5 8218227088515ae8565b136be6377e73).
+Method         : names only: each new name checked to be unique and to be the old one without its address,
+                 scripts/trace/emu_names_without_address.py (all PASS); fn_dump listings.
+Builds on      : items 411 to 423, 430 and 800 to 848
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+For 178 of them, yes. The rest of each name already says what the cell is, and no other label uses it, so the address can go. 130 keep it, because without it two or more cells would have the same name, or nothing useful would be left. Names with the address of another cell, or with a number such as 1000 rpm in them, were left as they are. "hold_ctl" in a name now reads "cruise", because that controller is the cruise control (item 862).
+
+====================================================================================================================
+THE 169 CELLS
+====================================================================================================================
+Evidence: a letter and number = the check of that name in the script (OBSERVED).  "bytes" = read from the instructions, not run (OBSERVED in the code).
+"inferred" = the value is observed, the purpose is a conclusion.
+
+  [77F4]  f32  cl_target_part_zero
+          f32 part of the target sum; always 0.  [names]
+  [8DA0]  f32  pedal_sensor_1_scale_copy
+          copy of 0x0D8AE8 (6.6 per volt) made by 0x058800: scale of pedal sensor 1, used in 0x005840 for [4118].  [names]
+  [5DBA]  u8   msg_zero_cell
+          u8 always 0; SSM id 0x120.  [names]
+  [31B4]  f32  kept_never_changed
+          f32 kept: only ever put back to 0 (0x037F94).  [names]
+  [77F8]  f32  cl_target_term_zero
+          f32 always written 0.  [names]
+  [7C20]  u8   flag_never_set
+          u8, not set on the road.  [names]
+  [20B8]  u16  kept_front_sensor_was_hot
+          Kept mark (high byte 1) written once at key-off: the front sensor's heater circuit was hot. It picks the faster heater start, modes 3 and 4.  [names]
+  [5B88]  u8   key_on_zero
+          0 at key-on.  [names]
+  [5BE0]  u8   ac_brake_presses_b
+          Second count of brake presses at a stop. Always 0: it needs a speed under 0 km/h.  [names]
+  [5BE6]  u8   ac_blocked_by_rpm
+          1 = the A/C compressor is held off by engine speed: from 5800 rpm, free again below 5500.  [names]
+  [5BE7]  u8   ac_recent_brake_count_a
+          1 = no more than 34 passes since the brake-press count [5BDF] reached 2. The count stays 0 here, so it is 1 only for the first 34 passes after power-on.  [names]
+  [5BE8]  u8   ac_recent_brake_count_b
+          The same for [5BE0] and 156 passes. Here 1 only for the first 156 passes after power-on.  [names]
+  [5BEA]  u8   ac_hot_and_loaded_cut
+          1 = coolant at 120 C or more while [7A28] says high load, and [5BE5] is 0. [5BE5] sets at 112 C, so with a working sensor this stays 0.  [names]
+  [5BEB]  u8   ac_hot_cut_hold
+          [5BEA] and the compressor output on. The hold times are 0, so there is no delay.  [names]
+  [5C40]  u16  front_sensor_heater_ready_passes
+          Passes since the front sensor heater may run: engine running, no heater fault, battery 9 to 16 V, coolant over -40 C.  [names]
+  [5C6B]  u8   front_sensor_heater_mode
+          Heater mode. 0 = waiting for enough air through the engine, 1 and 2 = the 31 passes after that and later, 3 and 4 = start and run with a sensor that was hot, 5 and 6 = the same with a cold one, 7 and 8 = scan-tool test.  [names]
+  [5C74]  u8   tumble_motor_faults_may_count
+          Not 0 = the fault counts [5C7C] and [5C80] may run.  [names]
+  [5C76]  u8   tumble_motor_no_time_to_check
+          1 = the motor is on for 20 or more of 24 counts, so the fault input is not checked. [5C75] is the same.  [names]
+  [5C77]  u8   tumble_motor_1_input_a
+          Input of valve motor 1, sampled while on: 0 not known, 1 high twice, 2 low twice = counts toward P2009.  [names]
+  [5C78]  u8   tumble_motor_2_input_a
+          The same for valve motor 2, toward P2012.  [names]
+  [5C79]  u8   tumble_motor_1_input_b
+          Second input of valve motor 1: 0 not known, 1 high twice, 2 low twice = counts toward P2008.  [names]
+  [5C7A]  u8   tumble_motor_2_input_b
+          The same for valve motor 2, toward P2011.  [names]
+  [5C87]  u8   tumble_motor_direction
+          0 = off, 1 = open, 2 = close.  [names]
+  [5C88]  u16  tumble_motor_on_time_in_use
+          The on-time taken over at the start of this 24-count period.  [names]
+  [5C8A]  u16  tumble_motor_on_time_wanted
+          Motor on-time wanted, 0 to 24 counts of 24.  [names]
+  [5C8E]  u8   tumble_motor_1_low_at_sample
+          1 = port 0xFFFFF746 bit 6 was low at the sample point, just before the end of the 24 counts.  [names]
+  [5C8F]  u8   tumble_motor_2_low_at_sample
+          The same for bit 5.  [names]
+  [5C96]  u8   tumble_motor_periods
+          24-count periods since the start, stops at 255; no fault verdict in the first two.  [names]
+  [5D01]  u8   flkc_scan_cell
+          FLKC cell looked at on this pass, 0 to 34. Two cells under -2 degrees set [5D05].  [names]
+  [5D58]  f32  own_torque_by_iam_a
+          Engine torque mixed by IAM from [5D50] and [5D54]. All four tables are equal, so it is the same number.  [names]
+  [5D79]  u8   cold_start_automatic
+          Cold-start flag for the gearbox message. Always 0 on a manual car.  [names]
+  [5DA8]  f32  own_torque_after_cuts
+          Engine torque [5D50] + [5D90], times the firings kept of 8 under a torque message; 0 during any other fuel cut.  [names]
+  [5DBC]  u16  tell_units_codes_stopped
+          High byte 1 = a scan tool has opened session 2 or 3 and stopped the storing of codes. Sent in the message flags, so the other units know.  [names]
+  [5DBE]  u16  dash_lamp_code
+          Check-engine lamp code for the dash message (high byte): 0 on, 1 off, 2 flicker, 3 slow blink, 4 misfire blink.  [names]
+  [5DC2]  u16  shift_hint_steady_passes
+          Passes in one gear with the pedal down, no brake and not in neutral.  [names]
+  [5DD7]  u8   cold_or_manual
+          1 = coolant under 10 C. Always 1 on a manual car. The logger's 0x069 bit 5 shows it inverted.  [names]
+  [5DD8]  u8   gearbox_requests_allowed
+          1 = gearbox torque requests are allowed. Always 0 on a manual car.  [names]
+  [5DDB]  u8   warm_up_flag_last
+          Last value of "[AF3C] is 1".  [names]
+  [5DF2]  u8   gearbox_request_ignored_check
+          Complement of [5D86], for the double-store self-test.  [names]
+  [5E3E]  u8   speed_falls_fast
+          1 = [5DE8] under -300, until it is 0 or more.  [names]
+  [5E3F]  u8   dash_lamp_code_copy
+          Spare copy of [5DBE], used when its check byte is wrong.  [names]
+  [5E46]  u16  ignition_on_passes
+          Passes of ignition on over 10.9 V.  [names]
+  [5E96]  u8   gearbox_byte_zero
+          Always 0.  [names]
+  [61E5]  u8   equipment_code
+          ROM byte 0x0C3038, 2. No reader known.  [names]
+  [689C]  f32  air_pump_pressure_base
+          mmHg: working copy of the kept value [2208], taken with [6898]; 0 when bit 0 of [61F4] is set.  [names]
+  [68BC]  u16  engine_stopped_passes
+          Passes the engine has stood still. 625 (10 s) let the manifold sensor give the outside pressure.  [names]
+  [68BE]  u16  overrun_cut_passes
+          Passes of full overrun fuel cut. 625 (10 s) set [68B7].  [names]
+  [6C59]  u8   key_off_last
+          Last key-off state [8E98].  [names]
+  [64B8]  f32  pedal1_travel_no_play
+          Travel of sensor 1 with the play taken out. The play is set to 0, so it equals [64A0].  [names]
+  [64BC]  f32  pedal2_travel_no_play
+          The same for sensor 2, equal to [64A4].  [names]
+  [85BC]  f32  pedal_request_change
+          Change of the pedal request [85B8] since the last pass; 0 on the first.  [names]
+  [890A]  u8   coolant_reached_60
+          1 = coolant has reached 60 C since the start.  [names]
+  [8975]  u8   electric_load_on
+          1 = lights, blower or rear defogger on.  [names]
+  [8976]  u8   car_driven_since_start
+          1 = the car has done 4 km/h with the pedal pressed since the start.  [names]
+  [898C]  u16  cam_off_rest_passes
+          Passes with a cam off its rest and the pedal released.  [names]
+  [898E]  u16  radiator_fan_passes
+          Passes with the radiator fan on.  [names]
+  [8996]  u8   coolant_reached_70
+          1 = coolant has reached 70 C.  [names]
+  [8A06]  u16  ac_off_passes
+          Passes with A/C not asked for.  [names]
+  [8A08]  u16  in_gear_passes
+          Passes out of neutral.  [names]
+  [8A7F]  u8   coolant_over_119
+          1 = coolant 119 C or more, 0 under 118.  [names]
+  [8CCD]  u8   battery_over_6v2
+          1 = battery 6.2 V or more, 0 under 6.0.  [names]
+  [8CF6]  u8   pedal_fault_last
+          Last answer of "pedal fault", 2 or 0.  [names]
+  [8CFE]  u8   p060a_fault_last
+          Last value of the P060A fault [2570].  [names]
+  [8CFF]  u8   cut_off_cause_last
+          Last value of the cut-off cause [65A2].  [names]
+  [8DA4]  f32  pedal_sensor_2_scale_copy
+          copy of 0x0D8AEC (6.6 per volt) made by 0x058800: scale of pedal sensor 2, used in 0x005840 for [411C].  [names]
+  [8DAA]  u16  pedal_sensor_2_high_limit_copy
+          copy of 0x0D8AC6 (62692 = 4.78 V) made by 0x058800; a reading over it is a pedal sensor fault.  [names]
+  [8DAE]  u16  pedal_sensor_2_low_limit_copy
+          copy of 0x0D8AC8 (3945 = 0.30 V) made by 0x058800; a reading under it is a pedal sensor fault.  [names]
+  [8DB8]  u16  throttle_sensor_1_high_limit_copy
+          copy of 0x0D8ABA (63675 = 4.86 V) made by 0x058800; a reading over it sets [9730].  [names]
+  [8DBA]  u16  throttle_sensor_2_high_limit_copy
+          copy of 0x0D8ABE (63675 = 4.86 V) made by 0x058800; a reading over it sets [9731].  [names]
+  [8DBC]  u16  throttle_sensor_1_low_limit_copy
+          copy of 0x0D8ABC (3539 = 0.27 V) made by 0x058800; a reading under it sets [9730].  [names]
+  [8DBE]  u16  throttle_sensor_2_low_limit_copy
+          copy of 0x0D8AC0 (15073 = 1.15 V) made by 0x058800; a reading under it sets [9731].  [names]
+  [8DD0]  f32  tumble_valve_1_scale_copy
+          copy of 0x0D8AE0 (31.94 per volt) made by 0x058800: scale of [6458].  [names]
+  [8DD4]  f32  tumble_valve_2_scale_copy
+          copy of 0x0D8AE0 (31.94 per volt) made by 0x058800: scale of [645C].  [names]
+  [8DD8]  f32  tumble_valve_1_offset_copy
+          copy of 0x0D8AE4 (0) made by 0x058800: offset of [6458].  [names]
+  [8DDC]  f32  tumble_valve_2_offset_copy
+          copy of 0x0D8AE4 (0) made by 0x058800: offset of [645C].  [names]
+  [8E5F]  u8   car_moved
+          1 = the car has done 4 km/h.  [names]
+  [8E74]  u16  fuel_cut_passes
+          Passes with a fuel cut. At 313 the air valves close.  [names]
+  [968A]  u16  neutral_same_passes
+          Passes since the neutral switch last changed.  [names]
+  [98E6]  u8   catalyst_start_mark
+          255 at the start of the catalyst test memory.  [names]
+  [3768]  u16 pair snapshot_unused
+          Kept: stored with a code: always 0: a value this car does not have.  [names]
+  [3824]  u16 pair parked_test_unused
+          Kept: Always 0: a value this car does not have.  [names]
+  [315E]  u16  kept_key_off_after_stop
+          Kept mark (high byte 1): the key was switched off with the engine stopped. Used once, at the next start.  [names]
+  [3160]  u16  kept_engine_has_run
+          Kept mark (high byte 1): the engine has run since the marks were cleared.  [names]
+  [3168]  u16  kept_test_mode_key_presses
+          Kept count (high byte) of key presses made with the test-mode connector plugged.  [names]
+  [7D42]  u16  gearbox_cut_firings_with_fuel
+          One bit per firing: 1 = it keeps its fuel under the gearbox cut.  [names]
+  [7E59]  u8   leak_test_output_1_pattern_done
+          1 = the scan tool's test pattern of leak-test output 1 has run its 55 passes.  [names]
+  [7FEE]  u8   neutral_came_in
+          1 after neutral came in, on an automatic. On a manual car always 0.  [names]
+  [802D]  u8   overrun_cut_ended_pedal_down
+          1 = an overrun cut has just ended with the pedal down, above the resume speed; 0 again when the pedal is released. Its tables are zero.  [names]
+  [8040]  u8   gearbox_timing_request_on
+          1 = the automatic gearbox's timing request is applied, 125 passes at most. Needs the gearbox message.  [names]
+  [825C]  f32  knock_advance_max_degrees
+          "Knock Correction Advance Max" for the present rpm and load, blended between its two maps: 0 to 7.38 degrees.  [names]
+  [827C]  u8   knock_probe_wipe_done
+          1 = the probe has wiped the learned knock values once. Never: [827D] stays 0.  [names]
+  [827D]  u8   knock_probe_wipe_armed
+          Arms the probe's wipe of the learned knock values. Never set: 0x0D29A5 is not 0xAA.  [names]
+  [828A]  u8   iam_window_load_below_top
+          1 = load is under the top of the IAM learning window (on under 3.95, off from 4.00).  [names]
+  [7269]  u8   shutdown_step_last
+          Last value of the shutdown step [8E98].  [names]
+  [72A4]  u8   start_table
+          From byte table 0x0AC2A4, 0 in every cell.  [names]
+  [73A2]  u8   start_state_1_last
+          Last value of ([67FC] == 1).  [names]
+  [7444]  u8   start_stumbled_copy
+          1 = the start stumbled ([67FC] = 1), copied for the transient fuel code.  [names]
+  [7445]  u8   cranking_copy
+          Copy of the cranking or stalled flag [726C], for the transient fuel code.  [names]
+  [77BB]  u8   vapour_permission_last
+          Last value of bit 7 of [6A29].  [names]
+  [785A]  u16  passes_since_neutral_changed
+          Passes since the neutral switch changed; 0 on the pass it changes, stops at 65535.  [names]
+  [7867]  u8   lean_episode_now
+          Copy of the lean-episode flag [6554] (lagged front lambda over 1.18).  [names]
+  [7869]  u8   throttle_closed_last_pass
+          Value of the closed-throttle flag [6254] on the last pass.  [names]
+  [7871]  u8   air_pump_step_last
+          Last value of the air pump step [8E7E].  [names]
+  [7880]  u8   afl_start_wait_over
+          1 = enough time since the start for fuel learning: 88 passes when the start coolant was under 35 C, otherwise 244.  [names]
+  [78A1]  u8   afl_learn_mode_throttle_closed
+          Learning mode of A/F Learning #1: copy of the closed-throttle flag [6254]; 1 = 40-pass votes, 0 = 16-pass votes.  [names]
+  [7951]  u8   rear_trim_far_off_latch
+          Would latch 1 after 255 passes with the kept rear trim far off. Cannot happen: the count needs a trim of 10 or more and the latch -1 or less.  [names]
+  [7952]  u8   rear_trim_far_off_flag
+          As [7951], but cleared when [6A28] = 1. Cannot happen on this ROM.  [names]
+  [7A0E]  u16  passes_in_gear
+          Passes with the neutral switch off.  [names]
+  [7AD4]  f32  rpm_copy
+          Engine speed for the block at 0x037B74.  [names]
+  [7B41]  u8   crank_mark_copy
+          Copy of [726C].  [names]
+  [7B61]  u8   idle_roughest_cylinder
+          Cylinder 0 to 3 with the largest scatter [6774]; it gets more fuel. 255 = none, or two scatters closer than 0.2.  [names]
+  [7B62]  u8   idle_fuel_balance_allowed
+          1 = the per-cylinder fuel trim at idle may learn: idle feedback on, under 900 rpm, within 100 rpm of the target, coolant 70 C or more, load under 0.5.  [names]
+  [7BB4]  f32  rear_o2_volts_copy
+          Copy of the rear sensor voltage [43FC].  [names]
+  [7BE3]  u8   pedal_steady
+          1 = the pedal moves less than 0.25 % in two passes, 0 from 0.5 %.  [names]
+  [7C9F]  u8   overrun_cut_allowed_not_full
+          1 = the overrun cut is allowed ([7C9B] and [7C9E]) and its stage is not 4 (all injectors).  [names]
+  [7CB7]  u8   overrun_cut_full
+          1 = overrun stage 4: all four injectors off.  [names]
+  [7CBE]  u16  ignition_off_passes
+          Passes with the ignition off. Full fuel cut from 2.  [names]
+  [7D12]  u8   torque_message_cut_wanted
+          1 = the torque message asks for cylinders off ([7D10] under 8).  [names]
+  [7D13]  u8   torque_message_cut_last_pass
+          [7D12] on the last pass.  [names]
+  [7D2D]  u8   gearbox_cut_requested
+          1 = the gearbox message asks for a cut now. Needs the same message.  [names]
+  [7D2E]  u8   gearbox_cut_active
+          1 = the automatic gearbox's cut leaves fewer than 8 of 8 firings. Needs the gearbox message, which a manual car does not get.  [names]
+  [7D7C]  u8   engine_has_run_last
+          Last value of [AF3B].  [names]
+  [7E58]  u8   leak_test_output_1_on
+          1 = leak-test output 1 is switched on (port 0xFFFFF74E bit 14). Held off while the tank pressure is under its limit.  [names]
+  [7EE9]  u8   passes_since_fuel_cut_began
+          Passes since a fuel cut began, 0 without a cut, stops at 255.  [names]
+  [7EEA]  u8   press_timing_cap_trigger
+          Trigger of a timing cap after a pedal press. Always 0: it needs coolant of 200 C.  [names]
+  [7EED]  u8   clutch_lift_pull_window
+          1 = the clutch-lift timing pull may run: [7EEC] is 1 and the throttle has been closed for no more than 100 passes.  [names]
+  [7F04]  u8   power_steering_switch_last
+          Last value of [65BF].  [names]
+  [7F06]  u8   fuel_cut_last
+          1 = some cut was on, one pass ago.  [names]
+  [7F63]  u8   idle_bit_1_last
+          Last value of bit 1 of [8075].  [names]
+  [7FA8]  u8   fan_level_last
+          Last value of [8E09].  [names]
+  [7FAA]  u8   ac_output_last
+          Last value of [5BE2].  [names]
+  [7FE8]  u16  passes_since_neutral_came_in
+          Passes since neutral came in. On a manual car always 65535.  [names]
+  [8037]  u8   overrun_cut_last
+          Last value of [7C9D].  [names]
+  [8076]  u16  tipin_pull_passes
+          Passes since engine speed ran ahead of its lagged value: the length of the tip-in timing pull.  [names]
+  [8078]  u16  idle_bit_1_passes
+          Passes with bit 1 of [8075] on.  [names]
+  [80ED]  u8   ac_request_last
+          Last value of [5BE3], kept while the engine is stopped.  [names]
+  [80F9]  u8   per_gear_timing_load_gate
+          Load gate of the per-gear timing term (on from 0.95, off below). That term is multiplied by 0.  [names]
+  [8231]  u8   knock_probe_ramp_count
+          Counter of the knock probe ramp. The probe is switched off, so it stays 0.  [names]
+  [8237]  u8   fbkc_slow_return_running
+          1 would let FBKC return by the probe's own step. Only a branch that needs it to be 1 already, or the switched-off probe mode 10, sets it: always 0.  [names]
+  [8279]  u8   iam_has_stepped
+          1 = IAM has stepped at least once since learning mode began.  [names]
+  [827A]  u8   iam_stepped_this_pass
+          1 = IAM stepped on this pass.  [names]
+  [827B]  u8   iam_last_step_up
+          Direction of the last IAM step: 1 up, 0 down. When it turns, the step [323C] is halved.  [names]
+  [8287]  u8   iam_window_rpm_above_bottom
+          1 = rpm is over the bottom of the IAM learning window (on from 1800, off below 1700).  [names]
+  [8288]  u8   iam_window_rpm_below_top
+          1 = rpm is under the top of the window (on under 6550, off from 6600).  [names]
+  [8289]  u8   iam_window_load_above_bottom
+          1 = load is over the bottom of the window (on from 1.00, off below 0.95).  [names]
+  [8296]  u16  flkc_steps_in_large_step_mode
+          Learned steps made while the large-step mode [82A1] is on.  [names]
+  [829F]  u8   flkc_many_cells_raised
+          1 = at least 4 of the 35 FLKC cells are over their limit.  [names]
+  [82AC]  u8   flkc_step_flag_last_pass
+          The new-step flag [82A0] on the last pass.  [names]
+  [8366]  u8   passes_since_power_on
+          32 ms passes since power-on, up to 255.  [names]
+  [8377]  u8   car_moved_since_key_on
+          1 = the car has done 4 km/h since key-on.  [names]
+  [85A0]  f32  rpm_for_pedal_request
+          Engine speed [679C] used for the pedal request.  [names]
+  [20C4]  cell cruise_target_B_rec
+          Guarded float record: working target B = clamp(., 0, 230.0), written by 0x01AF24 (01B604).  [names]
+  [20CC]  cell cruise_setpoint_A_rec
+          Guarded float record: stored set-point A, written by 0x01AF24 (01B5F0), re-seeded by 0x01B640, zeroed by 0x01A17A; byte getter 0x05E18A. Physical quantity NOT established.  [names]
+  [6078]  cell cruise_gain_G_rec
+          Guarded float record G: gain of 0x01991A (01994C, 019AEA); 1.0 from init 0x0190B0.  [names]
+  [6080]  cell cruise_integrator_U_rec
+          Guarded float record U: integrator of 0x01991A, clamped 0..320 (019966, 019CFE); 0.0 from init 0x0190B0.  [names]
+  [6090]  f32  cruise_prop_term
+          f32 written by 0x01962C (0196CC / 0196D2): proportional term incl. record 0x0AACEC([620C],[6624]), clamped -320..320.  [names]
+  [609C]  f32  cruise_demand
+          f32 = clamp((U + [6090]) * [60B4], 0, 320) when byte [6155] == 1, written by 0x019D3E.  [names]
+  [60AC]  f32  cruise_torque_floor
+          f32 = clamp([6088] * 7018.759 / [6064], 0, 350), written by 0x019F8E; floor of the requested torque in 0x0BCB2A.  [names]
+  [60C0]  f32  cruise_window_halfwidth
+          f32 written once by init 0x0190B0 (019120): 0.007629395 with byte 0xC21AE == 2.  [names]
+  [60D0]  f32  cruise_rec_AACEC_value
+          f32 = record 0x0AACEC([620C], [6624]) stored by 0x01962C (019688).  [names]
+  [6118]  cell cruise_output_countdown
+          Word countdown of 0x0193F0, reloaded from word 0xC21E8 (= 1).  [names]
+  [612C]  f32  cruise_S_prev_body
+          f32 = S at the previous body run of 0x01A50C (01A5FA).  [names]
+  [614A]  cell cruise_deviation_counter
+          Word counter of 0x01A2B0: 64-tick passes with S >= 15.0 from T, [620C] >= 400.0, byte [6155] == 1.  [names]
+  [6153]  cell cruise_rise_counter
+          Byte counter of 0x01A50C: body runs with S rising >= 0.3216, [620C] >= 400.0, byte [6155] == 1, no override.  [names]
+  [6154]  cell cruise_override_flag
+          Byte = (byte [6155] == 1 and f32[85DC] > [60AC]) as shipped, written by 0x01A1B8 (01A21E).  [names]
+  [6165]  cell cruise_permit_byte
+          Byte written by 0x01A7A4 (01A8D6): 0 when any of [616F], [6170], [616A], [616D] is set (other conditions not decoded); 0 clears latch [6155] in 0x0BB52C.  [names]
+  [616A]  cell cruise_rise_flag
+          Byte = ([6153] > 10), written by 0x01A50C (01A5F6); non-zero forces byte [6165] = 0 in 0x01A7A4.  [names]
+  [616F]  cell cruise_override_time_flag
+          Byte = ([6148] >= 9375 and word 0xC21F0 == 0), written by 0x01A220; non-zero forces byte [6165] = 0.  [names]
+  [6170]  cell cruise_deviation_flag
+          Byte = ([614A] >= 9375), written by 0x01A31C; non-zero forces byte [6165] = 0.  [names]
+
+====================================================================================================================
+FUNCTIONS
+====================================================================================================================
+
+; function 0x05DBC0..0x05DBF6  27 instructions  rom AE5L600L 20g rev 20.19c.bin
+05DBC0: 60F0  mov.b @r15,r0
+05DBC2: 8F01  bf/s 0x05DBC8
+05DBC4: C9FB  and #251,r0
+05DBC6: CB04  or #4,r0
+05DBC8: 2F00  mov.b r0,@r15
+05DBCA: 601C  extu.b r1,r0
+05DBCC: 8801  cmp/eq #1,r0
+05DBCE: 60F0  mov.b @r15,r0
+05DBD0: 8F01  bf/s 0x05DBD6
+05DBD2: C9FD  and #253,r0
+05DBD4: CB02  or #2,r0
+05DBD6: 2F00  mov.b r0,@r15
+05DBD8: 607C  extu.b r7,r0
+05DBDA: 8801  cmp/eq #1,r0
+05DBDC: 60F0  mov.b @r15,r0
+05DBDE: 8F01  bf/s 0x05DBE4
+05DBE0: C9FE  and #254,r0
+05DBE2: CB01  or #1,r0
+05DBE4: 2F00  mov.b r0,@r15
+05DBE6: 66F0  mov.b @r15,r6
+05DBE8: 606C  extu.b r6,r0
+05DBEA: 7F04  add #4,r15
+05DBEC: 4F26  lds.l @r15+,pr
+05DBEE: 6EF6  mov.l @r15+,r14
+05DBF0: 6DF6  mov.l @r15+,r13
+05DBF2: 000B  rts
+05DBF4: 6CF6  mov.l @r15+,r12

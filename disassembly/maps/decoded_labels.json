@@ -4009,42 +4009,42 @@
   {
    "address": "0x0190B0",
    "kind": "function",
-   "name": "hold_ctl_init_records_and_window",
-   "comment": "Init (called at 0x048664 on the gate byte [8EDC] == 0 path of 0x047C40): records 6070 = 6078 = 1.0, 6080 = 6088 = 0.0; [6100] = [6104] = T; bytes [6129] = [612A] = byte [6155], [612B] = byte [64F5]; word [6120] = 0xFFFF; [60C0] = 0.007629395 (byte 0xC21AE == 2; 0.001525879 for 1, 0.001907349 otherwise).",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_init_records_and_window"
+   "name": "cruise_init_records_and_window",
+   "comment": "Init (called at 0x048664 on the gate byte [8EDC] == 0 path of 0x047C40): records 6070 = 6078 = 1.0, 6080 = 6088 = 0.0; [6100] = [6104] = T; bytes [6129] = [612A] = byte [6155], [612B] = byte [64F5]; word [6120] = 0xFFFF; [60C0] = 0.007629395 (byte 0xC21AE == 2; 0.001525879 for 1, 0.001907349 otherwise). (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_init_records_and_window"
   },
   {
    "address": "0x01912A",
    "kind": "function",
-   "name": "to_hold_ctl_output_stage_runner",
-   "comment": "Only goes on to 0x0193F0 (hold_ctl_output_stage_runner). Called from task_8ms_list. (item 857)",
-   "trace": "disassembly/analysis/jump_routines_trace.txt",
-   "item": 857,
-   "cluster": "jump_routines",
-   "decoded_name": "to_hold_ctl_output_stage_runner"
+   "name": "to_cruise_output_stage_runner",
+   "comment": "Only goes on to 0x0193F0 (hold_ctl_output_stage_runner). Called from task_8ms_list. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "to_cruise_output_stage_runner"
   },
   {
    "address": "0x01912E",
    "kind": "function",
-   "name": "hold_ctl_flags_and_16pass_scheduler",
-   "comment": "Per pass: counters [611A],[611C],[611E],[6122],[6124]; flags [6126],[6127],[6128]; f32 [6100] = T; f32 [60BC] = [85DC]*[6064]/716.2/9.8 (byte 0xC21AE == 2); runs group 1 (0x019566, 0x019460, 0x0196E6, 0x019720, 0x01991A, 0x019D28) and group 2 (0x01962C, 0x019D3E) every 16th pass or on a 0->1 edge of byte [6155].",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_flags_and_16pass_scheduler"
+   "name": "cruise_flags_and_16pass_scheduler",
+   "comment": "Per pass: counters [611A],[611C],[611E],[6122],[6124]; flags [6126],[6127],[6128]; f32 [6100] = T; f32 [60BC] = [85DC]*[6064]/716.2/9.8 (byte 0xC21AE == 2); runs group 1 (0x019566, 0x019460, 0x0196E6, 0x019720, 0x01991A, 0x019D28) and group 2 (0x01962C, 0x019D3E) every 16th pass or on a 0->1 edge of byte [6155]. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_flags_and_16pass_scheduler"
   },
   {
    "address": "0x0193F0",
    "kind": "function",
-   "name": "hold_ctl_output_stage_runner",
-   "comment": "Word [6120] = 0 on a 1->0 fall of byte [64F5] else saturating +1; runs 0x019D7A, 0x019F12, 0x019F8E when word [6118] == 0 or on a 0->1 edge of byte [6155], reloading [6118] from word 0xC21E8 (= 1, so every pass as shipped); stores bytes [612A],[612B].",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_output_stage_runner"
+   "name": "cruise_output_stage_runner",
+   "comment": "Word [6120] = 0 on a 1->0 fall of byte [64F5] else saturating +1; runs 0x019D7A, 0x019F12, 0x019F8E when word [6118] == 0 or on a 0->1 edge of byte [6155], reloading [6118] from word 0xC21E8 (= 1, so every pass as shipped); stores bytes [612A],[612B]. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_output_stage_runner"
   },
   {
    "address": "0x019566",
@@ -4109,12 +4109,12 @@
   {
    "address": "0x019FF0",
    "kind": "function",
-   "name": "hold_ctl_integrator_seed_sum",
-   "comment": "fr0 = fr4 + [60E0]*[60E4]*[60E8]*[60EC] + [6098]. No store.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_integrator_seed_sum"
+   "name": "cruise_integrator_seed_sum",
+   "comment": "fr0 = fr4 + [60E0]*[60E4]*[60E8]*[60EC] + [6098]. No store. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_integrator_seed_sum"
   },
   {
    "address": "0x01A0E0",
@@ -4129,12 +4129,12 @@
   {
    "address": "0x01A168",
    "kind": "function",
-   "name": "hold_ctl_64tick_runner",
-   "comment": "Calls 0x01A1B8, 0x01A220, 0x01A2B0 then branches to 0x01A31C; called by 0x04A03E at 0x04A408.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_64tick_runner"
+   "name": "cruise_64tick_runner",
+   "comment": "Calls 0x01A1B8, 0x01A220, 0x01A2B0 then branches to 0x01A31C; called by 0x04A03E at 0x04A408. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_64tick_runner"
   },
   {
    "address": "0x01A17A",
@@ -4229,12 +4229,12 @@
   {
    "address": "0x01B640",
    "kind": "function",
-   "name": "hold_ctl_setpoint_records_reseed",
-   "comment": "Validates records 20C4 and 20CC through 0x0BDCB6 (either check word enough; accepted records get both words rewritten). If either fails: both := min(S, 100.0) when byte [6155] == 1, else 0.0.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_setpoint_records_reseed"
+   "name": "cruise_setpoint_records_reseed",
+   "comment": "Validates records 20C4 and 20CC through 0x0BDCB6 (either check word enough; accepted records get both words rewritten). If either fails: both := min(S, 100.0) when byte [6155] == 1, else 0.0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_setpoint_records_reseed"
   },
   {
    "address": "0x01B7C4",
@@ -10644,12 +10644,12 @@
   {
    "address": "0x05E18A",
    "kind": "function",
-   "name": "scan_tool_get_hold_ctl_setpoint_A_rec",
-   "comment": "Scan tool number 0x10A: hands out [20CC] (hold_ctl_setpoint_A_rec) in steps of 1, at most 255. (item 858)",
-   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
-   "item": 858,
-   "cluster": "value_handing_routines",
-   "decoded_name": "scan_tool_get_hold_ctl_setpoint_A_rec"
+   "name": "scan_tool_get_cruise_setpoint_A_rec",
+   "comment": "Scan tool number 0x10A: hands out [20CC] (hold_ctl_setpoint_A_rec) in steps of 1, at most 255. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "scan_tool_get_cruise_setpoint_A_rec"
   },
   {
    "address": "0x05E1CA",
@@ -15719,22 +15719,22 @@
   {
    "address": "0xFFFF20C4",
    "kind": "ram",
-   "name": "hold_ctl_target_B_rec",
-   "comment": "Guarded float record: working target B = clamp(., 0, 230.0), written by 0x01AF24 (01B604).",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_target_B_rec"
+   "name": "cruise_target_B_rec",
+   "comment": "cell: Guarded float record: working target B = clamp(., 0, 230.0), written by 0x01AF24 (01B604). (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_target_B_rec"
   },
   {
    "address": "0xFFFF20CC",
    "kind": "ram",
-   "name": "hold_ctl_setpoint_A_rec",
-   "comment": "Guarded float record: stored set-point A, written by 0x01AF24 (01B5F0), re-seeded by 0x01B640, zeroed by 0x01A17A; byte getter 0x05E18A. Physical quantity NOT established.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_setpoint_A_rec"
+   "name": "cruise_setpoint_A_rec",
+   "comment": "cell: Guarded float record: stored set-point A, written by 0x01AF24 (01B5F0), re-seeded by 0x01B640, zeroed by 0x01A17A; byte getter 0x05E18A. Physical quantity NOT established. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_setpoint_A_rec"
   },
   {
    "address": "0xFFFF20F4",
@@ -16337,52 +16337,52 @@
   {
    "address": "0xFFFF6078",
    "kind": "ram",
-   "name": "hold_ctl_gain_G_rec",
-   "comment": "Guarded float record G: gain of 0x01991A (01994C, 019AEA); 1.0 from init 0x0190B0.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_gain_G_rec"
+   "name": "cruise_gain_G_rec",
+   "comment": "cell: Guarded float record G: gain of 0x01991A (01994C, 019AEA); 1.0 from init 0x0190B0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_gain_G_rec"
   },
   {
    "address": "0xFFFF6080",
    "kind": "ram",
-   "name": "hold_ctl_integrator_U_rec",
-   "comment": "Guarded float record U: integrator of 0x01991A, clamped 0..320 (019966, 019CFE); 0.0 from init 0x0190B0.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_integrator_U_rec"
+   "name": "cruise_integrator_U_rec",
+   "comment": "cell: Guarded float record U: integrator of 0x01991A, clamped 0..320 (019966, 019CFE); 0.0 from init 0x0190B0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_integrator_U_rec"
   },
   {
    "address": "0xFFFF6090",
    "kind": "ram",
-   "name": "hold_ctl_prop_term",
-   "comment": "f32 written by 0x01962C (0196CC / 0196D2): proportional term incl. record 0x0AACEC([620C],[6624]), clamped -320..320.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_prop_term"
+   "name": "cruise_prop_term",
+   "comment": "f32: f32 written by 0x01962C (0196CC / 0196D2): proportional term incl. record 0x0AACEC([620C],[6624]), clamped -320..320. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_prop_term"
   },
   {
    "address": "0xFFFF609C",
    "kind": "ram",
-   "name": "hold_ctl_demand",
-   "comment": "f32 = clamp((U + [6090]) * [60B4], 0, 320) when byte [6155] == 1, written by 0x019D3E.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_demand"
+   "name": "cruise_demand",
+   "comment": "f32: f32 = clamp((U + [6090]) * [60B4], 0, 320) when byte [6155] == 1, written by 0x019D3E. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_demand"
   },
   {
    "address": "0xFFFF60AC",
    "kind": "ram",
-   "name": "hold_ctl_torque_floor",
-   "comment": "f32 = clamp([6088] * 7018.759 / [6064], 0, 350), written by 0x019F8E; floor of the requested torque in 0x0BCB2A.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_torque_floor"
+   "name": "cruise_torque_floor",
+   "comment": "f32: f32 = clamp([6088] * 7018.759 / [6064], 0, 350), written by 0x019F8E; floor of the requested torque in 0x0BCB2A. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_torque_floor"
   },
   {
    "address": "0xFFFF60B0",
@@ -16417,32 +16417,32 @@
   {
    "address": "0xFFFF60C0",
    "kind": "ram",
-   "name": "hold_ctl_window_halfwidth",
-   "comment": "f32 written once by init 0x0190B0 (019120): 0.007629395 with byte 0xC21AE == 2.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_window_halfwidth"
+   "name": "cruise_window_halfwidth",
+   "comment": "f32: f32 written once by init 0x0190B0 (019120): 0.007629395 with byte 0xC21AE == 2. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_window_halfwidth"
   },
   {
    "address": "0xFFFF60D0",
    "kind": "ram",
-   "name": "hold_ctl_rec_AACEC_value",
-   "comment": "f32 = record 0x0AACEC([620C], [6624]) stored by 0x01962C (019688).",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_rec_AACEC_value"
+   "name": "cruise_rec_AACEC_value",
+   "comment": "f32: f32 = record 0x0AACEC([620C], [6624]) stored by 0x01962C (019688). (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_rec_AACEC_value"
   },
   {
    "address": "0xFFFF6118",
    "kind": "ram",
-   "name": "hold_ctl_output_countdown",
-   "comment": "Word countdown of 0x0193F0, reloaded from word 0xC21E8 (= 1).",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_output_countdown"
+   "name": "cruise_output_countdown",
+   "comment": "cell: Word countdown of 0x0193F0, reloaded from word 0xC21E8 (= 1). (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_output_countdown"
   },
   {
    "address": "0xFFFF6126",
@@ -16477,82 +16477,82 @@
   {
    "address": "0xFFFF612C",
    "kind": "ram",
-   "name": "hold_ctl_S_prev_body",
-   "comment": "f32 = S at the previous body run of 0x01A50C (01A5FA).",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_S_prev_body"
+   "name": "cruise_S_prev_body",
+   "comment": "f32: f32 = S at the previous body run of 0x01A50C (01A5FA). (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_S_prev_body"
   },
   {
    "address": "0xFFFF614A",
    "kind": "ram",
-   "name": "hold_ctl_deviation_counter",
-   "comment": "Word counter of 0x01A2B0: 64-tick passes with S >= 15.0 from T, [620C] >= 400.0, byte [6155] == 1.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_deviation_counter"
+   "name": "cruise_deviation_counter",
+   "comment": "cell: Word counter of 0x01A2B0: 64-tick passes with S >= 15.0 from T, [620C] >= 400.0, byte [6155] == 1. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_deviation_counter"
   },
   {
    "address": "0xFFFF6153",
    "kind": "ram",
-   "name": "hold_ctl_rise_counter",
-   "comment": "Byte counter of 0x01A50C: body runs with S rising >= 0.3216, [620C] >= 400.0, byte [6155] == 1, no override.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_rise_counter"
+   "name": "cruise_rise_counter",
+   "comment": "cell: Byte counter of 0x01A50C: body runs with S rising >= 0.3216, [620C] >= 400.0, byte [6155] == 1, no override. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_rise_counter"
   },
   {
    "address": "0xFFFF6154",
    "kind": "ram",
-   "name": "hold_ctl_override_flag",
-   "comment": "Byte = (byte [6155] == 1 and f32[85DC] > [60AC]) as shipped, written by 0x01A1B8 (01A21E).",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_override_flag"
+   "name": "cruise_override_flag",
+   "comment": "cell: Byte = (byte [6155] == 1 and f32[85DC] > [60AC]) as shipped, written by 0x01A1B8 (01A21E). (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_override_flag"
   },
   {
    "address": "0xFFFF6165",
    "kind": "ram",
-   "name": "hold_ctl_permit_byte",
-   "comment": "Byte written by 0x01A7A4 (01A8D6): 0 when any of [616F], [6170], [616A], [616D] is set (other conditions not decoded); 0 clears latch [6155] in 0x0BB52C.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_permit_byte"
+   "name": "cruise_permit_byte",
+   "comment": "cell: Byte written by 0x01A7A4 (01A8D6): 0 when any of [616F], [6170], [616A], [616D] is set (other conditions not decoded); 0 clears latch [6155] in 0x0BB52C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_permit_byte"
   },
   {
    "address": "0xFFFF616A",
    "kind": "ram",
-   "name": "hold_ctl_rise_flag",
-   "comment": "Byte = ([6153] > 10), written by 0x01A50C (01A5F6); non-zero forces byte [6165] = 0 in 0x01A7A4.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_rise_flag"
+   "name": "cruise_rise_flag",
+   "comment": "cell: Byte = ([6153] > 10), written by 0x01A50C (01A5F6); non-zero forces byte [6165] = 0 in 0x01A7A4. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_rise_flag"
   },
   {
    "address": "0xFFFF616F",
    "kind": "ram",
-   "name": "hold_ctl_override_time_flag",
-   "comment": "Byte = ([6148] >= 9375 and word 0xC21F0 == 0), written by 0x01A220; non-zero forces byte [6165] = 0.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_override_time_flag"
+   "name": "cruise_override_time_flag",
+   "comment": "cell: Byte = ([6148] >= 9375 and word 0xC21F0 == 0), written by 0x01A220; non-zero forces byte [6165] = 0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_override_time_flag"
   },
   {
    "address": "0xFFFF6170",
    "kind": "ram",
-   "name": "hold_ctl_deviation_flag",
-   "comment": "Byte = ([614A] >= 9375), written by 0x01A31C; non-zero forces byte [6165] = 0.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "hold_ctl_deviation_flag"
+   "name": "cruise_deviation_flag",
+   "comment": "cell: Byte = ([614A] >= 9375), written by 0x01A31C; non-zero forces byte [6165] = 0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cruise_deviation_flag"
   },
   {
    "address": "0xFFFF61AC",
@@ -59745,12 +59745,12 @@
   {
    "address": "0xFFFF77F4",
    "kind": "ram",
-   "name": "cl_target_part_77F4_zero",
-   "comment": "f32 part of the target sum; always 0. (item 408)",
-   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
-   "item": 408,
-   "cluster": "names_closed_loop",
-   "decoded_name": "cl_target_part_77F4_zero"
+   "name": "cl_target_part_zero",
+   "comment": "f32: f32 part of the target sum; always 0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cl_target_part_zero"
   },
   {
    "address": "0xFFFF7814",
@@ -62725,12 +62725,12 @@
   {
    "address": "0xFFFF8DA0",
    "kind": "ram",
-   "name": "pedal_sensor_1_scale_copy_8DA0",
-   "comment": "f32: copy of 0x0D8AE8 (6.6 per volt) made by 0x058800: scale of pedal sensor 1, used in 0x005840 for [4118]. (item 635)",
-   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
-   "item": 635,
-   "cluster": "which_cells_steer",
-   "decoded_name": "pedal_sensor_1_scale_copy_8DA0"
+   "name": "pedal_sensor_1_scale_copy",
+   "comment": "f32: copy of 0x0D8AE8 (6.6 per volt) made by 0x058800: scale of pedal sensor 1, used in 0x005840 for [4118]. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "pedal_sensor_1_scale_copy"
   },
   {
    "address": "0xFFFF8DF0",
@@ -63515,12 +63515,12 @@
   {
    "address": "0xFFFF5DBA",
    "kind": "ram",
-   "name": "msg_5DBA_zero_cell",
-   "comment": "u8 always 0; SSM id 0x120. (item 420)",
-   "trace": "disassembly/analysis/network_input_cells_trace.txt",
-   "item": 420,
-   "cluster": "network_input_cells",
-   "decoded_name": "msg_5DBA_zero_cell"
+   "name": "msg_zero_cell",
+   "comment": "u8: u8 always 0; SSM id 0x120. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "msg_zero_cell"
   },
   {
    "address": "0xFFFF5DC0",
@@ -69795,12 +69795,12 @@
   {
    "address": "0x064100",
    "kind": "rom",
-   "name": "limit_pointer_table_mid_064100",
-   "comment": "Inside a table of three pointers per entry that starts before it; 0x0D92E2.. are limits. Read from 0x0640F8 by the fan level routine 0x058AC2. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "limit_pointer_table_mid_064100"
+   "name": "limit_pointer_table_mid",
+   "comment": "Inside a table of three pointers per entry that starts before it; 0x0D92E2.. are limits. Read from 0x0640F8 by the fan level routine 0x058AC2. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "limit_pointer_table_mid"
   },
   {
    "address": "0x08D838",
@@ -70215,12 +70215,12 @@
   {
    "address": "0xFFFF31B4",
    "kind": "ram",
-   "name": "kept_31B4_never_changed",
-   "comment": "f32 kept: only ever put back to 0 (0x037F94). (item 439)",
-   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
-   "item": 439,
-   "cluster": "cells_fuel_timing_names",
-   "decoded_name": "kept_31B4_never_changed"
+   "name": "kept_never_changed",
+   "comment": "f32: f32 kept: only ever put back to 0 (0x037F94). (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "kept_never_changed"
   },
   {
    "address": "0xFFFF31E0",
@@ -71445,12 +71445,12 @@
   {
    "address": "0xFFFF77F8",
    "kind": "ram",
-   "name": "cl_target_term_77F8_zero",
-   "comment": "f32 always written 0. (item 439)",
-   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
-   "item": 439,
-   "cluster": "cells_fuel_timing_names",
-   "decoded_name": "cl_target_term_77F8_zero"
+   "name": "cl_target_term_zero",
+   "comment": "f32: f32 always written 0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cl_target_term_zero"
   },
   {
    "address": "0xFFFF77FC",
@@ -72685,12 +72685,12 @@
   {
    "address": "0xFFFF7C20",
    "kind": "ram",
-   "name": "flag_7C20_never_set",
-   "comment": "u8, not set on the road. (item 439)",
-   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
-   "item": 439,
-   "cluster": "cells_fuel_timing_names",
-   "decoded_name": "flag_7C20_never_set"
+   "name": "flag_never_set",
+   "comment": "u8: u8, not set on the road. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "flag_never_set"
   },
   {
    "address": "0xFFFF7C28",
@@ -77735,12 +77735,12 @@
   {
    "address": "0xFFFF20B8",
    "kind": "ram",
-   "name": "kept_front_sensor_was_hot_20B8",
-   "comment": "u16: Kept mark (high byte 1) written once at key-off: the front sensor's heater circuit was hot. It picks the faster heater start, modes 3 and 4. Written by 0x012928, 0x013274. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "kept_front_sensor_was_hot_20B8"
+   "name": "kept_front_sensor_was_hot",
+   "comment": "u16: Kept mark (high byte 1) written once at key-off: the front sensor's heater circuit was hot. It picks the faster heater start, modes 3 and 4. Written by 0x012928, 0x013274. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "kept_front_sensor_was_hot"
   },
   {
    "address": "0xFFFF20BE",
@@ -78145,12 +78145,12 @@
   {
    "address": "0xFFFF5B88",
    "kind": "ram",
-   "name": "key_on_zero_5B88",
-   "comment": "u8: 0 at key-on. Written by 0x0100E4, 0x010124. (item 821)",
-   "trace": "disassembly/analysis/boost_network_cells_trace.txt",
-   "item": 821,
-   "cluster": "boost_network_cells",
-   "decoded_name": "key_on_zero_5B88"
+   "name": "key_on_zero",
+   "comment": "u8: 0 at key-on. Written by 0x0100E4, 0x010124. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "key_on_zero"
   },
   {
    "address": "0xFFFF5B8A",
@@ -78305,62 +78305,62 @@
   {
    "address": "0xFFFF5BE0",
    "kind": "ram",
-   "name": "ac_brake_presses_b_5BE0",
-   "comment": "u8: Second count of brake presses at a stop. Always 0: it needs a speed under 0 km/h. Written by 0x0124F0. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "ac_brake_presses_b_5BE0"
+   "name": "ac_brake_presses_b",
+   "comment": "u8: Second count of brake presses at a stop. Always 0: it needs a speed under 0 km/h. Written by 0x0124F0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "ac_brake_presses_b"
   },
   {
    "address": "0xFFFF5BE6",
    "kind": "ram",
-   "name": "ac_blocked_by_rpm_5BE6",
-   "comment": "u8: 1 = the A/C compressor is held off by engine speed: from 5800 rpm, free again below 5500. Written by 0x01227A. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "ac_blocked_by_rpm_5BE6"
+   "name": "ac_blocked_by_rpm",
+   "comment": "u8: 1 = the A/C compressor is held off by engine speed: from 5800 rpm, free again below 5500. Written by 0x01227A. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "ac_blocked_by_rpm"
   },
   {
    "address": "0xFFFF5BE7",
    "kind": "ram",
-   "name": "ac_recent_brake_count_a_5BE7",
-   "comment": "u8: 1 = no more than 34 passes since the brake-press count [5BDF] reached 2. The count stays 0 here, so it is 1 only for the first 34 passes after power-on. Written by 0x012472. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "ac_recent_brake_count_a_5BE7"
+   "name": "ac_recent_brake_count_a",
+   "comment": "u8: 1 = no more than 34 passes since the brake-press count [5BDF] reached 2. The count stays 0 here, so it is 1 only for the first 34 passes after power-on. Written by 0x012472. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "ac_recent_brake_count_a"
   },
   {
    "address": "0xFFFF5BE8",
    "kind": "ram",
-   "name": "ac_recent_brake_count_b_5BE8",
-   "comment": "u8: The same for [5BE0] and 156 passes. Here 1 only for the first 156 passes after power-on. Written by 0x012472. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "ac_recent_brake_count_b_5BE8"
+   "name": "ac_recent_brake_count_b",
+   "comment": "u8: The same for [5BE0] and 156 passes. Here 1 only for the first 156 passes after power-on. Written by 0x012472. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "ac_recent_brake_count_b"
   },
   {
    "address": "0xFFFF5BEA",
    "kind": "ram",
-   "name": "ac_hot_and_loaded_cut_5BEA",
-   "comment": "u8: 1 = coolant at 120 C or more while [7A28] says high load, and [5BE5] is 0. [5BE5] sets at 112 C, so with a working sensor this stays 0. Written by 0x01278C. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "ac_hot_and_loaded_cut_5BEA"
+   "name": "ac_hot_and_loaded_cut",
+   "comment": "u8: 1 = coolant at 120 C or more while [7A28] says high load, and [5BE5] is 0. [5BE5] sets at 112 C, so with a working sensor this stays 0. Written by 0x01278C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "ac_hot_and_loaded_cut"
   },
   {
    "address": "0xFFFF5BEB",
    "kind": "ram",
-   "name": "ac_hot_cut_hold_5BEB",
-   "comment": "u8: [5BEA] and the compressor output on. The hold times are 0, so there is no delay. Written by 0x012890. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "ac_hot_cut_hold_5BEB"
+   "name": "ac_hot_cut_hold",
+   "comment": "u8: [5BEA] and the compressor output on. The hold times are 0, so there is no delay. Written by 0x012890. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "ac_hot_cut_hold"
   },
   {
    "address": "0xFFFF5BEC",
@@ -78655,12 +78655,12 @@
   {
    "address": "0xFFFF5C40",
    "kind": "ram",
-   "name": "front_sensor_heater_ready_passes_5C40",
-   "comment": "u16: Passes since the front sensor heater may run: engine running, no heater fault, battery 9 to 16 V, coolant over -40 C. Written by 0x012928. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "front_sensor_heater_ready_passes_5C40"
+   "name": "front_sensor_heater_ready_passes",
+   "comment": "u16: Passes since the front sensor heater may run: engine running, no heater fault, battery 9 to 16 V, coolant over -40 C. Written by 0x012928. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "front_sensor_heater_ready_passes"
   },
   {
    "address": "0xFFFF5C45",
@@ -78775,12 +78775,12 @@
   {
    "address": "0xFFFF5C6B",
    "kind": "ram",
-   "name": "front_sensor_heater_mode_5C6B",
-   "comment": "u8: Heater mode. 0 = waiting for enough air through the engine, 1 and 2 = the 31 passes after that and later, 3 and 4 = start and run with a sensor that was hot, 5 and 6 = the same with a cold one, 7 and 8 = scan-tool test. Written by 0x0129E6. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "front_sensor_heater_mode_5C6B"
+   "name": "front_sensor_heater_mode",
+   "comment": "u8: Heater mode. 0 = waiting for enough air through the engine, 1 and 2 = the 31 passes after that and later, 3 and 4 = start and run with a sensor that was hot, 5 and 6 = the same with a cold one, 7 and 8 = scan-tool test. Written by 0x0129E6. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "front_sensor_heater_mode"
   },
   {
    "address": "0xFFFF5C6F",
@@ -78815,62 +78815,62 @@
   {
    "address": "0xFFFF5C74",
    "kind": "ram",
-   "name": "tumble_motor_faults_may_count_5C74",
-   "comment": "u8: Not 0 = the fault counts [5C7C] and [5C80] may run. Written by 0x0133D2. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "tumble_motor_faults_may_count_5C74"
+   "name": "tumble_motor_faults_may_count",
+   "comment": "u8: Not 0 = the fault counts [5C7C] and [5C80] may run. Written by 0x0133D2. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_motor_faults_may_count"
   },
   {
    "address": "0xFFFF5C76",
    "kind": "ram",
-   "name": "tumble_motor_no_time_to_check_5C76",
-   "comment": "u8: 1 = the motor is on for 20 or more of 24 counts, so the fault input is not checked. [5C75] is the same. Written by 0x013330, 0x013534. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "tumble_motor_no_time_to_check_5C76"
+   "name": "tumble_motor_no_time_to_check",
+   "comment": "u8: 1 = the motor is on for 20 or more of 24 counts, so the fault input is not checked. [5C75] is the same. Written by 0x013330, 0x013534. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_motor_no_time_to_check"
   },
   {
    "address": "0xFFFF5C77",
    "kind": "ram",
-   "name": "tumble_motor_1_input_a_5C77",
-   "comment": "u8: Input of valve motor 1, sampled while on: 0 not known, 1 high twice, 2 low twice = counts toward P2009. Written by 0x013330. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "tumble_motor_1_input_a_5C77"
+   "name": "tumble_motor_1_input_a",
+   "comment": "u8: Input of valve motor 1, sampled while on: 0 not known, 1 high twice, 2 low twice = counts toward P2009. Written by 0x013330. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_motor_1_input_a"
   },
   {
    "address": "0xFFFF5C78",
    "kind": "ram",
-   "name": "tumble_motor_2_input_a_5C78",
-   "comment": "u8: The same for valve motor 2, toward P2012. Written by 0x013330. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "tumble_motor_2_input_a_5C78"
+   "name": "tumble_motor_2_input_a",
+   "comment": "u8: The same for valve motor 2, toward P2012. Written by 0x013330. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_motor_2_input_a"
   },
   {
    "address": "0xFFFF5C79",
    "kind": "ram",
-   "name": "tumble_motor_1_input_b_5C79",
-   "comment": "u8: Second input of valve motor 1: 0 not known, 1 high twice, 2 low twice = counts toward P2008. Written by 0x013330. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "tumble_motor_1_input_b_5C79"
+   "name": "tumble_motor_1_input_b",
+   "comment": "u8: Second input of valve motor 1: 0 not known, 1 high twice, 2 low twice = counts toward P2008. Written by 0x013330. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_motor_1_input_b"
   },
   {
    "address": "0xFFFF5C7A",
    "kind": "ram",
-   "name": "tumble_motor_2_input_b_5C7A",
-   "comment": "u8: The same for valve motor 2, toward P2011. Written by 0x013330. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "tumble_motor_2_input_b_5C7A"
+   "name": "tumble_motor_2_input_b",
+   "comment": "u8: The same for valve motor 2, toward P2011. Written by 0x013330. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_motor_2_input_b"
   },
   {
    "address": "0xFFFF5C84",
@@ -78895,32 +78895,32 @@
   {
    "address": "0xFFFF5C87",
    "kind": "ram",
-   "name": "tumble_motor_direction_5C87",
-   "comment": "u8: 0 = off, 1 = open, 2 = close. Written by 0x013330, 0x0133D8. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "tumble_motor_direction_5C87"
+   "name": "tumble_motor_direction",
+   "comment": "u8: 0 = off, 1 = open, 2 = close. Written by 0x013330, 0x0133D8. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_motor_direction"
   },
   {
    "address": "0xFFFF5C88",
    "kind": "ram",
-   "name": "tumble_motor_on_time_in_use_5C88",
-   "comment": "u16: The on-time taken over at the start of this 24-count period. Written by 0x013534. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "tumble_motor_on_time_in_use_5C88"
+   "name": "tumble_motor_on_time_in_use",
+   "comment": "u16: The on-time taken over at the start of this 24-count period. Written by 0x013534. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_motor_on_time_in_use"
   },
   {
    "address": "0xFFFF5C8A",
    "kind": "ram",
-   "name": "tumble_motor_on_time_wanted_5C8A",
-   "comment": "u16: Motor on-time wanted, 0 to 24 counts of 24. Written by 0x0133D8. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "tumble_motor_on_time_wanted_5C8A"
+   "name": "tumble_motor_on_time_wanted",
+   "comment": "u16: Motor on-time wanted, 0 to 24 counts of 24. Written by 0x0133D8. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_motor_on_time_wanted"
   },
   {
    "address": "0xFFFF5C8C",
@@ -78935,22 +78935,22 @@
   {
    "address": "0xFFFF5C8E",
    "kind": "ram",
-   "name": "tumble_motor_1_low_at_sample_5C8E",
-   "comment": "u8: 1 = port 0xFFFFF746 bit 6 was low at the sample point, just before the end of the 24 counts. Written by 0x0133CE, 0x013422. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "tumble_motor_1_low_at_sample_5C8E"
+   "name": "tumble_motor_1_low_at_sample",
+   "comment": "u8: 1 = port 0xFFFFF746 bit 6 was low at the sample point, just before the end of the 24 counts. Written by 0x0133CE, 0x013422. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_motor_1_low_at_sample"
   },
   {
    "address": "0xFFFF5C8F",
    "kind": "ram",
-   "name": "tumble_motor_2_low_at_sample_5C8F",
-   "comment": "u8: The same for bit 5. Written by 0x0133CE, 0x013422. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "tumble_motor_2_low_at_sample_5C8F"
+   "name": "tumble_motor_2_low_at_sample",
+   "comment": "u8: The same for bit 5. Written by 0x0133CE, 0x013422. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_motor_2_low_at_sample"
   },
   {
    "address": "0xFFFF5C94",
@@ -78975,12 +78975,12 @@
   {
    "address": "0xFFFF5C96",
    "kind": "ram",
-   "name": "tumble_motor_periods_5C96",
-   "comment": "u8: 24-count periods since the start, stops at 255; no fault verdict in the first two. Written by 0x013534. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "tumble_motor_periods_5C96"
+   "name": "tumble_motor_periods",
+   "comment": "u8: 24-count periods since the start, stops at 255; no fault verdict in the first two. Written by 0x013534. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_motor_periods"
   },
   {
    "address": "0xFFFF5CA8",
@@ -79115,12 +79115,12 @@
   {
    "address": "0xFFFF5D01",
    "kind": "ram",
-   "name": "flkc_scan_cell_5D01",
-   "comment": "u8: FLKC cell looked at on this pass, 0 to 34. Two cells under -2 degrees set [5D05]. Written by 0x013960, 0x01398E. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "flkc_scan_cell_5D01"
+   "name": "flkc_scan_cell",
+   "comment": "u8: FLKC cell looked at on this pass, 0 to 34. Two cells under -2 degrees set [5D05]. Written by 0x013960, 0x01398E. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "flkc_scan_cell"
   },
   {
    "address": "0xFFFF5D02",
@@ -79625,12 +79625,12 @@
   {
    "address": "0xFFFF5D58",
    "kind": "ram",
-   "name": "own_torque_by_iam_a_5D58",
-   "comment": "f32: Engine torque mixed by IAM from [5D50] and [5D54]. All four tables are equal, so it is the same number. Written by 0x014EF0. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "own_torque_by_iam_a_5D58"
+   "name": "own_torque_by_iam_a",
+   "comment": "f32: Engine torque mixed by IAM from [5D50] and [5D54]. All four tables are equal, so it is the same number. Written by 0x014EF0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "own_torque_by_iam_a"
   },
   {
    "address": "0xFFFF5D60",
@@ -79725,12 +79725,12 @@
   {
    "address": "0xFFFF5D79",
    "kind": "ram",
-   "name": "cold_start_automatic_5D79",
-   "comment": "u8: Cold-start flag for the gearbox message. Always 0 on a manual car. Written by 0x014F8E. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "cold_start_automatic_5D79"
+   "name": "cold_start_automatic",
+   "comment": "u8: Cold-start flag for the gearbox message. Always 0 on a manual car. Written by 0x014F8E. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cold_start_automatic"
   },
   {
    "address": "0xFFFF5D7B",
@@ -79915,12 +79915,12 @@
   {
    "address": "0xFFFF5DA8",
    "kind": "ram",
-   "name": "own_torque_after_cuts_5DA8",
-   "comment": "f32: Engine torque [5D50] + [5D90], times the firings kept of 8 under a torque message; 0 during any other fuel cut. Written by 0x014DA8. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "own_torque_after_cuts_5DA8"
+   "name": "own_torque_after_cuts",
+   "comment": "f32: Engine torque [5D50] + [5D90], times the firings kept of 8 under a torque message; 0 during any other fuel cut. Written by 0x014DA8. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "own_torque_after_cuts"
   },
   {
    "address": "0xFFFF5DAC",
@@ -79995,32 +79995,32 @@
   {
    "address": "0xFFFF5DBC",
    "kind": "ram",
-   "name": "tell_units_codes_stopped_5DBC",
-   "comment": "u16: High byte 1 = a scan tool has opened session 2 or 3 and stopped the storing of codes. Sent in the message flags, so the other units know. Written by 0x014D20. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "tell_units_codes_stopped_5DBC"
+   "name": "tell_units_codes_stopped",
+   "comment": "u16: High byte 1 = a scan tool has opened session 2 or 3 and stopped the storing of codes. Sent in the message flags, so the other units know. Written by 0x014D20. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tell_units_codes_stopped"
   },
   {
    "address": "0xFFFF5DBE",
    "kind": "ram",
-   "name": "dash_lamp_code_5DBE",
-   "comment": "u16: Check-engine lamp code for the dash message (high byte): 0 on, 1 off, 2 flicker, 3 slow blink, 4 misfire blink. Written by 0x0142CC, 0x01609C. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "dash_lamp_code_5DBE"
+   "name": "dash_lamp_code",
+   "comment": "u16: Check-engine lamp code for the dash message (high byte): 0 on, 1 off, 2 flicker, 3 slow blink, 4 misfire blink. Written by 0x0142CC, 0x01609C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "dash_lamp_code"
   },
   {
    "address": "0xFFFF5DC2",
    "kind": "ram",
-   "name": "shift_hint_steady_passes_5DC2",
-   "comment": "u16: Passes in one gear with the pedal down, no brake and not in neutral. Written by 0x0142CC, 0x015736. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "shift_hint_steady_passes_5DC2"
+   "name": "shift_hint_steady_passes",
+   "comment": "u16: Passes in one gear with the pedal down, no brake and not in neutral. Written by 0x0142CC, 0x015736. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "shift_hint_steady_passes"
   },
   {
    "address": "0xFFFF5DC4",
@@ -80095,22 +80095,22 @@
   {
    "address": "0xFFFF5DD7",
    "kind": "ram",
-   "name": "cold_or_manual_5DD7",
-   "comment": "u8: 1 = coolant under 10 C. Always 1 on a manual car. The logger's 0x069 bit 5 shows it inverted. Written by 0x014E8A. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "cold_or_manual_5DD7"
+   "name": "cold_or_manual",
+   "comment": "u8: 1 = coolant under 10 C. Always 1 on a manual car. The logger's 0x069 bit 5 shows it inverted. Written by 0x014E8A. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cold_or_manual"
   },
   {
    "address": "0xFFFF5DD8",
    "kind": "ram",
-   "name": "gearbox_requests_allowed_5DD8",
-   "comment": "u8: 1 = gearbox torque requests are allowed. Always 0 on a manual car. Written by 0x014EB6. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "gearbox_requests_allowed_5DD8"
+   "name": "gearbox_requests_allowed",
+   "comment": "u8: 1 = gearbox torque requests are allowed. Always 0 on a manual car. Written by 0x014EB6. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "gearbox_requests_allowed"
   },
   {
    "address": "0xFFFF5DD9",
@@ -80135,12 +80135,12 @@
   {
    "address": "0xFFFF5DDB",
    "kind": "ram",
-   "name": "warm_up_flag_last_5DDB",
-   "comment": "u8: Last value of \"[AF3C] is 1\". Written by 0x016022, 0x016352. (item 821)",
-   "trace": "disassembly/analysis/boost_network_cells_trace.txt",
-   "item": 821,
-   "cluster": "boost_network_cells",
-   "decoded_name": "warm_up_flag_last_5DDB"
+   "name": "warm_up_flag_last",
+   "comment": "u8: Last value of \"[AF3C] is 1\". Written by 0x016022, 0x016352. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "warm_up_flag_last"
   },
   {
    "address": "0xFFFF5DDC",
@@ -80225,12 +80225,12 @@
   {
    "address": "0xFFFF5DF2",
    "kind": "ram",
-   "name": "gearbox_request_ignored_check_5DF2",
-   "comment": "u8: Complement of [5D86], for the double-store self-test. Written by 0x0142CC, 0x0BB400. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "gearbox_request_ignored_check_5DF2"
+   "name": "gearbox_request_ignored_check",
+   "comment": "u8: Complement of [5D86], for the double-store self-test. Written by 0x0142CC, 0x0BB400. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "gearbox_request_ignored_check"
   },
   {
    "address": "0xFFFF5DF4",
@@ -80535,22 +80535,22 @@
   {
    "address": "0xFFFF5E3E",
    "kind": "ram",
-   "name": "speed_falls_fast_5E3E",
-   "comment": "u8: 1 = [5DE8] under -300, until it is 0 or more. Written by 0x015DB6. (item 821)",
-   "trace": "disassembly/analysis/boost_network_cells_trace.txt",
-   "item": 821,
-   "cluster": "boost_network_cells",
-   "decoded_name": "speed_falls_fast_5E3E"
+   "name": "speed_falls_fast",
+   "comment": "u8: 1 = [5DE8] under -300, until it is 0 or more. Written by 0x015DB6. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "speed_falls_fast"
   },
   {
    "address": "0xFFFF5E3F",
    "kind": "ram",
-   "name": "dash_lamp_code_copy_5E3F",
-   "comment": "u8: Spare copy of [5DBE], used when its check byte is wrong. Written by 0x0142CC, 0x01609C. (item 801)",
-   "trace": "disassembly/analysis/boost_ac_cells_trace.txt",
-   "item": 801,
-   "cluster": "boost_ac_cells",
-   "decoded_name": "dash_lamp_code_copy_5E3F"
+   "name": "dash_lamp_code_copy",
+   "comment": "u8: Spare copy of [5DBE], used when its check byte is wrong. Written by 0x0142CC, 0x01609C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "dash_lamp_code_copy"
   },
   {
    "address": "0xFFFF5E43",
@@ -80575,12 +80575,12 @@
   {
    "address": "0xFFFF5E46",
    "kind": "ram",
-   "name": "ignition_on_passes_5E46",
-   "comment": "u16: Passes of ignition on over 10.9 V. Written by 0x016580. (item 821)",
-   "trace": "disassembly/analysis/boost_network_cells_trace.txt",
-   "item": 821,
-   "cluster": "boost_network_cells",
-   "decoded_name": "ignition_on_passes_5E46"
+   "name": "ignition_on_passes",
+   "comment": "u16: Passes of ignition on over 10.9 V. Written by 0x016580. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "ignition_on_passes"
   },
   {
    "address": "0xFFFF5E48",
@@ -80755,12 +80755,12 @@
   {
    "address": "0xFFFF5E96",
    "kind": "ram",
-   "name": "gearbox_byte_5E96_zero",
-   "comment": "u8: Always 0. Written by 0x016BE4, 0x016C1E, 0x016ED2. (item 807)",
-   "trace": "disassembly/analysis/torque_cruise_cells_trace.txt",
-   "item": 807,
-   "cluster": "torque_cruise_cells",
-   "decoded_name": "gearbox_byte_5E96_zero"
+   "name": "gearbox_byte_zero",
+   "comment": "u8: Always 0. Written by 0x016BE4, 0x016C1E, 0x016ED2. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "gearbox_byte_zero"
   },
   {
    "address": "0xFFFF5E97",
@@ -83605,12 +83605,12 @@
   {
    "address": "0xFFFF61E5",
    "kind": "ram",
-   "name": "equipment_code_61E5",
-   "comment": "u8: ROM byte 0x0C3038, 2. No reader known. Written by 0x01CB68. (item 822)",
-   "trace": "disassembly/analysis/cruise_sensor_cells_trace.txt",
-   "item": 822,
-   "cluster": "cruise_sensor_cells",
-   "decoded_name": "equipment_code_61E5"
+   "name": "equipment_code",
+   "comment": "u8: ROM byte 0x0C3038, 2. No reader known. Written by 0x01CB68. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "equipment_code"
   },
   {
    "address": "0xFFFF61E6",
@@ -87025,12 +87025,12 @@
   {
    "address": "0xFFFF689C",
    "kind": "ram",
-   "name": "air_pump_pressure_base_689C",
-   "comment": "f32: mmHg: working copy of the kept value [2208], taken with [6898]; 0 when bit 0 of [61F4] is set. Written by 0x024CF8, 0x024D30. (item 808)",
-   "trace": "disassembly/analysis/fault_memory_cells_trace.txt",
-   "item": 808,
-   "cluster": "fault_memory_cells",
-   "decoded_name": "air_pump_pressure_base_689C"
+   "name": "air_pump_pressure_base",
+   "comment": "f32: mmHg: working copy of the kept value [2208], taken with [6898]; 0 when bit 0 of [61F4] is set. Written by 0x024CF8, 0x024D30. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "air_pump_pressure_base"
   },
   {
    "address": "0xFFFF68A8",
@@ -87125,22 +87125,22 @@
   {
    "address": "0xFFFF68BC",
    "kind": "ram",
-   "name": "engine_stopped_passes_68BC",
-   "comment": "u16: Passes the engine has stood still. 625 (10 s) let the manifold sensor give the outside pressure. Written by 0x024E7C. (item 823)",
-   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
-   "item": 823,
-   "cluster": "snapshot_saves_cells",
-   "decoded_name": "engine_stopped_passes_68BC"
+   "name": "engine_stopped_passes",
+   "comment": "u16: Passes the engine has stood still. 625 (10 s) let the manifold sensor give the outside pressure. Written by 0x024E7C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "engine_stopped_passes"
   },
   {
    "address": "0xFFFF68BE",
    "kind": "ram",
-   "name": "overrun_cut_passes_68BE",
-   "comment": "u16: Passes of full overrun fuel cut. 625 (10 s) set [68B7]. Written by 0x0250AA. (item 823)",
-   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
-   "item": 823,
-   "cluster": "snapshot_saves_cells",
-   "decoded_name": "overrun_cut_passes_68BE"
+   "name": "overrun_cut_passes",
+   "comment": "u16: Passes of full overrun fuel cut. 625 (10 s) set [68B7]. Written by 0x0250AA. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "overrun_cut_passes"
   },
   {
    "address": "0xFFFF68C0",
@@ -89465,12 +89465,12 @@
   {
    "address": "0xFFFF6C59",
    "kind": "ram",
-   "name": "key_off_last_6C59",
-   "comment": "u8: Last key-off state [8E98]. Written by 0x02C270. (item 823)",
-   "trace": "disassembly/analysis/snapshot_saves_cells_trace.txt",
-   "item": 823,
-   "cluster": "snapshot_saves_cells",
-   "decoded_name": "key_off_last_6C59"
+   "name": "key_off_last",
+   "comment": "u8: Last key-off state [8E98]. Written by 0x02C270. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "key_off_last"
   },
   {
    "address": "0xFFFF6C5A",
@@ -91665,22 +91665,22 @@
   {
    "address": "0xFFFF64B8",
    "kind": "ram",
-   "name": "pedal1_travel_no_play_64B8",
-   "comment": "f32: Travel of sensor 1 with the play taken out. The play is set to 0, so it equals [64A0]. Written by 0x0BB5C8. (item 802)",
-   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
-   "item": 802,
-   "cluster": "torque_test_copies",
-   "decoded_name": "pedal1_travel_no_play_64B8"
+   "name": "pedal1_travel_no_play",
+   "comment": "f32: Travel of sensor 1 with the play taken out. The play is set to 0, so it equals [64A0]. Written by 0x0BB5C8. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "pedal1_travel_no_play"
   },
   {
    "address": "0xFFFF64BC",
    "kind": "ram",
-   "name": "pedal2_travel_no_play_64BC",
-   "comment": "f32: The same for sensor 2, equal to [64A4]. Written by 0x0BB5C8. (item 802)",
-   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
-   "item": 802,
-   "cluster": "torque_test_copies",
-   "decoded_name": "pedal2_travel_no_play_64BC"
+   "name": "pedal2_travel_no_play",
+   "comment": "f32: The same for sensor 2, equal to [64A4]. Written by 0x0BB5C8. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "pedal2_travel_no_play"
   },
   {
    "address": "0xFFFF64F8",
@@ -92225,12 +92225,12 @@
   {
    "address": "0xFFFF85BC",
    "kind": "ram",
-   "name": "pedal_request_change_85BC",
-   "comment": "f32: Change of the pedal request [85B8] since the last pass; 0 on the first. Written by 0x0BCEA4. (item 802)",
-   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
-   "item": 802,
-   "cluster": "torque_test_copies",
-   "decoded_name": "pedal_request_change_85BC"
+   "name": "pedal_request_change",
+   "comment": "f32: Change of the pedal request [85B8] since the last pass; 0 on the first. Written by 0x0BCEA4. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "pedal_request_change"
   },
   {
    "address": "0xFFFF85C0",
@@ -93565,12 +93565,12 @@
   {
    "address": "0xFFFF890A",
    "kind": "ram",
-   "name": "coolant_reached_60_890A",
-   "comment": "u8: 1 = coolant has reached 60 C since the start. Written by 0x0508AA. (item 819)",
-   "trace": "disassembly/analysis/throttle_inner_cells_trace.txt",
-   "item": 819,
-   "cluster": "throttle_inner_cells",
-   "decoded_name": "coolant_reached_60_890A"
+   "name": "coolant_reached_60",
+   "comment": "u8: 1 = coolant has reached 60 C since the start. Written by 0x0508AA. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "coolant_reached_60"
   },
   {
    "address": "0xFFFF890B",
@@ -93845,22 +93845,22 @@
   {
    "address": "0xFFFF8975",
    "kind": "ram",
-   "name": "electric_load_on_8975",
-   "comment": "u8: 1 = lights, blower or rear defogger on. Written by 0x0518FC. (item 819)",
-   "trace": "disassembly/analysis/throttle_inner_cells_trace.txt",
-   "item": 819,
-   "cluster": "throttle_inner_cells",
-   "decoded_name": "electric_load_on_8975"
+   "name": "electric_load_on",
+   "comment": "u8: 1 = lights, blower or rear defogger on. Written by 0x0518FC. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "electric_load_on"
   },
   {
    "address": "0xFFFF8976",
    "kind": "ram",
-   "name": "car_driven_since_start_8976",
-   "comment": "u8: 1 = the car has done 4 km/h with the pedal pressed since the start. Written by 0x050E0C. (item 819)",
-   "trace": "disassembly/analysis/throttle_inner_cells_trace.txt",
-   "item": 819,
-   "cluster": "throttle_inner_cells",
-   "decoded_name": "car_driven_since_start_8976"
+   "name": "car_driven_since_start",
+   "comment": "u8: 1 = the car has done 4 km/h with the pedal pressed since the start. Written by 0x050E0C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "car_driven_since_start"
   },
   {
    "address": "0xFFFF8977",
@@ -93955,22 +93955,22 @@
   {
    "address": "0xFFFF898C",
    "kind": "ram",
-   "name": "cam_off_rest_passes_898C",
-   "comment": "u16: Passes with a cam off its rest and the pedal released. Written by 0x051400. (item 819)",
-   "trace": "disassembly/analysis/throttle_inner_cells_trace.txt",
-   "item": 819,
-   "cluster": "throttle_inner_cells",
-   "decoded_name": "cam_off_rest_passes_898C"
+   "name": "cam_off_rest_passes",
+   "comment": "u16: Passes with a cam off its rest and the pedal released. Written by 0x051400. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cam_off_rest_passes"
   },
   {
    "address": "0xFFFF898E",
    "kind": "ram",
-   "name": "radiator_fan_passes_898E",
-   "comment": "u16: Passes with the radiator fan on. Written by 0x050E0C. (item 819)",
-   "trace": "disassembly/analysis/throttle_inner_cells_trace.txt",
-   "item": 819,
-   "cluster": "throttle_inner_cells",
-   "decoded_name": "radiator_fan_passes_898E"
+   "name": "radiator_fan_passes",
+   "comment": "u16: Passes with the radiator fan on. Written by 0x050E0C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "radiator_fan_passes"
   },
   {
    "address": "0xFFFF8990",
@@ -94025,12 +94025,12 @@
   {
    "address": "0xFFFF8996",
    "kind": "ram",
-   "name": "coolant_reached_70_8996",
-   "comment": "u8: 1 = coolant has reached 70 C. Written by 0x050E0C. (item 819)",
-   "trace": "disassembly/analysis/throttle_inner_cells_trace.txt",
-   "item": 819,
-   "cluster": "throttle_inner_cells",
-   "decoded_name": "coolant_reached_70_8996"
+   "name": "coolant_reached_70",
+   "comment": "u8: 1 = coolant has reached 70 C. Written by 0x050E0C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "coolant_reached_70"
   },
   {
    "address": "0xFFFF89A4",
@@ -94205,22 +94205,22 @@
   {
    "address": "0xFFFF8A06",
    "kind": "ram",
-   "name": "ac_off_passes_8A06",
-   "comment": "u16: Passes with A/C not asked for. Written by 0x051AF4, 0x052084. (item 819)",
-   "trace": "disassembly/analysis/throttle_inner_cells_trace.txt",
-   "item": 819,
-   "cluster": "throttle_inner_cells",
-   "decoded_name": "ac_off_passes_8A06"
+   "name": "ac_off_passes",
+   "comment": "u16: Passes with A/C not asked for. Written by 0x051AF4, 0x052084. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "ac_off_passes"
   },
   {
    "address": "0xFFFF8A08",
    "kind": "ram",
-   "name": "in_gear_passes_8A08",
-   "comment": "u16: Passes out of neutral. Written by 0x051AF4, 0x052084. (item 819)",
-   "trace": "disassembly/analysis/throttle_inner_cells_trace.txt",
-   "item": 819,
-   "cluster": "throttle_inner_cells",
-   "decoded_name": "in_gear_passes_8A08"
+   "name": "in_gear_passes",
+   "comment": "u16: Passes out of neutral. Written by 0x051AF4, 0x052084. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "in_gear_passes"
   },
   {
    "address": "0xFFFF8A0A",
@@ -94695,12 +94695,12 @@
   {
    "address": "0xFFFF8A7F",
    "kind": "ram",
-   "name": "coolant_over_119_8A7F",
-   "comment": "u8: 1 = coolant 119 C or more, 0 under 118. Written by 0x053498. (item 819)",
-   "trace": "disassembly/analysis/throttle_inner_cells_trace.txt",
-   "item": 819,
-   "cluster": "throttle_inner_cells",
-   "decoded_name": "coolant_over_119_8A7F"
+   "name": "coolant_over_119",
+   "comment": "u8: 1 = coolant 119 C or more, 0 under 118. Written by 0x053498. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "coolant_over_119"
   },
   {
    "address": "0xFFFF8A80",
@@ -96195,12 +96195,12 @@
   {
    "address": "0xFFFF8CCD",
    "kind": "ram",
-   "name": "battery_over_6v2_8CCD",
-   "comment": "u8: 1 = battery 6.2 V or more, 0 under 6.0. Written by 0x056430. (item 819)",
-   "trace": "disassembly/analysis/throttle_inner_cells_trace.txt",
-   "item": 819,
-   "cluster": "throttle_inner_cells",
-   "decoded_name": "battery_over_6v2_8CCD"
+   "name": "battery_over_6v2",
+   "comment": "u8: 1 = battery 6.2 V or more, 0 under 6.0. Written by 0x056430. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "battery_over_6v2"
   },
   {
    "address": "0xFFFF8CCE",
@@ -96315,12 +96315,12 @@
   {
    "address": "0xFFFF8CF6",
    "kind": "ram",
-   "name": "pedal_fault_last_8CF6",
-   "comment": "u8: Last answer of \"pedal fault\", 2 or 0. Written by 0x056B02. (item 819)",
-   "trace": "disassembly/analysis/throttle_inner_cells_trace.txt",
-   "item": 819,
-   "cluster": "throttle_inner_cells",
-   "decoded_name": "pedal_fault_last_8CF6"
+   "name": "pedal_fault_last",
+   "comment": "u8: Last answer of \"pedal fault\", 2 or 0. Written by 0x056B02. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "pedal_fault_last"
   },
   {
    "address": "0xFFFF8CF8",
@@ -96345,22 +96345,22 @@
   {
    "address": "0xFFFF8CFE",
    "kind": "ram",
-   "name": "p060a_fault_last_8CFE",
-   "comment": "u8: Last value of the P060A fault [2570]. Written by 0x056CDE. (item 819)",
-   "trace": "disassembly/analysis/throttle_inner_cells_trace.txt",
-   "item": 819,
-   "cluster": "throttle_inner_cells",
-   "decoded_name": "p060a_fault_last_8CFE"
+   "name": "p060a_fault_last",
+   "comment": "u8: Last value of the P060A fault [2570]. Written by 0x056CDE. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "p060a_fault_last"
   },
   {
    "address": "0xFFFF8CFF",
    "kind": "ram",
-   "name": "cut_off_cause_last_8CFF",
-   "comment": "u8: Last value of the cut-off cause [65A2]. Written by 0x056CDE. (item 819)",
-   "trace": "disassembly/analysis/throttle_inner_cells_trace.txt",
-   "item": 819,
-   "cluster": "throttle_inner_cells",
-   "decoded_name": "cut_off_cause_last_8CFF"
+   "name": "cut_off_cause_last",
+   "comment": "u8: Last value of the cut-off cause [65A2]. Written by 0x056CDE. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cut_off_cause_last"
   },
   {
    "address": "0xFFFF8D00",
@@ -96805,32 +96805,32 @@
   {
    "address": "0xFFFF8DA4",
    "kind": "ram",
-   "name": "pedal_sensor_2_scale_copy_8DA4",
-   "comment": "f32: copy of 0x0D8AEC (6.6 per volt) made by 0x058800: scale of pedal sensor 2, used in 0x005840 for [411C]. (item 635)",
-   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
-   "item": 635,
-   "cluster": "which_cells_steer",
-   "decoded_name": "pedal_sensor_2_scale_copy_8DA4"
+   "name": "pedal_sensor_2_scale_copy",
+   "comment": "f32: copy of 0x0D8AEC (6.6 per volt) made by 0x058800: scale of pedal sensor 2, used in 0x005840 for [411C]. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "pedal_sensor_2_scale_copy"
   },
   {
    "address": "0xFFFF8DAA",
    "kind": "ram",
-   "name": "pedal_sensor_2_high_limit_copy_8DAA",
-   "comment": "u16: copy of 0x0D8AC6 (62692 = 4.78 V) made by 0x058800; a reading over it is a pedal sensor fault. (item 635)",
-   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
-   "item": 635,
-   "cluster": "which_cells_steer",
-   "decoded_name": "pedal_sensor_2_high_limit_copy_8DAA"
+   "name": "pedal_sensor_2_high_limit_copy",
+   "comment": "u16: copy of 0x0D8AC6 (62692 = 4.78 V) made by 0x058800; a reading over it is a pedal sensor fault. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "pedal_sensor_2_high_limit_copy"
   },
   {
    "address": "0xFFFF8DAE",
    "kind": "ram",
-   "name": "pedal_sensor_2_low_limit_copy_8DAE",
-   "comment": "u16: copy of 0x0D8AC8 (3945 = 0.30 V) made by 0x058800; a reading under it is a pedal sensor fault. (item 635)",
-   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
-   "item": 635,
-   "cluster": "which_cells_steer",
-   "decoded_name": "pedal_sensor_2_low_limit_copy_8DAE"
+   "name": "pedal_sensor_2_low_limit_copy",
+   "comment": "u16: copy of 0x0D8AC8 (3945 = 0.30 V) made by 0x058800; a reading under it is a pedal sensor fault. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "pedal_sensor_2_low_limit_copy"
   },
   {
    "address": "0xFFFF8DB1",
@@ -96895,42 +96895,42 @@
   {
    "address": "0xFFFF8DB8",
    "kind": "ram",
-   "name": "throttle_sensor_1_high_limit_copy_8DB8",
-   "comment": "u16: copy of 0x0D8ABA (63675 = 4.86 V) made by 0x058800; a reading over it sets [9730]. (item 635)",
-   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
-   "item": 635,
-   "cluster": "which_cells_steer",
-   "decoded_name": "throttle_sensor_1_high_limit_copy_8DB8"
+   "name": "throttle_sensor_1_high_limit_copy",
+   "comment": "u16: copy of 0x0D8ABA (63675 = 4.86 V) made by 0x058800; a reading over it sets [9730]. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "throttle_sensor_1_high_limit_copy"
   },
   {
    "address": "0xFFFF8DBA",
    "kind": "ram",
-   "name": "throttle_sensor_2_high_limit_copy_8DBA",
-   "comment": "u16: copy of 0x0D8ABE (63675 = 4.86 V) made by 0x058800; a reading over it sets [9731]. (item 635)",
-   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
-   "item": 635,
-   "cluster": "which_cells_steer",
-   "decoded_name": "throttle_sensor_2_high_limit_copy_8DBA"
+   "name": "throttle_sensor_2_high_limit_copy",
+   "comment": "u16: copy of 0x0D8ABE (63675 = 4.86 V) made by 0x058800; a reading over it sets [9731]. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "throttle_sensor_2_high_limit_copy"
   },
   {
    "address": "0xFFFF8DBC",
    "kind": "ram",
-   "name": "throttle_sensor_1_low_limit_copy_8DBC",
-   "comment": "u16: copy of 0x0D8ABC (3539 = 0.27 V) made by 0x058800; a reading under it sets [9730]. (item 635)",
-   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
-   "item": 635,
-   "cluster": "which_cells_steer",
-   "decoded_name": "throttle_sensor_1_low_limit_copy_8DBC"
+   "name": "throttle_sensor_1_low_limit_copy",
+   "comment": "u16: copy of 0x0D8ABC (3539 = 0.27 V) made by 0x058800; a reading under it sets [9730]. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "throttle_sensor_1_low_limit_copy"
   },
   {
    "address": "0xFFFF8DBE",
    "kind": "ram",
-   "name": "throttle_sensor_2_low_limit_copy_8DBE",
-   "comment": "u16: copy of 0x0D8AC0 (15073 = 1.15 V) made by 0x058800; a reading under it sets [9731]. (item 635)",
-   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
-   "item": 635,
-   "cluster": "which_cells_steer",
-   "decoded_name": "throttle_sensor_2_low_limit_copy_8DBE"
+   "name": "throttle_sensor_2_low_limit_copy",
+   "comment": "u16: copy of 0x0D8AC0 (15073 = 1.15 V) made by 0x058800; a reading under it sets [9731]. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "throttle_sensor_2_low_limit_copy"
   },
   {
    "address": "0xFFFF8DC0",
@@ -97095,42 +97095,42 @@
   {
    "address": "0xFFFF8DD0",
    "kind": "ram",
-   "name": "tumble_valve_1_scale_copy_8DD0",
-   "comment": "f32: copy of 0x0D8AE0 (31.94 per volt) made by 0x058800: scale of [6458]. (item 635)",
-   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
-   "item": 635,
-   "cluster": "which_cells_steer",
-   "decoded_name": "tumble_valve_1_scale_copy_8DD0"
+   "name": "tumble_valve_1_scale_copy",
+   "comment": "f32: copy of 0x0D8AE0 (31.94 per volt) made by 0x058800: scale of [6458]. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_valve_1_scale_copy"
   },
   {
    "address": "0xFFFF8DD4",
    "kind": "ram",
-   "name": "tumble_valve_2_scale_copy_8DD4",
-   "comment": "f32: copy of 0x0D8AE0 (31.94 per volt) made by 0x058800: scale of [645C]. (item 635)",
-   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
-   "item": 635,
-   "cluster": "which_cells_steer",
-   "decoded_name": "tumble_valve_2_scale_copy_8DD4"
+   "name": "tumble_valve_2_scale_copy",
+   "comment": "f32: copy of 0x0D8AE0 (31.94 per volt) made by 0x058800: scale of [645C]. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_valve_2_scale_copy"
   },
   {
    "address": "0xFFFF8DD8",
    "kind": "ram",
-   "name": "tumble_valve_1_offset_copy_8DD8",
-   "comment": "f32: copy of 0x0D8AE4 (0) made by 0x058800: offset of [6458]. (item 635)",
-   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
-   "item": 635,
-   "cluster": "which_cells_steer",
-   "decoded_name": "tumble_valve_1_offset_copy_8DD8"
+   "name": "tumble_valve_1_offset_copy",
+   "comment": "f32: copy of 0x0D8AE4 (0) made by 0x058800: offset of [6458]. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_valve_1_offset_copy"
   },
   {
    "address": "0xFFFF8DDC",
    "kind": "ram",
-   "name": "tumble_valve_2_offset_copy_8DDC",
-   "comment": "f32: copy of 0x0D8AE4 (0) made by 0x058800: offset of [645C]. (item 635)",
-   "trace": "disassembly/analysis/which_cells_steer_trace.txt",
-   "item": 635,
-   "cluster": "which_cells_steer",
-   "decoded_name": "tumble_valve_2_offset_copy_8DDC"
+   "name": "tumble_valve_2_offset_copy",
+   "comment": "f32: copy of 0x0D8AE4 (0) made by 0x058800: offset of [645C]. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tumble_valve_2_offset_copy"
   },
   {
    "address": "0xFFFF8DE0",
@@ -97685,12 +97685,12 @@
   {
    "address": "0xFFFF8E5F",
    "kind": "ram",
-   "name": "car_moved_8E5F",
-   "comment": "u8: 1 = the car has done 4 km/h. Written by 0x0599FE. (item 820)",
-   "trace": "disassembly/analysis/fan_key_off_cells_trace.txt",
-   "item": 820,
-   "cluster": "fan_key_off_cells",
-   "decoded_name": "car_moved_8E5F"
+   "name": "car_moved",
+   "comment": "u8: 1 = the car has done 4 km/h. Written by 0x0599FE. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "car_moved"
   },
   {
    "address": "0xFFFF8E60",
@@ -97745,12 +97745,12 @@
   {
    "address": "0xFFFF8E74",
    "kind": "ram",
-   "name": "fuel_cut_passes_8E74",
-   "comment": "u16: Passes with a fuel cut. At 313 the air valves close. Written by 0x05A066. (item 820)",
-   "trace": "disassembly/analysis/fan_key_off_cells_trace.txt",
-   "item": 820,
-   "cluster": "fan_key_off_cells",
-   "decoded_name": "fuel_cut_passes_8E74"
+   "name": "fuel_cut_passes",
+   "comment": "u16: Passes with a fuel cut. At 313 the air valves close. Written by 0x05A066. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "fuel_cut_passes"
   },
   {
    "address": "0xFFFF8E76",
@@ -102805,12 +102805,12 @@
   {
    "address": "0xFFFF968A",
    "kind": "ram",
-   "name": "neutral_same_passes_968A",
-   "comment": "u16: Passes since the neutral switch last changed. Written by 0x06E8E0. (item 824)",
-   "trace": "disassembly/analysis/self_test_inner_cells_trace.txt",
-   "item": 824,
-   "cluster": "self_test_inner_cells",
-   "decoded_name": "neutral_same_passes_968A"
+   "name": "neutral_same_passes",
+   "comment": "u16: Passes since the neutral switch last changed. Written by 0x06E8E0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "neutral_same_passes"
   },
   {
    "address": "0xFFFF969C",
@@ -105905,12 +105905,12 @@
   {
    "address": "0xFFFF98E6",
    "kind": "ram",
-   "name": "catalyst_start_mark_98E6",
-   "comment": "u8: 255 at the start of the catalyst test memory. Written by 0x073164. (item 840)",
-   "trace": "disassembly/analysis/misfire_catalyst_helper_cells_trace.txt",
-   "item": 840,
-   "cluster": "misfire_catalyst_helper_cells",
-   "decoded_name": "catalyst_start_mark_98E6"
+   "name": "catalyst_start_mark",
+   "comment": "u8: 255 at the start of the catalyst test memory. Written by 0x073164. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "catalyst_start_mark"
   },
   {
    "address": "0xFFFF98E7",
@@ -113375,12 +113375,12 @@
   {
    "address": "0xFFFF3768",
    "kind": "ram",
-   "name": "snapshot_unused_3768",
-   "comment": "u16 pair: Kept: stored with a code: always 0: a value this car does not have. Written by 0x0A40C0, 0x0A4576, 0x0A47A8 and 2 more. (item 832)",
-   "trace": "disassembly/analysis/late_driver_helper_cells_trace.txt",
-   "item": 832,
-   "cluster": "late_driver_helper_cells",
-   "decoded_name": "snapshot_unused_3768"
+   "name": "snapshot_unused",
+   "comment": "u16 pair: Kept: stored with a code: always 0: a value this car does not have. Written by 0x0A40C0, 0x0A4576, 0x0A47A8 and 2 more. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "snapshot_unused"
   },
   {
    "address": "0xFFFF376C",
@@ -113425,12 +113425,12 @@
   {
    "address": "0xFFFF3824",
    "kind": "ram",
-   "name": "parked_test_unused_3824",
-   "comment": "u16 pair: Kept: Always 0: a value this car does not have. Written by 0x09E754, 0x0A3BEC. (item 832)",
-   "trace": "disassembly/analysis/late_driver_helper_cells_trace.txt",
-   "item": 832,
-   "cluster": "late_driver_helper_cells",
-   "decoded_name": "parked_test_unused_3824"
+   "name": "parked_test_unused",
+   "comment": "u16 pair: Kept: Always 0: a value this car does not have. Written by 0x09E754, 0x0A3BEC. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "parked_test_unused"
   },
   {
    "address": "0xFFFF3828",
@@ -123515,32 +123515,32 @@
   {
    "address": "0xFFFF315E",
    "kind": "ram",
-   "name": "kept_key_off_after_stop_315E",
-   "comment": "u16: Kept mark (high byte 1): the key was switched off with the engine stopped. Used once, at the next start. Written by 0x02EE78, 0x02EF26, 0x02F718 and 1 more. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "kept_key_off_after_stop_315E"
+   "name": "kept_key_off_after_stop",
+   "comment": "u16: Kept mark (high byte 1): the key was switched off with the engine stopped. Used once, at the next start. Written by 0x02EE78, 0x02EF26, 0x02F718 and 1 more. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "kept_key_off_after_stop"
   },
   {
    "address": "0xFFFF3160",
    "kind": "ram",
-   "name": "kept_engine_has_run_3160",
-   "comment": "u16: Kept mark (high byte 1): the engine has run since the marks were cleared. Written by 0x02EE78, 0x02EF26, 0x02F718 and 1 more. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "kept_engine_has_run_3160"
+   "name": "kept_engine_has_run",
+   "comment": "u16: Kept mark (high byte 1): the engine has run since the marks were cleared. Written by 0x02EE78, 0x02EF26, 0x02F718 and 1 more. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "kept_engine_has_run"
   },
   {
    "address": "0xFFFF3168",
    "kind": "ram",
-   "name": "kept_test_mode_key_presses_3168",
-   "comment": "u16: Kept count (high byte) of key presses made with the test-mode connector plugged. Written by 0x02FCF0, 0x02FD3A, 0x02FD8C. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "kept_test_mode_key_presses_3168"
+   "name": "kept_test_mode_key_presses",
+   "comment": "u16: Kept count (high byte) of key presses made with the test-mode connector plugged. Written by 0x02FCF0, 0x02FD3A, 0x02FD8C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "kept_test_mode_key_presses"
   },
   {
    "address": "0xFFFF31DC",
@@ -124925,12 +124925,12 @@
   {
    "address": "0xFFFF7D42",
    "kind": "ram",
-   "name": "gearbox_cut_firings_with_fuel_7D42",
-   "comment": "u16: One bit per firing: 1 = it keeps its fuel under the gearbox cut. Written by 0x03C972. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "gearbox_cut_firings_with_fuel_7D42"
+   "name": "gearbox_cut_firings_with_fuel",
+   "comment": "u16: One bit per firing: 1 = it keeps its fuel under the gearbox cut. Written by 0x03C972. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "gearbox_cut_firings_with_fuel"
   },
   {
    "address": "0xFFFF7D88",
@@ -124975,12 +124975,12 @@
   {
    "address": "0xFFFF7E59",
    "kind": "ram",
-   "name": "leak_test_output_1_pattern_done_7E59",
-   "comment": "u8: 1 = the scan tool's test pattern of leak-test output 1 has run its 55 passes. Written by 0x03E2B8, 0x03E352. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "leak_test_output_1_pattern_done_7E59"
+   "name": "leak_test_output_1_pattern_done",
+   "comment": "u8: 1 = the scan tool's test pattern of leak-test output 1 has run its 55 passes. Written by 0x03E2B8, 0x03E352. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "leak_test_output_1_pattern_done"
   },
   {
    "address": "0xFFFF7E5A",
@@ -125025,12 +125025,12 @@
   {
    "address": "0xFFFF7FEE",
    "kind": "ram",
-   "name": "neutral_came_in_7FEE",
-   "comment": "u8: 1 after neutral came in, on an automatic. On a manual car always 0. Written by 0x0409C0. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "neutral_came_in_7FEE"
+   "name": "neutral_came_in",
+   "comment": "u8: 1 after neutral came in, on an automatic. On a manual car always 0. Written by 0x0409C0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "neutral_came_in"
   },
   {
    "address": "0xFFFF801C",
@@ -125055,22 +125055,22 @@
   {
    "address": "0xFFFF802D",
    "kind": "ram",
-   "name": "overrun_cut_ended_pedal_down_802D",
-   "comment": "u8: 1 = an overrun cut has just ended with the pedal down, above the resume speed; 0 again when the pedal is released. Its tables are zero. Written by 0x041954, 0x041A48. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "overrun_cut_ended_pedal_down_802D"
+   "name": "overrun_cut_ended_pedal_down",
+   "comment": "u8: 1 = an overrun cut has just ended with the pedal down, above the resume speed; 0 again when the pedal is released. Its tables are zero. Written by 0x041954, 0x041A48. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "overrun_cut_ended_pedal_down"
   },
   {
    "address": "0xFFFF8040",
    "kind": "ram",
-   "name": "gearbox_timing_request_on_8040",
-   "comment": "u8: 1 = the automatic gearbox's timing request is applied, 125 passes at most. Needs the gearbox message. Written by 0x041E00. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "gearbox_timing_request_on_8040"
+   "name": "gearbox_timing_request_on",
+   "comment": "u8: 1 = the automatic gearbox's timing request is applied, 125 passes at most. Needs the gearbox message. Written by 0x041E00. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "gearbox_timing_request_on"
   },
   {
    "address": "0xFFFF80BC",
@@ -125155,12 +125155,12 @@
   {
    "address": "0xFFFF825C",
    "kind": "ram",
-   "name": "knock_advance_max_degrees_825C",
-   "comment": "f32: \"Knock Correction Advance Max\" for the present rpm and load, blended between its two maps: 0 to 7.38 degrees. Written by 0x045970. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "knock_advance_max_degrees_825C"
+   "name": "knock_advance_max_degrees",
+   "comment": "f32: \"Knock Correction Advance Max\" for the present rpm and load, blended between its two maps: 0 to 7.38 degrees. Written by 0x045970. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "knock_advance_max_degrees"
   },
   {
    "address": "0xFFFF8270",
@@ -125185,22 +125185,22 @@
   {
    "address": "0xFFFF827C",
    "kind": "ram",
-   "name": "knock_probe_wipe_done_827C",
-   "comment": "u8: 1 = the probe has wiped the learned knock values once. Never: [827D] stays 0. Written by 0x045B44. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "knock_probe_wipe_done_827C"
+   "name": "knock_probe_wipe_done",
+   "comment": "u8: 1 = the probe has wiped the learned knock values once. Never: [827D] stays 0. Written by 0x045B44. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "knock_probe_wipe_done"
   },
   {
    "address": "0xFFFF827D",
    "kind": "ram",
-   "name": "knock_probe_wipe_armed_827D",
-   "comment": "u8: Arms the probe's wipe of the learned knock values. Never set: 0x0D29A5 is not 0xAA. Written by 0x045BBC. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "knock_probe_wipe_armed_827D"
+   "name": "knock_probe_wipe_armed",
+   "comment": "u8: Arms the probe's wipe of the learned knock values. Never set: 0x0D29A5 is not 0xAA. Written by 0x045BBC. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "knock_probe_wipe_armed"
   },
   {
    "address": "0xFFFF827E",
@@ -125235,12 +125235,12 @@
   {
    "address": "0xFFFF828A",
    "kind": "ram",
-   "name": "iam_window_load_below_top_828A",
-   "comment": "u8: 1 = load is under the top of the IAM learning window (on under 3.95, off from 4.00). Written by 0x04590A, 0x045F9A. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "iam_window_load_below_top_828A"
+   "name": "iam_window_load_below_top",
+   "comment": "u8: 1 = load is under the top of the IAM learning window (on under 3.95, off from 4.00). Written by 0x04590A, 0x045F9A. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "iam_window_load_below_top"
   },
   {
    "address": "0xFFFF85EC",
@@ -126355,12 +126355,12 @@
   {
    "address": "0xFFFF7269",
    "kind": "ram",
-   "name": "shutdown_step_last_7269",
-   "comment": "u8: Last value of the shutdown step [8E98]. Written by 0x02E8C0. (item 817)",
-   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
-   "item": 817,
-   "cluster": "fuel_inner_cells",
-   "decoded_name": "shutdown_step_last_7269"
+   "name": "shutdown_step_last",
+   "comment": "u8: Last value of the shutdown step [8E98]. Written by 0x02E8C0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "shutdown_step_last"
   },
   {
    "address": "0xFFFF726A",
@@ -126395,12 +126395,12 @@
   {
    "address": "0xFFFF72A4",
    "kind": "ram",
-   "name": "start_table_72A4",
-   "comment": "u8: From byte table 0x0AC2A4, 0 in every cell. Written by 0x02EF08, 0x02EF3C, 0x02EF56 and 1 more. (item 817)",
-   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
-   "item": 817,
-   "cluster": "fuel_inner_cells",
-   "decoded_name": "start_table_72A4"
+   "name": "start_table",
+   "comment": "u8: From byte table 0x0AC2A4, 0 in every cell. Written by 0x02EF08, 0x02EF3C, 0x02EF56 and 1 more. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "start_table"
   },
   {
    "address": "0xFFFF72CC",
@@ -126505,32 +126505,32 @@
   {
    "address": "0xFFFF73A2",
    "kind": "ram",
-   "name": "start_state_1_last_73A2",
-   "comment": "u8: Last value of ([67FC] == 1). Written by 0x030744, 0x030754, 0x03082E. (item 817)",
-   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
-   "item": 817,
-   "cluster": "fuel_inner_cells",
-   "decoded_name": "start_state_1_last_73A2"
+   "name": "start_state_1_last",
+   "comment": "u8: Last value of ([67FC] == 1). Written by 0x030744, 0x030754, 0x03082E. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "start_state_1_last"
   },
   {
    "address": "0xFFFF7444",
    "kind": "ram",
-   "name": "start_stumbled_copy_7444",
-   "comment": "u8: 1 = the start stumbled ([67FC] = 1), copied for the transient fuel code. Written by 0x030C38. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "start_stumbled_copy_7444"
+   "name": "start_stumbled_copy",
+   "comment": "u8: 1 = the start stumbled ([67FC] = 1), copied for the transient fuel code. Written by 0x030C38. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "start_stumbled_copy"
   },
   {
    "address": "0xFFFF7445",
    "kind": "ram",
-   "name": "cranking_copy_7445",
-   "comment": "u8: Copy of the cranking or stalled flag [726C], for the transient fuel code. Written by 0x030C38. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "cranking_copy_7445"
+   "name": "cranking_copy",
+   "comment": "u8: Copy of the cranking or stalled flag [726C], for the transient fuel code. Written by 0x030C38. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "cranking_copy"
   },
   {
    "address": "0xFFFF7467",
@@ -126565,12 +126565,12 @@
   {
    "address": "0xFFFF77BB",
    "kind": "ram",
-   "name": "vapour_permission_last_77BB",
-   "comment": "u8: Last value of bit 7 of [6A29]. Written by 0x032D52. (item 817)",
-   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
-   "item": 817,
-   "cluster": "fuel_inner_cells",
-   "decoded_name": "vapour_permission_last_77BB"
+   "name": "vapour_permission_last",
+   "comment": "u8: Last value of bit 7 of [6A29]. Written by 0x032D52. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "vapour_permission_last"
   },
   {
    "address": "0xFFFF7826",
@@ -126585,12 +126585,12 @@
   {
    "address": "0xFFFF785A",
    "kind": "ram",
-   "name": "passes_since_neutral_changed_785A",
-   "comment": "u16: Passes since the neutral switch changed; 0 on the pass it changes, stops at 65535. Written by 0x033278, 0x03388C. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "passes_since_neutral_changed_785A"
+   "name": "passes_since_neutral_changed",
+   "comment": "u16: Passes since the neutral switch changed; 0 on the pass it changes, stops at 65535. Written by 0x033278, 0x03388C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "passes_since_neutral_changed"
   },
   {
    "address": "0xFFFF7862",
@@ -126615,22 +126615,22 @@
   {
    "address": "0xFFFF7867",
    "kind": "ram",
-   "name": "lean_episode_now_7867",
-   "comment": "u8: Copy of the lean-episode flag [6554] (lagged front lambda over 1.18). Written by 0x033380. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "lean_episode_now_7867"
+   "name": "lean_episode_now",
+   "comment": "u8: Copy of the lean-episode flag [6554] (lagged front lambda over 1.18). Written by 0x033380. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "lean_episode_now"
   },
   {
    "address": "0xFFFF7869",
    "kind": "ram",
-   "name": "throttle_closed_last_pass_7869",
-   "comment": "u8: Value of the closed-throttle flag [6254] on the last pass. Written by 0x03388C. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "throttle_closed_last_pass_7869"
+   "name": "throttle_closed_last_pass",
+   "comment": "u8: Value of the closed-throttle flag [6254] on the last pass. Written by 0x03388C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "throttle_closed_last_pass"
   },
   {
    "address": "0xFFFF786A",
@@ -126675,12 +126675,12 @@
   {
    "address": "0xFFFF7871",
    "kind": "ram",
-   "name": "air_pump_step_last_7871",
-   "comment": "u8: Last value of the air pump step [8E7E]. Written by 0x0332A2, 0x0340A0. (item 817)",
-   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
-   "item": 817,
-   "cluster": "fuel_inner_cells",
-   "decoded_name": "air_pump_step_last_7871"
+   "name": "air_pump_step_last",
+   "comment": "u8: Last value of the air pump step [8E7E]. Written by 0x0332A2, 0x0340A0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "air_pump_step_last"
   },
   {
    "address": "0xFFFF7872",
@@ -126695,22 +126695,22 @@
   {
    "address": "0xFFFF7880",
    "kind": "ram",
-   "name": "afl_start_wait_over_7880",
-   "comment": "u8: 1 = enough time since the start for fuel learning: 88 passes when the start coolant was under 35 C, otherwise 244. Written by 0x034CC8. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "afl_start_wait_over_7880"
+   "name": "afl_start_wait_over",
+   "comment": "u8: 1 = enough time since the start for fuel learning: 88 passes when the start coolant was under 35 C, otherwise 244. Written by 0x034CC8. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "afl_start_wait_over"
   },
   {
    "address": "0xFFFF78A1",
    "kind": "ram",
-   "name": "afl_learn_mode_throttle_closed_78A1",
-   "comment": "u8: Learning mode of A/F Learning #1: copy of the closed-throttle flag [6254]; 1 = 40-pass votes, 0 = 16-pass votes. Written by 0x034488, 0x03452A. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "afl_learn_mode_throttle_closed_78A1"
+   "name": "afl_learn_mode_throttle_closed",
+   "comment": "u8: Learning mode of A/F Learning #1: copy of the closed-throttle flag [6254]; 1 = 40-pass votes, 0 = 16-pass votes. Written by 0x034488, 0x03452A. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "afl_learn_mode_throttle_closed"
   },
   {
    "address": "0xFFFF78A3",
@@ -126745,22 +126745,22 @@
   {
    "address": "0xFFFF7951",
    "kind": "ram",
-   "name": "rear_trim_far_off_latch_7951",
-   "comment": "u8: Would latch 1 after 255 passes with the kept rear trim far off. Cannot happen: the count needs a trim of 10 or more and the latch -1 or less. Written by 0x035E2C. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "rear_trim_far_off_latch_7951"
+   "name": "rear_trim_far_off_latch",
+   "comment": "u8: Would latch 1 after 255 passes with the kept rear trim far off. Cannot happen: the count needs a trim of 10 or more and the latch -1 or less. Written by 0x035E2C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "rear_trim_far_off_latch"
   },
   {
    "address": "0xFFFF7952",
    "kind": "ram",
-   "name": "rear_trim_far_off_flag_7952",
-   "comment": "u8: As [7951], but cleared when [6A28] = 1. Cannot happen on this ROM. Written by 0x035E2C. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "rear_trim_far_off_flag_7952"
+   "name": "rear_trim_far_off_flag",
+   "comment": "u8: As [7951], but cleared when [6A28] = 1. Cannot happen on this ROM. Written by 0x035E2C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "rear_trim_far_off_flag"
   },
   {
    "address": "0xFFFF798A",
@@ -126855,12 +126855,12 @@
   {
    "address": "0xFFFF7A0E",
    "kind": "ram",
-   "name": "passes_in_gear_7A0E",
-   "comment": "u16: Passes with the neutral switch off. Written by 0x036AAA, 0x036AB2. (item 817)",
-   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
-   "item": 817,
-   "cluster": "fuel_inner_cells",
-   "decoded_name": "passes_in_gear_7A0E"
+   "name": "passes_in_gear",
+   "comment": "u16: Passes with the neutral switch off. Written by 0x036AAA, 0x036AB2. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "passes_in_gear"
   },
   {
    "address": "0xFFFF7A75",
@@ -126935,12 +126935,12 @@
   {
    "address": "0xFFFF7AD4",
    "kind": "ram",
-   "name": "rpm_copy_7AD4",
-   "comment": "f32: Engine speed for the block at 0x037B74. Written by 0x037B68, 0x037B74. (item 817)",
-   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
-   "item": 817,
-   "cluster": "fuel_inner_cells",
-   "decoded_name": "rpm_copy_7AD4"
+   "name": "rpm_copy",
+   "comment": "f32: Engine speed for the block at 0x037B74. Written by 0x037B68, 0x037B74. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "rpm_copy"
   },
   {
    "address": "0xFFFF7ADF",
@@ -126995,32 +126995,32 @@
   {
    "address": "0xFFFF7B41",
    "kind": "ram",
-   "name": "crank_mark_copy_7B41",
-   "comment": "u8: Copy of [726C]. Written by 0x03816E, 0x03817C. (item 817)",
-   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
-   "item": 817,
-   "cluster": "fuel_inner_cells",
-   "decoded_name": "crank_mark_copy_7B41"
+   "name": "crank_mark_copy",
+   "comment": "u8: Copy of [726C]. Written by 0x03816E, 0x03817C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "crank_mark_copy"
   },
   {
    "address": "0xFFFF7B61",
    "kind": "ram",
-   "name": "idle_roughest_cylinder_7B61",
-   "comment": "u8: Cylinder 0 to 3 with the largest scatter [6774]; it gets more fuel. 255 = none, or two scatters closer than 0.2. Written by 0x0389C4, 0x038D16. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "idle_roughest_cylinder_7B61"
+   "name": "idle_roughest_cylinder",
+   "comment": "u8: Cylinder 0 to 3 with the largest scatter [6774]; it gets more fuel. 255 = none, or two scatters closer than 0.2. Written by 0x0389C4, 0x038D16. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "idle_roughest_cylinder"
   },
   {
    "address": "0xFFFF7B62",
    "kind": "ram",
-   "name": "idle_fuel_balance_allowed_7B62",
-   "comment": "u8: 1 = the per-cylinder fuel trim at idle may learn: idle feedback on, under 900 rpm, within 100 rpm of the target, coolant 70 C or more, load under 0.5. Written by 0x038928, 0x038940. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "idle_fuel_balance_allowed_7B62"
+   "name": "idle_fuel_balance_allowed",
+   "comment": "u8: 1 = the per-cylinder fuel trim at idle may learn: idle feedback on, under 900 rpm, within 100 rpm of the target, coolant 70 C or more, load under 0.5. Written by 0x038928, 0x038940. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "idle_fuel_balance_allowed"
   },
   {
    "address": "0xFFFF7B63",
@@ -127035,22 +127035,22 @@
   {
    "address": "0xFFFF7BB4",
    "kind": "ram",
-   "name": "rear_o2_volts_copy_7BB4",
-   "comment": "f32: Copy of the rear sensor voltage [43FC]. Written by 0x039528, 0x039668. (item 817)",
-   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
-   "item": 817,
-   "cluster": "fuel_inner_cells",
-   "decoded_name": "rear_o2_volts_copy_7BB4"
+   "name": "rear_o2_volts_copy",
+   "comment": "f32: Copy of the rear sensor voltage [43FC]. Written by 0x039528, 0x039668. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "rear_o2_volts_copy"
   },
   {
    "address": "0xFFFF7BE3",
    "kind": "ram",
-   "name": "pedal_steady_7BE3",
-   "comment": "u8: 1 = the pedal moves less than 0.25 % in two passes, 0 from 0.5 %. Written by 0x0399FE. (item 817)",
-   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
-   "item": 817,
-   "cluster": "fuel_inner_cells",
-   "decoded_name": "pedal_steady_7BE3"
+   "name": "pedal_steady",
+   "comment": "u8: 1 = the pedal moves less than 0.25 % in two passes, 0 from 0.5 %. Written by 0x0399FE. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "pedal_steady"
   },
   {
    "address": "0xFFFF7C05",
@@ -127095,12 +127095,12 @@
   {
    "address": "0xFFFF7C9F",
    "kind": "ram",
-   "name": "overrun_cut_allowed_not_full_7C9F",
-   "comment": "u8: 1 = the overrun cut is allowed ([7C9B] and [7C9E]) and its stage is not 4 (all injectors). Written by 0x03AB90, 0x03AE5A, 0x03B62C. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "overrun_cut_allowed_not_full_7C9F"
+   "name": "overrun_cut_allowed_not_full",
+   "comment": "u8: 1 = the overrun cut is allowed ([7C9B] and [7C9E]) and its stage is not 4 (all injectors). Written by 0x03AB90, 0x03AE5A, 0x03B62C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "overrun_cut_allowed_not_full"
   },
   {
    "address": "0xFFFF7CA0",
@@ -127155,22 +127155,22 @@
   {
    "address": "0xFFFF7CB7",
    "kind": "ram",
-   "name": "overrun_cut_full_7CB7",
-   "comment": "u8: 1 = overrun stage 4: all four injectors off. Written by 0x03AE6C. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "overrun_cut_full_7CB7"
+   "name": "overrun_cut_full",
+   "comment": "u8: 1 = overrun stage 4: all four injectors off. Written by 0x03AE6C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "overrun_cut_full"
   },
   {
    "address": "0xFFFF7CBE",
    "kind": "ram",
-   "name": "ignition_off_passes_7CBE",
-   "comment": "u16: Passes with the ignition off. Full fuel cut from 2. Written by 0x03B7C4. (item 817)",
-   "trace": "disassembly/analysis/fuel_inner_cells_trace.txt",
-   "item": 817,
-   "cluster": "fuel_inner_cells",
-   "decoded_name": "ignition_off_passes_7CBE"
+   "name": "ignition_off_passes",
+   "comment": "u16: Passes with the ignition off. Full fuel cut from 2. Written by 0x03B7C4. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "ignition_off_passes"
   },
   {
    "address": "0xFFFF7CCC",
@@ -127315,22 +127315,22 @@
   {
    "address": "0xFFFF7D12",
    "kind": "ram",
-   "name": "torque_message_cut_wanted_7D12",
-   "comment": "u8: 1 = the torque message asks for cylinders off ([7D10] under 8). Written by 0x03C374, 0x03C3A4, 0x03C440. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "torque_message_cut_wanted_7D12"
+   "name": "torque_message_cut_wanted",
+   "comment": "u8: 1 = the torque message asks for cylinders off ([7D10] under 8). Written by 0x03C374, 0x03C3A4, 0x03C440. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "torque_message_cut_wanted"
   },
   {
    "address": "0xFFFF7D13",
    "kind": "ram",
-   "name": "torque_message_cut_last_pass_7D13",
-   "comment": "u8: [7D12] on the last pass. Written by 0x03C374, 0x03C3A4, 0x03C6D8. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "torque_message_cut_last_pass_7D13"
+   "name": "torque_message_cut_last_pass",
+   "comment": "u8: [7D12] on the last pass. Written by 0x03C374, 0x03C3A4, 0x03C6D8. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "torque_message_cut_last_pass"
   },
   {
    "address": "0xFFFF7D14",
@@ -127405,22 +127405,22 @@
   {
    "address": "0xFFFF7D2D",
    "kind": "ram",
-   "name": "gearbox_cut_requested_7D2D",
-   "comment": "u8: 1 = the gearbox message asks for a cut now. Needs the same message. Written by 0x03C82E, 0x03CB46. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "gearbox_cut_requested_7D2D"
+   "name": "gearbox_cut_requested",
+   "comment": "u8: 1 = the gearbox message asks for a cut now. Needs the same message. Written by 0x03C82E, 0x03CB46. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "gearbox_cut_requested"
   },
   {
    "address": "0xFFFF7D2E",
    "kind": "ram",
-   "name": "gearbox_cut_active_7D2E",
-   "comment": "u8: 1 = the automatic gearbox's cut leaves fewer than 8 of 8 firings. Needs the gearbox message, which a manual car does not get. Written by 0x03C7EA, 0x03C7EE, 0x03C800 and 1 more. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "gearbox_cut_active_7D2E"
+   "name": "gearbox_cut_active",
+   "comment": "u8: 1 = the automatic gearbox's cut leaves fewer than 8 of 8 firings. Needs the gearbox message, which a manual car does not get. Written by 0x03C7EA, 0x03C7EE, 0x03C800 and 1 more. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "gearbox_cut_active"
   },
   {
    "address": "0xFFFF7D2F",
@@ -127505,12 +127505,12 @@
   {
    "address": "0xFFFF7D7C",
    "kind": "ram",
-   "name": "engine_has_run_last_7D7C",
-   "comment": "u8: Last value of [AF3B]. Written by 0x03CD4A. (item 818)",
-   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
-   "item": 818,
-   "cluster": "timing_inner_cells",
-   "decoded_name": "engine_has_run_last_7D7C"
+   "name": "engine_has_run_last",
+   "comment": "u8: Last value of [AF3B]. Written by 0x03CD4A. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "engine_has_run_last"
   },
   {
    "address": "0xFFFF7D7D",
@@ -127525,12 +127525,12 @@
   {
    "address": "0xFFFF7E58",
    "kind": "ram",
-   "name": "leak_test_output_1_on_7E58",
-   "comment": "u8: 1 = leak-test output 1 is switched on (port 0xFFFFF74E bit 14). Held off while the tank pressure is under its limit. Written by 0x03E2B4, 0x03E2B8, 0x03E2BC and 1 more. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "leak_test_output_1_on_7E58"
+   "name": "leak_test_output_1_on",
+   "comment": "u8: 1 = leak-test output 1 is switched on (port 0xFFFFF74E bit 14). Held off while the tank pressure is under its limit. Written by 0x03E2B4, 0x03E2B8, 0x03E2BC and 1 more. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "leak_test_output_1_on"
   },
   {
    "address": "0xFFFF7E61",
@@ -127565,32 +127565,32 @@
   {
    "address": "0xFFFF7EE9",
    "kind": "ram",
-   "name": "passes_since_fuel_cut_began_7EE9",
-   "comment": "u8: Passes since a fuel cut began, 0 without a cut, stops at 255. Written by 0x03EBD8. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "passes_since_fuel_cut_began_7EE9"
+   "name": "passes_since_fuel_cut_began",
+   "comment": "u8: Passes since a fuel cut began, 0 without a cut, stops at 255. Written by 0x03EBD8. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "passes_since_fuel_cut_began"
   },
   {
    "address": "0xFFFF7EEA",
    "kind": "ram",
-   "name": "press_timing_cap_trigger_7EEA",
-   "comment": "u8: Trigger of a timing cap after a pedal press. Always 0: it needs coolant of 200 C. Written by 0x03EBD8. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "press_timing_cap_trigger_7EEA"
+   "name": "press_timing_cap_trigger",
+   "comment": "u8: Trigger of a timing cap after a pedal press. Always 0: it needs coolant of 200 C. Written by 0x03EBD8. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "press_timing_cap_trigger"
   },
   {
    "address": "0xFFFF7EED",
    "kind": "ram",
-   "name": "clutch_lift_pull_window_7EED",
-   "comment": "u8: 1 = the clutch-lift timing pull may run: [7EEC] is 1 and the throttle has been closed for no more than 100 passes. Written by 0x03EF58. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "clutch_lift_pull_window_7EED"
+   "name": "clutch_lift_pull_window",
+   "comment": "u8: 1 = the clutch-lift timing pull may run: [7EEC] is 1 and the throttle has been closed for no more than 100 passes. Written by 0x03EF58. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "clutch_lift_pull_window"
   },
   {
    "address": "0xFFFF7F02",
@@ -127605,12 +127605,12 @@
   {
    "address": "0xFFFF7F04",
    "kind": "ram",
-   "name": "power_steering_switch_last_7F04",
-   "comment": "u8: Last value of [65BF]. Written by 0x03F368, 0x03FACE. (item 818)",
-   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
-   "item": 818,
-   "cluster": "timing_inner_cells",
-   "decoded_name": "power_steering_switch_last_7F04"
+   "name": "power_steering_switch_last",
+   "comment": "u8: Last value of [65BF]. Written by 0x03F368, 0x03FACE. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "power_steering_switch_last"
   },
   {
    "address": "0xFFFF7F05",
@@ -127625,12 +127625,12 @@
   {
    "address": "0xFFFF7F06",
    "kind": "ram",
-   "name": "fuel_cut_last_7F06",
-   "comment": "u8: 1 = some cut was on, one pass ago. Written by 0x03F00C, 0x03FACE. (item 818)",
-   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
-   "item": 818,
-   "cluster": "timing_inner_cells",
-   "decoded_name": "fuel_cut_last_7F06"
+   "name": "fuel_cut_last",
+   "comment": "u8: 1 = some cut was on, one pass ago. Written by 0x03F00C, 0x03FACE. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "fuel_cut_last"
   },
   {
    "address": "0xFFFF7F0A",
@@ -127665,12 +127665,12 @@
   {
    "address": "0xFFFF7F63",
    "kind": "ram",
-   "name": "idle_bit_1_last_7F63",
-   "comment": "u8: Last value of bit 1 of [8075]. Written by 0x04029A. (item 818)",
-   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
-   "item": 818,
-   "cluster": "timing_inner_cells",
-   "decoded_name": "idle_bit_1_last_7F63"
+   "name": "idle_bit_1_last",
+   "comment": "u8: Last value of bit 1 of [8075]. Written by 0x04029A. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "idle_bit_1_last"
   },
   {
    "address": "0xFFFF7F65",
@@ -127685,12 +127685,12 @@
   {
    "address": "0xFFFF7FA8",
    "kind": "ram",
-   "name": "fan_level_last_7FA8",
-   "comment": "u8: Last value of [8E09]. Written by 0x040478, 0x0404BA, 0x040516 and 1 more. (item 818)",
-   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
-   "item": 818,
-   "cluster": "timing_inner_cells",
-   "decoded_name": "fan_level_last_7FA8"
+   "name": "fan_level_last",
+   "comment": "u8: Last value of [8E09]. Written by 0x040478, 0x0404BA, 0x040516 and 1 more. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "fan_level_last"
   },
   {
    "address": "0xFFFF7FA9",
@@ -127705,12 +127705,12 @@
   {
    "address": "0xFFFF7FAA",
    "kind": "ram",
-   "name": "ac_output_last_7FAA",
-   "comment": "u8: Last value of [5BE2]. Written by 0x040478, 0x0404BA, 0x040516 and 1 more. (item 818)",
-   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
-   "item": 818,
-   "cluster": "timing_inner_cells",
-   "decoded_name": "ac_output_last_7FAA"
+   "name": "ac_output_last",
+   "comment": "u8: Last value of [5BE2]. Written by 0x040478, 0x0404BA, 0x040516 and 1 more. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "ac_output_last"
   },
   {
    "address": "0xFFFF7FDA",
@@ -127725,12 +127725,12 @@
   {
    "address": "0xFFFF7FE8",
    "kind": "ram",
-   "name": "passes_since_neutral_came_in_7FE8",
-   "comment": "u16: Passes since neutral came in. On a manual car always 65535. Written by 0x04092A, 0x0409C0. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "passes_since_neutral_came_in_7FE8"
+   "name": "passes_since_neutral_came_in",
+   "comment": "u16: Passes since neutral came in. On a manual car always 65535. Written by 0x04092A, 0x0409C0. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "passes_since_neutral_came_in"
   },
   {
    "address": "0xFFFF7FEC",
@@ -127815,32 +127815,32 @@
   {
    "address": "0xFFFF8037",
    "kind": "ram",
-   "name": "overrun_cut_last_8037",
-   "comment": "u8: Last value of [7C9D]. Written by 0x041954, 0x041A48. (item 818)",
-   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
-   "item": 818,
-   "cluster": "timing_inner_cells",
-   "decoded_name": "overrun_cut_last_8037"
+   "name": "overrun_cut_last",
+   "comment": "u8: Last value of [7C9D]. Written by 0x041954, 0x041A48. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "overrun_cut_last"
   },
   {
    "address": "0xFFFF8076",
    "kind": "ram",
-   "name": "tipin_pull_passes_8076",
-   "comment": "u16: Passes since engine speed ran ahead of its lagged value: the length of the tip-in timing pull. Written by 0x04209A. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "tipin_pull_passes_8076"
+   "name": "tipin_pull_passes",
+   "comment": "u16: Passes since engine speed ran ahead of its lagged value: the length of the tip-in timing pull. Written by 0x04209A. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "tipin_pull_passes"
   },
   {
    "address": "0xFFFF8078",
    "kind": "ram",
-   "name": "idle_bit_1_passes_8078",
-   "comment": "u16: Passes with bit 1 of [8075] on. Written by 0x042368. (item 818)",
-   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
-   "item": 818,
-   "cluster": "timing_inner_cells",
-   "decoded_name": "idle_bit_1_passes_8078"
+   "name": "idle_bit_1_passes",
+   "comment": "u16: Passes with bit 1 of [8075] on. Written by 0x042368. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "idle_bit_1_passes"
   },
   {
    "address": "0xFFFF807E",
@@ -127875,22 +127875,22 @@
   {
    "address": "0xFFFF80ED",
    "kind": "ram",
-   "name": "ac_request_last_80ED",
-   "comment": "u8: Last value of [5BE3], kept while the engine is stopped. Written by 0x04343C, 0x04346E. (item 818)",
-   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
-   "item": 818,
-   "cluster": "timing_inner_cells",
-   "decoded_name": "ac_request_last_80ED"
+   "name": "ac_request_last",
+   "comment": "u8: Last value of [5BE3], kept while the engine is stopped. Written by 0x04343C, 0x04346E. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "ac_request_last"
   },
   {
    "address": "0xFFFF80F9",
    "kind": "ram",
-   "name": "per_gear_timing_load_gate_80F9",
-   "comment": "u8: Load gate of the per-gear timing term (on from 0.95, off below). That term is multiplied by 0. Written by 0x0436B6. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "per_gear_timing_load_gate_80F9"
+   "name": "per_gear_timing_load_gate",
+   "comment": "u8: Load gate of the per-gear timing term (on from 0.95, off below). That term is multiplied by 0. Written by 0x0436B6. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "per_gear_timing_load_gate"
   },
   {
    "address": "0xFFFF81BC",
@@ -127925,22 +127925,22 @@
   {
    "address": "0xFFFF8231",
    "kind": "ram",
-   "name": "knock_probe_ramp_count_8231",
-   "comment": "u8: Counter of the knock probe ramp. The probe is switched off, so it stays 0. Written by 0x045354. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "knock_probe_ramp_count_8231"
+   "name": "knock_probe_ramp_count",
+   "comment": "u8: Counter of the knock probe ramp. The probe is switched off, so it stays 0. Written by 0x045354. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "knock_probe_ramp_count"
   },
   {
    "address": "0xFFFF8237",
    "kind": "ram",
-   "name": "fbkc_slow_return_running_8237",
-   "comment": "u8: 1 would let FBKC return by the probe's own step. Only a branch that needs it to be 1 already, or the switched-off probe mode 10, sets it: always 0. Written by 0x04438C. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "fbkc_slow_return_running_8237"
+   "name": "fbkc_slow_return_running",
+   "comment": "u8: 1 would let FBKC return by the probe's own step. Only a branch that needs it to be 1 already, or the switched-off probe mode 10, sets it: always 0. Written by 0x04438C. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "fbkc_slow_return_running"
   },
   {
    "address": "0xFFFF8242",
@@ -127955,72 +127955,72 @@
   {
    "address": "0xFFFF8279",
    "kind": "ram",
-   "name": "iam_has_stepped_8279",
-   "comment": "u8: 1 = IAM has stepped at least once since learning mode began. Written by 0x045B44, 0x045BFE. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "iam_has_stepped_8279"
+   "name": "iam_has_stepped",
+   "comment": "u8: 1 = IAM has stepped at least once since learning mode began. Written by 0x045B44, 0x045BFE. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "iam_has_stepped"
   },
   {
    "address": "0xFFFF827A",
    "kind": "ram",
-   "name": "iam_stepped_this_pass_827A",
-   "comment": "u8: 1 = IAM stepped on this pass. Written by 0x045BFE. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "iam_stepped_this_pass_827A"
+   "name": "iam_stepped_this_pass",
+   "comment": "u8: 1 = IAM stepped on this pass. Written by 0x045BFE. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "iam_stepped_this_pass"
   },
   {
    "address": "0xFFFF827B",
    "kind": "ram",
-   "name": "iam_last_step_up_827B",
-   "comment": "u8: Direction of the last IAM step: 1 up, 0 down. When it turns, the step [323C] is halved. Written by 0x045BFE. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "iam_last_step_up_827B"
+   "name": "iam_last_step_up",
+   "comment": "u8: Direction of the last IAM step: 1 up, 0 down. When it turns, the step [323C] is halved. Written by 0x045BFE. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "iam_last_step_up"
   },
   {
    "address": "0xFFFF8287",
    "kind": "ram",
-   "name": "iam_window_rpm_above_bottom_8287",
-   "comment": "u8: 1 = rpm is over the bottom of the IAM learning window (on from 1800, off below 1700). Written by 0x04590A, 0x045F9A. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "iam_window_rpm_above_bottom_8287"
+   "name": "iam_window_rpm_above_bottom",
+   "comment": "u8: 1 = rpm is over the bottom of the IAM learning window (on from 1800, off below 1700). Written by 0x04590A, 0x045F9A. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "iam_window_rpm_above_bottom"
   },
   {
    "address": "0xFFFF8288",
    "kind": "ram",
-   "name": "iam_window_rpm_below_top_8288",
-   "comment": "u8: 1 = rpm is under the top of the window (on under 6550, off from 6600). Written by 0x04590A, 0x045F9A. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "iam_window_rpm_below_top_8288"
+   "name": "iam_window_rpm_below_top",
+   "comment": "u8: 1 = rpm is under the top of the window (on under 6550, off from 6600). Written by 0x04590A, 0x045F9A. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "iam_window_rpm_below_top"
   },
   {
    "address": "0xFFFF8289",
    "kind": "ram",
-   "name": "iam_window_load_above_bottom_8289",
-   "comment": "u8: 1 = load is over the bottom of the window (on from 1.00, off below 0.95). Written by 0x04590A, 0x045F9A. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "iam_window_load_above_bottom_8289"
+   "name": "iam_window_load_above_bottom",
+   "comment": "u8: 1 = load is over the bottom of the window (on from 1.00, off below 0.95). Written by 0x04590A, 0x045F9A. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "iam_window_load_above_bottom"
   },
   {
    "address": "0xFFFF8296",
    "kind": "ram",
-   "name": "flkc_steps_in_large_step_mode_8296",
-   "comment": "u16: Learned steps made while the large-step mode [82A1] is on. Written by 0x046978. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "flkc_steps_in_large_step_mode_8296"
+   "name": "flkc_steps_in_large_step_mode",
+   "comment": "u16: Learned steps made while the large-step mode [82A1] is on. Written by 0x046978. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "flkc_steps_in_large_step_mode"
   },
   {
    "address": "0xFFFF8299",
@@ -128055,12 +128055,12 @@
   {
    "address": "0xFFFF829F",
    "kind": "ram",
-   "name": "flkc_many_cells_raised_829F",
-   "comment": "u8: 1 = at least 4 of the 35 FLKC cells are over their limit. Written by 0x04687A. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "flkc_many_cells_raised_829F"
+   "name": "flkc_many_cells_raised",
+   "comment": "u8: 1 = at least 4 of the 35 FLKC cells are over their limit. Written by 0x04687A. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "flkc_many_cells_raised"
   },
   {
    "address": "0xFFFF82A4",
@@ -128075,12 +128075,12 @@
   {
    "address": "0xFFFF82AC",
    "kind": "ram",
-   "name": "flkc_step_flag_last_pass_82AC",
-   "comment": "u8: The new-step flag [82A0] on the last pass. Written by 0x0463BA. (item 800)",
-   "trace": "disassembly/analysis/fuel_knock_cells_trace.txt",
-   "item": 800,
-   "cluster": "fuel_knock_cells",
-   "decoded_name": "flkc_step_flag_last_pass_82AC"
+   "name": "flkc_step_flag_last_pass",
+   "comment": "u8: The new-step flag [82A0] on the last pass. Written by 0x0463BA. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "flkc_step_flag_last_pass"
   },
   {
    "address": "0xFFFF8326",
@@ -128465,12 +128465,12 @@
   {
    "address": "0xFFFF8366",
    "kind": "ram",
-   "name": "passes_since_power_on_8366",
-   "comment": "u8: 32 ms passes since power-on, up to 255. Written by 0x04BA1A. (item 818)",
-   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
-   "item": 818,
-   "cluster": "timing_inner_cells",
-   "decoded_name": "passes_since_power_on_8366"
+   "name": "passes_since_power_on",
+   "comment": "u8: 32 ms passes since power-on, up to 255. Written by 0x04BA1A. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "passes_since_power_on"
   },
   {
    "address": "0xFFFF836B",
@@ -128545,12 +128545,12 @@
   {
    "address": "0xFFFF8377",
    "kind": "ram",
-   "name": "car_moved_since_key_on_8377",
-   "comment": "u8: 1 = the car has done 4 km/h since key-on. Written by 0x04BCEC. (item 818)",
-   "trace": "disassembly/analysis/timing_inner_cells_trace.txt",
-   "item": 818,
-   "cluster": "timing_inner_cells",
-   "decoded_name": "car_moved_since_key_on_8377"
+   "name": "car_moved_since_key_on",
+   "comment": "u8: 1 = the car has done 4 km/h since key-on. Written by 0x04BCEC. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "car_moved_since_key_on"
   },
   {
    "address": "0xFFFF8438",
@@ -128645,12 +128645,12 @@
   {
    "address": "0xFFFF85A0",
    "kind": "ram",
-   "name": "rpm_for_pedal_request_85A0",
-   "comment": "f32: Engine speed [679C] used for the pedal request. Written by 0x0BCEA4. (item 802)",
-   "trace": "disassembly/analysis/torque_test_copies_trace.txt",
-   "item": 802,
-   "cluster": "torque_test_copies",
-   "decoded_name": "rpm_for_pedal_request_85A0"
+   "name": "rpm_for_pedal_request",
+   "comment": "f32: Engine speed [679C] used for the pedal request. Written by 0x0BCEA4. (item 872)",
+   "trace": "disassembly/analysis/names_without_address_trace.txt",
+   "item": 872,
+   "cluster": "names_without_address",
+   "decoded_name": "rpm_for_pedal_request"
   },
   {
    "address": "0xFFFF8CA8",
