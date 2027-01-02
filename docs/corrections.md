@@ -16111,3 +16111,21 @@ Trace: `disassembly/analysis/odd_cell_check_trace.txt`. Tests: `scripts/trace/em
 * **Line in the output:** `LOOK oddcell`, with the cell, its value and the values around it.
 * **Few alarms:** 2 of the 20 steps from 20.8 to 20.19g would have shown it.
 * **Still not seen:** edge cells, a whole row or column, and dents on a steep slope. Run `compare_on_engine.py` as well.
+
+---
+
+## 699. The tip-in timing pull depends on the pedal starting from closed, not on how fast it goes down; tip-in fuel is largest with a press of 0.7 to 1 s — **ANSWERS plan row 503; ADDS to items 121, 224 and 629; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/press_speed_trace.txt`. Script: `scripts/trace/press_speed.py`. 3rd gear, 2300 rpm:
+
+| Press | Timing pull 20.19e | 20.19g | Tip-in fuel together |
+|---|---|---|---|
+| coasting to 65 % in 0.1 s | −15° | −8° | 4.5 ms in 5 pulses |
+| coasting to 65 % in 1 s | −20° | −10° | 12 to 14 ms in 17 to 20 pulses |
+| coasting to 65 % in 3 s | −23° | −12° | 7.5 ms |
+| 10 to 65 % in 0.1 to 3 s | none | none | 4 to 11 ms |
+| 10 to 30 % in 1.5 s or more | none | none | none |
+
+* **For the driver:** a pedal held at about 10 % before pressing on avoids the pull.
+* **For tuning tip-in:** the amount per pulse matters most in medium-fast presses, not in stabs.
+* **The pull needs small swings of engine speed.** They were the same for every press here, so a gentle press on the road may have none.

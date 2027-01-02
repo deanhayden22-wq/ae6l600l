@@ -61,7 +61,7 @@ After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days o
 * **Scoring (626):** in the highway zone compare with 17 incidents in 58.5 minutes, not in 52; the other zones stay as they are.
 * **Load compensation (627):** no new steps. One cold drive asked for 1 to 6 % less at 2850 to 3450 rpm; check it on a warm log before touching the map.
 * **More throttle in the rebuilt file (628):** up to 5.9 points more plate at 31 to 72 % pedal, 2100 to 3400 rpm; boost target and duty unchanged.
-* **Half the tip-in timing pull (629):** 4 to 8° more timing for a moment after a quick press, in every gear. Look at FBKC in the second after a press at 2400 to 3200 rpm; more throttle acts there too.
+* **Half the tip-in timing pull (629):** 4 to 8° more timing for a moment after a quick press, in every gear. Look at FBKC in the second after a press at 2400 to 3200 rpm; more throttle acts there too. From about 10 % pedal there is no pull at all (699).
 * **Cold air (630):** at 30 to 50 °F the injectors are over 100 % open from 5600 rpm, as with 20.19e. Off the pedal by 5200 rpm in winter.
 * **Cold day, part pedal (631):** up to 23.1° in the added zone, about the most ever logged there. Warm air takes 1.5 to 3° off, so test it in cool air.
 * **Knock in the added zone (632)** shows as FLKC −1.0 for about 3 s; FBKC stays 0.
