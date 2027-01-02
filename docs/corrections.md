@@ -15631,3 +15631,15 @@ Trace: `disassembly/analysis/second_read_knock_answer_trace.txt`. Checks: `scrip
 * **IAM never left 1.0** in 4.8 million rows, apart from two damaged rows.
 * **While IAM is being learned** a knock shows as −1.05 in FBKC and is gone in the next passes. No log has such a step.
 * **Old notes corrected:** IAM is written by `0x045BFE` and `0x045B44`; one knock flag does not move FBKC and FLKC at the same time.
+
+---
+
+## 904. The list of terms in logged timing is complete: 27 cells found by a blind search, the same as published; the sum matches 282,400 steady log rows — **CAR LOGS; ANSWERS plan row 704; CONFIRMS items 128, 481 and 524; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_timing_sum_trace.txt`. Checks: `scripts/trace/second_read_timing_sum.py` (10, all PASS).
+
+* **Nothing is missing:** every 4-byte cell of working memory was raised by 1.0 in turn. Only the published terms move the timing, each once and with the published sign.
+* **In the logs:** base map + coolant + intake air + knock-advance table × IAM + FBKC + FLKC is the logged timing, middle difference 0.00°, 90 % within ±0.4° (the log itself has steps of 0.5°).
+* **The knock-advance table is worth 5.26°** under load in the logs and the intake air term 1.6° in warm air. A base map cell alone never matches.
+* **The per-gear tables do nothing:** their factor `0x0D2D48` is 0.0 in stock, 20.11, 20.19c, e and g.
+* **Not searched:** flag bytes that choose idle, overrun or test mode. Rows with changing rpm, load or pedal were left out.
