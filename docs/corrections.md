@@ -16201,3 +16201,30 @@ Trace: `disassembly/analysis/timing_knock_number_names_trace.txt`. Emulation: `s
   - `knock_probe_weight_ramp`: `0x0D2E50` (8100 rpm, always under) for rpm
 - **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
 - **Lever:** none found. No number here has been tried on the car.
+
+---
+
+## 867. 329 single numbers of open loop, idle fuel and the fuel cuts have a name; 20 of them are limits no real reading reaches (row 667)
+
+Trace: `disassembly/analysis/open_loop_cut_number_names_trace.txt`. Emulation: `scripts/trace/emu_open_loop_cut_number_names.py` (3 checks, all PASS).
+
+- **Where:** the code at 0x036000 to 0x03FFFF. The page `docs/constants/open-loop-and-cuts.md` now shows the name beside each number.
+- **How sure:** each label ends with how it was checked. "Read from the bytes only" means the use is certain and the effect was not seen.
+- **Limits no real reading reaches** (longest lists shortened):
+  - `iat_ect_soak_filter_start`: `0x0CC308` (200 C, always under) for intake air temp
+  - `iat_ect_soak_filter_start`: `0x0CC30C` (-200 C, never under) for coolant
+  - `idle_correction_permission_dead`: `0x0CC360` (0 km/h, never under) for speed
+  - `post_cut_fuel_calc`: `0x0CC40C` (0 km/h, never under) for speed
+  - `plate_window_by_air_update`: `0x0CC42C` (0 rpm, never under) for rpm
+  - `cl_limit_flags_off`: `0x0CC484` (0 g/s, never under) for airflow
+  - `resume_rpm_threshold_with_adders`: `0x0CC4D0` (10000 rpm, always under) for rpm
+  - `rpm_banded_count_threshold_ladder`: `0x0CC4F8` (500 km/h, always under) for speed
+  - `speed_limit_check`: `0x0CC530` (10000 rpm, always under) for rpm
+  - `high_load_check`: `0x0CC614` (4.9 g/rev, always under), `0x0CC618` (5 g/rev, always under) for load
+  - `high_load_check`: `0x0CC61C` (300 km/h, always under), `0x0CC620` (301 km/h, always under) for speed
+  - `ignition_timing_sum_and_clamp`: `0x0D2A20` (0 %, never under) for throttle
+  - `ignition_timing_sum_and_clamp`: `0x0D2A24` (0 km/h, never under) for speed
+  - `ignition_timing_sum_and_clamp`: `0x0D2A28` (0 rpm, never under), `0x0D2A2C` (0 rpm, never under) for rpm
+  - and 3 more routines; their labels say so
+- **Ranges used for that:** engine speed 0 to 8000, coolant -40 to 130 C, intake air -40 to 120 C, speed 0 to 270 km/h, load 0 to 4.5, battery 5 to 17 V, throttle and pedal 0 to 100 %, airflow 0 to 450 g/s, outside pressure 400 to 800 mmHg, manifold 50 to 2300 mmHg.
+- **Lever:** none found. No number here has been tried on the car.

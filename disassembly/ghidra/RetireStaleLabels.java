@@ -2914,6 +2914,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000C50E8L, "cal_evap_min_purge_flow");
         n += drop(0x000CBBD6L, "CL_Readiness_Delay_Threshold");
         n += drop(0x000CBBEFL, "CL_Phase1_Counter_Threshold");
+        n += drop(0x000CBC0BL, "AccelEnrich_Cal_A");
+        n += drop(0x000CBC0CL, "AccelEnrich_Cal_B");
         n += drop(0x000CBC66L, "OL_Hyst_SpeedCounter_Threshold");
         n += drop(0x000CBC68L, "OL_Hyst_Timer_Threshold");
         n += drop(0x000CBC6AL, "OL_DelayB_Counter_Max");
@@ -2995,6 +2997,8 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000CC3B0L, "cal_ltft_step_size");
         n += drop(0x000CC3C4L, "cal_ltft_rpm_threshold");
         n += drop(0x000CC3E8L, "AFR_Deviation_Clamp_Max");
+        n += drop(0x000CC51CL, "AccelEnrich_TipInGain");
+        n += drop(0x000CC530L, "AccelEnrich_TipOutGain");
         n += drop(0x000CC570L, "cal_torque_min_app");
         n += drop(0x000CC574L, "cal_torque_maf_upper");
         n += drop(0x000CC578L, "cal_torque_maf_max");
@@ -3063,6 +3067,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000D2982L, "cal_task37_byte_gate");
         n += drop(0x000D2995L, "KnockFlag_Count_Threshold");
         n += drop(0x000D299CL, "KnockWindow_FLKC_Count_Threshold");
+        n += drop(0x000D29AAL, "Overrun_Cutoff_Cal");
         n += drop(0x000D29AEL, "cal_Map_Switching_Cruise_Switch_Min_Delay_A");
         n += drop(0x000D29B0L, "cal_Map_Switching_Cruise_Switch_Counter_B");
         n += drop(0x000D29B2L, "cal_Map_Switching_Cruise_Switch_Min_Delay_B");
@@ -3072,6 +3077,11 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x000D2A14L, "MapSwitch_VehicleSpeedLow");
         n += drop(0x000D2A18L, "MapSwitch_VehicleSpeedHigh");
         n += drop(0x000D2A1CL, "MapSwitch_IATThreshold");
+        n += drop(0x000D2A20L, "MapSwitch_Secondary_TorqueThreshold");
+        n += drop(0x000D2A24L, "MapSwitch_Secondary_LoadThreshold");
+        n += drop(0x000D2A28L, "MapSwitch_Secondary_SpeedLow");
+        n += drop(0x000D2A2CL, "MapSwitch_Secondary_SpeedHigh");
+        n += drop(0x000D2A30L, "MapSwitch_Secondary_IATThreshold");
         n += drop(0x000D2A34L, "cal_Map_Switching_Idle_Mode_Threshold");
         n += drop(0x000D2A38L, "MapSwitch_SIDriveThreshold");
         n += drop(0x000D2A40L, "cal_Map_Switching_ECT_Cold_Threshold_Low");
@@ -9736,7 +9746,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         n += drop(0xFFFFBFFCL, "boot_marker_BFFC");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 9672 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 9682 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }
