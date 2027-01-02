@@ -17511,3 +17511,13 @@ Trace: `disassembly/analysis/curve_bumps_trace.txt`. Checks: `scripts/trace/curv
 * **No leak:** it would show as 7.3 points on the road, seen are 2.9.
 * **20.19g has the same curve** under 2.0 V.
 * **Candidate values** for 1.22 to 1.91 V are in the trace. Not built, not a proposal yet: it needs smoothing by hand. Gain is a steadier trim at idle and light load, not power.
+
+---
+
+## 1303. The drop in deep knock and lean moments after 20.18 is not the season: at equal load, air and rpm deep knock was 8.8 times as frequent before (3.8 to 26), lean about 20 times — **CAR LOGS; ANSWERS plan row 1303; SUPPORTS items 557 and 1292; 2027-01-02; SECOND READER**
+
+Trace: `disassembly/analysis/tune_or_season_trace.txt`. Checks: `scripts/trace/tune_or_season.py` (4, all PASS).
+
+* **Deep knock:** x 8.8 (3.8 to 26); in air over 80 °F alone x 11.8. It fell with 20.18a, the cam maps.
+* **Lean under load:** x 20 (1.7 to 191). It fell between 20.17a and 20.18.
+* **Not split:** in that second step a leak and the PCV valve were fixed at the same time as the airflow and load tables changed.
