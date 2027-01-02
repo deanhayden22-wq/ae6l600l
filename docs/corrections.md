@@ -16849,6 +16849,8 @@ Trace: `disassembly/analysis/trims_against_code_limits_trace.txt`. Script: `scri
 
 ## 742. P219A, the code for one bad cylinder, cannot come in the tune: switching off the rear trim switched it off too — **ANSWERS plan row 547; ADDS to items 343 and 513; 2027-01-02; SINGLE READER; EMULATION**
 
+> **One more effect of the rear trim at 0:** a start protection, item 761.
+
 > **Others like it?** None found: item 750.
 
 Trace: `disassembly/analysis/one_cylinder_code_trace.txt`. Check: `scripts/trace/one_cylinder_code.py` (PASS).
@@ -17106,3 +17108,14 @@ Trace: `disassembly/analysis/learned_idle_air_trace.txt`. Script: `scripts/trace
 * **`0xFFFF8A14`:** −0.6 with 1 and with 1.5 g/s, 0 with 2.5 g/s. The throttle at equal airflow says more (item 752).
 * **After a repair** nothing has to be cleared for the idle: it finds its place within 20 s.
 * **Test by hand:** pinch the suspected hose at warm idle. If that is the path, the speed dips by 100 to 200 rpm for a moment and the throttle goes up from 2 towards 4 %.
+
+---
+
+## 761. The rear trim at 0 also switches off a start protection: a too rich, misfiring engine no longer loses its after-start fuel — **ANSWERS plan row 566; ADDS to items 513 and 742; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/rear_trim_at_zero_trace.txt`. Check: `scripts/trace/rear_trim_at_zero.py` (PASS).
+
+* **Stock:** learned fuel at −9 % or lower, 18 misfires soon after the start and the slow rear trim at −0.009 or lower set byte `0xFFFF7C18`. Three start fuel additions then run down.
+* **Tune:** the trim is always 0, so the byte stays 0, even with −25 % and any number of misfires.
+* **When it would matter:** only with learned fuel at −9 % or lower. The logs are far from that (item 741). After an injector or fuel change it could be: then a rich, misfiring cold start does not help itself.
+* **All other readers:** P219A (item 742), P2096 / P2097 (off), P2195 / P2196 (still work), scan-tool values.
