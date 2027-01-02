@@ -1029,11 +1029,11 @@ the journal on another model. About 3 hours.
 | 1273 | ✓ **Is an airflow edit for idle worth making?** — done 2027-01-02 (batch 103) | items 1263, 1268 to 1270 | item 1269: no: closed loop holds idle and the cause is not known |
 | 1274 | ✓ **Do the four lines still fit together at the end of the night?** — done 2027-01-02 (batch 103) | `scripts/check_lines.py`, `scripts/trace/names_that_clash.py` | item 1275: numbers, rows and files fit; only names clash |
 | 1275 | ✓ **Do the checks of batch 103 pass together, and do the pages agree?** — done 2027-01-02 (batch 103) | `scripts/trace/run_checks.py`, `docs/findings-for-the-tune.md` | item 1275: 7 scripts pass; lines for CLAUDE.md listed |
-| 1292 | **What in a log means stop and look, and can a script find it?** (batch 105) | limits of `docs/next-steps-with-the-car.md`, items 358, 545 | `scripts/alarms.py`: boost, knock, learning, lean, duty, heat |
-| 1293 | **How often did that happen in 2026?** (batch 105) | all logs of 20.15 to 20.19f | hits an hour by kind and tune group |
-| 1294 | **Does the one command show it first?** (batch 105) | `scripts/after_a_drive.py` | yes, above everything else |
-| 1295 | **Does each alarm fire when it should, and only then?** (batch 105) | a calm log made by rule, each one put in and just missed | six of six, none false |
-| 1296 | **Was the boost of 8-8 over its target?** (batch 105) | `docs/tune-state.md`, the target of 20.19c | over target or as asked |
+| 1292 | ✓ **What in a log means stop and look, and can a script find it?** — done 2027-01-02 (batch 105) | limits of `docs/next-steps-with-the-car.md`, items 358, 545 | item 1292: yes: six alarms, shown first by `after_a_drive.py` |
+| 1293 | ✓ **How often did that happen in 2026?** — done 2027-01-02 (batch 105) | all logs of 20.15 to 20.19f | item 1292: since 20.18a knock 0.3 and lean 0.2 an hour; before 3.6 and 4.2 |
+| 1294 | ✓ **Does the one command show it first?** — done 2027-01-02 (batch 105) | `scripts/after_a_drive.py` | item 1292: yes, first |
+| 1295 | ✓ **Does each alarm fire when it should, and only then?** — done 2027-01-02 (batch 105) | a calm log made by rule, each one put in and just missed | item 1292: six of six, none false |
+| 1296 | ✓ **Was the boost of 8-8 over its target?** — done 2027-01-02 (batch 105) | `docs/tune-state.md`, the target of 20.19c | item 1292: as asked: that tune asked for about 22 psi |
 | 1297 | **Does the first-drive page name the alarms?** (batch 105) | `docs/first-drives-20.19g.md` | one line |
 | 1298 | **Do the four lines still fit together?** (batch 105) | `scripts/check_lines.py` | clashes, or none |
 | 1299 | **Do the checks of batch 105 pass together?** (batch 105) | `scripts/trace/run_checks.py` | one line that says what was run and passed |

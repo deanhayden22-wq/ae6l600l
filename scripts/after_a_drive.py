@@ -4,11 +4,11 @@
     python3 scripts/after_a_drive.py "logs/<folder>"            short answer, then everything
     python3 scripts/after_a_drive.py "logs/<folder>" --short    the short answer only
 
-Runs check_19g.py (is every edit in and does it act), check_car.py (is the car in order), score_log.py (knock by zone), knock_or_noise.py and which_cylinder.py (need the knock channels of logs/logcfg.txt), and looks at the warm idle itself
+Runs check_19g.py (is every edit in and does it act), check_car.py (is the car in order), score_log.py (knock by zone), knock_or_noise.py and which_cylinder.py (need the knock channels of logs/logcfg.txt), alarms.py (what means stop and look, item 1292), and looks at the warm idle itself
 (items 1258 and 1263: airflow under 4.35 g/s = air conditioning off).  Logs are only read.  Plan row 1276, item 1276.
 """
 import csv, glob, os, re, statistics as st, subprocess, sys
-H = os.path.dirname(os.path.abspath(__file__)); RUN = ('check_19g', 'check_car', 'score_log', 'knock_or_noise', 'which_cylinder')
+H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H]; RUN = ('check_19g', 'check_car', 'score_log', 'knock_or_noise', 'which_cylinder')
 WANT = (('timing', 11.9, 1.0), ('airflow', 3.77, .3), ('plate', 1.98, .6), ('trim', 1.6, 4.5))   # 20.19e, air conditioning off, item 1263; the width is the middle 80 of 100, rounded up
 
 
@@ -58,6 +58,7 @@ def main(a):
         r = subprocess.run([sys.executable, os.path.join(H, n + '.py'), *L], capture_output=True, text=True); O[n] = (r.stdout + r.stderr).rstrip()
         if 'Traceback' in r.stderr: bad.append(n)
     g = O['check_19g'].splitlines(); s = O['score_log'].splitlines(); print(f'SHORT, {len(F)} log files'); pick = lambda w: [x.split('  ->  ')[0].split(',')[0].split(':')[0].strip() for x in g if re.search(r'->  ' + w, x)]
+    import alarms; print('\n'.join('  ' + x for x in alarms.lines(F)))
     for l in g:
         if re.match(r'1 ', l): print('  tune: ' + l[3:])
     print('  edits as forecast: ' + ('; '.join(pick('AS FORECAST')) or 'none')); print('  edits not seen: ' + ('; '.join(x for x in pick('(?!AS FORECAST|too few)')) or 'none')); print('  too few rows for: ' + ('; '.join(pick('too few')) or 'none'))

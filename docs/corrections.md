@@ -17425,3 +17425,14 @@ Trace: `disassembly/analysis/batch_103_checks_trace.txt`. Checks: `scripts/trace
 * **Run:** 7 scripts, all pass.
 * **`CLAUDE.md`, for the owner:** window B acts after a cold start (items 1240, 1244); only `0xFFFF65C0` still needs its log, `[65D0]` is the clutch (item 901). Not edited here.
 * **The four lines** fit together; only names clash (item 1264).
+
+---
+
+## 1292. `scripts/alarms.py` lists what means stop and look; in 42 hours since 20.18a it finds 0.3 knocks and 0.2 lean moments an hour, against 3.6 and 4.2 before — **TOOL AND CAR LOGS; ANSWERS plan rows 1292 to 1296; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/alarms_in_logs_trace.txt`. Checks: `scripts/trace/alarms_check.py` (3, all PASS).
+
+* **Six alarms:** boost over 20 psi, deep knock, learning under 1.0, lean under load, duty off under boost, coolant over 225 °F. `after_a_drive.py` shows them first.
+* **20.18a to 20.19f (42 h):** knock 0.3 and lean 0.2 an hour. **20.15 to 20.18 (10 h):** 3.6 and 4.2.
+* **Boost twice,** both in one pull on 8-8 in 20.19c, as that tune asked. From 20.19e on 18.3 psi is asked.
+* **Limits** come from the pages or were chosen here; they are not the ECU's.
