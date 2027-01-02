@@ -1,0 +1,78 @@
+====================================================================================================================
+KNOCK AT EVERY FIRING OF ONE CYLINDER: THE ECU ENDS WITH NO TIMING TAKEN OUT AND THE KNOCK GOES ON
+====================================================================================================================
+Date           : 2027-01-02 (batch 111, row 1900, corrections item 1790)
+Reference bin  : rom/AE5L600L 20g rev 20.19e.bin  (md5 8218227088515ae8565b136be6377e73)
+Method         : scripts/trace/steady_weak_knock.py (3 checks, ALL PASS; default 15 s of 4 cases, `all` = 28 cases of 30 s).  The whole program at a steady 3500 rpm.  Its knock flag comes from the ROM's own detector
+                 (0x043782) fed with a made-up signal; the knock gets weaker as timing is taken out and is gone at the number of degrees given.
+Builds on      : item 1735 (lasting knock is flagged 0.1 to 0.7 s; branch lasting-knock-2027-01-02), 1773 (what a loud cylinder looks like in a log), 473 (steps and way back)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1900): does the ECU end at a timing where the cylinder is quiet, or does timing come back while it knocks on?
+
+  TIMING COMES BACK.  Knock at every firing of one cylinder, or of all four: one to three flags at the start, then none.  After that FBKC and FLKC go back to 0, IAM stays at 1, and the cylinder
+  knocks on for the rest of the 30 s with 0 degrees taken out.  True for knock 4 and 8 times the normal signal, for 2 and 5 degrees needed, at load 2.0 and 1.2.
+  KNOCK AT EVERY THIRD FIRING of one cylinder stays visible, but the answer is too small: 1.1 to 3.3 degrees on average where 2 or 5 are needed.
+  CONTROL     when the ECU is told of every knock it settles at 2.5 to 2.6 (2 needed) and 5.5 to 5.8 (5 needed).  So the steps and the way back are right; what fails is the detector.
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  as run with `all` (28 cases)
+  load, who knocks, how loud, degrees needed | degrees out, mean (least to most) over the last two thirds | flags, knocking firings | FBKC, FLKC, IAM at the end | learned cells
+     2.0 told, one cylinder    x4 2 |  2.45 (1.8 to 2.9) |   13,   13 | (0.0, -2.88, 1.0) | {22: -2.88}
+     2.0 told, one cylinder    x4 5 |  5.47 (4.8 to 6.0) |   18,   18 | (0.0, -0.1, 0.062) | {22: -0.1}
+     2.0 one cylinder          x4 2 |  0.00 (0.0 to 0.0) |    1,  875 | (0.0, 0.0, 1.0) | {}
+     2.0 one cylinder          x4 5 |  0.00 (0.0 to 0.0) |    2,  875 | (0.0, 0.0, 1.0) | {}
+     2.0 one cylinder          x8 2 |  0.00 (0.0 to 0.0) |    1,  875 | (0.0, 0.0, 1.0) | {}
+     2.0 one cylinder          x8 5 |  0.00 (0.0 to 0.0) |    3,  875 | (0.0, 0.0, 1.0) | {}
+     2.0 one cylinder, 1 in 3  x4 2 |  1.10 (0.3 to 1.8) |   10,  308 | (0.0, -0.6, 1.0) | {22: -0.6}
+     2.0 one cylinder, 1 in 3  x4 5 |  2.36 (0.8 to 3.6) |   11,  308 | (0.0, -1.61, 1.0) | {22: -1.61}
+     2.0 one cylinder, 1 in 3  x8 2 |  1.42 (0.6 to 2.1) |   10,  295 | (0.0, -0.85, 1.0) | {22: -0.85}
+     2.0 one cylinder, 1 in 3  x8 5 |  3.11 (1.3 to 4.0) |   16,  308 | (0.0, -0.53, 0.562) | {22: -0.53}
+     2.0 all                   x4 2 |  0.00 (0.0 to 0.0) |    1, 3500 | (0.0, 0.0, 1.0) | {}
+     2.0 all                   x4 5 |  0.00 (0.0 to 0.0) |    2, 3500 | (0.0, 0.0, 1.0) | {}
+     2.0 all                   x8 2 |  0.00 (0.0 to 0.0) |    2, 3415 | (0.0, 0.0, 1.0) | {}
+     2.0 all                   x8 5 |  0.00 (0.0 to 0.0) |    3, 3500 | (0.0, 0.0, 1.0) | {}
+     1.2 told, one cylinder    x4 2 |  2.62 (1.7 to 3.1) |   15,   15 | (-2.8, 0.0, 1.0) | {}
+     1.2 told, one cylinder    x4 5 |  5.78 (4.9 to 6.3) |   17,   17 | (-5.6, 0.0, 1.0) | {}
+     1.2 one cylinder          x4 2 |  0.00 (0.0 to 0.0) |    1,  875 | (0.0, 0.0, 1.0) | {}
+     1.2 one cylinder          x4 5 |  0.00 (0.0 to 0.0) |    1,  875 | (0.0, 0.0, 1.0) | {}
+     1.2 one cylinder          x8 2 |  0.00 (0.0 to 0.0) |    1,  875 | (0.0, 0.0, 1.0) | {}
+     1.2 one cylinder          x8 5 |  0.00 (0.0 to 0.0) |    2,  875 | (0.0, 0.0, 1.0) | {}
+     1.2 one cylinder, 1 in 3  x4 2 |  1.13 (0.0 to 2.1) |   13,  287 | (-1.05, 0.0, 1.0) | {}
+     1.2 one cylinder, 1 in 3  x4 5 |  2.36 (1.0 to 3.8) |   13,  308 | (-1.75, 0.0, 1.0) | {}
+     1.2 one cylinder, 1 in 3  x8 2 |  1.43 (0.3 to 2.4) |   13,  259 | (-1.05, 0.0, 1.0) | {}
+     1.2 one cylinder, 1 in 3  x8 5 |  3.31 (2.1 to 4.5) |   14,  308 | (-3.15, 0.0, 1.0) | {}
+     1.2 all                   x4 2 |  0.00 (0.0 to 0.0) |    1, 3500 | (0.0, 0.0, 1.0) | {}
+     1.2 all                   x4 5 |  0.00 (0.0 to 0.0) |    2, 3500 | (0.0, 0.0, 1.0) | {}
+     1.2 all                   x8 2 |  0.00 (0.0 to 0.0) |    1, 3500 | (0.0, 0.0, 1.0) | {}
+     1.2 all                   x8 5 |  0.00 (0.0 to 0.0) |    2, 3500 | (0.0, 0.0, 1.0) | {}
+  
+  as run by default, with the checks
+  load, who knocks, how loud, degrees needed | degrees out, mean (least to most) over the last two thirds | flags, knocking firings | FBKC, FLKC, IAM at the end | learned cells
+     2.0 told, one cylinder    x4 5 |  5.57 (5.0 to 6.0) |   13,   13 | (0.0, -0.3, 0.062) | {22: -0.3}
+     2.0 one cylinder          x4 5 |  0.03 (0.0 to 0.5) |    2,  438 | (0.0, 0.0, 1.0) | {}
+     2.0 one cylinder, 1 in 3  x4 5 |  1.78 (0.8 to 2.6) |    7,  152 | (0.0, -2.32, 1.0) | {22: -2.32}
+     2.0 all                   x4 5 |  0.03 (0.0 to 0.5) |    2, 1750 | (0.0, 0.0, 1.0) | {}
+  K1 PASS told of every knock: at least what is needed is taken out
+  K2 PASS steady knock in one cylinder or all: under a third of what is needed is taken out, and the knock goes on
+  K3 PASS every third firing of one cylinder: more, but still less than needed
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * The threshold is made from each cylinder's own past firings (item 148).  Knock that is always there becomes the normal level.
+  * FBKC 0, FLKC 0 and IAM 1 do not prove a quiet engine.  They prove that nothing CHANGED.
+  * In a pull the same: item 1735 ran the detector alone with 500 rpm more every second, and knock at every firing was flagged for 0.1 to 0.3 s only.  The first text of this page said the gap was steady running
+    only; that was wrong.
+  * What shows it: KnkThr by KnkCyl at like rpm, 40 counts or more above that cylinder's usual value (item 1773).  Both are in logs/logcfg.txt.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * The knock signal and the way it falls with timing are made up.  Whether this engine ever knocks at every firing in steady running is not known; no log has the channels yet.
+  * One speed (3500 rpm), two loads, 30 s.
+  * IAM 0.06 to 0.56 in some lines at load 2.0 comes from big learned steps in one cell, as on the car after repeated knock.

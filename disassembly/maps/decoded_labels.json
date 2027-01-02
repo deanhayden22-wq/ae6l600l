@@ -107336,9 +107336,9 @@
    "address": "0xFFFFA188",
    "kind": "ram",
    "name": "misfire_mon_cylinder_bits_A188",
-   "comment": "u8: one bit per cylinder, set and cleared by the misfire count routines 0x0792A2 and 0x076164; read by 0x079108. (item 1145)",
-   "trace": "disassembly/analysis/blind_faults_trace.txt",
-   "item": 1145,
+   "comment": "u8: bits 0..3 = cylinder 1, 3, 2, 4: this misfire was already counted by test B or C (0x0792A2), so test A (0x079108) one firing later leaves it out; gone one cycle later; cleared by 0x076164. (items 1145, 1785)",
+   "trace": "disassembly/analysis/misfire_counted_once_trace.txt",
+   "item": 1785,
    "cluster": "blind_faults",
    "decoded_name": "misfire_mon_cylinder_bits_A188"
   },

@@ -1,0 +1,72 @@
+====================================================================================================================
+THE LOGGED CAM IS AS FAST IN DECEMBER AS IN MAY: THE FASTEST QUARTER OF ITS RISES IS 37 TO 53 DEGREES PER SECOND IN EVERY FOLDER
+====================================================================================================================
+Date           : 2027-01-02 (batch 111, row 1902, corrections item 1780)
+Source         : 125 car logs, 28 May to 31 December 2026, column avcs (the measured angle of one cam, item 204).  No ROM code is run here.
+Method         : scripts/trace/cam_rise_in_logs.py (3 checks, ALL PASS, about a minute).  A rise counts when the pedal went from closed to over 12 % just before, coolant 60 C
+                 and more; speed = from 3 to 12 degrees.
+Builds on      : items 912 (how the cam follows) and 1730 (a slow cam sets no code; branch slow-cam-2027-01-02)
+
+====================================================================================================================
+ANSWER
+====================================================================================================================
+THE QUESTION (row 1902): how fast does this car's cam rise, by coolant and engine speed, and is it getting slower?
+
+  NOT SLOWER.  Fastest quarter of the rises: 50, 52, 48 degrees per second in the first three folders, 53, 52, 52 in the last three.  Lowest folder 37 (16 rises only).
+  COOLANT      60 to 70 C: 35.   70 to 80: 42.   80 to 90: 48.   90 and more: 50.  Barely warm oil makes the cam about a third slower.
+  ENGINE SPEED middle value 37 to 41 from 2000 to 3500 rpm.  Under 2000 rpm it is lower (21).
+  TO WATCH     in a normal warm drive with 15 rises or more the fastest quarter should be over 35.  Under 25 in a whole drive: the cam has become slow (inferred).
+
+====================================================================================================================
+OBSERVED
+====================================================================================================================
+  125 logs, 99 with rises, 2109 rises
+  by rpm: {1000: (10, 70), 1500: (21, 364), 2000: (41, 560), 2500: (37, 532), 3000: (37, 401), 3500: (32, 138), 4000: (41, 37), 4500: (29, 6)}
+  by coolant C: {60: (28, 13), 65: (24, 32), 70: (30, 40), 75: (32, 137), 80: (37, 1047), 85: (32, 599), 90: (37, 213), 95: (35, 28), 100: (0, 0), 105: (0, 0)}
+     5-28 20.15                                     153 rises, middle   41, fastest quarter over   50, slowest tenth under   15
+     5-30 20.16                                      73 rises, middle   41, fastest quarter over   52, slowest tenth under   13
+     6-3 20.17                                       28 rises, middle   41, fastest quarter over   48, slowest tenth under   20
+     6-5 20.17a                                      16 rises, middle   33, fastest quarter over   37, slowest tenth under   24
+     6-13 17a leak fix                               59 rises, middle   35, fastest quarter over   45, slowest tenth under   17
+     6-15                                            20 rises, middle   36, fastest quarter over   45, slowest tenth under   16
+     7-12 20.18                                     232 rises, middle   40, fastest quarter over   48, slowest tenth under   17
+     7-15 20.18a                                     35 rises, middle   32, fastest quarter over   38, slowest tenth under    7
+     7-16 20.18a                                     14 rises, middle   28, fastest quarter over   45, slowest tenth under   14
+     7-17 20.18a                                     86 rises, middle   41, fastest quarter over   50, slowest tenth under    7
+     7-17 2 20.18a                                   86 rises, middle   28, fastest quarter over   42, slowest tenth under    7
+     7-18 20.18a                                    147 rises, middle   32, fastest quarter over   47, slowest tenth under    7
+     7-19 20.19                                     115 rises, middle   28, fastest quarter over   45, slowest tenth under    7
+     7-26 20.19b                                     72 rises, middle   31, fastest quarter over   41, slowest tenth under    7
+     7-29 20.19c                                     16 rises, middle   35, fastest quarter over   45, slowest tenth under    9
+     8-2 20.19c                                     194 rises, middle   30, fastest quarter over   48, slowest tenth under    7
+     8-4 20.19c                                      21 rises, middle   35, fastest quarter over   41, slowest tenth under    6
+     8-4 2 20.19c                                    80 rises, middle   35, fastest quarter over   50, slowest tenth under    7
+     8-8 20.19c                                      80 rises, middle   37, fastest quarter over   50, slowest tenth under    8
+     8-14 weekend 20.19c                            141 rises, middle   35, fastest quarter over   45, slowest tenth under    7
+     8-22 20.19c                                     67 rises, middle   32, fastest quarter over   42, slowest tenth under    7
+     11-20 20.19c                                    81 rises, middle   34, fastest quarter over   45, slowest tenth under    8
+     11-24 20.19e                                    32 rises, middle   25, fastest quarter over   41, slowest tenth under   15
+     11-28 20.19e                                    72 rises, middle   37, fastest quarter over   53, slowest tenth under    8
+     12-9 20.19e                                    151 rises, middle   44, fastest quarter over   52, slowest tenth under    8
+     12-31 20.19f                                    38 rises, middle   42, fastest quarter over   52, slowest tenth under   19
+     coolant 60 C and up, by rpm: {1500: (31, 24), 2000: (32, 23), 2500: (30, 16), 3000: (24, 15), 3500: (12, 6)}
+     coolant 75 C and up, by rpm: {1500: (38, 20), 2000: (38, 37), 2500: (35, 34), 3000: (28, 23), 3500: (25, 15)}
+     coolant 80 C and up, by rpm: {1500: (27, 153), 2000: (41, 284), 2500: (41, 271), 3000: (38, 216), 3500: (33, 72)}
+     coolant 85 C and up, by rpm: {1500: (12, 113), 2000: (42, 148), 2500: (32, 157), 3000: (37, 108), 3500: (38, 36)}
+     coolant 90 C and up, by rpm: {1500: (17, 50), 2000: (42, 61), 2500: (45, 47), 3000: (37, 36), 3500: (32, 8)}
+  R1 PASS fastest quarter by folder: 37 to 53
+  R2 PASS first three folders [50, 52, 48], last three [53, 52, 52]
+  R3 PASS fastest quarter by coolant, C: 60 to 70: 35, 70 to 80: 42, 80 to 90: 48, 90 to 100: 50
+
+====================================================================================================================
+READING IT
+====================================================================================================================
+  * The middle value (25 to 44) says little: many rises are slow because the map itself rises slowly.  The fastest quarter shows what the cam can do.
+  * Under 2000 rpm both the low oil pressure and the small map values can be the reason; that was not separated.
+  * Put to use: python3 scripts/trace/cam_rise_in_logs.py prints a new folder as one more line.
+
+====================================================================================================================
+LIMITS
+====================================================================================================================
+  * One cam only.  The other one shows itself through the 1.5 s drop-out (item 140), from about 2 degrees per second down.
+  * Oil temperature is not logged; coolant stands for it.  The logs have no steady sample rate, so a single rise is good to about 20 %.

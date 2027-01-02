@@ -63258,8 +63258,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "count. Written by 0x076164, 0x078692. (item 840) Trace: misfire_catalyst_helper_cells_trace.txt "
             + "(corrections item 840).");
         count += labelComment(0xFFFFA188L, "misfire_mon_cylinder_bits_A188",
-            "[TRACED] u8: one bit per cylinder, set and cleared by the misfire count routines 0x0792A2 and "
-            + "0x076164; read by 0x079108. (item 1145) Trace: blind_faults_trace.txt (corrections item 1145).");
+            "[TRACED] u8: bits 0..3 = cylinder 1, 3, 2, 4: this misfire was already counted by test B or C "
+            + "(0x0792A2), so test A (0x079108) one firing later leaves it out; gone one cycle later; cleared "
+            + "by 0x076164. (items 1145, 1785) Trace: misfire_counted_once_trace.txt (corrections item 1785).");
         count += labelComment(0xFFFFA189L, "misfire_rule_A_allowed",
             "[TRACED] u8: 1 = the S2 test against [9A1C] / [9A20] may flag a firing. Always 1: switch byte "
             + "0xC4776 is 0. Written by 0x076164, 0x0778E4. (item 813) Trace: misfire_cells_trace.txt "

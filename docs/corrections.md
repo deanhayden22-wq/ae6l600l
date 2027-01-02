@@ -21477,7 +21477,7 @@ Trace: `disassembly/analysis/faults_read_points_trace.txt`. Checks: `scripts/tra
 * **Brake contacts (`0x06CE8A`):** eight bad stops in one run set `[24A4]` and keep cruise off, but only if the silent contact never moves. A brake switch that fails now and then is not found.
 * **Front sensor test:** 7.5 s on, 7.5 s off, by itself.
 * **Crank learning, falling and rising time, coil test:** all three hold as read.
-* Not run: `[A188]`. No tune number is involved.
+* `[A188]` was run later: item 1785. No tune number is involved.
 
 ---
 
@@ -22409,3 +22409,109 @@ Trace: `disassembly/analysis/joined_lines_pass_trace.txt`. Tools: `scripts/join_
 * **What failed:** `emu_claude_md.py` and `emu_tune_edits.py` had gaps and are mended. `emu_names_for_traced_functions.py` and `emu_old_names_in_notes.py` only ask for old wording and are left.
 * **Doubled numbers:** 1300, 1301, 1602, 1604, 1611, 1707, 1723, 1729, 1742 and 1790 on different lines, and 38 in main. Name the branch with the number until the lines are joined. Eight plan rows were answered twice.
 * **Not run on the joined copy:** the standard list of `run_checks.py`, `emu_stock_tip_in.py` to its end, and four more named in the trace.
+---
+
+## 1780. The logged cam is as fast in December as in May: the fastest quarter of its rises is 37 to 53 degrees per second in every folder — **CAR LOGS; ANSWERS plan row 1902; ADDS to items 912 and 1730; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/cam_rise_over_a_year_trace.txt`. Script: `scripts/trace/cam_rise_in_logs.py` (3 checks, ALL PASS).
+
+| Coolant, °C | 60 to 70 | 70 to 80 | 80 to 90 | 90 and more |
+|---|---|---|---|---|
+| Fastest quarter of the rises over, degrees per second | 35 | 42 | 48 | 50 |
+
+* **Not slower:** 50, 52, 48 in the first three folders (May, June), 53, 52, 52 in the last three (November, December). 2,109 rises after a pedal press.
+* **To watch:** no code comes for a slow cam (item 1730). In a normal warm drive this number should be over 35; under 25 means a slow cam (inferred). The script prints a new folder as one more line.
+
+Why rises under 2000 rpm are slower: item 1815. One cam only.
+
+---
+
+## 1785. Byte `[A188]` keeps one misfire from being counted twice; its bits are cylinder 1, 3, 2, 4 — **ANSWERS plan row 1904; CLOSES "Not run: `[A188]`"; CONFIRMS items 322 and 1158; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/misfire_counted_once_trace.txt`. Script: `scripts/trace/misfire_counted_once.py` (6 checks, ALL PASS).
+
+* **How:** `0x0792A2` counts what tests B and C found and sets the cylinder's bit. `0x079108` counts test A one firing later and leaves a cylinder out whose bit is set. A cycle later the bit is gone.
+* **Without it** the same misfire counts twice.
+* **So** `[9FD1]` to `[9FD4]` are true numbers of misfires of cylinders 1 to 4. No tune number is involved.
+
+---
+
+## 1788. In the front oxygen sensor test the car's AFC swings 3 % either side of where it was and AFL stands still; it takes 0.6 % of the time — **CAR LOGS; ANSWERS plan row 1903; CONFIRMS items 254, 1142 and 1706 on the car; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/front_test_fuel_in_logs_trace.txt`. Script: `scripts/trace/front_test_fuel_in_logs.py` (4 checks, ALL PASS).
+
+* **How often:** 426 tests in 103 hours; 110 of 156 logs hold one, mostly one to three.
+* **Where:** 2070 to 3310 rpm, 35 to 82 mph. Longest 14.5 s.
+* **AFC:** a square wave of 6.2 points, half a second each side, round the AFC of just before (0.8 points off). The middle then moves by over 2 points in 42 % of the tests.
+* **AFL:** the same before, in and after it.
+* **Reading a log:** AFC jumping 6 points every half second in a cruise is this test, not hunting, a leak or a MAF error. Leave those rows out when looking at one MAF cell in a short log.
+
+The whole program had been run before (item 1137), and how often the test runs and how quick the sensor is had been read from the logs (item 1142). Not separated: why AFL moves in one test of ten.
+
+---
+
+## 1790. With knock at every firing the ECU ends with no timing taken out and the knock goes on; FBKC 0 and IAM 1 do not prove a quiet engine — **ANSWERS plan row 1900; ADDS to item 1735; 2027-01-02; SINGLE READER; EMULATION WITH A MADE-UP KNOCK SIGNAL**
+
+Trace: `disassembly/analysis/steady_weak_knock_trace.txt`. Script: `scripts/trace/steady_weak_knock.py` (3 checks, ALL PASS).
+
+| 3500 rpm, 30 s, knock gone at 5° less timing | Flags | Degrees taken out, average |
+|---|---|---|
+| ECU told of every knock (control) | 17 to 18 | 5.5 to 5.8 |
+| One cylinder, every firing | 1 to 3 | 0 |
+| All four, every firing | 2 to 3 | 0 |
+| One cylinder, one firing in three | 11 to 16 | 2.4 to 3.3 |
+
+* **Why:** the threshold is made from each cylinder's own past firings. Knock that is always there becomes its normal level (items 148, 1735).
+* **The steps and the way back are right**, as the control shows. Only the detector goes quiet.
+* **In a pull too:** with the detector alone at rising rpm the flags also stop after 0.1 to 0.3 s (item 1735, 500 rpm per second). The timing answer was run at steady rpm only. ~~The gap is steady running.~~
+* **To see it in a log:** KnkThr by KnkCyl at like rpm, 40 counts or more above that cylinder's usual value (item 1773). Both are in `logs/logcfg.txt`.
+
+Not known: whether this engine ever does it. No log holds these channels yet.
+
+---
+
+## 1800. The nine check scripts of batch 111 pass together; two rows were done twice and agree; item number 1790 stands for two texts — **ANSWERS plan row 1907; CORRECTS item 1790 (steady knock) in one sentence; 2027-01-02; CHECK OF THE SCRIPTS**
+
+Trace: `disassembly/analysis/batch_111_checks_trace.txt`.
+
+* **All nine pass,** four of this line and five of five other lines.
+* **Done twice without knowing:** rows 1903 (items 1788, 1791) and 1906 (items 1773, 1786). They agree. Only item 1786 finds P0011 with a slow cam and pulls in a row.
+* **Two items carry the number 1790:** steady knock on `steady-weak-knock-2027-01-02`, the script for a loud cylinder on `loud-cylinder-check-2027-01-02`. Name the branch with it until the lines are joined.
+* **Corrected:** lasting knock goes quiet in a pull as fast as in steady running.
+
+---
+
+## 1815. Under 1750 rpm the cam needs 0.5 to 0.6 s for a jump that takes 0.4 s from 2000 rpm up; the ECU pushes nearly as hard, so the rest is the engine — **CAR LOGS AND EMULATION; ANSWERS plan row 1932; CLOSES the open point of item 1780; 2027-01-02; SINGLE READER**
+
+Trace: `disassembly/analysis/cam_rise_low_rpm_trace.txt`. Script: `scripts/trace/cam_rise_low_rpm.py` (3 checks, ALL PASS).
+
+| Gap closed after | 0.2 s | 0.4 s | 0.6 s |
+|---|---|---|---|
+| 1500 to 1750 rpm | 27 % | 74 % | 94 % |
+| 2000 to 2500 rpm | 43 % | 97 % | 100 % |
+
+* **945 jumps** of the target by 8° and more, warm, 20.19c, e and f.
+* **The ECU's push** over the hold duty is 4.1 % at 1625 rpm and 4.7 % from 2000, plus the same kick of 18.8 %. What is left is oil pressure (inferred).
+* **Half as fast in item 1780** was mostly slow changes of the target, not the cam.
+* **For a cam edit under 2000 rpm:** the cam follows it, up to 0.2 s later than higher up.
+* **Soon after a log starts** the cam can stand still for 1 to 4 s with the target well ahead, also warm (37 of 53 such stays; most likely its zero is not learned yet). Leave the first minute out.
+
+---
+
+## 1810. A cylinder that knocks at every firing of a pull gets one or two FBKC steps at the start and nothing at the top; in a log it looks like one single knock — **ANSWERS plan row 1930; EXTENDS items 1735 and 1790; 2027-01-02; SINGLE READER; EMULATION WITH A MADE-UP KNOCK SIGNAL**
+
+Trace: `disassembly/analysis/knock_in_a_pull_trace.txt`. Script: `scripts/trace/knock_in_a_pull.py` (4 checks, ALL PASS).
+
+| 2500 to 5500 rpm in 3 s, 5° needed | Out at 3100 to 4900 rpm | From 4900 |
+|---|---|---|
+| ECU told of every knock (control) | 5.5 to 6.2 | 5.4 to 6.0 |
+| One cylinder, every firing, from load 1.5 | 0.5 to 2.7 | 0 to 0.2 |
+| The same, already knocking under load 1 | 0 | 0 |
+| One cylinder, one firing in three | 2.1 to 4.7 | 1.6 to 3.1 |
+
+* **Nothing is learned** from knock at every firing. One firing in three leaves −2.0 in one cell.
+* **In a log:** one step of −1.4 low in a pull, then back to 0. That is also what one single knock looks like.
+* **To tell them apart:** KnkThr by KnkCyl (item 1773) or `scripts/loud_cylinder.py` on `loud-cylinder-check-2027-01-02`.
+* **No lever.** Making the detector less sensitive would make it worse.
+
+Not known: whether this engine ever knocks at every firing. Real knock usually skips firings, and that the ECU sees.
