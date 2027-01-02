@@ -16129,3 +16129,15 @@ Trace: `disassembly/analysis/fuel_at_80_mph_trace.txt`. Checks: `scripts/trace/f
 * **The work** follows one line from 65 to 95 mph within 3 %; the extra step at 80 is roads and wind.
 * **Rich running:** +7 % at 65 to 75 mph, +9 % at 80 to 85, +13 % at 90 to 95; open loop 21, 50 and 80 % of the time.
 * **20.19g:** about 19.9 mpg in place of 19.2 at 75 mph and up (worked out from its map).
+
+---
+
+## 945. 126 logged starts: all catch within 0.24 to 0.36 s (0.52 at 27 F), starter speed 180 rpm from July to November, 137 at 27 F, no stall; the first row of the ECT column can show the drive before — **CAR LOGS; ANSWERS plan row 745; HEALTH CHECK, can be repeated; CHECKS items 920, 926, 938; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/how_it_starts_trace.txt`. Checks: `scripts/trace/how_it_starts.py` (5, all PASS).
+
+* **Time to 700 rpm:** 0.24 to 0.36 s from the first row; 0.52 s at 27 °F.
+* **Starter speed:** about 180 rpm, 167 at 32 to 50 °F, 137 at 27 °F; the same from July to November.
+* **Flare:** 2,300 to 2,400 rpm cold, 2,000 hot. After 10 s: 1,500 to 1,600 up to 120 °F, 830 hot.
+* **First ECT row:** in 13 of 102 logs still the temperature of the drive before. Skip the first second.
+* **No stall** in 126 starts.

@@ -87,7 +87,7 @@ Source cells were read from the logger's own routines in the 20.19c bytes on 202
 | **MAP**, **mrp** | `[620C]` | `[620C]`, `[6210]` for dead time | Logged in 1 kPa steps, so small pressure rates are hidden |
 | **ATM** | `[689C]` | `[6898]` | Two different cells, equal within 0.06 psi in the logs (item 908) |
 | **IAT** | `[4128]` | `[6364]` | Tables see 20 C if the sensor has a fault, otherwise a copy |
-| **ECT** | `[4144]` | `[6350]` | After reaching 70 C once, tables never see less than 70 C (item 201) |
+| **ECT** | `[4144]` | `[6350]` | The first row of a log can still show the drive before: skip one second (item 945). After reaching 70 C once, tables never see less than 70 C (item 201) |
 | **Accelerator** | `[64D8]` | same | None found |
 | **MPH** | `[6600]` | `[65FC]` | Same, but 10 km/h with a speed sensor or network fault (items 388, 442) |
 | **AFR** | `[653C]` front sensor lambda, atmosphere-corrected | same | Not the wideband. Cannot read richer than 11.15; moves at most about 11 AFR/s (item 239) |
