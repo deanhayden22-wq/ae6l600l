@@ -18822,6 +18822,22 @@ Trace: `disassembly/analysis/limit_pairs_trace.txt`. Emulation: `scripts/trace/e
 
 ---
 
+## 1611. 18 RAM cells are read as signed, 16 of them in the throttle motor control; none is on a log list — **ANSWERS plan row 1603; CORRECTS the type of seven labels (items 838, 844, 1165 and the throttle integrator); 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/signed_cells_trace.txt`. Script: `scripts/trace/signed_cells.py` (5 checks, all PASS).
+
+* **Observed:** of 6748 cells of one or two bytes that are loaded somewhere, 3815 are used as unsigned. For 2902 the sign does not matter (flags, copies, counters). 33 have a signed use, and 18 of those can hold a number below 0.
+* **The 18:** the throttle motor control, `0xFFFF8D14`..`8D56` (error, parts of the command, integrator, command); byte `0xFFFF5E7E` from an automatic gearbox; byte `0xFFFF8F08`, extra fuel asked by a scan tool. Nine were seen below 0 in the runs, the other nine are inferred from their use.
+* **16 kept cam values** (`0xFFFF30E4`..`3100`, `3114`..`3130`, item 140) need the signed reading too: a logged 54936 is the limit -10600.
+* **No log is wrong:** none of the 100 RAM channels in `logs/logcfg*.txt` and the car-log list is a signed cell.
+* **If one is logged:** a 16-bit number over 32767 means that number less 65536; a byte over 127, less 256. `find_label.py --log` now says so. For the throttle motor take id `0x0FA`, which sends the duty with its sign.
+* **Labels:** `[8D2A]`, `[8D30]`, `[8D48]`, `[8D56]` are s16 and `[5E7E]` is s8. `[256A]` and `[256C]` (reset causes, item 1165) are one byte with its inverse, not 16 bit. No name changed.
+* **Not covered:** loads through an address the search did not find, and four-byte whole numbers.
+
+No lever. Nothing here needs a log.
+
+---
+
 ## 1604. 171 RAM cells have a standard logger id; of the 67 channels on the car-log list 12 have one — **ANSWERS plan row 1602; EXTENDS item 400; 2027-01-02; SINGLE READER; EMULATION ONLY**
 
 List: `docs/ssm-ids.md`, new parts "Is there an id for this cell?" (RAM cell to id) and "Channels of the car-log list that have an id". Trace: last part of `disassembly/analysis/ssm_ids_trace.txt`. Script: `scripts/trace/emu_ssm_ids.py` (8 checks, all PASS).

@@ -7,7 +7,8 @@ H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, '..', '..');
 import ram_forms as F
 import table_probe as TP
 import sh2e_emu as EM
-WORD = {0x9044, 0x40A8, 0x40AC, 0x5E58, 0x4486}                       # written byte by byte, or cleared together with a neighbour
+WORD = {0x9044, 0x40A8, 0x40AC, 0x5E58, 0x4486,                       # written byte by byte, or cleared together with a neighbour
+        0x7D0A}                                                       # a 16-bit pattern; its usual value 0x00FF only looks like 0 with its inverse (item 1611)
 
 
 def f64(rpm, before):
