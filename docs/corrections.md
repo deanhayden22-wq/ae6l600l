@@ -17136,7 +17136,7 @@ Trace: `disassembly/analysis/window_b_works_trace.txt`. Checks: `scripts/trace/e
 * **Size:** up to 4.1 degrees less retard, over 1 degree for 13.8 s. **No pedal or warm start:** no effect.
 * **No reason to change it.** It is not a knock window.
 * **Old points read:** 50 that name fuel, timing, boost or throttle; the other 49 are settled or no matter for the tune. About 180 others were not read.
-* **Log to confirm:** f32 `0xFFFF7FBC`, byte `0xFFFF85D7` in a cold start with one pedal press.
+* **Log to confirm:** not needed any more, the logged timing of old cold starts shows it (item 1244).
 
 ---
 
@@ -17156,3 +17156,13 @@ Trace: `disassembly/analysis/batch_98_checks_trace.txt`. Checks: `scripts/trace/
 
 * **Run:** 9 scripts, all pass.
 * **Pages:** `docs/knock.md`, `docs/transient-fuel.md`, `docs/findings-for-the-tune.md`.
+
+---
+
+## 1244. The car shows it: after cold starts logged timing is 0.4 degrees off the program with `0x0D29C4` = 438 and 6.0 off with 0, so the edit of 20.18 works — **CAR LOGS AND EMULATION; ANSWERS plan row 1244; CONFIRMS item 1240 on the car; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/window_b_in_logs_trace.txt`. Checks: `scripts/trace/window_b_in_logs.py` (2, all PASS).
+
+* **Where 438 and 0 differ** (17 s in seven starts): logged timing 0.4 degrees off with 438, 6.0 with 0.
+* **Clearest:** 11-20 at 104 F 0.2 against 6.8, 12-9 at 79 F 0.2 against 3.5.
+* **Three warmer starts** fit neither value and decide nothing.
