@@ -16612,3 +16612,14 @@ Trace: `disassembly/analysis/after_flash_learning_trace.txt`. Checks: `scripts/t
 * **IAM** is 1 within a minute. **FLKC** waits for a knock: 10 to 273 minutes.
 * **What is learned is small,** 0 to 4.7 %, and in closed loop AFC replaces it at once.
 * **For 20.19g:** leave out the first 10 minutes for the mixture of pulls only.
+
+---
+
+## 986. The added timing of 20.19g is hardly new ground (nearly every cell has touched it once), but the whole zone holds only 3.3 minutes of the year, all without a knock step; the test drive is still needed — **CAR LOGS AND BINS; ANSWERS plan row 788; ADDS to items 622 and 643; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/new_ground_19g_trace.txt`. Checks: `scripts/trace/new_ground_19g.py` (6, all PASS).
+
+* **Zone:** 3800 to 5200 rpm, load 1.3 to 2.0: 3.3 minutes in 52 hours, no knock step with any tune.
+* **At the timing 20.19g will give, or more:** 24 seconds in all, none over 2 seconds in a cell.
+* **The third with the most timing** (4° over the map) was as quiet as the rest. Hot air: 0.7 minutes, none.
+* **No knock in 3.3 minutes** only says less than about one a minute. Item 643 still asks for 2.5 minutes with the new tune.
