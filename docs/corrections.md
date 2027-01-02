@@ -15560,3 +15560,17 @@ Trace: `disassembly/analysis/fan_key_off_cells_trace.txt`. Emulation: `scripts/t
 * **Cam signals:** `[8DCC]`..`[8DCF]` hold the pulses expected in every six crank steps, 3, 3, 2, 2.
 
 Lever: fan temperatures `0x0D932C`..`0x0D9348` (on at 95 and 97 °C, off at 91 and 94 °C). If the fans run full with a cool engine and the A/C off, read `0xFFFF8E0F` first.
+
+---
+
+## 821. 176 more cells of boost, air conditioning and the car network have a meaning now; none of them caps torque or boost by itself, and two bytes say why a torque request is refused — **ANSWERS plan row 621; ADDS to items 126, 146, 221, 236, 270, 290, 291, 292, 339, 801, 807; REPLACES names of items 444 to 449; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/boost_network_cells_trace.txt`. Emulation: `scripts/trace/emu_boost_network_cells.py` (67 checks, all PASS).
+
+* **No cell of this group caps torque or boost by itself.** `[5CDC]` is the normal wastegate duty, inside the limit `[5CC4]`.
+* **A second duty ceiling exists and is switched off:** `[5CE0]` with its hold `[5D09]`, by byte `0x0C0BAC` = 0. Leave it at 0.
+* **Integral part of Turbo Dynamics:** `[5D0C]` is the step down, `[5D10]` the step up. Only one acts in a pass.
+* **Torque requests from other units:** `[5D9C]` and `[5D9D]` hold the reasons for a refusal. `[5FB9]` counts passes without the brake unit's frame 0x501.
+* **Sent frames:** every byte of 0x410, 0x411, 0x412, 0x600 and 0x601 is named, `[5D28]`..`[5D4E]`.
+
+Lever: none. Optional log for a torque dip with no cause in the maps: byte `0xFFFF5FB9` beside `0xFFFF5FB5` (item 221).
