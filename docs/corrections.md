@@ -17374,3 +17374,12 @@ Trace: `disassembly/analysis/four_free_channels_trace.txt`. Checks: `scripts/tra
 * **Same speed:** 69 to 75 bytes take 34.7 of the 40 ms (item 610).
 * **Copy the file** to the logging laptop after the merge.
 * **List check repaired:** three wrong item numbers in the list, and cells with several items are now read.
+
+---
+
+## 1283. The checks of batch 102 pass together; the first-drive pages name the one command — **CHECK OF THE CHECKS; ANSWERS plan rows 1279, 1282 and 1283; 2027-01-02; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/batch_102_checks_trace.txt`. Checks: `scripts/trace/run_checks.py` (8 scripts, all PASS).
+
+* **Run:** 8 scripts, all pass.
+* **Pages:** `docs/first-drives-20.19g.md`, `docs/next-steps-with-the-car.md`.

@@ -36,7 +36,7 @@ The knock cells were not logged. `logs/logcfg.txt` has them all now (item 610). 
 | Normal driving with pull-aways, a few weeks | none | FBKC, FLKC. About 3 minutes in the pull-away zone are needed |
 | Highway as it comes | none | one to two hours of cruise say something only if the gain is large |
 
-After each drive: `python scripts/score_log.py "logs/<day>" ...` with all days of one rev together. Its "before" is 20.19 to 20.19e.
+After each drive: `python3 scripts/after_a_drive.py "logs/<day>"` gives the short answer first (item 1276). For several days of one rev together: `python scripts/score_log.py "logs/<day>" ...` with all days of one rev together. Its "before" is 20.19 to 20.19e.
 
 ## 4. What the results decide
 

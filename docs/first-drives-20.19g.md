@@ -19,6 +19,14 @@ Item 996. Everything here is a forecast or comes from older logs: no log of 20.1
 
 ## Read
 
+One command for everything, short answer first (item 1276):
+
+```bash
+python3 scripts/after_a_drive.py "logs/<folder>"
+```
+
+It runs the scripts below and looks at the warm idle. Log with the `logs/logcfg.txt` of item 1277: it now has the air conditioning, throttle-closed, neutral and clutch switches, at the same speed.
+
 ```bash
 python3 scripts/check_19g.py "logs/<folder>"
 ```
