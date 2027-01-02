@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2027-01-02 02:53",
+ "generated": "2027-01-02 02:57",
  "generator": "scripts/coverage_map.py",
  "warning": "GENERATED FILE -- regenerate, never hand-edit. python scripts/coverage_map.py",
  "inputs": {
@@ -12,7 +12,7 @@
    "rom/ae5l600l.bin",
    "rom/AE5L600L 20g rev 20.19b.bin"
   ],
-  "disassembly_corpus_files": 655
+  "disassembly_corpus_files": 656
  },
  "taxonomy": [
   {
@@ -67625,7 +67625,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "7 file(s): disassembly/analysis/ol_enrichment_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/stub_tables_trace.txt ..."
+     "detail": "8 file(s): disassembly/analysis/ol_enrichment_trace.txt, disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/stub_tables_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -68079,7 +68079,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "10 file(s): disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/cruise_sensor_helper_cells_trace.txt, disassembly/analysis/fn_01FE46_trace.txt ..."
+     "detail": "11 file(s): disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/cruise_sensor_helper_cells_trace.txt, disassembly/analysis/fn_01FE46_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -90410,7 +90410,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "15 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
+     "detail": "16 file(s): disassembly/analysis/boost_control_trace.txt, disassembly/analysis/code_effects_trace.txt, disassembly/analysis/dtc_flag_bytes_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"
@@ -91855,7 +91855,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "1 file(s): disassembly/analysis/stub_shapes_a_trace.txt"
+     "detail": "2 file(s): disassembly/analysis/stub_shapes_a_trace.txt, disassembly/analysis/value_handing_routines_trace.txt"
     }
    ],
    "flag": "UNMAPPED"
@@ -102216,7 +102216,7 @@
     },
     {
      "source": "D6 disassembly corpus mentions",
-     "detail": "11 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
+     "detail": "12 file(s): disassembly/analysis/catalyst_test_start_trace.txt, disassembly/analysis/code_snapshots_trace.txt, disassembly/analysis/inspection_readiness_trace.txt ..."
     }
    ],
    "flag": "UNMAPPED"

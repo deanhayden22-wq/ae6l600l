@@ -7377,9 +7377,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "elif byte [8E98] == 0: [65A9] = [65BD] = 1; else left as found. Reached only from the init "
             + "(0x02272C) and task 8 (0x048E16 -> 0x02273A). Trace: tipin_gate_trace.txt (corrections item "
             + "125).");
-        count += labelComment(0x00022CEAL, "get_65B1_eq_1",
-            "[DECODED] r0 = 1 when byte [65B1] == 1, else 0. Trace: fn_077FA0_trace.txt (corrections item "
-            + "125).");
+        count += labelComment(0x00022CEAL, "is_manual_gearbox_setting",
+            "[DECODED] 1 when [65B1] is 1 (manual gearbox setting). (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00022CF4L, "test_65C5_eq1",
             "[DECODED] r0 = (byte [0xFFFF65C5] == 1); clobbers r0, r6, T. Emulated over all 256 byte values. "
             + "Trace: fn_0382C2_trace.txt (corrections item 108).");
@@ -7411,8 +7411,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00022F8AL, "crank_step_copy_65F4",
             "[DECODED] [65F4] := [65F0]. (item 440) Trace: names_for_traced_functions_trace.txt (corrections "
             + "item 440).");
-        count += labelComment(0x00022F92L, "get_65F6_is_1",
-            "[DECODED] Returns ([65F6] == 1). Trace: overrun_timing_trace.txt (corrections item 114).");
+        count += labelComment(0x00022F92L, "is_engine_stopped",
+            "[DECODED] 1 when [65F6] is 1 (engine stopped). 1 for the ECU means no crank signal. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00023008L, "rpm_copy_1ms",
             "[DECODED] [6600] := [5FA0]. (item 307) Trace: small_leftovers_020000_trace.txt (corrections item "
             + "307).");
@@ -7960,144 +7961,144 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00029750L, "fault_bytes_9713_9723_from_kept",
             "[DECODED] [9713] := any of kept [35D8] [35D4] [35C8] = 1; [9723] := [35D8] or [35D4] = 1. (item "
             + "300) Trace: code_effects_trace.txt (corrections item 300).");
-        count += labelComment(0x000297A0L, "get2_dtcflag_vss_9704",
-            "[DECODED] r0 = 2 if byte [9704] != 0 else 0. [9704] is the vehicle-speed-sensor DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x000297B0L, "get2_dtcflag_ect_9705",
-            "[DECODED] r0 = 2 if byte [9705] != 0 else 0. [9705] is the coolant-temperature-sensor DTC flag "
-            + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x000297C0L, "get2_dtcflag_iat_9706",
-            "[DECODED] r0 = 2 if byte [9706] != 0 else 0. [9706] is the intake-air-temperature-sensor DTC "
-            + "flag of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x000297D0L, "get2_dtcflag_map_9707",
-            "[DECODED] r0 = 2 if byte [9707] != 0 else 0. [9707] is the manifold-pressure-sensor DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x000297E0L, "get2_dtcflag_front_o2_5_9708",
-            "[DECODED] r0 = 2 if byte [9708] != 0 else 0. [9708] is the front-O2 (5 records) DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000297A0L, "two_if_code_set_vehicle_speed",
+            "[DECODED] 2 when [9704] (code_set_vehicle_speed) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x000297B0L, "two_if_code_set_coolant_sensor",
+            "[DECODED] 2 when [9705] (code_set_coolant_sensor) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x000297C0L, "two_if_code_set_intake_air_sensor",
+            "[DECODED] 2 when [9706] (code_set_intake_air_sensor) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x000297D0L, "two_if_code_set_manifold_pressure",
+            "[DECODED] 2 when [9707] (code_set_manifold_pressure) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x000297E0L, "two_if_code_set_front_o2_five",
+            "[DECODED] 2 when [9708] (code_set_front_o2_five) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x000297F0L, "ret0_0297F0",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
-        count += labelComment(0x000297F4L, "get2_dtcflag_front_o2_a_9709",
-            "[DECODED] r0 = 2 if byte [9709] != 0 else 0. [9709] is the front-O2 (13 records, array A) DTC "
-            + "flag of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000297F4L, "two_if_code_set_front_o2_a",
+            "[DECODED] 2 when [9709] (code_set_front_o2_a) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00029804L, "ret0_029804",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
-        count += labelComment(0x00029808L, "get2_dtcflag_front_o2_b_970A",
-            "[DECODED] r0 = 2 if byte [970A] != 0 else 0. [970A] is the front-O2 (13 records, array B) DTC "
-            + "flag of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029808L, "two_if_code_set_front_o2_b",
+            "[DECODED] 2 when [970A] (code_set_front_o2_b) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00029818L, "ret0_029818",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x00029824L, "ret0_029824",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
-        count += labelComment(0x00029828L, "get2_dtcflag_rich_970B",
-            "[DECODED] r0 = 2 if byte [970B] != 0 else 0. [970B] is the system-too-rich DTC flag of 0x028210 "
-            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x00029838L, "get2_dtcflag_lean_970C",
-            "[DECODED] r0 = 2 if byte [970C] != 0 else 0. [970C] is the system-too-lean DTC flag of 0x028210 "
-            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x00029848L, "get2_dtcflag_idle_970D",
-            "[DECODED] r0 = 2 if byte [970D] != 0 else 0. [970D] is the idle-control DTC flag of 0x028210 "
-            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x00029858L, "get2_dtcflag_knock_sensor_970E",
-            "[DECODED] r0 = 2 if byte [970E] != 0 else 0. [970E] is the knock-sensor DTC flag of 0x028210 "
-            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x00029868L, "get2_dtcflag_crank_sensor_970F",
-            "[DECODED] r0 = 2 if byte [970F] != 0 else 0. [970F] is the crankshaft-position-sensor DTC flag "
-            + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x00029878L, "get2_dtcflag_passcode_39_40_9710",
-            "[DECODED] r0 = 2 if byte [9710] != 0 else 0. [9710] is the records 39 / 40 (code 0000) DTC flag "
-            + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x00029888L, "get2_dtcflag_rear_o2_a_9711",
-            "[DECODED] r0 = 2 if byte [9711] != 0 else 0. [9711] is the rear-O2 (array A) DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029828L, "two_if_code_set_too_rich",
+            "[DECODED] 2 when [970B] (code_set_too_rich) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00029838L, "two_if_code_set_too_lean",
+            "[DECODED] 2 when [970C] (code_set_too_lean) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00029848L, "two_if_code_set_idle_control",
+            "[DECODED] 2 when [970D] (code_set_idle_control) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00029858L, "two_if_code_set_knock_sensor",
+            "[DECODED] 2 when [970E] (code_set_knock_sensor) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00029868L, "two_if_code_set_crank_sensor",
+            "[DECODED] 2 when [970F] (code_set_crank_sensor) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00029878L, "two_if_code_set_records_39_40",
+            "[DECODED] 2 when [9710] (code_set_records_39_40) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00029888L, "two_if_code_set_rear_o2_a",
+            "[DECODED] 2 when [9711] (code_set_rear_o2_a) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00029898L, "ret0_029898",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
-        count += labelComment(0x0002989CL, "get2_dtcflag_rear_o2_b_9712",
-            "[DECODED] r0 = 2 if byte [9712] != 0 else 0. [9712] is the rear-O2 (array B) DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x0002989CL, "two_if_code_set_rear_o2_b",
+            "[DECODED] 2 when [9712] (code_set_rear_o2_b) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x000298ACL, "ret0_0298AC",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x000298B0L, "ret0_0298B0",
             "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x000298B4L, "get2_dtcflag_sai_5_9713",
-            "[DECODED] r0 = 2 if byte [9713] != 0 else 0. [9713] is the secondary-air (5 records) DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000298B4L, "two_if_code_set_air_pump_five",
+            "[DECODED] 2 when [9713] (code_set_air_pump_five) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x000298C4L, "ret0_0298C4",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
-        count += labelComment(0x000298C8L, "get2_dtcflag_maf_9714",
-            "[DECODED] r0 = 2 if byte [9714] != 0 else 0. [9714] is the mass-airflow-sensor DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x000298D8L, "get2_dtcflag_tgv_circuit_9715",
-            "[DECODED] r0 = 2 if byte [9715] != 0 else 0. [9715] is the tumble-valve circuit DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x000298E8L, "get2_dtcflag_tgv_stuck_closed_9716",
-            "[DECODED] r0 = 2 if byte [9716] != 0 else 0. [9716] is the tumble-valve stuck-closed DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x0002995CL, "get2_dtcflag_tgv_stuck_open_9717",
-            "[DECODED] r0 = 2 if byte [9717] != 0 else 0. [9717] is the tumble-valve stuck-open DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x0002996CL, "get2_dtcflag_tgv_pos_sensor_9719",
-            "[DECODED] r0 = 2 if byte [9719] != 0 else 0. [9719] is the tumble-valve position-sensor DTC flag "
-            + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x0002997CL, "get2_dtcflag_tgv_gated_9718",
-            "[DECODED] r0 = 2 if byte [9718] != 0 else 0. [9718] is the derived tumble-valve DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x0002998CL, "get2_dtcflag_wastegate_971A",
-            "[DECODED] r0 = 2 if byte [971A] != 0 else 0. [971A] is the wastegate-solenoid DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x0002999CL, "get2_dtcflag_cam_avcs_971B",
-            "[DECODED] r0 = 2 if byte [971B] != 0 else 0. [971B] is the camshaft-position / AVCS DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x000299ACL, "get2_dtcflag_neutral_sw_971D",
-            "[DECODED] r0 = 2 if byte [971D] != 0 else 0. [971D] is the neutral-switch DTC flag of 0x028210 "
-            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x000299BCL, "get2_dtcflag_can_971C",
-            "[DECODED] r0 = 2 if byte [971C] != 0 else 0. [971C] is the network (U-code) DTC flag of 0x028210 "
-            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x000299CCL, "get2_dtcflag_starter_971E",
-            "[DECODED] r0 = 2 if byte [971E] != 0 else 0. [971E] is the starter (P0617) DTC flag of 0x028210 "
-            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x000299DCL, "get2_dtcflag_cam_sensor_971F",
-            "[DECODED] r0 = 2 if byte [971F] != 0 else 0. [971F] is the camshaft-position-sensor DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000298C8L, "two_if_code_set_maf",
+            "[DECODED] 2 when [9714] (code_set_maf) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x000298D8L, "two_if_code_set_tumble_valve_circuit",
+            "[DECODED] 2 when [9715] (code_set_tumble_valve_circuit) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x000298E8L, "two_if_code_set_tumble_valve_stuck_shut",
+            "[DECODED] 2 when [9716] (code_set_tumble_valve_stuck_shut) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0002995CL, "two_if_code_set_tumble_valve_stuck_open",
+            "[DECODED] 2 when [9717] (code_set_tumble_valve_stuck_open) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0002996CL, "two_if_code_set_tumble_valve_position",
+            "[DECODED] 2 when [9719] (code_set_tumble_valve_position) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0002997CL, "two_if_code_set_tumble_valve_any_gated",
+            "[DECODED] 2 when [9718] (code_set_tumble_valve_any_gated) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0002998CL, "two_if_code_set_wastegate",
+            "[DECODED] 2 when [971A] (code_set_wastegate) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0002999CL, "two_if_code_set_cam_or_avcs",
+            "[DECODED] 2 when [971B] (code_set_cam_or_avcs) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x000299ACL, "two_if_code_set_neutral_switch",
+            "[DECODED] 2 when [971D] (code_set_neutral_switch) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x000299BCL, "two_if_code_set_network",
+            "[DECODED] 2 when [971C] (code_set_network) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x000299CCL, "two_if_code_set_starter",
+            "[DECODED] 2 when [971E] (code_set_starter) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x000299DCL, "two_if_code_set_cam_sensor",
+            "[DECODED] 2 when [971F] (code_set_cam_sensor) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x000299ECL, "ret0_0299EC",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
-        count += labelComment(0x000299F0L, "get2_dtcflag_sai_17_9720",
-            "[DECODED] r0 = 2 if byte [9720] != 0 else 0. [9720] is the secondary-air (17 records) DTC flag "
-            + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x00029A00L, "get2_dtcflag_sai_5b_9721",
-            "[DECODED] r0 = 2 if byte [9721] != 0 else 0. [9721] is the secondary-air (the 5 of [9713]) DTC "
-            + "flag of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x000299F0L, "two_if_code_set_air_pump_17",
+            "[DECODED] 2 when [9720] (code_set_air_pump_17) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00029A00L, "two_if_code_set_air_pump_five_b",
+            "[DECODED] 2 when [9721] (code_set_air_pump_five_b) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00029A10L, "ret0_029A10",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x00029A14L, "ret0_029A14",
             "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00029A18L, "get2_dtcflag_neutral_sw_low_9722",
-            "[DECODED] r0 = 2 if byte [9722] != 0 else 0. [9722] is the neutral-switch-low (P0851) DTC flag "
-            + "of 0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029A18L, "two_if_code_set_neutral_switch_low",
+            "[DECODED] 2 when [9722] (code_set_neutral_switch_low) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00029A28L, "ret0_029A28",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x00029A2CL, "ret0_029A2C",
             "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00029A30L, "get2_dtcflag_evap_pressure_9723",
-            "[DECODED] r0 = 2 if byte [9723] != 0 else 0. [9723] is the EVAP-pressure-sensor DTC flag of "
-            + "0x028210 (emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
-        count += labelComment(0x00029A40L, "get2_dtcflag_evap_4_9724",
-            "[DECODED] r0 = 2 if byte [9724] != 0 else 0. [9724] is the EVAP (4 records) DTC flag of 0x028210 "
-            + "(emulated per getter). Trace: dtc_flag_bytes_trace.txt (corrections item 138).");
+        count += labelComment(0x00029A30L, "two_if_code_set_tank_pressure_sensor",
+            "[DECODED] 2 when [9723] (code_set_tank_pressure_sensor) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00029A40L, "two_if_code_set_vapour_four",
+            "[DECODED] 2 when [9724] (code_set_vapour_four) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00029A50L, "ret0_029A50",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
@@ -8119,39 +8120,39 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00029AD0L, "pedal_any_fault_to_2",
             "[DECODED] r0 = 2 when byte [9737] (any pedal sensor fault) is not 0, else 0. The writer of "
             + "[9737] is 0x06FE28. (item 809) Trace: fault_group_cells_trace.txt (corrections item 809).");
-        count += labelComment(0x00029AE0L, "get2_dtcflag_9735",
-            "[DECODED] 2 when byte [9735] is not 0, else 0 (fault flag byte). (item 455) Trace: "
-            + "small_functions_trace.txt (corrections item 455).");
-        count += labelComment(0x00029AF0L, "get2_dtcflag_9736",
-            "[DECODED] 2 when byte [9736] is not 0, else 0 (fault flag byte). (item 455) Trace: "
-            + "small_functions_trace.txt (corrections item 455).");
-        count += labelComment(0x00029B00L, "get2_dtcflag_973B",
-            "[DECODED] 2 when byte [973B] is not 0, else 0 (fault flag byte). (item 455) Trace: "
-            + "small_functions_trace.txt (corrections item 455).");
-        count += labelComment(0x00029B10L, "get2_dtcflag_973C",
-            "[DECODED] 2 when byte [973C] is not 0, else 0 (fault flag byte). (item 455) Trace: "
-            + "small_functions_trace.txt (corrections item 455).");
+        count += labelComment(0x00029AE0L, "two_if_pedal_sensor_1_fault_group",
+            "[DECODED] 2 when [9735] (pedal_sensor_1_fault_group) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00029AF0L, "two_if_pedal_second_not_trusted",
+            "[DECODED] 2 when [9736] (pedal_second_not_trusted) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00029B00L, "two_if_throttle_level_4_a",
+            "[DECODED] 2 when [973B] (throttle_level_4_a) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00029B10L, "two_if_throttle_level_4_b",
+            "[DECODED] 2 when [973C] (throttle_level_4_b) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00029B20L, "pedal_fault_action_code",
             "[DECODED] 2 when [973D] is set, else 0. (item 310) Trace: throttle_idle_leftovers_trace.txt "
             + "(corrections item 310).");
-        count += labelComment(0x00029B30L, "get2_dtcflag_973E",
-            "[DECODED] 2 when byte [973E] is not 0, else 0 (fault flag byte). (item 455) Trace: "
-            + "small_functions_trace.txt (corrections item 455).");
+        count += labelComment(0x00029B30L, "two_if_pedal_one_sensor_left",
+            "[DECODED] 2 when [973E] (pedal_one_sensor_left) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00029B40L, "throttle_cut_fault_get2",
             "[DECODED] Returns 2 when [9741] is not 0, else 0. (item 393) Trace: engine_lamp_state_trace.txt "
             + "(corrections item 393).");
-        count += labelComment(0x00029B50L, "get2_dtcflag_972F",
-            "[DECODED] 2 when byte [972F] is not 0, else 0 (fault flag byte). (item 455) Trace: "
-            + "small_functions_trace.txt (corrections item 455).");
+        count += labelComment(0x00029B50L, "two_if_throttle_sensors_unequal",
+            "[DECODED] 2 when [972F] (throttle_sensors_unequal) is not 0, else 0. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00029B60L, "throttle_fault_level_get2",
             "[DECODED] Returns 2 when [9742] is not 0, else 0. (item 394) Trace: "
             + "idle_and_vapour_with_codes_trace.txt (corrections item 394).");
         count += labelComment(0x00029BA4L, "ret0_029BA4",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
-        count += labelComment(0x00029BA8L, "get_s8_979E",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF979E. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x00029BA8L, "get_pair4_answer_ready",
+            "[DECODED] Hands out [979E] (pair4_answer_ready) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00029BB4L, "p2101_kept_start",
             "[DECODED] Key-on: [2560] := 0 after a complete key-off; [6ABC] := [2560]. (item 297) Trace: "
             + "sensor_leftovers_trace.txt (corrections item 297).");
@@ -8243,9 +8244,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0002B1DCL, "catalyst_heat_task",
             "[DECODED] Calls 0x02ACD4 then 0x02B0D0. (item 249) Trace: catalyst_heat_estimate_trace.txt "
             + "(corrections item 249).");
-        count += labelComment(0x0002B220L, "get_A179_bit0",
-            "[DECODED] r0 = bit 0 of byte [A179]. Callers 0x0155F8, 0x016102, 0x026410, 0x09DEAC, 0x0BB400 "
-            + "(census). Trace: fn_077FA0_trace.txt (corrections item 125).");
+        count += labelComment(0x0002B220L, "is_misfire_200_turns_failed",
+            "[DECODED] Bit 0 of [A179]: the misfire count over 200 turns failed and is stored. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0002B22CL, "test_A17E_m01",
             "[DECODED] Shape class 5: r0 = ((byte [K] & M) != 0) -- single-mask flag test Member parameters: "
             + "K=0xFFFFA17E M=0x01 X=1. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt "
@@ -8647,9 +8648,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0002F8F4L, "is_726D_eq1",
             "[DECODED] r0 = ([726D] == 1). (item 298) Trace: last_tuned_code_trace.txt (corrections item "
             + "298).");
-        count += labelComment(0x0002F8FEL, "get_test_connector_joined_726E",
-            "[DECODED] 1 when byte [726E] is 1 (test connector joined). (item 406) Trace: two_names_trace.txt "
-            + "(corrections item 406).");
+        count += labelComment(0x0002F8FEL, "is_test_connector_joined",
+            "[DECODED] 1 when [726E] is 1: the test connector is joined. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0002F974L, "mode0_factor_lookups",
             "[DECODED] Cranking pulse factors by manifold pressure, pedal and intake air temperature. (item "
             + "414) Trace: names_start_trace.txt (corrections item 414).");
@@ -8678,9 +8679,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0002FAD4L, "cranking_rpm_factor_72F0",
             "[DECODED] [72F0] := record by rpm and coolant. (item 230) Trace: cranking_fuel_trace.txt "
             + "(corrections item 230).");
-        count += labelComment(0x0002FB1CL, "get_f32_72EC",
-            "[DECODED] fr0 = f32 [0xFFFF72EC]; r4 is never read. Trace: fns_03D856_02EB02_trace.txt "
-            + "(corrections item 114).");
+        count += labelComment(0x0002FB1CL, "get_cranking_rpm_factor",
+            "[DECODED] Hands out [72EC] (cranking_rpm_factor) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0002FB68L, "thunk_to_02FB88",
             "[DECODED] Shape class 0: bra T; nop -- branch thunk (137) or endless loop (2) Member parameters: "
             + "T=0x02FB88. Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections "
@@ -8701,9 +8702,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0002FC5CL, "cranking_pulse_table_72FC",
             "[DECODED] [72FC] := one of the six Cranking Fuel Injector Pulse Width tables, by [72A1] and "
             + "[90C1]. (item 230) Trace: cranking_fuel_trace.txt (corrections item 230).");
-        count += labelComment(0x0002FCBAL, "getf_72FC",
-            "[DECODED] Shape class 103: fr0 = f32[A]. Member parameters: A=0xffff72fc. Shape-matched and "
-            + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
+        count += labelComment(0x0002FCBAL, "get_cranking_pulse_base",
+            "[DECODED] Hands out [72FC] (cranking_pulse_base) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0002FCF0L, "kept_3164_3168_reset",
             "[DECODED] Learned-value reset: [3164] and [3168] := guarded 0. (item 298) Trace: "
             + "last_tuned_code_trace.txt (corrections item 298).");
@@ -10006,9 +10007,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0003D2FCL, "fuel_cut_mask_collect",
             "[DECODED] gathers about thirty cut flags into the injector mask [7D80]. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
-        count += labelComment(0x0003D4F0L, "getw_7D80",
-            "[DECODED] Shape class 89: r0 = s16[A] (sign-extended). Member parameters: A=0xffff7d80. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
+        count += labelComment(0x0003D4F0L, "get_channel_suppress_mask",
+            "[DECODED] Hands out [7D80] (channel_suppress_mask) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0003D4F6L, "injection_mode_from_cranking",
             "[DECODED] 0 or 2, by the cranking flag. (item 440) Trace: names_for_traced_functions_trace.txt "
             + "(corrections item 440).");
@@ -10026,9 +10027,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Mode 0: rec+24 = trunc(0x02F9E0 * [7DA4] / 0.25), the same for every event number. "
             + "Mode 1: rec+24 = trunc([7290+4ch]*[7DA4]/0.25) for ch<=3. Both modes clear rec+36. Trace: "
             + "fns_03D856_02EB02_trace.txt (corrections item 114).");
-        count += labelComment(0x0003D634L, "get_cal_0CBDB4",
-            "[DECODED] r0 = cal long [0x0CBDB4] (0x7850 in all three bins); r4 unused. Trace: "
-            + "fns_03D856_02EB02_trace.txt (corrections item 114).");
+        count += labelComment(0x0003D634L, "get_fixed_injector_ticks",
+            "[DECODED] Hands out the fixed number at ROM 0x0CBDB4 (30800), a start value. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0003D63AL, "injector_dead_time_get",
             "[DECODED] r0 = long [4280]. (item 431) Trace: code_names_trace.txt (corrections item 431).");
         count += labelComment(0x0003D640L, "init_42F4_from_const",
@@ -10815,9 +10816,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00046CEAL, "spark_angle_from_timing",
             "[DECODED] (timing - 10) * 65536 per coil; in cranking type 0 the fixed 10 deg BTDC. (item 233) "
             + "Trace: spark_output_trace.txt (corrections item 233).");
-        count += labelComment(0x00046DB8L, "get_s8_7E75",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF7E75. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x00046DB8L, "get_cold_start_double_spark_ok",
+            "[DECODED] Hands out [7E75] (cold_start_double_spark_ok) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00046DBEL, "spark_dwell_ticks",
             "[DECODED] dwell [4220] in 0.25 us. (item 440) Trace: names_for_traced_functions_trace.txt "
             + "(corrections item 440).");
@@ -10863,9 +10864,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000475B0L, "spark_cancel_all",
             "[DECODED] Cancels all waiting coils. (item 233) Trace: spark_output_trace.txt (corrections item "
             + "233).");
-        count += labelComment(0x00047604L, "get_s8_8318",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8318. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x00047604L, "get_spark_mode_in_use",
+            "[DECODED] Hands out [8318] (spark_mode_in_use) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0004760AL, "spark_crank_angle",
             "[DECODED] Current step * 30 - r4 - 10 deg, wrapped to 0..720. (item 233) Trace: "
             + "spark_output_trace.txt (corrections item 233).");
@@ -11865,9 +11866,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00058524L, "engine_lamp_on_get",
             "[DECODED] Returns [AD44]: 1 = check-engine lamp on. (item 393) Trace: "
             + "engine_lamp_state_trace.txt (corrections item 393).");
-        count += labelComment(0x0005852AL, "get_s8_AD45",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFFAD45. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005852AL, "get_engine_lamp_has_reason",
+            "[DECODED] Hands out [AD45] (engine_lamp_has_reason) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00058530L, "is_AF34_eq1",
             "[DECODED] Shape class 10: r0 = (byte [K] == I) Member parameters: K=0xFFFFAF34 I=1. "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -12208,9 +12209,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0005CC72L, "wake_timer_reset_seconds",
             "[DECODED] [3674] := 0, [36A0] := 1, and sends the setting to the timer. (item 306) Trace: "
             + "wake_timer_kept_values_trace.txt (corrections item 306).");
-        count += labelComment(0x0005CC9AL, "read_validated_byte_8ECC",
-            "[DECODED] r0 = high byte of word 0xFFFF8ECC if it is consistent (shadow 8EF6 := it), else shadow "
-            + "byte 0xFFFF8EF6. Trace: revlim_freeze_gate_trace.txt (corrections item 111).");
+        count += labelComment(0x0005CC9AL, "get_woken_by_timer_checked",
+            "[DECODED] Hands out [8ECC] when it fits its inverse, else the copy [8EF6]. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005CD04L, "wake_timer_send",
             "[DECODED] Sends [3674] / 60 (minutes) through 0x00C7D6; result in [8EF8]. (item 266) Trace: "
             + "wake_timer_trace.txt (corrections item 266).");
@@ -12324,35 +12325,30 @@ public class ImportAE5L600L extends GhidraScript {
             + "Saturation starts at x/C = 254.5. On return r4 = r0, r5 = 255, r2 = 0x0BE5A8, fr2 = x/C+0.5, fr3 "
             + "= 0.5, fr4 = x/C, fr5 = C, fr6 = 0, FPUL = the pre-clamp trunc, and T = (that trunc >= 0). "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005D334L, "get_hi_byte_of_6624_times_4",
-            "[DECODED] Returns the high byte of clamp(trunc([6624]/0.25 + 0.5), 0, 65535). Trace: "
-            + "rpm_679C_trace.txt (corrections item 125).");
-        count += labelComment(0x0005D354L, "get_u16_of_6624_times_4",
-            "[DECODED] Returns the 16-bit value clamp(trunc([6624]/0.25 + 0.5), 0, 65535). Trace: "
-            + "rpm_679C_trace.txt (corrections item 125).");
+        count += labelComment(0x0005D334L, "scan_tool_get_rpm_high_byte",
+            "[DECODED] Scan tool number 0x00E: rpm [6624] in steps of 0.25, high byte. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005D354L, "scan_tool_get_rpm_low_byte",
+            "[DECODED] Scan tool number 0x00F: rpm [6624] in steps of 0.25, whole value; the scan tool takes "
+            + "the low byte. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005D36AL, "float_to_u8",
             "[DECODED] Class 68 (3): r0 = sat8(f32[X]) & 0xFF. Trace: stub_shapes_b_trace.txt (corrections "
             + "item 108).");
         count += labelComment(0x0005D37EL, "ssm_get_7E90",
             "[DECODED] SSM getter table 0x06423C entry 0x11: r0 = clamp(trunc(([7E90] + 64)/0.5 + 0.5), 0, "
             + "255). Trace: overrun_timing_trace.txt (corrections item 114).");
-        count += labelComment(0x0005D396L, "f2u8_4128",
-            "[DECODED] Shape class 51: r0 = sat8(f32[X] - OFF) & 0xFF (scale 1.0): (x + 40) or (x + 50) "
-            + "rounded half-up and clamped to 0..255. Member parameters: X=0xffff4128 F=0xbe5a8 OFF=@05D5B4:-40 "
-            + "(C2200000). Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections "
-            + "item 108).");
+        count += labelComment(0x0005D396L, "scan_tool_get_intake_air_temp_raw",
+            "[DECODED] Scan tool number 0x012: hands out [4128] (intake_air_temp_raw) in steps of 1, 0 = -40, "
+            + "at most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005D3ACL, "ssm_id_013",
             "[DECODED] Standard logger id 0x013: sends [63C4]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005D3CCL, "f2u16_63C4",
-            "[DECODED] Shape class 52: r0 = sat16(f32[X] / SC) & 0xFFFF (offset 0.0): x/0.25, x/0.01, "
-            + "x/0.005, x/0.01 by member. Member parameters: X=0xffff63c4 F=0xbe5d8 SC=@05D5BC:0.00999999978 "
-            + "(3C23D70A). Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections "
-            + "item 108).");
-        count += labelComment(0x0005D3E2L, "f2u8_62D4",
-            "[DECODED] Getter (table 0x06423C index 0x15): r0 = clamp(trunc([62D4] * 255/80 + 0.5), 0, 255). "
-            + "Logged Throttle %: the measured plate, not the target (item 139). Trace: "
-            + "throttle_plate_trace.txt (corrections item 125).");
+        count += labelComment(0x0005D3CCL, "scan_tool_get_mass_airflow_gps",
+            "[DECODED] Scan tool number 0x014: hands out [63C4] (mass_airflow_gps) in steps of 0.01, at most "
+            + "65535. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005D3E2L, "scan_tool_get_throttle_plate_measured_P13",
+            "[DECODED] Scan tool number 0x015: hands out [62D4] (throttle_plate_measured_P13) in steps of "
+            + "0.31373, at most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005D3F8L, "return_zero_05D3F8",
             "[DECODED] code: Returns 0. (item 854) Trace: old_code_labels_trace.txt (corrections item 854).");
         count += labelComment(0x0005D3FCL, "ret0_05D3FC",
@@ -12361,58 +12357,51 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0005D400L, "ssm_id_018",
             "[DECODED] Standard logger id 0x018: sends [43FC]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005D420L, "f2u16_43FC",
-            "[DECODED] Shape class 52: r0 = sat16(f32[X] / SC) & 0xFFFF (offset 0.0): x/0.25, x/0.01, "
-            + "x/0.005, x/0.01 by member. Member parameters: X=0xffff43fc F=0xbe5d8 SC=@05D5CC:0.00499999989 "
-            + "(3BA3D70A). Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections "
-            + "item 108).");
+        count += labelComment(0x0005D420L, "scan_tool_get_rear_o2_volts_raw",
+            "[DECODED] Scan tool number 0x019: hands out [43FC] (rear_o2_volts_raw) in steps of 0.005, at "
+            + "most 65535. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005D436L, "ret0_05D436",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0005D43AL, "ret0_05D43A",
             "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005D43EL, "f2u8_4130",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF4130 C=0.07999999821186066 (0x3DA3D70A @ 0x05D5D4). Shape-matched and "
-            + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005D43EL, "scan_tool_get_battery_voltage",
+            "[DECODED] Scan tool number 0x01C: hands out [4130] (battery_voltage) in steps of 0.08, at most "
+            + "255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005D454L, "ssm_id_01D",
             "[DECODED] Standard logger id 0x01D: sends [4042]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005D478L, "f2u8_7D84",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF7D84 C=256.0 (0x43800000 @ 0x05D5EC). Shape-matched and emulated per member. "
-            + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005D478L, "scan_tool_get_injection_time_with_dead_time",
+            "[DECODED] Scan tool number 0x020: hands out [7D84] (injection_time_with_dead_time) in steps of "
+            + "256, at most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005D48EL, "ssm_id_021",
             "[DECODED] Standard logger id 0x021: sends [7D88]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005D4A6L, "f2u8_689C",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF689C C=7.500634670257568 (0x40F00533 @ 0x05D590). Shape-matched and emulated "
-            + "per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005D4A6L, "scan_tool_get_air_pump_pressure_base",
+            "[DECODED] Scan tool number 0x023: hands out [689C] (air_pump_pressure_base) in steps of 7.5006, "
+            + "at most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005D4BCL, "ssm_id_024",
             "[DECODED] Pressure over outside air in one byte; stops rising at 18.4 psi over outside air. "
             + "(item 418) Trace: map_sensor_limits_trace.txt (corrections item 418).");
         count += labelComment(0x0005D4DAL, "ssm_id_028",
             "[DECODED] Standard logger id 0x028: sends [8260] [828C]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005D4F8L, "f2u8_64D8",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF64D8 C=0.39215683937072754 (0x3EC8C8C8 @ 0x05D604). Shape-matched and "
-            + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005D4F8L, "scan_tool_get_accel_pedal",
+            "[DECODED] Scan tool number 0x029: hands out [64D8] (accel_pedal) in steps of 0.39216, at most "
+            + "255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005D50EL, "scan_get_constant_b",
             "[DECODED] Scan tool answer, always 40. (item 855) Trace: shape_named_routines_trace.txt "
             + "(corrections item 855).");
-        count += labelComment(0x0005D522L, "f2u8_6388",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF6388 C=0.019999999552965164 (0x3CA3D70A @ 0x05D5E4). Shape-matched and "
-            + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005D522L, "scan_tool_get_fuel_sender_volts_unfiltered",
+            "[DECODED] Scan tool number 0x02E: hands out [6388] (fuel_sender_volts_unfiltered) in steps of "
+            + "0.02, at most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005D538L, "const_zero_via_sat8",
             "[DECODED] Class 53 (4): constant 0 via 0x0BE5A8(0.0, 0.0, 1.0). Trace: stub_shapes_b_trace.txt "
             + "(corrections item 108).");
-        count += labelComment(0x0005D54AL, "get_u8_duty_5C98",
-            "[DECODED] r0 = clamp(trunc([5C98]/0.392 + 0.5), 0, 255) via 0x0BE5A8; reads [5C98] only. It is "
-            + "entry 0x30 of the getter table 0x06423C. Trace: boost_control_trace.txt (corrections item 125).");
+        count += labelComment(0x0005D54AL, "scan_tool_get_wastegate_duty_pct",
+            "[DECODED] Scan tool number 0x030: hands out [5C98] (wastegate_duty_pct) in steps of 0.392, at "
+            + "most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005D560L, "ssm_id_032",
             "[DECODED] Standard logger id 0x032: sends [69F0]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
@@ -12430,15 +12419,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 53: returns the CONSTANT 0: 0x0BE5A8(fr4 = 0.0, fr6 = 0.0, fr5 = 1.0) = "
             + "trunc(0.5) = 0. Member parameters: F=0xbe5a8. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
-        count += labelComment(0x0005D68CL, "f2u8_8354",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF8354 C=0.3913894295692444 (0x3EC86432 @ 0x05D850). Shape-matched and "
-            + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005D6A2L, "f2u8_9164",
-            "[DECODED] Shape class 51: r0 = sat8(f32[X] - OFF) & 0xFF (scale 1.0): (x + 40) or (x + 50) "
-            + "rounded half-up and clamped to 0..255. Member parameters: X=0xffff9164 F=0xbe5a8 OFF=@05D858:-50 "
-            + "(C2480000). Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections "
-            + "item 108).");
+        count += labelComment(0x0005D68CL, "scan_tool_get_fuel_pump_duty_pct",
+            "[DECODED] Scan tool number 0x03B: hands out [8354] (fuel_pump_duty_pct) in steps of 0.39139, at "
+            + "most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005D6A2L, "scan_tool_get_cam_position_ch0",
+            "[DECODED] Scan tool number 0x03C: hands out [9164] (cam_position_ch0) in steps of 1, 0 = -50, at "
+            + "most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         return count;
         }
     }
@@ -12446,32 +12432,24 @@ public class ImportAE5L600L extends GhidraScript {
     private class DecodedLabels10 {
         int apply() {
         int count = 0;
-        count += labelComment(0x0005D6B8L, "f2u8_9168",
-            "[DECODED] Shape class 51: r0 = sat8(f32[X] - OFF) & 0xFF (scale 1.0): (x + 40) or (x + 50) "
-            + "rounded half-up and clamped to 0..255. Member parameters: X=0xffff9168 F=0xbe5a8 OFF=@05D858:-50 "
-            + "(C2480000). Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections "
-            + "item 108).");
-        count += labelComment(0x0005D6CEL, "f2u8_91C4",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF91C4 C=0.39215683937072754 (0x3EC8C8C8 @ 0x05D864). Shape-matched and "
-            + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005D6E4L, "f2u8_91C8",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF91C8 C=0.39215683937072754 (0x3EC8C8C8 @ 0x05D864). Shape-matched and "
-            + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005D6FAL, "f2u8_643C",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF643C C=0.03199999779462814 (0x3D03126E @ 0x05D870). Shape-matched and "
-            + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005D710L, "f2u8_6448",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF6448 C=0.03199999779462814 (0x3D03126E @ 0x05D870). Shape-matched and "
-            + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005D726L, "f2u8_40E0",
-            "[DECODED] Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 "
-            + "= f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff40e0 F=0xbe5a8 OFF=@05D87C:-16 "
-            + "(C1800000) SC=@05D880:0.125 (3E000000). Shape-matched and emulated per member. Trace: "
-            + "stub_shapes_b_trace.txt (corrections item 108).");
+        count += labelComment(0x0005D6B8L, "scan_tool_get_cam_position_ch1",
+            "[DECODED] Scan tool number 0x03D: hands out [9168] (cam_position_ch1) in steps of 1, 0 = -50, at "
+            + "most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005D6CEL, "scan_tool_get_cam_duty_ch0",
+            "[DECODED] Scan tool number 0x03E: hands out [91C4] (cam_duty_ch0) in steps of 0.39216, at most "
+            + "255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005D6E4L, "scan_tool_get_cam_duty_ch1",
+            "[DECODED] Scan tool number 0x03F: hands out [91C8] (cam_duty_ch1) in steps of 0.39216, at most "
+            + "255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005D6FAL, "scan_tool_get_avcs_valve_1_current",
+            "[DECODED] Scan tool number 0x040: hands out [643C] (avcs_valve_1_current) in steps of 0.032, at "
+            + "most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005D710L, "scan_tool_get_cam_valve_2_current",
+            "[DECODED] Scan tool number 0x041: hands out [6448] (cam_valve_2_current) in steps of 0.032, at "
+            + "most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005D726L, "scan_tool_get_front_o2_sensor_ma",
+            "[DECODED] Scan tool number 0x042: hands out [40E0] (front_o2_sensor_ma) in steps of 0.125, 0 = "
+            + "-16, at most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005D73EL, "scan_get_constant_c",
             "[DECODED] Scan tool answer, always 128. (item 855) Trace: shape_named_routines_trace.txt "
             + "(corrections item 855).");
@@ -12482,10 +12460,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 53: returns the CONSTANT 0: 0x0BE5A8(fr4 = 0.0, fr6 = 0.0, fr5 = 1.0) = "
             + "trunc(0.5) = 0. Member parameters: F=0xbe5a8. Shape-matched and emulated per member. Trace: "
             + "stub_shapes_b_trace.txt (corrections item 108).");
-        count += labelComment(0x0005D77AL, "f2u8_653C",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF653C C=0.0078125 (0x3C000000 @ 0x05D88C). Shape-matched and emulated per "
-            + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005D77AL, "scan_tool_get_front_o2_lambda_atm_comp",
+            "[DECODED] Scan tool number 0x046: hands out [653C] (front_o2_lambda_atm_comp) in steps of "
+            + "0.0078125, at most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item "
+            + "858).");
         count += labelComment(0x0005D790L, "return_0_via_f2u8",
             "[DECODED] Class 25 (10 members): r0 = 0 for every entry state, because 0x0BE5A8 is called on the "
             + "constant 0.0. It reads no RAM beyond its own PR push/pop. On return r4 = 0, r5 = 255, r2 = "
@@ -12542,50 +12520,49 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0005DC6EL, "ssm_id_06F",
             "[DECODED] Standard logger id 0x06F: sends [8F04]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005DC82L, "get_s8_36BA",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF36BA. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DC88L, "get_s8_36BC",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF36BC. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DC8EL, "get_s8_8F11",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F11. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005DC82L, "scan_tool_get_idle_offset_ac_off_kept",
+            "[DECODED] Scan tool number 0x070: hands out [36BA] (idle_offset_ac_off_kept) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005DC88L, "scan_tool_get_idle_offset_ac_on_kept",
+            "[DECODED] Scan tool number 0x071: hands out [36BC] (idle_offset_ac_on_kept) as it is. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005DC8EL, "scan_tool_get_setting_083",
+            "[DECODED] Scan tool number 0x083: hands out [8F11] (scan_tool_setting_083) as it is. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005DC94L, "read_u8_byte",
             "[DECODED] Class 19 (13 members): r0 = zero-extended byte[K], r2 = sign-extended byte, r6 = K. "
             + "Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DC9CL, "get_u8_8F1E",
-            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F1E. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DCA4L, "get_s8_837C",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF837C. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005DC9CL, "scan_tool_get_stopped_test_enable_08A",
+            "[DECODED] Scan tool number 0x08A: hands out [8F1E] (stopped_test_enable_08A) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005DCA4L, "scan_tool_get_anti_theft_a",
+            "[DECODED] Scan tool number 0x08B: hands out [837C]. It belongs to the anti-theft code. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005DCAAL, "ret0_05DCAA",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0005DCAEL, "read_FFFFAD52_rom_remapped",
             "[DECODED] Not a class member. k = ROM byte[0x065C2E + (r4 & 0xFFFF)], then r0 = 0x05850E(r4 = k) "
             + "= byte[0xFFFFAD52 + k]. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DCC8L, "get_s8_837D",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF837D. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005DCC8L, "scan_tool_get_anti_theft_b",
+            "[DECODED] Scan tool number 0x0AB: hands out [837D]. It belongs to the anti-theft code. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005DCCEL, "ssm_id_0AE",
             "[DECODED] Standard logger id 0x0AE: sends [3B06]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005DCE8L, "get_s8_340E",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF340E. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DCEEL, "get_s8_9FD1",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9FD1. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DCF4L, "get_s8_9FD2",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9FD2. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DCFAL, "f2u8_7904",
-            "[DECODED] Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 "
-            + "= f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff7904 F=0xbe5a8 "
-            + "OFF=@05DDDC:-0.049999997 (BD4CCCCC) SC=@05DDE0:0.000781249953 (3A4CCCCC). Shape-matched and "
-            + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
+        count += labelComment(0x0005DCE8L, "scan_tool_get_anti_theft_c",
+            "[DECODED] Scan tool number 0x0CB: hands out [340E]. It belongs to the anti-theft code. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005DCEEL, "scan_tool_get_misfire_count_cyl1_200",
+            "[DECODED] Scan tool number 0x0CE: hands out [9FD1] (misfire_count_cyl1_200) as it is. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005DCF4L, "scan_tool_get_misfire_count_cyl2_200",
+            "[DECODED] Scan tool number 0x0CF: hands out [9FD2] (misfire_count_cyl2_200) as it is. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005DCFAL, "scan_tool_get_rear_trim_to_cl_target",
+            "[DECODED] Scan tool number 0x0D0: hands out [7904] (rear_trim_to_cl_target) in steps of "
+            + "0.00078125, 0 = -0.05, at most 255. (item 858) Trace: value_handing_routines_trace.txt "
+            + "(corrections item 858).");
         count += labelComment(0x0005DD12L, "ssm_id_0D1",
             "[DECODED] Standard logger id 0x0D1: sends [318C]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
@@ -12602,12 +12579,12 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0005DDF4L, "ssm_id_0D7",
             "[DECODED] Standard logger id 0x0D7: sends [5EBC] [5EBE] [B01A] [5FD6] [8E46] [8E80] [8E7F] "
             + "[5FD7]. (item 400) Trace: ssm_ids_trace.txt (corrections item 400).");
-        count += labelComment(0x0005DEA0L, "get_s8_9FD3",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9FD3. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DEA6L, "get_s8_9FD4",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9FD4. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005DEA0L, "scan_tool_get_misfire_count_cyl3_200",
+            "[DECODED] Scan tool number 0x0D8: hands out [9FD3] (misfire_count_cyl3_200) as it is. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005DEA6L, "scan_tool_get_misfire_count_cyl4_200",
+            "[DECODED] Scan tool number 0x0D9: hands out [9FD4] (misfire_count_cyl4_200) as it is. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005DEACL, "ssm_id_0DA",
             "[DECODED] Standard logger id 0x0DA: always the same byte. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
@@ -12632,46 +12609,42 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0005DF20L, "ssm_id_0E1",
             "[DECODED] Standard logger id 0x0E1: sends [83AC]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005DFBAL, "get_s8_8F0E",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F0E. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DFC0L, "get_s8_8F0F",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F0F. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DFC6L, "get_s8_8F10",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F10. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DFCCL, "get_s8_8378",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8378. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DFD2L, "get_s8_8379",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8379. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DFD8L, "get_s8_837A",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF837A. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DFDEL, "get_s8_36B8",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF36B8. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005DFBAL, "scan_tool_get_anti_theft_setting_a",
+            "[DECODED] Scan tool number 0x0E2: hands out [8F0E]. It belongs to the anti-theft code. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005DFC0L, "scan_tool_get_anti_theft_setting_b",
+            "[DECODED] Scan tool number 0x0E3: hands out [8F0F]. It belongs to the anti-theft code. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005DFC6L, "scan_tool_get_anti_theft_setting_c",
+            "[DECODED] Scan tool number 0x0E4: hands out [8F10]. It belongs to the anti-theft code. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005DFCCL, "scan_tool_get_anti_theft_d",
+            "[DECODED] Scan tool number 0x0E5: hands out [8378]. It belongs to the anti-theft code. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005DFD2L, "scan_tool_get_anti_theft_e",
+            "[DECODED] Scan tool number 0x0E6: hands out [8379]. It belongs to the anti-theft code. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005DFD8L, "scan_tool_get_anti_theft_f",
+            "[DECODED] Scan tool number 0x0E7: hands out [837A]. It belongs to the anti-theft code. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005DFDEL, "scan_tool_get_clear_all_codes_request",
+            "[DECODED] Scan tool number 0x0E8: hands out [36B8] (clear_all_codes_request) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005DFE4L, "ret0_05DFE4",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
         count += labelComment(0x0005DFE8L, "ret0_05DFE8",
             "[DECODED] Shape class 6: r0 = constant I Member parameters: I=0. Shape-matched and emulated per "
             + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005DFECL, "f2u8_3234",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF3234 C=0.0625 (0x3D800000 @ 0x05E0CC). Shape-matched and emulated per "
-            + "member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E002L, "f2u8_8D4C",
-            "[DECODED] Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 "
-            + "= f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff8d4c F=0xbe5a8 OFF=@05E0D4:-100 "
-            + "(C2C80000) SC=@05E0D8:0.78125 (3F480000). Shape-matched and emulated per member. Trace: "
-            + "stub_shapes_b_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E01AL, "f2u8_6598",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF6598 C=0.07999999821186066 (0x3DA3D70A @ 0x05E0E0). Shape-matched and "
-            + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005DFECL, "scan_tool_get_iam",
+            "[DECODED] Scan tool number 0x0F9: hands out [3234] (iam) in steps of 0.0625, at most 255. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E002L, "scan_tool_get_servo_duty_percent",
+            "[DECODED] Scan tool number 0x0FA: hands out [8D4C] (servo_duty_percent) in steps of 0.78125, 0 = "
+            + "-100, at most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E01AL, "scan_tool_get_throttle_motor_supply_volts",
+            "[DECODED] Scan tool number 0x0FB: hands out [6598] (throttle_motor_supply_volts) in steps of "
+            + "0.08, at most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005E030L, "ssm_id_100",
             "[DECODED] Standard logger id 0x100: sends [4028]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
@@ -12688,38 +12661,36 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 25: r0 = 0 always (0x0BE5A8 on the constant input 0.0) Member parameters: "
             + "C=7.500634670257568 (0x40F00533 @ 0x05E390). Shape-matched and emulated per member. Trace: "
             + "stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E174L, "f2u8_4108",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF4108 C=7.500634670257568 (0x40F00533 @ 0x05E390). Shape-matched and emulated "
-            + "per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E18AL, "get_u8_rec_20CC",
-            "[DECODED] r0 = clamp(trunc(f32[20CC] + 0.5), 0, 255); its address is the long at ROM 0x064664. "
-            + "Trace: fns_01AF24_01991A_trace.txt (corrections item 125).");
+        count += labelComment(0x0005E174L, "scan_tool_get_air_pump_pressure_mmhg",
+            "[DECODED] Scan tool number 0x108: hands out [4108] (air_pump_pressure_mmhg) in steps of 7.5006, "
+            + "at most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E18AL, "scan_tool_get_hold_ctl_setpoint_A_rec",
+            "[DECODED] Scan tool number 0x10A: hands out [20CC] (hold_ctl_setpoint_A_rec) in steps of 1, at "
+            + "most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005E19EL, "ssm_id_10B",
             "[DECODED] Standard logger id 0x10B: always the same byte. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005E1B4L, "ssm_id_10C",
             "[DECODED] Standard logger id 0x10C: always the same byte. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005E1CAL, "f2u8_5EC0",
-            "[DECODED] Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member "
-            + "parameters: K=0xFFFF5EC0 C=0.7999999523162842 (0x3F4CCCCC @ 0x05E3AC). Shape-matched and "
-            + "emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005E1CAL, "scan_tool_get_fuel_sender_ohms",
+            "[DECODED] Scan tool number 0x10D: hands out [5EC0] (fuel_sender_ohms) in steps of 0.8, at most "
+            + "255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005E1E0L, "ssm_id_10E",
             "[DECODED] Standard logger id 0x10E: sends [3140]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
         count += labelComment(0x0005E1F2L, "ssm_id_10F",
             "[DECODED] Standard logger id 0x10F: sends [3140]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005E1F8L, "get_s8_250C",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF250C. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E1FEL, "get_s8_250E",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF250E. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E204L, "get_s8_2510",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2510. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005E1F8L, "scan_tool_get_fault_map_kept",
+            "[DECODED] Scan tool number 0x110: hands out [250C] (fault_map_kept) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E1FEL, "scan_tool_get_fault_map_throttle_sensors",
+            "[DECODED] Scan tool number 0x111: hands out [250E] (fault_map_throttle_sensors) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E204L, "scan_tool_get_fault_map_pedal_sensors",
+            "[DECODED] Scan tool number 0x112: hands out [2510] (fault_map_pedal_sensors) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005E20AL, "ret_const_05E20A",
             "[DECODED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
             + "clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E3C0:-40 (C2200000). "
@@ -12777,36 +12748,36 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 39: returns r0 = 0. The only other effect: the byte at (caller's r15) - 4 "
             + "-- below the stack pointer, in a frame Member parameters: S1=-4 V=0 S2=4. Shape-matched and "
             + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E488L, "get_u8_61CC",
-            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CC. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E490L, "get_u8_61CD",
-            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CD. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E498L, "get_u8_61CE",
-            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CE. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E4A0L, "get_u8_61CF",
-            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CF. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E4A8L, "get_s8_20D4",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20D4. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E4AEL, "get_s8_20D6",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20D6. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E4B4L, "get_s8_20D8",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20D8. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E4BAL, "get_s8_20DA",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20DA. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E4C0L, "get_s8_B018",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFFB018. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E4C6L, "get_s8_5DB6",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF5DB6. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005E488L, "scan_tool_get_cruise_off_reason_switches",
+            "[DECODED] Scan tool number 0x133: hands out [61CC] (cruise_off_reason_switches) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E490L, "scan_tool_get_cruise_off_reason_driving",
+            "[DECODED] Scan tool number 0x134: hands out [61CD] (cruise_off_reason_driving) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E498L, "scan_tool_get_cruise_reason_other_units",
+            "[DECODED] Scan tool number 0x135: hands out [61CE] (cruise_reason_other_units) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E4A0L, "scan_tool_get_cruise_reason_fault_bits",
+            "[DECODED] Scan tool number 0x136: hands out [61CF] (cruise_reason_fault_bits) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E4A8L, "scan_tool_get_cruise_off_reason_newest",
+            "[DECODED] Scan tool number 0x137: hands out [20D4] (cruise_off_reason_newest) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E4AEL, "scan_tool_get_cruise_reason_kept_b_zero",
+            "[DECODED] Scan tool number 0x138: hands out [20D6] (cruise_reason_kept_b_zero) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E4B4L, "scan_tool_get_cruise_reason_kept_c_zero",
+            "[DECODED] Scan tool number 0x139: hands out [20D8] (cruise_reason_kept_c_zero) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E4BAL, "scan_tool_get_cruise_main_refused_reasons",
+            "[DECODED] Scan tool number 0x13A: hands out [20DA] (cruise_main_refused_reasons) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E4C0L, "scan_tool_get_obd_session",
+            "[DECODED] Scan tool number 0x13B: hands out [B018] (obd_session) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E4C6L, "scan_tool_get_sidrive_display_a_zero",
+            "[DECODED] Scan tool number 0x16A: hands out [5DB6] (sidrive_display_a_zero) as it is. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005E4CCL, "ret0_05E4CC",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
@@ -12816,69 +12787,63 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0005E4D4L, "ssm_id_182",
             "[DECODED] Standard logger id 0x182: sends [68D8]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005E4F4L, "f2u16_68D8",
-            "[DECODED] Shape class 52: r0 = sat16(f32[X] / SC) & 0xFFFF (offset 0.0): x/0.25, x/0.01, "
-            + "x/0.005, x/0.01 by member. Member parameters: X=0xffff68d8 F=0xbe5d8 SC=@05E69C:0.00999999978 "
-            + "(3C23D70A). Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections "
-            + "item 108).");
-        count += labelComment(0x0005E50AL, "get_u8_8F1F",
-            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F1F. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E512L, "get_u8_8F22",
-            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F22. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E51AL, "get_s8_8F12",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F12. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E520L, "f2u8_5D70",
-            "[DECODED] Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 "
-            + "= f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff5d70 F=0xbe5a8 "
-            + "OFF=@05E6B4:-12.7999992 (C14CCCCC) SC=@05E6B8:0.099999994 (3DCCCCCC). Shape-matched and emulated "
-            + "per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E538L, "get_u8_8F21",
-            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F21. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E540L, "get_u8_8F20",
-            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F20. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E548L, "get_u8_8F23",
-            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F23. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E550L, "get_s8_8F08",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F08. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E556L, "get_s8_8F09",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F09. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005E4F4L, "scan_tool_get_air_pump_mass_flow",
+            "[DECODED] Scan tool number 0x183: hands out [68D8] (air_pump_mass_flow) in steps of 0.01, at "
+            + "most 65535. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E50AL, "scan_tool_get_setting_188",
+            "[DECODED] Scan tool number 0x188: hands out [8F1F] (scan_tool_setting_188) as it is. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E512L, "scan_tool_get_18A_byte",
+            "[DECODED] Scan tool number 0x18A: hands out [8F22] (ssm_18A_byte) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E51AL, "scan_tool_get_test_mode_key",
+            "[DECODED] Scan tool number 0x18B: hands out [8F12] (scan_tool_test_mode_key) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E520L, "scan_tool_get_msg_zero",
+            "[DECODED] Scan tool number 0x18C: hands out [5D70] (msg_zero) in steps of 0.1, 0 = -12.8, at "
+            + "most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E538L, "scan_tool_get_stopped_test_enable_18D",
+            "[DECODED] Scan tool number 0x18D: hands out [8F21] (stopped_test_enable_18D) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E540L, "scan_tool_get_setting_18F",
+            "[DECODED] Scan tool number 0x18F: hands out [8F20] (scan_tool_setting_18F) as it is. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E548L, "scan_tool_get_injector_cut_test_bits",
+            "[DECODED] Scan tool number 0x190: hands out [8F23] (injector_cut_test_bits) as it is. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E550L, "scan_tool_get_fuel_percent",
+            "[DECODED] Scan tool number 0x191: hands out [8F08] (scan_tool_fuel_percent) as it is. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E556L, "scan_tool_get_setting_192_unused",
+            "[DECODED] Scan tool number 0x192: hands out [8F09] (scan_tool_setting_192_unused) as it is. "
+            + "(item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005E55CL, "ssm_id_193",
             "[DECODED] Standard logger id 0x193: sends [7D4C]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005E57AL, "get_s8_8F13",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F13. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005E57AL, "scan_tool_get_idle_target_25rpm",
+            "[DECODED] Scan tool number 0x194: hands out [8F13] (scan_tool_idle_target_25rpm) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005E580L, "ssm_id_196",
             "[DECODED] Standard logger id 0x196: sends [AD44] [65D4] [7E58] [7E60]. (item 400) Trace: "
             + "ssm_ids_trace.txt (corrections item 400).");
-        count += labelComment(0x0005E5EEL, "get_s8_8E94",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8E94. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E5F4L, "f2u8_828C",
-            "[DECODED] Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 "
-            + "= f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff828c F=0xbe5a8 OFF=@05E6F0:-32 "
-            + "(C2000000) SC=@05E6F4:0.25 (3E800000). Shape-matched and emulated per member. Trace: "
-            + "stub_shapes_b_trace.txt (corrections item 108).");
+        count += labelComment(0x0005E5EEL, "scan_tool_get_kline_speed_choice",
+            "[DECODED] Scan tool number 0x198: hands out [8E94] (kline_speed_choice) as it is. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E5F4L, "scan_tool_get_flkc_correction_now",
+            "[DECODED] Scan tool number 0x199: hands out [828C] (flkc_correction_now) in steps of 0.25, 0 = "
+            + "-32, at most 255. (item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005E60CL, "ssm_id_19A",
             "[DECODED] Standard logger id 0x19A: always the same byte. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005E622L, "get_u8_840D",
-            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF840D. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E62AL, "get_u8_61D0",
-            "[DECODED] Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61D0. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E632L, "get_s8_20DC",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20DC. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005E622L, "scan_tool_get_anti_theft_g",
+            "[DECODED] Scan tool number 0x1B2: hands out [840D]. It belongs to the anti-theft code. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E62AL, "scan_tool_get_cruise_reason_gearbox",
+            "[DECODED] Scan tool number 0x1BA: hands out [61D0] (cruise_reason_gearbox) as it is. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E632L, "scan_tool_get_cruise_reason_kept_e_zero",
+            "[DECODED] Scan tool number 0x1BB: hands out [20DC] (cruise_reason_kept_e_zero) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005E638L, "ret0_05E638",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
@@ -12891,9 +12856,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0005E710L, "ssm_id_202",
             "[DECODED] Standard logger id 0x202: sends [69B0]. (item 400) Trace: ssm_ids_trace.txt "
             + "(corrections item 400).");
-        count += labelComment(0x0005E718L, "getl_69B0",
-            "[DECODED] Shape class 106: r0 = u32[A]. Member parameters: A=0xffff69b0. Shape-matched and "
-            + "emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
+        count += labelComment(0x0005E718L, "scan_tool_get_anti_theft_h",
+            "[DECODED] Scan tool number 0x203: hands out [69B0]. It belongs to the anti-theft code. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005E71EL, "ret0_05E71E",
             "[DECODED] Returns 0 and touches nothing. (item 455) Trace: small_functions_trace.txt "
             + "(corrections item 455).");
@@ -12911,15 +12876,15 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Shape class 38: returns a CONSTANT: r0 = sat8((0.0 - OFF) / 1.0) = trunc(-OFF + 0.5) "
             + "clamped: 40 40 50 50 128 40 by member. Member parameters: F=0xbe5a8 OFF=@05E8E4:-40 (C2200000). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_b_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E752L, "get_s8_8F14",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F14. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E758L, "get_s8_8F15",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F15. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0005E75EL, "get_s8_8F16",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F16. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0005E752L, "scan_tool_get_setting_274_unused",
+            "[DECODED] Scan tool number 0x274: hands out [8F14] (scan_tool_setting_274_unused) as it is. "
+            + "(item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E758L, "scan_tool_get_cam_rest_reference_forget",
+            "[DECODED] Scan tool number 0x2A3: hands out [8F15] (cam_rest_reference_forget) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0005E75EL, "scan_tool_get_2B5_timing_mode_byte",
+            "[DECODED] Scan tool number 0x2B5: hands out [8F16] (ssm_2B5_timing_mode_byte) as it is. (item "
+            + "858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0005E764L, "put_8F0B",
             "[DECODED] Shape class 18: byte [K] = r4 (via r6) Member parameters: K=0xFFFF8F0B. Shape-matched "
             + "and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
@@ -14448,72 +14413,72 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00070400L, "throttle_fault_kept_pair_bad",
             "[DECODED] 1 when the kept throttle fault mark and its inverse do not fit. (item 855) Trace: "
             + "shape_named_routines_trace.txt (corrections item 855).");
-        count += labelComment(0x0007042EL, "get_s8_2508",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2508. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00070434L, "get_s8_2E38",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E38. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0007043AL, "get_s8_2560",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2560. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00070440L, "get_s8_2E3E",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E3E. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00070446L, "get_s8_2E3C",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E3C. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0007044CL, "get_s8_2F48",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2F48. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00070452L, "get_s8_2EB8",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2EB8. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00070458L, "get_s8_2E2C",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E2C. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0007045EL, "get_s8_9746",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9746. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00070464L, "get_s8_9747",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9747. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0007046AL, "get_s8_9748",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9748. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00070470L, "get_s8_9749",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9749. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00070476L, "get_s8_974A",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF974A. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0007047CL, "get_s8_974B",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF974B. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00070482L, "get_s8_9743",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9743. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00070488L, "get_s8_9744",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9744. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0007048EL, "get_s8_9745",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9745. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x00070494L, "get_s8_30BC",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF30BC. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x0007049AL, "get_s8_233C",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF233C. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x000704A0L, "get_s8_2570",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2570. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x000704A6L, "get_s8_307C",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF307C. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
-        count += labelComment(0x000704ACL, "get_s8_9733",
-            "[DECODED] Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9733. "
-            + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
+        count += labelComment(0x0007042EL, "get_p2119_fault",
+            "[DECODED] Hands out [2508] (p2119_fault) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00070434L, "get_p2119_duty_fault",
+            "[DECODED] Hands out [2E38] (p2119_duty_fault) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0007043AL, "get_p2101_kept",
+            "[DECODED] Hands out [2560] (p2101_kept) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00070440L, "get_p2103_fault",
+            "[DECODED] Hands out [2E3E] (p2103_fault) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00070446L, "get_p2102_fault",
+            "[DECODED] Hands out [2E3C] (p2102_fault) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0007044CL, "get_return_spring_failed",
+            "[DECODED] Hands out [2F48] (return_spring_failed) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00070452L, "get_open_spring_failed",
+            "[DECODED] Hands out [2EB8] (open_spring_failed) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00070458L, "get_p2109_fault",
+            "[DECODED] Hands out [2E2C] (p2109_fault) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0007045EL, "get_pedal_first_sensor_bad",
+            "[DECODED] Hands out [9746] (pedal_first_sensor_bad) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00070464L, "get_pedal_second_sensor_bad",
+            "[DECODED] Hands out [9747] (pedal_second_sensor_bad) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0007046AL, "get_pedal_no_good_sensor",
+            "[DECODED] Hands out [9748] (pedal_no_good_sensor) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00070470L, "get_self_test_memory_bad",
+            "[DECODED] Hands out [9749] (self_test_memory_bad) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00070476L, "get_self_test_program_bad",
+            "[DECODED] Hands out [974A] (self_test_program_bad) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0007047CL, "get_self_test_processor_bad",
+            "[DECODED] Hands out [974B] (self_test_processor_bad) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00070482L, "get_throttle_main_sensor_bad",
+            "[DECODED] Hands out [9743] (throttle_main_sensor_bad) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00070488L, "get_throttle_second_sensor_bad",
+            "[DECODED] Hands out [9744] (throttle_second_sensor_bad) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0007048EL, "get_throttle_no_good_sensor",
+            "[DECODED] Hands out [9745] (throttle_no_good_sensor) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x00070494L, "get_p060b_fault",
+            "[DECODED] Hands out [30BC] (p060b_fault) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x0007049AL, "get_adc_self_test_fault",
+            "[DECODED] Hands out [233C] (adc_self_test_fault) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x000704A0L, "get_p060a_fault",
+            "[DECODED] Hands out [2570] (p060a_fault) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x000704A6L, "get_fault_second_chip_pin",
+            "[DECODED] Hands out [307C] (fault_second_chip_pin) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
+        count += labelComment(0x000704ACL, "get_throttle_doubt_now",
+            "[DECODED] Hands out [9733] (throttle_doubt_now) as it is. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x0007052CL, "throttle_follow_test_start",
             "[DECODED] Start: clears [9768] and writes the inverted copies. (item 301) Trace: "
             + "torque_self_tests_trace.txt (corrections item 301).");
@@ -14851,9 +14816,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0007494EL, "catalyst_drive_counts_halve",
             "[DECODED] Halves both counts when one is full. (item 356) Trace: catalyst_test_start_trace.txt "
             + "(corrections item 356).");
-        count += labelComment(0x00074A54L, "read_and_clear_byte_98F4",
-            "[DECODED] Inside the 0x00317C/0x003190 critical section: r0 = byte [98F4 + r4] (sign-extended), "
-            + "then that byte is set to 0. Trace: cl_target_to_fuel_trace.txt (corrections item 111).");
+        count += labelComment(0x00074A54L, "take_cylinder_flag_and_clear",
+            "[DECODED] Hands out byte [98F4 + r4], then sets it to 0, with interrupts held. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x00074A82L, "misfire_start_values",
             "[DECODED] Start-up values of the misfire monitor. (item 362) Trace: "
             + "misfire_count_parts_trace.txt (corrections item 362).");
@@ -19356,11 +19321,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "351).");
         count += labelComment(0x000A8782L, "scan_intake_air",
             "[DECODED] [AF7C] from [4128]. (item 351) Trace: code_snapshots_trace.txt (corrections item 351).");
-        count += labelComment(0x000A879AL, "f2u16_63B4_to_AF7E",
-            "[DECODED] Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 "
-            + "= f32[X], fr6 = 0.0, fr5 = f32@SC). Member parameters: X=0xffff63b4 F=0xbe5d8 "
-            + "SC=@0A8890:0.00999999978 (3C23D70A) O=0xffffaf7e. Shape-matched and emulated per member. Trace: "
-            + "stub_shapes_b_trace.txt (corrections item 108).");
+        count += labelComment(0x000A879AL, "scan_id_10_airflow_fill",
+            "[DECODED] [AF7E] := [63B4] (airflow_last_sample) in steps of 0.01, at most 65535. (item 858) "
+            + "Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x000A8898L, "scan_throttle_pedal_volts",
             "[DECODED] Ids 11, 47, 49, 4A: sensor volts as percent of 5 V; 4C commanded plate / 86. (item "
             + "371) Trace: code_snapshot_values_trace.txt (corrections item 371).");
@@ -19378,11 +19341,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000A8972L, "scan_distance_with_lamp",
             "[DECODED] Id 21: km driven with the lamp on. (item 371) Trace: code_snapshot_values_trace.txt "
             + "(corrections item 371).");
-        count += labelComment(0x000A8A2AL, "f2u16_653C_to_AF88",
-            "[DECODED] Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 "
-            + "= f32[X], fr6 = 0.0, fr5 = f32@SC). Member parameters: X=0xffff653c F=0xbe5d8 "
-            + "SC=@0A8B80:3.05175781e-05 (38000000) O=0xffffaf88. Shape-matched and emulated per member. Trace: "
-            + "stub_shapes_b_trace.txt (corrections item 108).");
+        count += labelComment(0x000A8A2AL, "scan_id_24_front_lambda_fill",
+            "[DECODED] [AF88] := [653C] (front_o2_lambda_atm_comp) in steps of 3.0518e-05, at most 65535. "
+            + "(item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x000A8A42L, "scan_front_o2_volts",
             "[DECODED] Id 24 bytes 3-4: 1.38 x pump current + 2.2. (item 371) Trace: "
             + "code_snapshot_values_trace.txt (corrections item 371).");
@@ -19399,11 +19360,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Id 31. (item 371) Trace: code_snapshot_values_trace.txt (corrections item 371).");
         count += labelComment(0x000A8CACL, "scan_outside_pressure",
             "[DECODED] Id 33 in kPa. (item 371) Trace: code_snapshot_values_trace.txt (corrections item 371).");
-        count += labelComment(0x000A8CC8L, "f2u16_653C_to_AF92",
-            "[DECODED] Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 "
-            + "= f32[X], fr6 = 0.0, fr5 = f32@SC). Member parameters: X=0xffff653c F=0xbe5d8 "
-            + "SC=@0A8E24:3.05175781e-05 (38000000) O=0xffffaf92. Shape-matched and emulated per member. Trace: "
-            + "stub_shapes_b_trace.txt (corrections item 108).");
+        count += labelComment(0x000A8CC8L, "scan_id_34_front_lambda_fill",
+            "[DECODED] [AF92] := [653C] (front_o2_lambda_atm_comp) in steps of 3.0518e-05, at most 65535. "
+            + "(item 858) Trace: value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x000A8CE0L, "scan_front_o2_current",
             "[DECODED] Id 34 bytes 3-4. (item 371) Trace: code_snapshot_values_trace.txt (corrections item "
             + "371).");
@@ -19422,11 +19381,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x000A8FAAL, "readiness_this_drive_d",
             "[DECODED] PID 41 byte D: groups not finished in this drive. (item 355) Trace: "
             + "inspection_readiness_trace.txt (corrections item 355).");
-        count += labelComment(0x000A9224L, "f2u16_4130_to_AF98",
-            "[DECODED] Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 "
-            + "= f32[X], fr6 = 0.0, fr5 = f32@SC). Member parameters: X=0xffff4130 F=0xbe5d8 "
-            + "SC=@0A93C8:0.000999999931 (3A83126E) O=0xffffaf98. Shape-matched and emulated per member. Trace: "
-            + "stub_shapes_b_trace.txt (corrections item 108).");
+        count += labelComment(0x000A9224L, "scan_id_42_battery_fill",
+            "[DECODED] [AF98] := [4130] (battery_voltage) in steps of 0.001, at most 65535. (item 858) Trace: "
+            + "value_handing_routines_trace.txt (corrections item 858).");
         count += labelComment(0x000A923CL, "scan_absolute_load",
             "[DECODED] [AF9A]: airflow per revolution against a full cylinder. (item 351) Trace: "
             + "code_snapshots_trace.txt (corrections item 351).");

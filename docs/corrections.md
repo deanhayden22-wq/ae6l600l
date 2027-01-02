@@ -16060,3 +16060,15 @@ Trace: `disassembly/analysis/old_address_names_trace.txt`. Emulation: `scripts/t
 - **`[ACF6]`:** blocks the wake-up count of the tank leak test for the rest of that wake-up.
 - **Not settled here:** `0xFFFFA224` has no reader or writer, and for 24 cells no store was found with a fixed address; they are written through a pointer, as the older items say.
 - **Lever:** none. These are results inside the ECU, not numbers to tune.
+
+---
+
+## 858. 158 routines that hand out one value, named after the value (row 658)
+
+Trace: `disassembly/analysis/value_handing_routines_trace.txt`. Emulation: `scripts/trace/emu_value_handing_routines.py` (11 checks, all PASS).
+
+- **Steps:** a packed answer is rounded to the nearest step and stops at its largest value. The step in the label comment was measured in the emulator, not copied from the old text.
+- **A logged value can hide a small change:** throttle plate comes in steps of 0.31 %, pedal and wastegate duty 0.39 %, injection time 256 us, the learned knock grid `[828C]` by the step in its label. Read the cell itself (float) when a change is smaller than that.
+- **Fault groups:** a routine named `two_if_code_set_...` gives 2, not 1. Code that reads it as yes or no works the same.
+- **Anti-theft:** 11 of the routines hand out cells of that code. Their names say so and nothing more.
+- **Lever:** none.

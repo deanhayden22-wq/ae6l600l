@@ -4969,12 +4969,12 @@
   {
    "address": "0x022CEA",
    "kind": "function",
-   "name": "get_65B1_eq_1",
-   "comment": "r0 = 1 when byte [65B1] == 1, else 0.",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "get_65B1_eq_1"
+   "name": "is_manual_gearbox_setting",
+   "comment": "1 when [65B1] is 1 (manual gearbox setting). (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "is_manual_gearbox_setting"
   },
   {
    "address": "0x022CF4",
@@ -4999,12 +4999,12 @@
   {
    "address": "0x022F92",
    "kind": "function",
-   "name": "get_65F6_is_1",
-   "comment": "Returns ([65F6] == 1).",
-   "trace": "disassembly/analysis/overrun_timing_trace.txt",
-   "item": 114,
-   "cluster": "overrun_timing",
-   "decoded_name": "get_65F6_is_1"
+   "name": "is_engine_stopped",
+   "comment": "1 when [65F6] is 1 (engine stopped). 1 for the ECU means no crank signal. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "is_engine_stopped"
   },
   {
    "address": "0x0230F4",
@@ -5591,12 +5591,12 @@
   {
    "address": "0x029BA8",
    "kind": "function",
-   "name": "get_s8_979E",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF979E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_979E"
+   "name": "get_pair4_answer_ready",
+   "comment": "Hands out [979E] (pair4_answer_ready) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_pair4_answer_ready"
   },
   {
    "address": "0x029BD4",
@@ -5621,12 +5621,12 @@
   {
    "address": "0x02B220",
    "kind": "function",
-   "name": "get_A179_bit0",
-   "comment": "r0 = bit 0 of byte [A179]. Callers 0x0155F8, 0x016102, 0x026410, 0x09DEAC, 0x0BB400 (census).",
-   "trace": "disassembly/analysis/fn_077FA0_trace.txt",
-   "item": 125,
-   "cluster": "fn_077FA0",
-   "decoded_name": "get_A179_bit0"
+   "name": "is_misfire_200_turns_failed",
+   "comment": "Bit 0 of [A179]: the misfire count over 200 turns failed and is stored. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "is_misfire_200_turns_failed"
   },
   {
    "address": "0x02B22C",
@@ -6003,12 +6003,12 @@
   {
    "address": "0x02FB1C",
    "kind": "function",
-   "name": "get_f32_72EC",
-   "comment": "fr0 = f32 [0xFFFF72EC]; r4 is never read.",
-   "trace": "disassembly/analysis/fns_03D856_02EB02_trace.txt",
-   "item": 114,
-   "cluster": "fns_03D856_02EB02",
-   "decoded_name": "get_f32_72EC"
+   "name": "get_cranking_rpm_factor",
+   "comment": "Hands out [72EC] (cranking_rpm_factor) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_cranking_rpm_factor"
   },
   {
    "address": "0x02FB68",
@@ -6043,12 +6043,12 @@
   {
    "address": "0x02FCBA",
    "kind": "function",
-   "name": "getf_72FC",
-   "comment": "Shape class 103: fr0 = f32[A]. Member parameters: A=0xffff72fc. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "getf_72FC"
+   "name": "get_cranking_pulse_base",
+   "comment": "Hands out [72FC] (cranking_pulse_base) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_cranking_pulse_base"
   },
   {
    "address": "0x02FD3A",
@@ -7662,12 +7662,12 @@
   {
    "address": "0x03D4F0",
    "kind": "function",
-   "name": "getw_7D80",
-   "comment": "Shape class 89: r0 = s16[A] (sign-extended). Member parameters: A=0xffff7d80. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "getw_7D80"
+   "name": "get_channel_suppress_mask",
+   "comment": "Hands out [7D80] (channel_suppress_mask) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_channel_suppress_mask"
   },
   {
    "address": "0x03D50E",
@@ -7712,12 +7712,12 @@
   {
    "address": "0x03D634",
    "kind": "function",
-   "name": "get_cal_0CBDB4",
-   "comment": "r0 = cal long [0x0CBDB4] (0x7850 in all three bins); r4 unused.",
-   "trace": "disassembly/analysis/fns_03D856_02EB02_trace.txt",
-   "item": 114,
-   "cluster": "fns_03D856_02EB02",
-   "decoded_name": "get_cal_0CBDB4"
+   "name": "get_fixed_injector_ticks",
+   "comment": "Hands out the fixed number at ROM 0x0CBDB4 (30800), a start value. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_fixed_injector_ticks"
   },
   {
    "address": "0x03D708",
@@ -8503,12 +8503,12 @@
   {
    "address": "0x046DB8",
    "kind": "function",
-   "name": "get_s8_7E75",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF7E75. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_7E75"
+   "name": "get_cold_start_double_spark_ok",
+   "comment": "Hands out [7E75] (cold_start_double_spark_ok) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_cold_start_double_spark_ok"
   },
   {
    "address": "0x046DCA",
@@ -8543,12 +8543,12 @@
   {
    "address": "0x047604",
    "kind": "function",
-   "name": "get_s8_8318",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8318. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8318"
+   "name": "get_spark_mode_in_use",
+   "comment": "Hands out [8318] (spark_mode_in_use) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_spark_mode_in_use"
   },
   {
    "address": "0x047C40",
@@ -9493,12 +9493,12 @@
   {
    "address": "0x05852A",
    "kind": "function",
-   "name": "get_s8_AD45",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFFAD45. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_AD45"
+   "name": "get_engine_lamp_has_reason",
+   "comment": "Hands out [AD45] (engine_lamp_has_reason) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_engine_lamp_has_reason"
   },
   {
    "address": "0x058530",
@@ -9903,12 +9903,12 @@
   {
    "address": "0x05CC9A",
    "kind": "function",
-   "name": "read_validated_byte_8ECC",
-   "comment": "r0 = high byte of word 0xFFFF8ECC if it is consistent (shadow 8EF6 := it), else shadow byte 0xFFFF8EF6.",
-   "trace": "disassembly/analysis/revlim_freeze_gate_trace.txt",
-   "item": 111,
-   "cluster": "revlim_freeze_gate",
-   "decoded_name": "read_validated_byte_8ECC"
+   "name": "get_woken_by_timer_checked",
+   "comment": "Hands out [8ECC] when it fits its inverse, else the copy [8EF6]. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_woken_by_timer_checked"
   },
   {
    "address": "0x05CE40",
@@ -9994,22 +9994,22 @@
   {
    "address": "0x05D334",
    "kind": "function",
-   "name": "get_hi_byte_of_6624_times_4",
-   "comment": "Returns the high byte of clamp(trunc([6624]/0.25 + 0.5), 0, 65535).",
-   "trace": "disassembly/analysis/rpm_679C_trace.txt",
-   "item": 125,
-   "cluster": "rpm_679C",
-   "decoded_name": "get_hi_byte_of_6624_times_4"
+   "name": "scan_tool_get_rpm_high_byte",
+   "comment": "Scan tool number 0x00E: rpm [6624] in steps of 0.25, high byte. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_rpm_high_byte"
   },
   {
    "address": "0x05D354",
    "kind": "function",
-   "name": "get_u16_of_6624_times_4",
-   "comment": "Returns the 16-bit value clamp(trunc([6624]/0.25 + 0.5), 0, 65535).",
-   "trace": "disassembly/analysis/rpm_679C_trace.txt",
-   "item": 125,
-   "cluster": "rpm_679C",
-   "decoded_name": "get_u16_of_6624_times_4"
+   "name": "scan_tool_get_rpm_low_byte",
+   "comment": "Scan tool number 0x00F: rpm [6624] in steps of 0.25, whole value; the scan tool takes the low byte. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_rpm_low_byte"
   },
   {
    "address": "0x05D36A",
@@ -10034,32 +10034,32 @@
   {
    "address": "0x05D396",
    "kind": "function",
-   "name": "f2u8_4128",
-   "comment": "Shape class 51: r0 = sat8(f32[X] - OFF) & 0xFF (scale 1.0): (x + 40) or (x + 50) rounded half-up and clamped to 0..255. Member parameters: X=0xffff4128 F=0xbe5a8 OFF=@05D5B4:-40 (C2200000). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u8_4128"
+   "name": "scan_tool_get_intake_air_temp_raw",
+   "comment": "Scan tool number 0x012: hands out [4128] (intake_air_temp_raw) in steps of 1, 0 = -40, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_intake_air_temp_raw"
   },
   {
    "address": "0x05D3CC",
    "kind": "function",
-   "name": "f2u16_63C4",
-   "comment": "Shape class 52: r0 = sat16(f32[X] / SC) & 0xFFFF (offset 0.0): x/0.25, x/0.01, x/0.005, x/0.01 by member. Member parameters: X=0xffff63c4 F=0xbe5d8 SC=@05D5BC:0.00999999978 (3C23D70A). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u16_63C4"
+   "name": "scan_tool_get_mass_airflow_gps",
+   "comment": "Scan tool number 0x014: hands out [63C4] (mass_airflow_gps) in steps of 0.01, at most 65535. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_mass_airflow_gps"
   },
   {
    "address": "0x05D3E2",
    "kind": "function",
-   "name": "f2u8_62D4",
-   "comment": "Getter (table 0x06423C index 0x15): r0 = clamp(trunc([62D4] * 255/80 + 0.5), 0, 255). Logged Throttle %: the measured plate, not the target (item 139).",
-   "trace": "disassembly/analysis/throttle_plate_trace.txt",
-   "item": 125,
-   "cluster": "throttle_plate",
-   "decoded_name": "f2u8_62D4"
+   "name": "scan_tool_get_throttle_plate_measured_P13",
+   "comment": "Scan tool number 0x015: hands out [62D4] (throttle_plate_measured_P13) in steps of 0.31373, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_throttle_plate_measured_P13"
   },
   {
    "address": "0x05D3FC",
@@ -10074,12 +10074,12 @@
   {
    "address": "0x05D420",
    "kind": "function",
-   "name": "f2u16_43FC",
-   "comment": "Shape class 52: r0 = sat16(f32[X] / SC) & 0xFFFF (offset 0.0): x/0.25, x/0.01, x/0.005, x/0.01 by member. Member parameters: X=0xffff43fc F=0xbe5d8 SC=@05D5CC:0.00499999989 (3BA3D70A). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u16_43FC"
+   "name": "scan_tool_get_rear_o2_volts_raw",
+   "comment": "Scan tool number 0x019: hands out [43FC] (rear_o2_volts_raw) in steps of 0.005, at most 65535. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_rear_o2_volts_raw"
   },
   {
    "address": "0x05D43A",
@@ -10094,42 +10094,42 @@
   {
    "address": "0x05D43E",
    "kind": "function",
-   "name": "f2u8_4130",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF4130 C=0.07999999821186066 (0x3DA3D70A @ 0x05D5D4). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_4130"
+   "name": "scan_tool_get_battery_voltage",
+   "comment": "Scan tool number 0x01C: hands out [4130] (battery_voltage) in steps of 0.08, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_battery_voltage"
   },
   {
    "address": "0x05D478",
    "kind": "function",
-   "name": "f2u8_7D84",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF7D84 C=256.0 (0x43800000 @ 0x05D5EC). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_7D84"
+   "name": "scan_tool_get_injection_time_with_dead_time",
+   "comment": "Scan tool number 0x020: hands out [7D84] (injection_time_with_dead_time) in steps of 256, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_injection_time_with_dead_time"
   },
   {
    "address": "0x05D4A6",
    "kind": "function",
-   "name": "f2u8_689C",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF689C C=7.500634670257568 (0x40F00533 @ 0x05D590). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_689C"
+   "name": "scan_tool_get_air_pump_pressure_base",
+   "comment": "Scan tool number 0x023: hands out [689C] (air_pump_pressure_base) in steps of 7.5006, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_air_pump_pressure_base"
   },
   {
    "address": "0x05D4F8",
    "kind": "function",
-   "name": "f2u8_64D8",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF64D8 C=0.39215683937072754 (0x3EC8C8C8 @ 0x05D604). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_64D8"
+   "name": "scan_tool_get_accel_pedal",
+   "comment": "Scan tool number 0x029: hands out [64D8] (accel_pedal) in steps of 0.39216, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_accel_pedal"
   },
   {
    "address": "0x05D50E",
@@ -10144,12 +10144,12 @@
   {
    "address": "0x05D522",
    "kind": "function",
-   "name": "f2u8_6388",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF6388 C=0.019999999552965164 (0x3CA3D70A @ 0x05D5E4). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_6388"
+   "name": "scan_tool_get_fuel_sender_volts_unfiltered",
+   "comment": "Scan tool number 0x02E: hands out [6388] (fuel_sender_volts_unfiltered) in steps of 0.02, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_fuel_sender_volts_unfiltered"
   },
   {
    "address": "0x05D538",
@@ -10164,12 +10164,12 @@
   {
    "address": "0x05D54A",
    "kind": "function",
-   "name": "get_u8_duty_5C98",
-   "comment": "r0 = clamp(trunc([5C98]/0.392 + 0.5), 0, 255) via 0x0BE5A8; reads [5C98] only. It is entry 0x30 of the getter table 0x06423C.",
-   "trace": "disassembly/analysis/boost_control_trace.txt",
-   "item": 125,
-   "cluster": "boost_control",
-   "decoded_name": "get_u8_duty_5C98"
+   "name": "scan_tool_get_wastegate_duty_pct",
+   "comment": "Scan tool number 0x030: hands out [5C98] (wastegate_duty_pct) in steps of 0.392, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_wastegate_duty_pct"
   },
   {
    "address": "0x05D668",
@@ -10194,82 +10194,82 @@
   {
    "address": "0x05D68C",
    "kind": "function",
-   "name": "f2u8_8354",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF8354 C=0.3913894295692444 (0x3EC86432 @ 0x05D850). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_8354"
+   "name": "scan_tool_get_fuel_pump_duty_pct",
+   "comment": "Scan tool number 0x03B: hands out [8354] (fuel_pump_duty_pct) in steps of 0.39139, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_fuel_pump_duty_pct"
   },
   {
    "address": "0x05D6A2",
    "kind": "function",
-   "name": "f2u8_9164",
-   "comment": "Shape class 51: r0 = sat8(f32[X] - OFF) & 0xFF (scale 1.0): (x + 40) or (x + 50) rounded half-up and clamped to 0..255. Member parameters: X=0xffff9164 F=0xbe5a8 OFF=@05D858:-50 (C2480000). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u8_9164"
+   "name": "scan_tool_get_cam_position_ch0",
+   "comment": "Scan tool number 0x03C: hands out [9164] (cam_position_ch0) in steps of 1, 0 = -50, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cam_position_ch0"
   },
   {
    "address": "0x05D6B8",
    "kind": "function",
-   "name": "f2u8_9168",
-   "comment": "Shape class 51: r0 = sat8(f32[X] - OFF) & 0xFF (scale 1.0): (x + 40) or (x + 50) rounded half-up and clamped to 0..255. Member parameters: X=0xffff9168 F=0xbe5a8 OFF=@05D858:-50 (C2480000). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u8_9168"
+   "name": "scan_tool_get_cam_position_ch1",
+   "comment": "Scan tool number 0x03D: hands out [9168] (cam_position_ch1) in steps of 1, 0 = -50, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cam_position_ch1"
   },
   {
    "address": "0x05D6CE",
    "kind": "function",
-   "name": "f2u8_91C4",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF91C4 C=0.39215683937072754 (0x3EC8C8C8 @ 0x05D864). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_91C4"
+   "name": "scan_tool_get_cam_duty_ch0",
+   "comment": "Scan tool number 0x03E: hands out [91C4] (cam_duty_ch0) in steps of 0.39216, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cam_duty_ch0"
   },
   {
    "address": "0x05D6E4",
    "kind": "function",
-   "name": "f2u8_91C8",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF91C8 C=0.39215683937072754 (0x3EC8C8C8 @ 0x05D864). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_91C8"
+   "name": "scan_tool_get_cam_duty_ch1",
+   "comment": "Scan tool number 0x03F: hands out [91C8] (cam_duty_ch1) in steps of 0.39216, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cam_duty_ch1"
   },
   {
    "address": "0x05D6FA",
    "kind": "function",
-   "name": "f2u8_643C",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF643C C=0.03199999779462814 (0x3D03126E @ 0x05D870). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_643C"
+   "name": "scan_tool_get_avcs_valve_1_current",
+   "comment": "Scan tool number 0x040: hands out [643C] (avcs_valve_1_current) in steps of 0.032, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_avcs_valve_1_current"
   },
   {
    "address": "0x05D710",
    "kind": "function",
-   "name": "f2u8_6448",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF6448 C=0.03199999779462814 (0x3D03126E @ 0x05D870). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_6448"
+   "name": "scan_tool_get_cam_valve_2_current",
+   "comment": "Scan tool number 0x041: hands out [6448] (cam_valve_2_current) in steps of 0.032, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cam_valve_2_current"
   },
   {
    "address": "0x05D726",
    "kind": "function",
-   "name": "f2u8_40E0",
-   "comment": "Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 = f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff40e0 F=0xbe5a8 OFF=@05D87C:-16 (C1800000) SC=@05D880:0.125 (3E000000). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u8_40E0"
+   "name": "scan_tool_get_front_o2_sensor_ma",
+   "comment": "Scan tool number 0x042: hands out [40E0] (front_o2_sensor_ma) in steps of 0.125, 0 = -16, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_front_o2_sensor_ma"
   },
   {
    "address": "0x05D73E",
@@ -10294,12 +10294,12 @@
   {
    "address": "0x05D77A",
    "kind": "function",
-   "name": "f2u8_653C",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF653C C=0.0078125 (0x3C000000 @ 0x05D88C). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_653C"
+   "name": "scan_tool_get_front_o2_lambda_atm_comp",
+   "comment": "Scan tool number 0x046: hands out [653C] (front_o2_lambda_atm_comp) in steps of 0.0078125, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_front_o2_lambda_atm_comp"
   },
   {
    "address": "0x05D790",
@@ -10354,32 +10354,32 @@
   {
    "address": "0x05DC82",
    "kind": "function",
-   "name": "get_s8_36BA",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF36BA. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_36BA"
+   "name": "scan_tool_get_idle_offset_ac_off_kept",
+   "comment": "Scan tool number 0x070: hands out [36BA] (idle_offset_ac_off_kept) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_idle_offset_ac_off_kept"
   },
   {
    "address": "0x05DC88",
    "kind": "function",
-   "name": "get_s8_36BC",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF36BC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_36BC"
+   "name": "scan_tool_get_idle_offset_ac_on_kept",
+   "comment": "Scan tool number 0x071: hands out [36BC] (idle_offset_ac_on_kept) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_idle_offset_ac_on_kept"
   },
   {
    "address": "0x05DC8E",
    "kind": "function",
-   "name": "get_s8_8F11",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F11. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8F11"
+   "name": "scan_tool_get_setting_083",
+   "comment": "Scan tool number 0x083: hands out [8F11] (scan_tool_setting_083) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_setting_083"
   },
   {
    "address": "0x05DC94",
@@ -10394,22 +10394,22 @@
   {
    "address": "0x05DC9C",
    "kind": "function",
-   "name": "get_u8_8F1E",
-   "comment": "Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F1E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_u8_8F1E"
+   "name": "scan_tool_get_stopped_test_enable_08A",
+   "comment": "Scan tool number 0x08A: hands out [8F1E] (stopped_test_enable_08A) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_stopped_test_enable_08A"
   },
   {
    "address": "0x05DCA4",
    "kind": "function",
-   "name": "get_s8_837C",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF837C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_837C"
+   "name": "scan_tool_get_anti_theft_a",
+   "comment": "Scan tool number 0x08B: hands out [837C]. It belongs to the anti-theft code. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_anti_theft_a"
   },
   {
    "address": "0x05DCAE",
@@ -10424,52 +10424,52 @@
   {
    "address": "0x05DCC8",
    "kind": "function",
-   "name": "get_s8_837D",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF837D. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_837D"
+   "name": "scan_tool_get_anti_theft_b",
+   "comment": "Scan tool number 0x0AB: hands out [837D]. It belongs to the anti-theft code. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_anti_theft_b"
   },
   {
    "address": "0x05DCE8",
    "kind": "function",
-   "name": "get_s8_340E",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF340E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_340E"
+   "name": "scan_tool_get_anti_theft_c",
+   "comment": "Scan tool number 0x0CB: hands out [340E]. It belongs to the anti-theft code. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_anti_theft_c"
   },
   {
    "address": "0x05DCEE",
    "kind": "function",
-   "name": "get_s8_9FD1",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9FD1. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_9FD1"
+   "name": "scan_tool_get_misfire_count_cyl1_200",
+   "comment": "Scan tool number 0x0CE: hands out [9FD1] (misfire_count_cyl1_200) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_misfire_count_cyl1_200"
   },
   {
    "address": "0x05DCF4",
    "kind": "function",
-   "name": "get_s8_9FD2",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9FD2. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_9FD2"
+   "name": "scan_tool_get_misfire_count_cyl2_200",
+   "comment": "Scan tool number 0x0CF: hands out [9FD2] (misfire_count_cyl2_200) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_misfire_count_cyl2_200"
   },
   {
    "address": "0x05DCFA",
    "kind": "function",
-   "name": "f2u8_7904",
-   "comment": "Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 = f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff7904 F=0xbe5a8 OFF=@05DDDC:-0.049999997 (BD4CCCCC) SC=@05DDE0:0.000781249953 (3A4CCCCC). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u8_7904"
+   "name": "scan_tool_get_rear_trim_to_cl_target",
+   "comment": "Scan tool number 0x0D0: hands out [7904] (rear_trim_to_cl_target) in steps of 0.00078125, 0 = -0.05, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_rear_trim_to_cl_target"
   },
   {
    "address": "0x05DD2A",
@@ -10484,22 +10484,22 @@
   {
    "address": "0x05DEA0",
    "kind": "function",
-   "name": "get_s8_9FD3",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9FD3. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_9FD3"
+   "name": "scan_tool_get_misfire_count_cyl3_200",
+   "comment": "Scan tool number 0x0D8: hands out [9FD3] (misfire_count_cyl3_200) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_misfire_count_cyl3_200"
   },
   {
    "address": "0x05DEA6",
    "kind": "function",
-   "name": "get_s8_9FD4",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9FD4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_9FD4"
+   "name": "scan_tool_get_misfire_count_cyl4_200",
+   "comment": "Scan tool number 0x0D9: hands out [9FD4] (misfire_count_cyl4_200) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_misfire_count_cyl4_200"
   },
   {
    "address": "0x05DEC2",
@@ -10514,72 +10514,72 @@
   {
    "address": "0x05DFBA",
    "kind": "function",
-   "name": "get_s8_8F0E",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F0E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8F0E"
+   "name": "scan_tool_get_anti_theft_setting_a",
+   "comment": "Scan tool number 0x0E2: hands out [8F0E]. It belongs to the anti-theft code. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_anti_theft_setting_a"
   },
   {
    "address": "0x05DFC0",
    "kind": "function",
-   "name": "get_s8_8F0F",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F0F. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8F0F"
+   "name": "scan_tool_get_anti_theft_setting_b",
+   "comment": "Scan tool number 0x0E3: hands out [8F0F]. It belongs to the anti-theft code. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_anti_theft_setting_b"
   },
   {
    "address": "0x05DFC6",
    "kind": "function",
-   "name": "get_s8_8F10",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F10. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8F10"
+   "name": "scan_tool_get_anti_theft_setting_c",
+   "comment": "Scan tool number 0x0E4: hands out [8F10]. It belongs to the anti-theft code. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_anti_theft_setting_c"
   },
   {
    "address": "0x05DFCC",
    "kind": "function",
-   "name": "get_s8_8378",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8378. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8378"
+   "name": "scan_tool_get_anti_theft_d",
+   "comment": "Scan tool number 0x0E5: hands out [8378]. It belongs to the anti-theft code. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_anti_theft_d"
   },
   {
    "address": "0x05DFD2",
    "kind": "function",
-   "name": "get_s8_8379",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8379. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8379"
+   "name": "scan_tool_get_anti_theft_e",
+   "comment": "Scan tool number 0x0E6: hands out [8379]. It belongs to the anti-theft code. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_anti_theft_e"
   },
   {
    "address": "0x05DFD8",
    "kind": "function",
-   "name": "get_s8_837A",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF837A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_837A"
+   "name": "scan_tool_get_anti_theft_f",
+   "comment": "Scan tool number 0x0E7: hands out [837A]. It belongs to the anti-theft code. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_anti_theft_f"
   },
   {
    "address": "0x05DFDE",
    "kind": "function",
-   "name": "get_s8_36B8",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF36B8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_36B8"
+   "name": "scan_tool_get_clear_all_codes_request",
+   "comment": "Scan tool number 0x0E8: hands out [36B8] (clear_all_codes_request) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_clear_all_codes_request"
   },
   {
    "address": "0x05DFE8",
@@ -10594,32 +10594,32 @@
   {
    "address": "0x05DFEC",
    "kind": "function",
-   "name": "f2u8_3234",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF3234 C=0.0625 (0x3D800000 @ 0x05E0CC). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_3234"
+   "name": "scan_tool_get_iam",
+   "comment": "Scan tool number 0x0F9: hands out [3234] (iam) in steps of 0.0625, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_iam"
   },
   {
    "address": "0x05E002",
    "kind": "function",
-   "name": "f2u8_8D4C",
-   "comment": "Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 = f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff8d4c F=0xbe5a8 OFF=@05E0D4:-100 (C2C80000) SC=@05E0D8:0.78125 (3F480000). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u8_8D4C"
+   "name": "scan_tool_get_servo_duty_percent",
+   "comment": "Scan tool number 0x0FA: hands out [8D4C] (servo_duty_percent) in steps of 0.78125, 0 = -100, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_servo_duty_percent"
   },
   {
    "address": "0x05E01A",
    "kind": "function",
-   "name": "f2u8_6598",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF6598 C=0.07999999821186066 (0x3DA3D70A @ 0x05E0E0). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_6598"
+   "name": "scan_tool_get_throttle_motor_supply_volts",
+   "comment": "Scan tool number 0x0FB: hands out [6598] (throttle_motor_supply_volts) in steps of 0.08, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_throttle_motor_supply_volts"
   },
   {
    "address": "0x05E160",
@@ -10634,62 +10634,62 @@
   {
    "address": "0x05E174",
    "kind": "function",
-   "name": "f2u8_4108",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF4108 C=7.500634670257568 (0x40F00533 @ 0x05E390). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_4108"
+   "name": "scan_tool_get_air_pump_pressure_mmhg",
+   "comment": "Scan tool number 0x108: hands out [4108] (air_pump_pressure_mmhg) in steps of 7.5006, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_air_pump_pressure_mmhg"
   },
   {
    "address": "0x05E18A",
    "kind": "function",
-   "name": "get_u8_rec_20CC",
-   "comment": "r0 = clamp(trunc(f32[20CC] + 0.5), 0, 255); its address is the long at ROM 0x064664.",
-   "trace": "disassembly/analysis/fns_01AF24_01991A_trace.txt",
-   "item": 125,
-   "cluster": "fns_01AF24_01991A",
-   "decoded_name": "get_u8_rec_20CC"
+   "name": "scan_tool_get_hold_ctl_setpoint_A_rec",
+   "comment": "Scan tool number 0x10A: hands out [20CC] (hold_ctl_setpoint_A_rec) in steps of 1, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_hold_ctl_setpoint_A_rec"
   },
   {
    "address": "0x05E1CA",
    "kind": "function",
-   "name": "f2u8_5EC0",
-   "comment": "Shape class 14: r0 = clamp(trunc(float [K] / C + 0.5), 0, 255) (via 0x0BE5A8) Member parameters: K=0xFFFF5EC0 C=0.7999999523162842 (0x3F4CCCCC @ 0x05E3AC). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "f2u8_5EC0"
+   "name": "scan_tool_get_fuel_sender_ohms",
+   "comment": "Scan tool number 0x10D: hands out [5EC0] (fuel_sender_ohms) in steps of 0.8, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_fuel_sender_ohms"
   },
   {
    "address": "0x05E1F8",
    "kind": "function",
-   "name": "get_s8_250C",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF250C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_250C"
+   "name": "scan_tool_get_fault_map_kept",
+   "comment": "Scan tool number 0x110: hands out [250C] (fault_map_kept) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_fault_map_kept"
   },
   {
    "address": "0x05E1FE",
    "kind": "function",
-   "name": "get_s8_250E",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF250E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_250E"
+   "name": "scan_tool_get_fault_map_throttle_sensors",
+   "comment": "Scan tool number 0x111: hands out [250E] (fault_map_throttle_sensors) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_fault_map_throttle_sensors"
   },
   {
    "address": "0x05E204",
    "kind": "function",
-   "name": "get_s8_2510",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2510. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_2510"
+   "name": "scan_tool_get_fault_map_pedal_sensors",
+   "comment": "Scan tool number 0x112: hands out [2510] (fault_map_pedal_sensors) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_fault_map_pedal_sensors"
   },
   {
    "address": "0x05E20A",
@@ -10814,102 +10814,102 @@
   {
    "address": "0x05E488",
    "kind": "function",
-   "name": "get_u8_61CC",
-   "comment": "Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_u8_61CC"
+   "name": "scan_tool_get_cruise_off_reason_switches",
+   "comment": "Scan tool number 0x133: hands out [61CC] (cruise_off_reason_switches) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cruise_off_reason_switches"
   },
   {
    "address": "0x05E490",
    "kind": "function",
-   "name": "get_u8_61CD",
-   "comment": "Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CD. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_u8_61CD"
+   "name": "scan_tool_get_cruise_off_reason_driving",
+   "comment": "Scan tool number 0x134: hands out [61CD] (cruise_off_reason_driving) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cruise_off_reason_driving"
   },
   {
    "address": "0x05E498",
    "kind": "function",
-   "name": "get_u8_61CE",
-   "comment": "Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CE. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_u8_61CE"
+   "name": "scan_tool_get_cruise_reason_other_units",
+   "comment": "Scan tool number 0x135: hands out [61CE] (cruise_reason_other_units) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cruise_reason_other_units"
   },
   {
    "address": "0x05E4A0",
    "kind": "function",
-   "name": "get_u8_61CF",
-   "comment": "Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61CF. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_u8_61CF"
+   "name": "scan_tool_get_cruise_reason_fault_bits",
+   "comment": "Scan tool number 0x136: hands out [61CF] (cruise_reason_fault_bits) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cruise_reason_fault_bits"
   },
   {
    "address": "0x05E4A8",
    "kind": "function",
-   "name": "get_s8_20D4",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20D4. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_20D4"
+   "name": "scan_tool_get_cruise_off_reason_newest",
+   "comment": "Scan tool number 0x137: hands out [20D4] (cruise_off_reason_newest) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cruise_off_reason_newest"
   },
   {
    "address": "0x05E4AE",
    "kind": "function",
-   "name": "get_s8_20D6",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20D6. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_20D6"
+   "name": "scan_tool_get_cruise_reason_kept_b_zero",
+   "comment": "Scan tool number 0x138: hands out [20D6] (cruise_reason_kept_b_zero) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cruise_reason_kept_b_zero"
   },
   {
    "address": "0x05E4B4",
    "kind": "function",
-   "name": "get_s8_20D8",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20D8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_20D8"
+   "name": "scan_tool_get_cruise_reason_kept_c_zero",
+   "comment": "Scan tool number 0x139: hands out [20D8] (cruise_reason_kept_c_zero) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cruise_reason_kept_c_zero"
   },
   {
    "address": "0x05E4BA",
    "kind": "function",
-   "name": "get_s8_20DA",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20DA. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_20DA"
+   "name": "scan_tool_get_cruise_main_refused_reasons",
+   "comment": "Scan tool number 0x13A: hands out [20DA] (cruise_main_refused_reasons) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cruise_main_refused_reasons"
   },
   {
    "address": "0x05E4C0",
    "kind": "function",
-   "name": "get_s8_B018",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFFB018. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_B018"
+   "name": "scan_tool_get_obd_session",
+   "comment": "Scan tool number 0x13B: hands out [B018] (obd_session) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_obd_session"
   },
   {
    "address": "0x05E4C6",
    "kind": "function",
-   "name": "get_s8_5DB6",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF5DB6. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_5DB6"
+   "name": "scan_tool_get_sidrive_display_a_zero",
+   "comment": "Scan tool number 0x16A: hands out [5DB6] (sidrive_display_a_zero) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_sidrive_display_a_zero"
   },
   {
    "address": "0x05E4D0",
@@ -10924,172 +10924,172 @@
   {
    "address": "0x05E4F4",
    "kind": "function",
-   "name": "f2u16_68D8",
-   "comment": "Shape class 52: r0 = sat16(f32[X] / SC) & 0xFFFF (offset 0.0): x/0.25, x/0.01, x/0.005, x/0.01 by member. Member parameters: X=0xffff68d8 F=0xbe5d8 SC=@05E69C:0.00999999978 (3C23D70A). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u16_68D8"
+   "name": "scan_tool_get_air_pump_mass_flow",
+   "comment": "Scan tool number 0x183: hands out [68D8] (air_pump_mass_flow) in steps of 0.01, at most 65535. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_air_pump_mass_flow"
   },
   {
    "address": "0x05E50A",
    "kind": "function",
-   "name": "get_u8_8F1F",
-   "comment": "Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F1F. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_u8_8F1F"
+   "name": "scan_tool_get_setting_188",
+   "comment": "Scan tool number 0x188: hands out [8F1F] (scan_tool_setting_188) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_setting_188"
   },
   {
    "address": "0x05E512",
    "kind": "function",
-   "name": "get_u8_8F22",
-   "comment": "Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F22. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_u8_8F22"
+   "name": "scan_tool_get_18A_byte",
+   "comment": "Scan tool number 0x18A: hands out [8F22] (ssm_18A_byte) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_18A_byte"
   },
   {
    "address": "0x05E51A",
    "kind": "function",
-   "name": "get_s8_8F12",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F12. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8F12"
+   "name": "scan_tool_get_test_mode_key",
+   "comment": "Scan tool number 0x18B: hands out [8F12] (scan_tool_test_mode_key) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_test_mode_key"
   },
   {
    "address": "0x05E520",
    "kind": "function",
-   "name": "f2u8_5D70",
-   "comment": "Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 = f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff5d70 F=0xbe5a8 OFF=@05E6B4:-12.7999992 (C14CCCCC) SC=@05E6B8:0.099999994 (3DCCCCCC). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u8_5D70"
+   "name": "scan_tool_get_msg_zero",
+   "comment": "Scan tool number 0x18C: hands out [5D70] (msg_zero) in steps of 0.1, 0 = -12.8, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_msg_zero"
   },
   {
    "address": "0x05E538",
    "kind": "function",
-   "name": "get_u8_8F21",
-   "comment": "Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F21. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_u8_8F21"
+   "name": "scan_tool_get_stopped_test_enable_18D",
+   "comment": "Scan tool number 0x18D: hands out [8F21] (stopped_test_enable_18D) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_stopped_test_enable_18D"
   },
   {
    "address": "0x05E540",
    "kind": "function",
-   "name": "get_u8_8F20",
-   "comment": "Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F20. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_u8_8F20"
+   "name": "scan_tool_get_setting_18F",
+   "comment": "Scan tool number 0x18F: hands out [8F20] (scan_tool_setting_18F) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_setting_18F"
   },
   {
    "address": "0x05E548",
    "kind": "function",
-   "name": "get_u8_8F23",
-   "comment": "Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF8F23. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_u8_8F23"
+   "name": "scan_tool_get_injector_cut_test_bits",
+   "comment": "Scan tool number 0x190: hands out [8F23] (injector_cut_test_bits) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_injector_cut_test_bits"
   },
   {
    "address": "0x05E550",
    "kind": "function",
-   "name": "get_s8_8F08",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F08. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8F08"
+   "name": "scan_tool_get_fuel_percent",
+   "comment": "Scan tool number 0x191: hands out [8F08] (scan_tool_fuel_percent) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_fuel_percent"
   },
   {
    "address": "0x05E556",
    "kind": "function",
-   "name": "get_s8_8F09",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F09. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8F09"
+   "name": "scan_tool_get_setting_192_unused",
+   "comment": "Scan tool number 0x192: hands out [8F09] (scan_tool_setting_192_unused) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_setting_192_unused"
   },
   {
    "address": "0x05E57A",
    "kind": "function",
-   "name": "get_s8_8F13",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F13. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8F13"
+   "name": "scan_tool_get_idle_target_25rpm",
+   "comment": "Scan tool number 0x194: hands out [8F13] (scan_tool_idle_target_25rpm) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_idle_target_25rpm"
   },
   {
    "address": "0x05E5EE",
    "kind": "function",
-   "name": "get_s8_8E94",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8E94. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8E94"
+   "name": "scan_tool_get_kline_speed_choice",
+   "comment": "Scan tool number 0x198: hands out [8E94] (kline_speed_choice) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_kline_speed_choice"
   },
   {
    "address": "0x05E5F4",
    "kind": "function",
-   "name": "f2u8_828C",
-   "comment": "Shape class 37: r0 = sat8((f32[X] - OFF) / SC) & 0xFF, i.e. 0x0BE5A8(fr4 = f32[X], fr6 = f32@OFF, fr5 = f32@SC) then extu.b. Member parameters: X=0xffff828c F=0xbe5a8 OFF=@05E6F0:-32 (C2000000) SC=@05E6F4:0.25 (3E800000). Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u8_828C"
+   "name": "scan_tool_get_flkc_correction_now",
+   "comment": "Scan tool number 0x199: hands out [828C] (flkc_correction_now) in steps of 0.25, 0 = -32, at most 255. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_flkc_correction_now"
   },
   {
    "address": "0x05E622",
    "kind": "function",
-   "name": "get_u8_840D",
-   "comment": "Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF840D. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_u8_840D"
+   "name": "scan_tool_get_anti_theft_g",
+   "comment": "Scan tool number 0x1B2: hands out [840D]. It belongs to the anti-theft code. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_anti_theft_g"
   },
   {
    "address": "0x05E62A",
    "kind": "function",
-   "name": "get_u8_61D0",
-   "comment": "Shape class 19: r0 = zero-extended byte [K] Member parameters: K=0xFFFF61D0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_u8_61D0"
+   "name": "scan_tool_get_cruise_reason_gearbox",
+   "comment": "Scan tool number 0x1BA: hands out [61D0] (cruise_reason_gearbox) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cruise_reason_gearbox"
   },
   {
    "address": "0x05E632",
    "kind": "function",
-   "name": "get_s8_20DC",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF20DC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_20DC"
+   "name": "scan_tool_get_cruise_reason_kept_e_zero",
+   "comment": "Scan tool number 0x1BB: hands out [20DC] (cruise_reason_kept_e_zero) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cruise_reason_kept_e_zero"
   },
   {
    "address": "0x05E718",
    "kind": "function",
-   "name": "getl_69B0",
-   "comment": "Shape class 106: r0 = u32[A]. Member parameters: A=0xffff69b0. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "getl_69B0"
+   "name": "scan_tool_get_anti_theft_h",
+   "comment": "Scan tool number 0x203: hands out [69B0]. It belongs to the anti-theft code. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_anti_theft_h"
   },
   {
    "address": "0x05E722",
@@ -11124,32 +11124,32 @@
   {
    "address": "0x05E752",
    "kind": "function",
-   "name": "get_s8_8F14",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F14. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8F14"
+   "name": "scan_tool_get_setting_274_unused",
+   "comment": "Scan tool number 0x274: hands out [8F14] (scan_tool_setting_274_unused) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_setting_274_unused"
   },
   {
    "address": "0x05E758",
    "kind": "function",
-   "name": "get_s8_8F15",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F15. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8F15"
+   "name": "scan_tool_get_cam_rest_reference_forget",
+   "comment": "Scan tool number 0x2A3: hands out [8F15] (cam_rest_reference_forget) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_cam_rest_reference_forget"
   },
   {
    "address": "0x05E75E",
    "kind": "function",
-   "name": "get_s8_8F16",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF8F16. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_8F16"
+   "name": "scan_tool_get_2B5_timing_mode_byte",
+   "comment": "Scan tool number 0x2B5: hands out [8F16] (ssm_2B5_timing_mode_byte) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_tool_get_2B5_timing_mode_byte"
   },
   {
    "address": "0x05E764",
@@ -12369,222 +12369,222 @@
   {
    "address": "0x07042E",
    "kind": "function",
-   "name": "get_s8_2508",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2508. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_2508"
+   "name": "get_p2119_fault",
+   "comment": "Hands out [2508] (p2119_fault) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_p2119_fault"
   },
   {
    "address": "0x070434",
    "kind": "function",
-   "name": "get_s8_2E38",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E38. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_2E38"
+   "name": "get_p2119_duty_fault",
+   "comment": "Hands out [2E38] (p2119_duty_fault) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_p2119_duty_fault"
   },
   {
    "address": "0x07043A",
    "kind": "function",
-   "name": "get_s8_2560",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2560. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_2560"
+   "name": "get_p2101_kept",
+   "comment": "Hands out [2560] (p2101_kept) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_p2101_kept"
   },
   {
    "address": "0x070440",
    "kind": "function",
-   "name": "get_s8_2E3E",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E3E. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_2E3E"
+   "name": "get_p2103_fault",
+   "comment": "Hands out [2E3E] (p2103_fault) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_p2103_fault"
   },
   {
    "address": "0x070446",
    "kind": "function",
-   "name": "get_s8_2E3C",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E3C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_2E3C"
+   "name": "get_p2102_fault",
+   "comment": "Hands out [2E3C] (p2102_fault) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_p2102_fault"
   },
   {
    "address": "0x07044C",
    "kind": "function",
-   "name": "get_s8_2F48",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2F48. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_2F48"
+   "name": "get_return_spring_failed",
+   "comment": "Hands out [2F48] (return_spring_failed) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_return_spring_failed"
   },
   {
    "address": "0x070452",
    "kind": "function",
-   "name": "get_s8_2EB8",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2EB8. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_2EB8"
+   "name": "get_open_spring_failed",
+   "comment": "Hands out [2EB8] (open_spring_failed) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_open_spring_failed"
   },
   {
    "address": "0x070458",
    "kind": "function",
-   "name": "get_s8_2E2C",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2E2C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_2E2C"
+   "name": "get_p2109_fault",
+   "comment": "Hands out [2E2C] (p2109_fault) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_p2109_fault"
   },
   {
    "address": "0x07045E",
    "kind": "function",
-   "name": "get_s8_9746",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9746. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_9746"
+   "name": "get_pedal_first_sensor_bad",
+   "comment": "Hands out [9746] (pedal_first_sensor_bad) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_pedal_first_sensor_bad"
   },
   {
    "address": "0x070464",
    "kind": "function",
-   "name": "get_s8_9747",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9747. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_9747"
+   "name": "get_pedal_second_sensor_bad",
+   "comment": "Hands out [9747] (pedal_second_sensor_bad) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_pedal_second_sensor_bad"
   },
   {
    "address": "0x07046A",
    "kind": "function",
-   "name": "get_s8_9748",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9748. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_9748"
+   "name": "get_pedal_no_good_sensor",
+   "comment": "Hands out [9748] (pedal_no_good_sensor) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_pedal_no_good_sensor"
   },
   {
    "address": "0x070470",
    "kind": "function",
-   "name": "get_s8_9749",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9749. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_9749"
+   "name": "get_self_test_memory_bad",
+   "comment": "Hands out [9749] (self_test_memory_bad) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_self_test_memory_bad"
   },
   {
    "address": "0x070476",
    "kind": "function",
-   "name": "get_s8_974A",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF974A. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_974A"
+   "name": "get_self_test_program_bad",
+   "comment": "Hands out [974A] (self_test_program_bad) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_self_test_program_bad"
   },
   {
    "address": "0x07047C",
    "kind": "function",
-   "name": "get_s8_974B",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF974B. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_974B"
+   "name": "get_self_test_processor_bad",
+   "comment": "Hands out [974B] (self_test_processor_bad) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_self_test_processor_bad"
   },
   {
    "address": "0x070482",
    "kind": "function",
-   "name": "get_s8_9743",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9743. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_9743"
+   "name": "get_throttle_main_sensor_bad",
+   "comment": "Hands out [9743] (throttle_main_sensor_bad) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_throttle_main_sensor_bad"
   },
   {
    "address": "0x070488",
    "kind": "function",
-   "name": "get_s8_9744",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9744. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_9744"
+   "name": "get_throttle_second_sensor_bad",
+   "comment": "Hands out [9744] (throttle_second_sensor_bad) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_throttle_second_sensor_bad"
   },
   {
    "address": "0x07048E",
    "kind": "function",
-   "name": "get_s8_9745",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9745. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_9745"
+   "name": "get_throttle_no_good_sensor",
+   "comment": "Hands out [9745] (throttle_no_good_sensor) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_throttle_no_good_sensor"
   },
   {
    "address": "0x070494",
    "kind": "function",
-   "name": "get_s8_30BC",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF30BC. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_30BC"
+   "name": "get_p060b_fault",
+   "comment": "Hands out [30BC] (p060b_fault) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_p060b_fault"
   },
   {
    "address": "0x07049A",
    "kind": "function",
-   "name": "get_s8_233C",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF233C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_233C"
+   "name": "get_adc_self_test_fault",
+   "comment": "Hands out [233C] (adc_self_test_fault) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_adc_self_test_fault"
   },
   {
    "address": "0x0704A0",
    "kind": "function",
-   "name": "get_s8_2570",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF2570. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_2570"
+   "name": "get_p060a_fault",
+   "comment": "Hands out [2570] (p060a_fault) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_p060a_fault"
   },
   {
    "address": "0x0704A6",
    "kind": "function",
-   "name": "get_s8_307C",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF307C. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_307C"
+   "name": "get_fault_second_chip_pin",
+   "comment": "Hands out [307C] (fault_second_chip_pin) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_fault_second_chip_pin"
   },
   {
    "address": "0x0704AC",
    "kind": "function",
-   "name": "get_s8_9733",
-   "comment": "Shape class 3: r0 = sign-extended byte [K] Member parameters: K=0xFFFF9733. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_a_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_a",
-   "decoded_name": "get_s8_9733"
+   "name": "get_throttle_doubt_now",
+   "comment": "Hands out [9733] (throttle_doubt_now) as it is. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "get_throttle_doubt_now"
   },
   {
    "address": "0x070768",
@@ -12729,12 +12729,12 @@
   {
    "address": "0x074A54",
    "kind": "function",
-   "name": "read_and_clear_byte_98F4",
-   "comment": "Inside the 0x00317C/0x003190 critical section: r0 = byte [98F4 + r4] (sign-extended), then that byte is set to 0.",
-   "trace": "disassembly/analysis/cl_target_to_fuel_trace.txt",
-   "item": 111,
-   "cluster": "cl_target_to_fuel",
-   "decoded_name": "read_and_clear_byte_98F4"
+   "name": "take_cylinder_flag_and_clear",
+   "comment": "Hands out byte [98F4 + r4], then sets it to 0, with interrupts held. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "take_cylinder_flag_and_clear"
   },
   {
    "address": "0x0757C6",
@@ -14780,42 +14780,42 @@
   {
    "address": "0x0A879A",
    "kind": "function",
-   "name": "f2u16_63B4_to_AF7E",
-   "comment": "Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 = f32[X], fr6 = 0.0, fr5 = f32@SC). Member parameters: X=0xffff63b4 F=0xbe5d8 SC=@0A8890:0.00999999978 (3C23D70A) O=0xffffaf7e. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u16_63B4_to_AF7E"
+   "name": "scan_id_10_airflow_fill",
+   "comment": "[AF7E] := [63B4] (airflow_last_sample) in steps of 0.01, at most 65535. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_id_10_airflow_fill"
   },
   {
    "address": "0x0A8A2A",
    "kind": "function",
-   "name": "f2u16_653C_to_AF88",
-   "comment": "Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 = f32[X], fr6 = 0.0, fr5 = f32@SC). Member parameters: X=0xffff653c F=0xbe5d8 SC=@0A8B80:3.05175781e-05 (38000000) O=0xffffaf88. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u16_653C_to_AF88"
+   "name": "scan_id_24_front_lambda_fill",
+   "comment": "[AF88] := [653C] (front_o2_lambda_atm_comp) in steps of 3.0518e-05, at most 65535. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_id_24_front_lambda_fill"
   },
   {
    "address": "0x0A8CC8",
    "kind": "function",
-   "name": "f2u16_653C_to_AF92",
-   "comment": "Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 = f32[X], fr6 = 0.0, fr5 = f32@SC). Member parameters: X=0xffff653c F=0xbe5d8 SC=@0A8E24:3.05175781e-05 (38000000) O=0xffffaf92. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u16_653C_to_AF92"
+   "name": "scan_id_34_front_lambda_fill",
+   "comment": "[AF92] := [653C] (front_o2_lambda_atm_comp) in steps of 3.0518e-05, at most 65535. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_id_34_front_lambda_fill"
   },
   {
    "address": "0x0A9224",
    "kind": "function",
-   "name": "f2u16_4130_to_AF98",
-   "comment": "Shape class 45: u16[O] = sat16(f32[X] / SC) and r0 = the same value, i.e. 0x0BE5D8(fr4 = f32[X], fr6 = 0.0, fr5 = f32@SC). Member parameters: X=0xffff4130 F=0xbe5d8 SC=@0A93C8:0.000999999931 (3A83126E) O=0xffffaf98. Shape-matched and emulated per member.",
-   "trace": "disassembly/analysis/stub_shapes_b_trace.txt",
-   "item": 108,
-   "cluster": "stub_members_b",
-   "decoded_name": "f2u16_4130_to_AF98"
+   "name": "scan_id_42_battery_fill",
+   "comment": "[AF98] := [4130] (battery_voltage) in steps of 0.001, at most 65535. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "scan_id_42_battery_fill"
   },
   {
    "address": "0x0A9858",
@@ -20745,12 +20745,12 @@
   {
    "address": "0x0297A0",
    "kind": "function",
-   "name": "get2_dtcflag_vss_9704",
-   "comment": "r0 = 2 if byte [9704] != 0 else 0. [9704] is the vehicle-speed-sensor DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_vss_9704"
+   "name": "two_if_code_set_vehicle_speed",
+   "comment": "2 when [9704] (code_set_vehicle_speed) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_vehicle_speed"
   },
   {
    "address": "0xFFFF9705",
@@ -20765,12 +20765,12 @@
   {
    "address": "0x0297B0",
    "kind": "function",
-   "name": "get2_dtcflag_ect_9705",
-   "comment": "r0 = 2 if byte [9705] != 0 else 0. [9705] is the coolant-temperature-sensor DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_ect_9705"
+   "name": "two_if_code_set_coolant_sensor",
+   "comment": "2 when [9705] (code_set_coolant_sensor) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_coolant_sensor"
   },
   {
    "address": "0xFFFF9706",
@@ -20785,12 +20785,12 @@
   {
    "address": "0x0297C0",
    "kind": "function",
-   "name": "get2_dtcflag_iat_9706",
-   "comment": "r0 = 2 if byte [9706] != 0 else 0. [9706] is the intake-air-temperature-sensor DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_iat_9706"
+   "name": "two_if_code_set_intake_air_sensor",
+   "comment": "2 when [9706] (code_set_intake_air_sensor) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_intake_air_sensor"
   },
   {
    "address": "0xFFFF9707",
@@ -20805,12 +20805,12 @@
   {
    "address": "0x0297D0",
    "kind": "function",
-   "name": "get2_dtcflag_map_9707",
-   "comment": "r0 = 2 if byte [9707] != 0 else 0. [9707] is the manifold-pressure-sensor DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_map_9707"
+   "name": "two_if_code_set_manifold_pressure",
+   "comment": "2 when [9707] (code_set_manifold_pressure) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_manifold_pressure"
   },
   {
    "address": "0xFFFF9708",
@@ -20825,12 +20825,12 @@
   {
    "address": "0x0297E0",
    "kind": "function",
-   "name": "get2_dtcflag_front_o2_5_9708",
-   "comment": "r0 = 2 if byte [9708] != 0 else 0. [9708] is the front-O2 (5 records) DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_front_o2_5_9708"
+   "name": "two_if_code_set_front_o2_five",
+   "comment": "2 when [9708] (code_set_front_o2_five) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_front_o2_five"
   },
   {
    "address": "0xFFFF9709",
@@ -20845,12 +20845,12 @@
   {
    "address": "0x0297F4",
    "kind": "function",
-   "name": "get2_dtcflag_front_o2_a_9709",
-   "comment": "r0 = 2 if byte [9709] != 0 else 0. [9709] is the front-O2 (13 records, array A) DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_front_o2_a_9709"
+   "name": "two_if_code_set_front_o2_a",
+   "comment": "2 when [9709] (code_set_front_o2_a) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_front_o2_a"
   },
   {
    "address": "0xFFFF970A",
@@ -20865,12 +20865,12 @@
   {
    "address": "0x029808",
    "kind": "function",
-   "name": "get2_dtcflag_front_o2_b_970A",
-   "comment": "r0 = 2 if byte [970A] != 0 else 0. [970A] is the front-O2 (13 records, array B) DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_front_o2_b_970A"
+   "name": "two_if_code_set_front_o2_b",
+   "comment": "2 when [970A] (code_set_front_o2_b) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_front_o2_b"
   },
   {
    "address": "0xFFFF970B",
@@ -20885,12 +20885,12 @@
   {
    "address": "0x029828",
    "kind": "function",
-   "name": "get2_dtcflag_rich_970B",
-   "comment": "r0 = 2 if byte [970B] != 0 else 0. [970B] is the system-too-rich DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_rich_970B"
+   "name": "two_if_code_set_too_rich",
+   "comment": "2 when [970B] (code_set_too_rich) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_too_rich"
   },
   {
    "address": "0xFFFF970C",
@@ -20905,12 +20905,12 @@
   {
    "address": "0x029838",
    "kind": "function",
-   "name": "get2_dtcflag_lean_970C",
-   "comment": "r0 = 2 if byte [970C] != 0 else 0. [970C] is the system-too-lean DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_lean_970C"
+   "name": "two_if_code_set_too_lean",
+   "comment": "2 when [970C] (code_set_too_lean) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_too_lean"
   },
   {
    "address": "0xFFFF970D",
@@ -20925,12 +20925,12 @@
   {
    "address": "0x029848",
    "kind": "function",
-   "name": "get2_dtcflag_idle_970D",
-   "comment": "r0 = 2 if byte [970D] != 0 else 0. [970D] is the idle-control DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_idle_970D"
+   "name": "two_if_code_set_idle_control",
+   "comment": "2 when [970D] (code_set_idle_control) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_idle_control"
   },
   {
    "address": "0xFFFF970E",
@@ -20945,12 +20945,12 @@
   {
    "address": "0x029858",
    "kind": "function",
-   "name": "get2_dtcflag_knock_sensor_970E",
-   "comment": "r0 = 2 if byte [970E] != 0 else 0. [970E] is the knock-sensor DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_knock_sensor_970E"
+   "name": "two_if_code_set_knock_sensor",
+   "comment": "2 when [970E] (code_set_knock_sensor) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_knock_sensor"
   },
   {
    "address": "0xFFFF970F",
@@ -20965,12 +20965,12 @@
   {
    "address": "0x029868",
    "kind": "function",
-   "name": "get2_dtcflag_crank_sensor_970F",
-   "comment": "r0 = 2 if byte [970F] != 0 else 0. [970F] is the crankshaft-position-sensor DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_crank_sensor_970F"
+   "name": "two_if_code_set_crank_sensor",
+   "comment": "2 when [970F] (code_set_crank_sensor) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_crank_sensor"
   },
   {
    "address": "0xFFFF9710",
@@ -20985,12 +20985,12 @@
   {
    "address": "0x029878",
    "kind": "function",
-   "name": "get2_dtcflag_passcode_39_40_9710",
-   "comment": "r0 = 2 if byte [9710] != 0 else 0. [9710] is the records 39 / 40 (code 0000) DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_passcode_39_40_9710"
+   "name": "two_if_code_set_records_39_40",
+   "comment": "2 when [9710] (code_set_records_39_40) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_records_39_40"
   },
   {
    "address": "0xFFFF9711",
@@ -21005,12 +21005,12 @@
   {
    "address": "0x029888",
    "kind": "function",
-   "name": "get2_dtcflag_rear_o2_a_9711",
-   "comment": "r0 = 2 if byte [9711] != 0 else 0. [9711] is the rear-O2 (array A) DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_rear_o2_a_9711"
+   "name": "two_if_code_set_rear_o2_a",
+   "comment": "2 when [9711] (code_set_rear_o2_a) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_rear_o2_a"
   },
   {
    "address": "0xFFFF9712",
@@ -21025,12 +21025,12 @@
   {
    "address": "0x02989C",
    "kind": "function",
-   "name": "get2_dtcflag_rear_o2_b_9712",
-   "comment": "r0 = 2 if byte [9712] != 0 else 0. [9712] is the rear-O2 (array B) DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_rear_o2_b_9712"
+   "name": "two_if_code_set_rear_o2_b",
+   "comment": "2 when [9712] (code_set_rear_o2_b) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_rear_o2_b"
   },
   {
    "address": "0xFFFF9713",
@@ -21045,12 +21045,12 @@
   {
    "address": "0x0298B4",
    "kind": "function",
-   "name": "get2_dtcflag_sai_5_9713",
-   "comment": "r0 = 2 if byte [9713] != 0 else 0. [9713] is the secondary-air (5 records) DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_sai_5_9713"
+   "name": "two_if_code_set_air_pump_five",
+   "comment": "2 when [9713] (code_set_air_pump_five) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_air_pump_five"
   },
   {
    "address": "0xFFFF9714",
@@ -21065,12 +21065,12 @@
   {
    "address": "0x0298C8",
    "kind": "function",
-   "name": "get2_dtcflag_maf_9714",
-   "comment": "r0 = 2 if byte [9714] != 0 else 0. [9714] is the mass-airflow-sensor DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_maf_9714"
+   "name": "two_if_code_set_maf",
+   "comment": "2 when [9714] (code_set_maf) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_maf"
   },
   {
    "address": "0xFFFF9715",
@@ -21085,12 +21085,12 @@
   {
    "address": "0x0298D8",
    "kind": "function",
-   "name": "get2_dtcflag_tgv_circuit_9715",
-   "comment": "r0 = 2 if byte [9715] != 0 else 0. [9715] is the tumble-valve circuit DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_tgv_circuit_9715"
+   "name": "two_if_code_set_tumble_valve_circuit",
+   "comment": "2 when [9715] (code_set_tumble_valve_circuit) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_tumble_valve_circuit"
   },
   {
    "address": "0xFFFF9716",
@@ -21105,12 +21105,12 @@
   {
    "address": "0x0298E8",
    "kind": "function",
-   "name": "get2_dtcflag_tgv_stuck_closed_9716",
-   "comment": "r0 = 2 if byte [9716] != 0 else 0. [9716] is the tumble-valve stuck-closed DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_tgv_stuck_closed_9716"
+   "name": "two_if_code_set_tumble_valve_stuck_shut",
+   "comment": "2 when [9716] (code_set_tumble_valve_stuck_shut) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_tumble_valve_stuck_shut"
   },
   {
    "address": "0xFFFF9717",
@@ -21125,12 +21125,12 @@
   {
    "address": "0x02995C",
    "kind": "function",
-   "name": "get2_dtcflag_tgv_stuck_open_9717",
-   "comment": "r0 = 2 if byte [9717] != 0 else 0. [9717] is the tumble-valve stuck-open DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_tgv_stuck_open_9717"
+   "name": "two_if_code_set_tumble_valve_stuck_open",
+   "comment": "2 when [9717] (code_set_tumble_valve_stuck_open) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_tumble_valve_stuck_open"
   },
   {
    "address": "0xFFFF9718",
@@ -21145,12 +21145,12 @@
   {
    "address": "0x02997C",
    "kind": "function",
-   "name": "get2_dtcflag_tgv_gated_9718",
-   "comment": "r0 = 2 if byte [9718] != 0 else 0. [9718] is the derived tumble-valve DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_tgv_gated_9718"
+   "name": "two_if_code_set_tumble_valve_any_gated",
+   "comment": "2 when [9718] (code_set_tumble_valve_any_gated) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_tumble_valve_any_gated"
   },
   {
    "address": "0xFFFF9719",
@@ -21165,12 +21165,12 @@
   {
    "address": "0x02996C",
    "kind": "function",
-   "name": "get2_dtcflag_tgv_pos_sensor_9719",
-   "comment": "r0 = 2 if byte [9719] != 0 else 0. [9719] is the tumble-valve position-sensor DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_tgv_pos_sensor_9719"
+   "name": "two_if_code_set_tumble_valve_position",
+   "comment": "2 when [9719] (code_set_tumble_valve_position) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_tumble_valve_position"
   },
   {
    "address": "0xFFFF971A",
@@ -21185,12 +21185,12 @@
   {
    "address": "0x02998C",
    "kind": "function",
-   "name": "get2_dtcflag_wastegate_971A",
-   "comment": "r0 = 2 if byte [971A] != 0 else 0. [971A] is the wastegate-solenoid DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_wastegate_971A"
+   "name": "two_if_code_set_wastegate",
+   "comment": "2 when [971A] (code_set_wastegate) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_wastegate"
   },
   {
    "address": "0xFFFF971B",
@@ -21205,12 +21205,12 @@
   {
    "address": "0x02999C",
    "kind": "function",
-   "name": "get2_dtcflag_cam_avcs_971B",
-   "comment": "r0 = 2 if byte [971B] != 0 else 0. [971B] is the camshaft-position / AVCS DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_cam_avcs_971B"
+   "name": "two_if_code_set_cam_or_avcs",
+   "comment": "2 when [971B] (code_set_cam_or_avcs) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_cam_or_avcs"
   },
   {
    "address": "0xFFFF971C",
@@ -21225,12 +21225,12 @@
   {
    "address": "0x0299BC",
    "kind": "function",
-   "name": "get2_dtcflag_can_971C",
-   "comment": "r0 = 2 if byte [971C] != 0 else 0. [971C] is the network (U-code) DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_can_971C"
+   "name": "two_if_code_set_network",
+   "comment": "2 when [971C] (code_set_network) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_network"
   },
   {
    "address": "0xFFFF971D",
@@ -21245,12 +21245,12 @@
   {
    "address": "0x0299AC",
    "kind": "function",
-   "name": "get2_dtcflag_neutral_sw_971D",
-   "comment": "r0 = 2 if byte [971D] != 0 else 0. [971D] is the neutral-switch DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_neutral_sw_971D"
+   "name": "two_if_code_set_neutral_switch",
+   "comment": "2 when [971D] (code_set_neutral_switch) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_neutral_switch"
   },
   {
    "address": "0xFFFF971E",
@@ -21265,12 +21265,12 @@
   {
    "address": "0x0299CC",
    "kind": "function",
-   "name": "get2_dtcflag_starter_971E",
-   "comment": "r0 = 2 if byte [971E] != 0 else 0. [971E] is the starter (P0617) DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_starter_971E"
+   "name": "two_if_code_set_starter",
+   "comment": "2 when [971E] (code_set_starter) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_starter"
   },
   {
    "address": "0xFFFF971F",
@@ -21285,12 +21285,12 @@
   {
    "address": "0x0299DC",
    "kind": "function",
-   "name": "get2_dtcflag_cam_sensor_971F",
-   "comment": "r0 = 2 if byte [971F] != 0 else 0. [971F] is the camshaft-position-sensor DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_cam_sensor_971F"
+   "name": "two_if_code_set_cam_sensor",
+   "comment": "2 when [971F] (code_set_cam_sensor) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_cam_sensor"
   },
   {
    "address": "0xFFFF9720",
@@ -21305,12 +21305,12 @@
   {
    "address": "0x0299F0",
    "kind": "function",
-   "name": "get2_dtcflag_sai_17_9720",
-   "comment": "r0 = 2 if byte [9720] != 0 else 0. [9720] is the secondary-air (17 records) DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_sai_17_9720"
+   "name": "two_if_code_set_air_pump_17",
+   "comment": "2 when [9720] (code_set_air_pump_17) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_air_pump_17"
   },
   {
    "address": "0xFFFF9721",
@@ -21325,12 +21325,12 @@
   {
    "address": "0x029A00",
    "kind": "function",
-   "name": "get2_dtcflag_sai_5b_9721",
-   "comment": "r0 = 2 if byte [9721] != 0 else 0. [9721] is the secondary-air (the 5 of [9713]) DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_sai_5b_9721"
+   "name": "two_if_code_set_air_pump_five_b",
+   "comment": "2 when [9721] (code_set_air_pump_five_b) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_air_pump_five_b"
   },
   {
    "address": "0xFFFF9722",
@@ -21345,12 +21345,12 @@
   {
    "address": "0x029A18",
    "kind": "function",
-   "name": "get2_dtcflag_neutral_sw_low_9722",
-   "comment": "r0 = 2 if byte [9722] != 0 else 0. [9722] is the neutral-switch-low (P0851) DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_neutral_sw_low_9722"
+   "name": "two_if_code_set_neutral_switch_low",
+   "comment": "2 when [9722] (code_set_neutral_switch_low) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_neutral_switch_low"
   },
   {
    "address": "0xFFFF9723",
@@ -21365,12 +21365,12 @@
   {
    "address": "0x029A30",
    "kind": "function",
-   "name": "get2_dtcflag_evap_pressure_9723",
-   "comment": "r0 = 2 if byte [9723] != 0 else 0. [9723] is the EVAP-pressure-sensor DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_evap_pressure_9723"
+   "name": "two_if_code_set_tank_pressure_sensor",
+   "comment": "2 when [9723] (code_set_tank_pressure_sensor) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_tank_pressure_sensor"
   },
   {
    "address": "0xFFFF9724",
@@ -21385,12 +21385,12 @@
   {
    "address": "0x029A40",
    "kind": "function",
-   "name": "get2_dtcflag_evap_4_9724",
-   "comment": "r0 = 2 if byte [9724] != 0 else 0. [9724] is the EVAP (4 records) DTC flag of 0x028210 (emulated per getter).",
-   "trace": "disassembly/analysis/dtc_flag_bytes_trace.txt",
-   "item": 138,
-   "cluster": "dtc_flag_bytes",
-   "decoded_name": "get2_dtcflag_evap_4_9724"
+   "name": "two_if_code_set_vapour_four",
+   "comment": "2 when [9724] (code_set_vapour_four) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_code_set_vapour_four"
   },
   {
    "address": "0x04AFC4",
@@ -58345,12 +58345,12 @@
   {
    "address": "0x02F8FE",
    "kind": "function",
-   "name": "get_test_connector_joined_726E",
-   "comment": "1 when byte [726E] is 1 (test connector joined). (item 406)",
-   "trace": "disassembly/analysis/two_names_trace.txt",
-   "item": 406,
-   "cluster": "two_names",
-   "decoded_name": "get_test_connector_joined_726E"
+   "name": "is_test_connector_joined",
+   "comment": "1 when [726E] is 1: the test connector is joined. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "is_test_connector_joined"
   },
   {
    "address": "0x0320AE",
@@ -129155,62 +129155,62 @@
   {
    "address": "0x029AE0",
    "kind": "function",
-   "name": "get2_dtcflag_9735",
-   "comment": "2 when byte [9735] is not 0, else 0 (fault flag byte). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "get2_dtcflag_9735"
+   "name": "two_if_pedal_sensor_1_fault_group",
+   "comment": "2 when [9735] (pedal_sensor_1_fault_group) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_pedal_sensor_1_fault_group"
   },
   {
    "address": "0x029AF0",
    "kind": "function",
-   "name": "get2_dtcflag_9736",
-   "comment": "2 when byte [9736] is not 0, else 0 (fault flag byte). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "get2_dtcflag_9736"
+   "name": "two_if_pedal_second_not_trusted",
+   "comment": "2 when [9736] (pedal_second_not_trusted) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_pedal_second_not_trusted"
   },
   {
    "address": "0x029B00",
    "kind": "function",
-   "name": "get2_dtcflag_973B",
-   "comment": "2 when byte [973B] is not 0, else 0 (fault flag byte). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "get2_dtcflag_973B"
+   "name": "two_if_throttle_level_4_a",
+   "comment": "2 when [973B] (throttle_level_4_a) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_throttle_level_4_a"
   },
   {
    "address": "0x029B10",
    "kind": "function",
-   "name": "get2_dtcflag_973C",
-   "comment": "2 when byte [973C] is not 0, else 0 (fault flag byte). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "get2_dtcflag_973C"
+   "name": "two_if_throttle_level_4_b",
+   "comment": "2 when [973C] (throttle_level_4_b) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_throttle_level_4_b"
   },
   {
    "address": "0x029B30",
    "kind": "function",
-   "name": "get2_dtcflag_973E",
-   "comment": "2 when byte [973E] is not 0, else 0 (fault flag byte). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "get2_dtcflag_973E"
+   "name": "two_if_pedal_one_sensor_left",
+   "comment": "2 when [973E] (pedal_one_sensor_left) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_pedal_one_sensor_left"
   },
   {
    "address": "0x029B50",
    "kind": "function",
-   "name": "get2_dtcflag_972F",
-   "comment": "2 when byte [972F] is not 0, else 0 (fault flag byte). (item 455)",
-   "trace": "disassembly/analysis/small_functions_trace.txt",
-   "item": 455,
-   "cluster": "small_functions",
-   "decoded_name": "get2_dtcflag_972F"
+   "name": "two_if_throttle_sensors_unequal",
+   "comment": "2 when [972F] (throttle_sensors_unequal) is not 0, else 0. (item 858)",
+   "trace": "disassembly/analysis/value_handing_routines_trace.txt",
+   "item": 858,
+   "cluster": "value_handing_routines",
+   "decoded_name": "two_if_throttle_sensors_unequal"
   },
   {
    "address": "0x029BA4",
