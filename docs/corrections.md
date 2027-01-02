@@ -15408,3 +15408,17 @@ Trace: `disassembly/analysis/fault_group_cells_trace.txt`. Emulation: `scripts/t
 * **Closed:** `[96A5]` (item 315) is the crank state, 1 in step. `[9737]` (item 431) is written by `0x06FE28`.
 
 No lever. If the throttle ever sags by itself, read bytes `0xFFFF250E` and `0xFFFF2510` once, parked: they name the sensor even when no code is left.
+
+---
+
+## 810. 87 cells of the front oxygen sensor tests have a meaning now: which kept cell is which result, limit, done mark, copy and drive counter — **ANSWERS plan row 610; REPLACES names of item 445; 2027-01-01; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/front_oxygen_cells_trace.txt`. Emulation: `scripts/trace/emu_front_oxygen_cells.py` (30 checks, all PASS).
+
+* **Slow sensor test (P014C, P014D, P015A, P015B):** 11 kept results in `0xFFFF2398`..`2472`, each a value, a limit and a done mark (0 = filled in). The table is in the trace file.
+* **Stuck test (P2195, P2196):** `[2368]` and `[2370]` hold the front lambda of the last test × 32768; `[2378]` the swing that proved the sensor moves.
+* **Drive counters:** `[2358]` / `[2360]` for P2196, `[235C]` / `[2364]` for P2195, `[238C]` / `[2390]` for the slow test; once per drive at most.
+* **Catalyst:** `[94B0]` = 1 when the front sensor's factor for P0420 is ready; the catalyst test waits for it.
+* **Constant:** the front sensor test always swings the fuel round lambda 1.0 (`[93E4]`).
+
+No lever. To judge the front sensor, read u16 `0xFFFF2438` once, parked, after a cruise: its delay in ms (424 is the limit), valid when byte `0xFFFF2470` is 0.

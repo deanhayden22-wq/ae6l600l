@@ -21740,261 +21740,277 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] 32 bit: copy of [63B0] (follows it in 100% of the runs). Written by 0x027C20, 0x027D66, "
             + "0x0280CC; used only there. (item 444) Trace: cells_sensor_messages_trace.txt (corrections item "
             + "444).");
-        count += labelComment(0xFFFF2358L, "front_stuck_kept_defaults_out_2358",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0662D4; read by 0x087A02. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF235CL, "front_stuck_kept_defaults_out_235C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0662D4; read by 0x087A02. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2360L, "front_stuck_kept_defaults_out_2360",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0662D4; read by 0x087A02. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2364L, "front_stuck_kept_defaults_out_2364",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0662D4; read by 0x087A02. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF2358L, "p2196_test_runs",
+            "[TRACED] u32 pair: Kept: drives in which the P2196 test was finished. Ratio in [931C]. Written "
+            + "by 0x0662D4. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF235CL, "p2195_test_runs",
+            "[TRACED] u32 pair: Kept: drives in which the P2195 test was finished. Ratio in [931E]. Written "
+            + "by 0x0662D4. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2360L, "p2196_test_chances",
+            "[TRACED] u32 pair: Kept: drives that counted ([A59D] = 1) for the P2196 test. Written by "
+            + "0x0662D4. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2364L, "p2195_test_chances",
+            "[TRACED] u32 pair: Kept: drives that counted ([A59D] = 1) for the P2195 test. Written by "
+            + "0x0662D4. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
         count += labelComment(0xFFFF2368L, "front_stuck_kept_result",
             "[TRACED] u16 pair, result of the front sensor stuck check. Not a vapour system cell. (item 423) "
             + "Trace: kept_cells_named_trace.txt (corrections item 423).");
         count += labelComment(0xFFFF236CL, "front_stuck_kept_copy",
             "[TRACED] u16 pair, copy of [2368]. (item 423) Trace: kept_cells_named_trace.txt (corrections "
             + "item 423).");
-        count += labelComment(0xFFFF2370L, "front_stuck_copy_restore_out_2370",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0662D0, 0x0662D4, 0x066416 and 1 more; "
-            + "read by 0x06645C. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2374L, "front_stuck_copy_save_out_2374",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0662D0, 0x0662D4, 0x06645C and 1 more; "
-            + "read by 0x066416. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2378L, "front_stuck_copy_restore_out_2378",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0662D0, 0x0662D4, 0x066416 and 1 more; "
-            + "read by 0x06645C. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF237CL, "front_stuck_copy_save_out_237C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0662D0, 0x0662D4, 0x06645C and 1 more; "
-            + "read by 0x066416. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2380L, "front_stuck_copy_restore_out_2380",
-            "[TRACED] u16: worked out in the writer. Written by 0x0662D0, 0x0662D4, 0x066416 and 1 more; read "
-            + "by 0x06645C. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2382L, "front_stuck_copy_save_out_2382",
-            "[TRACED] u16: worked out in the writer. Written by 0x0662D0, 0x0662D4, 0x06645C and 1 more; read "
-            + "by 0x066416. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2384L, "front_stuck_copy_restore_out_2384",
-            "[TRACED] u16: worked out in the writer. Written by 0x0662D0, 0x0662D4, 0x066416 and 1 more; read "
-            + "by 0x06645C. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2386L, "front_stuck_copy_save_out_2386",
-            "[TRACED] u16: worked out in the writer. Written by 0x0662D0, 0x0662D4, 0x06645C and 1 more; read "
-            + "by 0x066416. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2388L, "front_stuck_copy_restore_out_2388",
-            "[TRACED] u16: worked out in the writer. Written by 0x0662D0, 0x0662D4, 0x066416 and 1 more; read "
-            + "by 0x06645C. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF238AL, "front_stuck_copy_save_out_238A",
-            "[TRACED] u16: worked out in the writer. Written by 0x0662D0, 0x0662D4, 0x06645C and 1 more; read "
-            + "by 0x066416. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF238CL, "front_o2_kept_clear_out_238C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x067460; read by 0x087A02. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2390L, "front_o2_kept_clear_out_2390",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x067460; read by 0x087A02. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2394L, "front_o2_kept_clear_out_2394",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x067460; read by 0x087A02. (item 445) "
-            + "Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF2370L, "front_stuck_high_lambda",
+            "[TRACED] u32 pair: Kept: front lambda [6540] at the last P2196 test, in steps of 0.0000305. Scan "
+            + "tool test 85. Written by 0x0662D0, 0x0662D4, 0x066416 and 1 more. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2374L, "front_stuck_high_lambda_copy",
+            "[TRACED] u32 pair: Copy of [2370], used to repair it. Written by 0x0662D0, 0x0662D4, 0x06645C "
+            + "and 1 more. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2378L, "front_moved_lambda",
+            "[TRACED] u32 pair: Kept: largest minus smallest front lambda when the signal was seen to move, "
+            + "in steps of 0.0000305. Written by 0x0662D0, 0x0662D4, 0x066416 and 1 more. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF237CL, "front_moved_lambda_copy",
+            "[TRACED] u32 pair: Copy of [2378], used to repair it. Written by 0x0662D0, 0x0662D4, 0x06645C "
+            + "and 1 more. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2380L, "front_stuck_low_not_done",
+            "[TRACED] u8 pair: Kept: 0 = the P2195 result is filled in, 1 = not done since the last clear. "
+            + "Written by 0x0662D0, 0x0662D4, 0x066416 and 1 more. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2382L, "front_stuck_low_not_done_copy",
+            "[TRACED] u8 pair: Copy of [2380]. Written by 0x0662D0, 0x0662D4, 0x06645C and 1 more. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2384L, "front_stuck_high_not_done",
+            "[TRACED] u8 pair: Kept: 0 = the P2196 result is filled in, 1 = not done since the last clear. "
+            + "Written by 0x0662D0, 0x0662D4, 0x066416 and 1 more. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2386L, "front_stuck_high_not_done_copy",
+            "[TRACED] u8 pair: Copy of [2384]. Written by 0x0662D0, 0x0662D4, 0x06645C and 1 more. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2388L, "front_moved_not_done",
+            "[TRACED] u8 pair: Kept: 0 = the movement result is filled in, 1 = not done since the last clear. "
+            + "Written by 0x0662D0, 0x0662D4, 0x066416 and 1 more. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF238AL, "front_moved_not_done_copy",
+            "[TRACED] u8 pair: Copy of [2388]. Written by 0x0662D0, 0x0662D4, 0x06645C and 1 more. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF238CL, "front_slow_test_runs",
+            "[TRACED] u32 pair: Kept: drives in which the slow front sensor test (P014C, P014D, P015A, P015B) "
+            + "was finished. Written by 0x067460. (item 810) Trace: front_oxygen_cells_trace.txt (corrections "
+            + "item 810).");
+        count += labelComment(0xFFFF2390L, "front_slow_test_chances",
+            "[TRACED] u32 pair: Kept: drives that counted ([A59D] = 1) for the slow front sensor test. "
+            + "Written by 0x067460. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2394L, "front_slow_test_ratio",
+            "[TRACED] u32 pair: Kept: [238C] / [2390] in steps of 1/8192; 65535 = no chance yet. Written by "
+            + "0x067460. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
         count += labelComment(0xFFFF2398L, "front_o2_kept_results",
             "[TRACED] first of the 11 results of the last front O2 test. (item 423) Trace: "
             + "kept_cells_named_trace.txt (corrections item 423).");
-        count += labelComment(0xFFFF239CL, "front_o2_save_to_twins_out_239C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23A0L, "front_o2_restore_from_twins_out_23A0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23A4L, "front_o2_save_to_twins_out_23A4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23A8L, "front_o2_restore_from_twins_out_23A8",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23ACL, "front_o2_save_to_twins_out_23AC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23B0L, "front_o2_restore_from_twins_out_23B0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23B4L, "front_o2_save_to_twins_out_23B4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23B8L, "front_o2_restore_from_twins_out_23B8",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23BCL, "front_o2_save_to_twins_out_23BC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23C0L, "front_o2_restore_from_twins_out_23C0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23C4L, "front_o2_save_to_twins_out_23C4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23C8L, "front_o2_restore_from_twins_out_23C8",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23CCL, "front_o2_save_to_twins_out_23CC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23D0L, "front_o2_restore_from_twins_out_23D0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23D4L, "front_o2_save_to_twins_out_23D4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23D8L, "front_o2_restore_from_twins_out_23D8",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23DCL, "front_o2_save_to_twins_out_23DC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23E0L, "front_o2_restore_from_twins_out_23E0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23E4L, "front_o2_save_to_twins_out_23E4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23E8L, "front_o2_restore_from_twins_out_23E8",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23ECL, "front_o2_save_to_twins_out_23EC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23F0L, "front_o2_restore_from_twins_out_23F0",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23F4L, "front_o2_save_to_twins_out_23F4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23F8L, "front_o2_restore_from_twins_out_23F8",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF23FCL, "front_o2_save_to_twins_out_23FC",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2400L, "front_o2_restore_from_twins_out_2400",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2404L, "front_o2_save_to_twins_out_2404",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2408L, "front_o2_restore_from_twins_out_2408",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF240CL, "front_o2_save_to_twins_out_240C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2410L, "front_o2_restore_from_twins_out_2410",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2414L, "front_o2_save_to_twins_out_2414",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2418L, "front_o2_restore_from_twins_out_2418",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF241CL, "front_o2_save_to_twins_out_241C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2420L, "front_o2_restore_from_twins_out_2420",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2424L, "front_o2_save_to_twins_out_2424",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2428L, "front_o2_restore_from_twins_out_2428",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF242CL, "front_o2_save_to_twins_out_242C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2430L, "front_o2_restore_from_twins_out_2430",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2434L, "front_o2_save_to_twins_out_2434",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2438L, "front_o2_restore_from_twins_out_2438",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF243CL, "front_o2_save_to_twins_out_243C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2440L, "front_o2_restore_from_twins_out_2440",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2444L, "front_o2_save_to_twins_out_2444",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. "
-            + "(item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2448L, "front_o2_restore_from_twins_out_2448",
-            "[TRACED] u16: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF244AL, "front_o2_save_to_twins_out_244A",
-            "[TRACED] u16: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF244CL, "front_o2_restore_from_twins_out_244C",
-            "[TRACED] u16: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF244EL, "front_o2_save_to_twins_out_244E",
-            "[TRACED] u16: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2450L, "front_o2_restore_from_twins_out_2450",
-            "[TRACED] u16: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2452L, "front_o2_save_to_twins_out_2452",
-            "[TRACED] u16: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2454L, "front_o2_restore_from_twins_out_2454",
-            "[TRACED] u16: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2456L, "front_o2_save_to_twins_out_2456",
-            "[TRACED] u16: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2458L, "front_o2_restore_from_twins_out_2458",
-            "[TRACED] u16: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF245AL, "front_o2_save_to_twins_out_245A",
-            "[TRACED] u16: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF245CL, "front_o2_restore_from_twins_out_245C",
-            "[TRACED] u16: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF245EL, "front_o2_save_to_twins_out_245E",
-            "[TRACED] u16: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2460L, "front_o2_restore_from_twins_out_2460",
-            "[TRACED] u16: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2462L, "front_o2_save_to_twins_out_2462",
-            "[TRACED] u16: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2464L, "front_o2_restore_from_twins_out_2464",
-            "[TRACED] u16: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2466L, "front_o2_save_to_twins_out_2466",
-            "[TRACED] u16: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2468L, "front_o2_restore_from_twins_out_2468",
-            "[TRACED] u16: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF246AL, "front_o2_save_to_twins_out_246A",
-            "[TRACED] u16: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF246CL, "front_o2_restore_from_twins_out_246C",
-            "[TRACED] u16: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF246EL, "front_o2_save_to_twins_out_246E",
-            "[TRACED] u16: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2470L, "front_o2_restore_from_twins_out_2470",
-            "[TRACED] u16: worked out in the writer. Written by 0x0677B8, 0x06B258; read by 0x0678D6. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF2472L, "front_o2_save_to_twins_out_2472",
-            "[TRACED] u16: worked out in the writer. Written by 0x0678D6, 0x06B258; read by 0x0677B8. (item "
-            + "445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF239CL, "front_test_response_copy",
+            "[TRACED] u32 pair: Copy of [2398], used to repair it. Written by 0x0678D6, 0x06B258. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23A0L, "front_test_response_limit",
+            "[TRACED] u32 pair: Kept: smallest good value for [2398]: [93A0] x 256, at most 1024. Written by "
+            + "0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23A4L, "front_test_response_limit_copy",
+            "[TRACED] u32 pair: Copy of [23A0]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23A8L, "front_test_offset",
+            "[TRACED] u32 pair: Kept: value [9384] x 256, at the last finished test. Scan tool test CF. "
+            + "Written by 0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item "
+            + "810).");
+        count += labelComment(0xFFFF23ACL, "front_test_offset_copy",
+            "[TRACED] u32 pair: Copy of [23A8], used to repair it. Written by 0x0678D6, 0x06B258. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23B0L, "front_test_offset_limit",
+            "[TRACED] u32 pair: Kept: largest good value for [23A8]: 25. Written by 0x0677B8, 0x06B258. (item "
+            + "810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23B4L, "front_test_offset_limit_copy",
+            "[TRACED] u32 pair: Copy of [23B0]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23B8L, "front_test_balance_low",
+            "[TRACED] u32 pair: Kept: time balance of the two sides x 256, low limit, at the last finished "
+            + "test. Scan tool test 91. Written by 0x0677B8, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23BCL, "front_test_balance_low_copy",
+            "[TRACED] u32 pair: Copy of [23B8], used to repair it. Written by 0x0678D6, 0x06B258. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23C0L, "front_test_balance_low_limit",
+            "[TRACED] u32 pair: Kept: smallest good value for [23B8]: 100. Written by 0x0677B8, 0x06B258. "
+            + "(item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23C4L, "front_test_balance_low_limit_copy",
+            "[TRACED] u32 pair: Copy of [23C0]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23C8L, "front_test_rich_side_time",
+            "[TRACED] u32 pair: Kept: mean time on the rich side [93B0], at the last finished test. Scan tool "
+            + "test 92. Written by 0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt "
+            + "(corrections item 810).");
+        count += labelComment(0xFFFF23CCL, "front_test_rich_side_time_copy",
+            "[TRACED] u32 pair: Copy of [23C8], used to repair it. Written by 0x0678D6, 0x06B258. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23D0L, "front_test_rich_side_time_limit",
+            "[TRACED] u32 pair: Kept: largest good value for [23C8]: 10. Written by 0x0677B8, 0x06B258. (item "
+            + "810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23D4L, "front_test_rich_side_time_limit_copy",
+            "[TRACED] u32 pair: Copy of [23D0]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23D8L, "front_test_balance_high",
+            "[TRACED] u32 pair: Kept: time balance of the two sides x 256, high limit, at the last finished "
+            + "test. Scan tool test A3. Written by 0x0677B8, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23DCL, "front_test_balance_high_copy",
+            "[TRACED] u32 pair: Copy of [23D8], used to repair it. Written by 0x0678D6, 0x06B258. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23E0L, "front_test_balance_high_limit",
+            "[TRACED] u32 pair: Kept: largest good value for [23D8]: 161. Written by 0x0677B8, 0x06B258. "
+            + "(item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23E4L, "front_test_balance_high_limit_copy",
+            "[TRACED] u32 pair: Copy of [23E0]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23E8L, "front_test_lean_side_time",
+            "[TRACED] u32 pair: Kept: mean time on the lean side [93B4], at the last finished test. Scan tool "
+            + "test A4. Written by 0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt "
+            + "(corrections item 810).");
+        count += labelComment(0xFFFF23ECL, "front_test_lean_side_time_copy",
+            "[TRACED] u32 pair: Copy of [23E8], used to repair it. Written by 0x0678D6, 0x06B258. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23F0L, "front_test_lean_side_time_limit",
+            "[TRACED] u32 pair: Kept: largest good value for [23E8]: 10. Written by 0x0677B8, 0x06B258. (item "
+            + "810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23F4L, "front_test_lean_side_time_limit_copy",
+            "[TRACED] u32 pair: Copy of [23F0]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23F8L, "front_test_rich_turn_time",
+            "[TRACED] u32 pair: Kept: mean time the signal stands still at its rich turn [93B8], at the last "
+            + "finished test. Scan tool test AC. Written by 0x0677B8, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF23FCL, "front_test_rich_turn_time_copy",
+            "[TRACED] u32 pair: Copy of [23F8], used to repair it. Written by 0x0678D6, 0x06B258. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2400L, "front_test_rich_turn_time_limit",
+            "[TRACED] u32 pair: Kept: largest good value for [23F8]: 200. Written by 0x0677B8, 0x06B258. "
+            + "(item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2404L, "front_test_rich_turn_time_limit_copy",
+            "[TRACED] u32 pair: Copy of [2400]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2408L, "front_test_rich_side_time_slow",
+            "[TRACED] u32 pair: Kept: mean time on the rich side [93B0], against the slow-sensor limit, at "
+            + "the last finished test. Scan tool test AD. Written by 0x0677B8, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF240CL, "front_test_rich_side_time_slow_copy",
+            "[TRACED] u32 pair: Copy of [2408], used to repair it. Written by 0x0678D6, 0x06B258. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2410L, "front_test_rich_side_time_slow_limit",
+            "[TRACED] u32 pair: Kept: largest good value for [2408]: 150. Written by 0x0677B8, 0x06B258. "
+            + "(item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2414L, "front_test_rich_side_time_slow_limit_copy",
+            "[TRACED] u32 pair: Copy of [2410]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2418L, "front_test_lean_turn_time",
+            "[TRACED] u32 pair: Kept: mean time the signal stands still at its lean turn [93BC], at the last "
+            + "finished test. Scan tool test AE. Written by 0x0677B8, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF241CL, "front_test_lean_turn_time_copy",
+            "[TRACED] u32 pair: Copy of [2418], used to repair it. Written by 0x0678D6, 0x06B258. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2420L, "front_test_lean_turn_time_limit",
+            "[TRACED] u32 pair: Kept: largest good value for [2418]: 150. Written by 0x0677B8, 0x06B258. "
+            + "(item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2424L, "front_test_lean_turn_time_limit_copy",
+            "[TRACED] u32 pair: Copy of [2420]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2428L, "front_test_lean_side_time_slow",
+            "[TRACED] u32 pair: Kept: mean time on the lean side [93B4], against the slow-sensor limit, at "
+            + "the last finished test. Scan tool test AF. Written by 0x0677B8, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF242CL, "front_test_lean_side_time_slow_copy",
+            "[TRACED] u32 pair: Copy of [2428], used to repair it. Written by 0x0678D6, 0x06B258. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2430L, "front_test_lean_side_time_slow_limit",
+            "[TRACED] u32 pair: Kept: largest good value for [2428]: 100. Written by 0x0677B8, 0x06B258. "
+            + "(item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2434L, "front_test_lean_side_time_slow_limit_copy",
+            "[TRACED] u32 pair: Copy of [2430]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2438L, "front_test_delay_ms",
+            "[TRACED] u32 pair: Kept: shorter of the two sensor delays in ms, at the last finished test. Scan "
+            + "tool test DF. Written by 0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt "
+            + "(corrections item 810).");
+        count += labelComment(0xFFFF243CL, "front_test_delay_ms_copy",
+            "[TRACED] u32 pair: Copy of [2438], used to repair it. Written by 0x0678D6, 0x06B258. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2440L, "front_test_delay_ms_limit",
+            "[TRACED] u32 pair: Kept: largest good value for [2438]: 424. Written by 0x0677B8, 0x06B258. "
+            + "(item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2444L, "front_test_delay_ms_limit_copy",
+            "[TRACED] u32 pair: Copy of [2440]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2448L, "front_test_response_not_done",
+            "[TRACED] u8 pair: Kept: 0 = [2398] is filled in, 1 = not done since the last clear. Written by "
+            + "0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF244AL, "front_test_response_not_done_copy",
+            "[TRACED] u8 pair: Copy of [2448]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF244CL, "front_test_offset_not_done",
+            "[TRACED] u8 pair: Kept: 0 = [23A8] is filled in, 1 = not done since the last clear. Written by "
+            + "0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF244EL, "front_test_offset_not_done_copy",
+            "[TRACED] u8 pair: Copy of [244C]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2450L, "front_test_balance_low_not_done",
+            "[TRACED] u8 pair: Kept: 0 = [23B8] is filled in, 1 = not done since the last clear. Written by "
+            + "0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2452L, "front_test_balance_low_not_done_copy",
+            "[TRACED] u8 pair: Copy of [2450]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2454L, "front_test_rich_side_time_not_done",
+            "[TRACED] u8 pair: Kept: 0 = [23C8] is filled in, 1 = not done since the last clear. Written by "
+            + "0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2456L, "front_test_rich_side_time_not_done_copy",
+            "[TRACED] u8 pair: Copy of [2454]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2458L, "front_test_balance_high_not_done",
+            "[TRACED] u8 pair: Kept: 0 = [23D8] is filled in, 1 = not done since the last clear. Written by "
+            + "0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF245AL, "front_test_balance_high_not_done_copy",
+            "[TRACED] u8 pair: Copy of [2458]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF245CL, "front_test_lean_side_time_not_done",
+            "[TRACED] u8 pair: Kept: 0 = [23E8] is filled in, 1 = not done since the last clear. Written by "
+            + "0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF245EL, "front_test_lean_side_time_not_done_copy",
+            "[TRACED] u8 pair: Copy of [245C]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2460L, "front_test_rich_turn_time_not_done",
+            "[TRACED] u8 pair: Kept: 0 = [23F8] is filled in, 1 = not done since the last clear. Written by "
+            + "0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2462L, "front_test_rich_turn_time_not_done_copy",
+            "[TRACED] u8 pair: Copy of [2460]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2464L, "front_test_rich_side_time_slow_not_done",
+            "[TRACED] u8 pair: Kept: 0 = [2408] is filled in, 1 = not done since the last clear. Written by "
+            + "0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2466L, "front_test_rich_side_time_slow_not_done_copy",
+            "[TRACED] u8 pair: Copy of [2464]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2468L, "front_test_lean_turn_time_not_done",
+            "[TRACED] u8 pair: Kept: 0 = [2418] is filled in, 1 = not done since the last clear. Written by "
+            + "0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF246AL, "front_test_lean_turn_time_not_done_copy",
+            "[TRACED] u8 pair: Copy of [2468]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF246CL, "front_test_lean_side_time_slow_not_done",
+            "[TRACED] u8 pair: Kept: 0 = [2428] is filled in, 1 = not done since the last clear. Written by "
+            + "0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF246EL, "front_test_lean_side_time_slow_not_done_copy",
+            "[TRACED] u8 pair: Copy of [246C]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2470L, "front_test_delay_ms_not_done",
+            "[TRACED] u8 pair: Kept: 0 = [2438] is filled in, 1 = not done since the last clear. Written by "
+            + "0x0677B8, 0x06B258. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
+        count += labelComment(0xFFFF2472L, "front_test_delay_ms_not_done_copy",
+            "[TRACED] u8 pair: Copy of [2470]. Written by 0x0678D6, 0x06B258. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
         count += labelComment(0xFFFF2474L, "at_06B716_out_2474",
             "[TRACED] 32 bit: worked out in the writer. Written by 0x06B418, 0x06B450, 0x06B484 and 1 more; "
             + "read by 0x06B4A4. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -39425,10 +39441,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF9358L, "front_o2_airflow_smooth",
             "[TRACED] f32 smoothed airflow for the front O2 checks. Not an event count. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
-        count += labelComment(0xFFFF935CL, "front_o2_test_load_change_out_935C",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x069812; read by 0x069158. Trace "
-            + "front_sensor_test_trace.txt: \"CONTRACT   [935C]: load change\" (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF935CL, "front_test_load_change",
+            "[TRACED] f32: Load change since the last look, every 5th call. Written by 0x069812. (item 810) "
+            + "Trace: front_oxygen_cells_trace.txt (corrections item 810).");
         count += labelComment(0xFFFF9360L, "front_o2_monitor_init_limit_9360",
             "[UNVERIFIED] 32 bit: result of clamp(). Written by 0x067034; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -39517,9 +39532,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF93E0L, "catalyst_front_sensor_factor",
             "[TRACED] f32: factor on the P0420 number from the front sensor test; its table is 1.0 "
             + "everywhere. (item 356) Trace: catalyst_test_start_trace.txt (corrections item 356).");
-        count += labelComment(0xFFFF93E4L, "front_o2_monitor_init_out_93E4",
-            "[TRACED] 32 bit: worked out in the writer. Written by 0x067034, 0x067136; read by 0x031D1E, "
-            + "0x032204. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF93E4L, "front_test_centre_lambda",
+            "[TRACED] f32: Lambda round which the fuel is swung in the front sensor test. Always 1.0: nothing "
+            + "else writes it. Written by 0x067034, 0x067136. (item 810) Trace: front_oxygen_cells_trace.txt "
+            + "(corrections item 810).");
         count += labelComment(0xFFFF93E8L, "front_o2_signal_smooth",
             "[TRACED] f32 start value 1 at a reset of the front O2 checks. (item 422) Trace: "
             + "check_and_code_cells_trace.txt (corrections item 422).");
@@ -39625,9 +39641,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF94A7L, "front_o2_monitor_reset_work_94A7",
             "[TRACED] u8: worked out in the writer. Written by 0x067136; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF94B0L, "front_o2_monitor_reset_out_94B0",
-            "[TRACED] u8: worked out in the writer. Written by 0x067136; read by 0x0734E6. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF94B0L, "front_catalyst_factor_ready",
+            "[TRACED] u8: 1 = the factor [93E0] of the front sensor for the catalyst test (P0420) is worked "
+            + "out. The catalyst test waits for it. Written by 0x067136. (item 810) Trace: "
+            + "front_oxygen_cells_trace.txt (corrections item 810).");
         count += labelComment(0xFFFF94B1L, "front_o2_test_active",
             "[TRACED] byte: 1 = fuel is being swung +-3 % for the front-sensor test; A/F learning paused. "
             + "(item 254) Trace: front_sensor_test_trace.txt (corrections item 254).");
@@ -39683,9 +39700,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF94D6L, "o2mon_drive_data_conditions_count_94D6",
             "[TRACED] u16: steps up by 1. Written by 0x068304; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF94D8L, "o2mon_sharpness_and_movement_out_94D8",
-            "[TRACED] u16: worked out in the writer. Written by 0x06867A; read by 0x0686CA, 0x06874C, "
-            + "0x0687BE. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF94D8L, "front_test_sample_limit",
+            "[TRACED] u16: Samples wanted for the response sums: 11250, or 750 when [94E9] is 2. Written by "
+            + "0x06867A. (item 810) Trace: front_oxygen_cells_trace.txt (corrections item 810).");
         count += labelComment(0xFFFF94DAL, "front_o2_test_conditions_count_94DA",
             "[TRACED] u16: steps up by 1. Written by 0x069158; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
@@ -39716,9 +39733,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF94E8L, "front_o2_test_conditions_work_94E8",
             "[TRACED] u8: worked out in the writer. Written by 0x069158; used only there. (item 445) Trace: "
             + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
-        count += labelComment(0xFFFF94E9L, "front_o2_monitor_run_list_out_94E9",
-            "[TRACED] u8: worked out in the writer. Written by 0x067A00; read by 0x06A568. (item 445) Trace: "
-            + "cells_throttle_boost_cams_trace.txt (corrections item 445).");
+        count += labelComment(0xFFFF94E9L, "front_test_kept_mode",
+            "[TRACED] u8: Copy of the kept mode [36F4]: 0 normal, 1 = value FF, 2 = value A5 (set by "
+            + "scan-tool setting 0x0E8). Written by 0x067A00. (item 810) Trace: front_oxygen_cells_trace.txt "
+            + "(corrections item 810).");
         count += labelComment(0xFFFF94ECL, "front_o2_monitor_init_lag_copy_94EC",
             "[UNVERIFIED] 32 bit: copy of [9364] (follows it in 100% of the runs of 0x0686A0). Written by "
             + "0x067034; used only there. (item 445) Trace: cells_throttle_boost_cams_trace.txt (corrections "
