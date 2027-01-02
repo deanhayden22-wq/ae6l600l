@@ -80,7 +80,7 @@ Source cells were read from the logger's own routines in the 20.19c bytes on 202
 
 | Channel | Logged cell | Cell the tables read | Difference that can mislead |
 |---|---|---|---|
-| **load** | none (MAF x 60 / RPM) | `[63F8]` | Up to 7 % low, and not lagged. See the top of this page |
+| **load** | none (MAF x 60 / RPM) | `[63F8]` | Up to 7 % low, and not lagged: the ECU trails it by 0.18 s at 2000 rpm, 0.12 s at 3000, 0.07 s at 5000 (item 909). See the top of this page |
 | **RPM** | `[6624]` | `[6624]`, or map speed `[679C]` for torque, base timing and knock advance | Differ only in part-load transients (item 133) |
 | **MAF** | `[63C4]` | same | Average of the highest and lowest sample since the last pass, capped at the MAF limit (`fn_01FE46_trace`) |
 | **MAF(V)** | word `[4042]` | same, through "MAF Sensor Scaling" | None found |

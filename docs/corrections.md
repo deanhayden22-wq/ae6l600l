@@ -15694,3 +15694,15 @@ Trace: `disassembly/analysis/boost_target_misses_trace.txt`. Checks: `scripts/tr
 * **The target is an absolute pressure.** At 14.36 psi outside the same cell shows 0.34 psi more boost than at 14.7.
 * **Logged outside pressure** (`[689C]`) stands for the cell the boost code uses (`[6898]`) within 0.06 psi.
 * **Left over:** 426 rows, most in the 12-9 20.19e logs, not explained one by one.
+
+---
+
+## 909. Engine load checked from the injector time: table 0x0AB004 holds within 1.6 %, and the load trails the air by 0.1 s at 3000 rpm, so a quick tip-in reads the maps at half the load — **CAR LOGS; ANSWERS plan row 709; CONFIRMS fn_01FE46_trace.txt on the car; 2027-01-01; SECOND READER; EMULATION**
+
+Trace: `disassembly/analysis/second_read_engine_load_trace.txt`. Checks: `scripts/trace/second_read_engine_load.py` (5, all PASS).
+
+* **Size:** the load the ECU uses is the logged MAF load times the "Engine Load Compensation (MP)" table, within 1.6 % in 305,370 steady rows. Most over the log at 12 to 14 psi absolute (+3 %).
+* **Delay:** 63 % of a change after 0.18 s at 2000 rpm, 0.12 s at 3000 and 0.07 s at 5000. The lag counts crank turns.
+* **Seen on the car:** in quick rises the logs fit with this lag (middle error 0.06) and not without it (0.37).
+* **In a quick tip-in** the air is at load 1.2 to 1.4 while the maps are still read at 0.65 to 0.75, for 0.1 to 0.3 s.
+* **Tool:** `scripts/ecu_load.py` has both parts; use it for quick events.
