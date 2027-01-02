@@ -16176,6 +16176,8 @@ Trace: `disassembly/analysis/front_sensor_error_trace.txt`. Script: `scripts/tra
 
 ## 702. After a repair the engine is back to normal when the code's test passes once, not when the lamp goes off — **ANSWERS plan row 507; ADDS to items 138, 350 and 694; 2027-01-02; SINGLE READER; EMULATION**
 
+> **The eight that stay:** item 712 says what each needs. P2257 has to be erased. **After key-on** the others are trusted within 0.1 s (item 713).
+
 Trace: `disassembly/analysis/stored_not_failing_trace.txt`. Scripts: `scripts/trace/stored_not_failing.py`, `scripts/trace/code_bit_after_repair.py`.
 
 * **What acts** is the kept bit "last test failed" (`0xFFFF3836` + 2 × slot). It survives key-off. A passing test clears it.
@@ -16331,3 +16333,23 @@ Trace: `disassembly/analysis/after_shift_in_logs_trace.txt`. Script: `scripts/tr
 * **Why item 709 said more:** its turbo model brings boost back at 25 psi per second from a full-pedal shift. Real shifts are slower.
 * **Knock after shifts** is therefore not a timing matter; the other line of work puts it on the intake cam map (item 968 there).
 * **The early 4°** is the pull after a closed pedal (inferred, items 224 and 226).
+
+---
+
+## 712. After a repair P0101 and P0068 clear once the car has been driven under load and then idled; P2257 has to be erased — **ANSWERS plan row 517; COMPLETES item 702; 2027-01-02; SINGLE READER; EMULATION**
+
+Trace: `disassembly/analysis/clears_after_repair_trace.txt`. Script: `scripts/trace/clears_after_repair.py`.
+
+| Code | What makes its test pass |
+|---|---|
+| P0101 | 5 s at 2500 rpm or more with open throttle and 400 mmHg or more, and 5 s of warm idle, in the same drive |
+| P0068 | 5 s under 2500 rpm with load over 1.36, and 5 s of warm idle at 600 to 900 rpm |
+| P0245, P0246 | the driver chip answers "good"; then at once |
+| P2257 | nothing: the routine skips the pass while its own bit is set. Erase the codes |
+| P0116 | the next key-on after 6 hours off (item 346) |
+| P0125 | the next cold start that passes 20 °C in time (item 352) |
+| P0111 | a warm drive with several stops (item 352) |
+
+* **Why it matters:** P0068, P0245, P0246 and P2257 hold wastegate duty at 0 (item 300). After that repair boost stays at spring pressure until this has happened.
+* **A stored cam code** keeps P0101 from being tested at all.
+* **Erasing codes** wipes learned fuel and knock values too (item 124).
