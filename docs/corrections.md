@@ -16335,3 +16335,16 @@ Trace: `disassembly/analysis/fuel_table_names_trace.txt`. Emulation: `scripts/tr
 - **Not reached in the runs:** 3: `0x0ACE54`, `0x0ACE60`, `0x0ACE8C`. Their labels say that the input was not measured.
 - **Care:** "moves" is the next cell, not the end effect. Follow that cell before editing a table.
 - **Lever:** none new. No table here was tried on the car.
+
+---
+
+## 874. 92 lookup tables of open loop, idle fuel and the fuel cuts are named after what they move and what they follow (row 674)
+
+Trace: `disassembly/analysis/open_loop_table_names_trace.txt`. Emulation: `scripts/trace/emu_open_loop_table_names.py` (3 checks, all PASS).
+
+- **Method:** every routine that reads a table ran on random states in which each RAM float carries its own address. The value at the lookup names the cell it came from. Then the looked-up value was changed, and the cells that moved are the effect.
+- **Flat:** 54 tables hold one value in every cell: `0x0AD0C4`, `0x0AD0D0`, `0x0ADA08`, `0x0AD104`, `0x0AC634`, `0x0AC648`, `0x0AD71C`, `0x0AC65C`, `0x0AC670`, `0x0AC684`, `0x0AC698`, `0x0AC6AC`, `0x0AC6C0`, `0x0AC6D4`, `0x0AC6E8`, `0x0AD47C` and 38 more. Their input does not matter as shipped.
+- **Changed by the tune:** 4: `0x0AD0DC`, `0x0AC7F8`, `0x0AD368`, `0x0AD40C`.
+- **Not reached in the runs:** 0. Their labels say that the input was not measured.
+- **Care:** "moves" is the next cell, not the end effect. Follow that cell before editing a table.
+- **Lever:** none new. No table here was tried on the car.
