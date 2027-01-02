@@ -17806,11 +17806,11 @@
    "address": "0xFFFF787E",
    "kind": "ram",
    "name": "afc_lag_window_countdown",
-   "comment": "Decremented by 0x034C54 when non-zero and 0.95 < [7708] < 1.05 (with bytes [7448] == 1 and [7453] == 1); zeroed when byte [789E] reaches cal 0x0CBBEE. Its setter is not traced.",
-   "trace": "disassembly/analysis/afc_coefficients_trace.txt",
-   "item": 111,
-   "cluster": "afc_coefficients",
-   "decoded_name": "lag_window_countdown_byte"
+   "comment": "Decremented by 0x034C54 when non-zero and 0.95 < [7708] < 1.05 (with bytes [7448] == 1 and [7453] == 1); zeroed when byte [789E] reaches cal 0x0CBBEE. Set by 0x034C18. (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
+   "decoded_name": "afc_lag_window_countdown"
   },
   {
    "address": "0xFFFF787F",
@@ -26862,10 +26862,10 @@
    "address": "0x03EA0C",
    "kind": "function",
    "name": "last_start_ok_3202",
-   "comment": "[3202] := 0 while cranking, 1 above idle target - 300 rpm. (item 227)",
-   "trace": "disassembly/analysis/cold_restart_no_spark_trace.txt",
-   "item": 227,
-   "cluster": "cold_restart_no_spark",
+   "comment": "[3202] := 0 while cranking with the ignition on, 1 above idle target - 300 rpm. (item 227) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
    "decoded_name": "last_start_ok_3202"
   },
   {
@@ -27212,10 +27212,10 @@
    "address": "0x02F718",
    "kind": "function",
    "name": "start_history_bytes",
-   "comment": "Kept [3160] := 1 once running; kept [315E] := 1 when the key is off with the engine stopped. (item 230)",
-   "trace": "disassembly/analysis/cranking_fuel_trace.txt",
-   "item": 230,
-   "cluster": "cranking_fuel",
+   "comment": "Kept [3160] := 1 once running; kept [315E] := 1 when the key is off with the engine stopped, 0 while the engine is not cranking. (item 230) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
    "decoded_name": "start_history_bytes"
   },
   {
@@ -27432,10 +27432,10 @@
    "address": "0x037FBA",
    "kind": "function",
    "name": "trip_count_31B8",
-   "comment": "Kept [31B8] + 1 once per start after 50 km/h. (item 232)",
-   "trace": "disassembly/analysis/neutral_fuel_terms_trace.txt",
-   "item": 232,
-   "cluster": "neutral_fuel_terms",
+   "comment": "Kept [31B8] + 1 once per start after 50 km/h and about 330 s of running. (item 232) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
    "decoded_name": "trip_count_31B8"
   },
   {
@@ -27552,10 +27552,10 @@
    "address": "0x046E60",
    "kind": "function",
    "name": "spark_request_cranking",
-   "comment": "Hands the angle to 0x0082B6. (item 233)",
-   "trace": "disassembly/analysis/spark_output_trace.txt",
-   "item": 233,
-   "cluster": "spark_output",
+   "comment": "Hands the angle to 0x0082B6, only for entries not yet handed over. (item 233) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
    "decoded_name": "spark_request_cranking"
   },
   {
@@ -28992,10 +28992,10 @@
    "address": "0x03E77E",
    "kind": "function",
    "name": "atm_estimate_slow_copy",
-   "comment": "[7E68]: slow copy of [2240], read by fault monitors. (item 245)",
-   "trace": "disassembly/analysis/air_pressure_trace.txt",
-   "item": 245,
-   "cluster": "air_pressure",
+   "comment": "[7E68]: [2240] copied for the first 16 passes, then a slow copy of [7E64]; read by fault monitors. (item 245) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
    "decoded_name": "atm_estimate_slow_copy"
   },
   {
@@ -29642,10 +29642,10 @@
    "address": "0x03E7C0",
    "kind": "function",
    "name": "test_pressure_filter_soak",
-   "comment": "[7E68] := slow copy of [7E64] when byte [8ECC] = 1 or the count [68A0] is reached. (item 253)",
-   "trace": "disassembly/analysis/tank_pressure_pair_trace.txt",
-   "item": 253,
-   "cluster": "tank_pressure_pair",
+   "comment": "[7E68] := [7E64] when byte [8ECC] = 1, from 16 passes on as a slow copy. (item 253) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
    "decoded_name": "test_pressure_filter_soak"
   },
   {
@@ -59352,10 +59352,10 @@
    "address": "0x0344EE",
    "kind": "function",
    "name": "afl_cells_damaged",
-   "comment": "r0 = 1 when one of the four learned fuel cells fails its check. (item 408)",
-   "trace": "disassembly/analysis/names_closed_loop_trace.txt",
-   "item": 408,
-   "cluster": "names_closed_loop",
+   "comment": "r0 = 1 when one of the four learned fuel cells fails both its check words; with one good it is repaired. (item 408) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
    "decoded_name": "afl_cells_damaged"
   },
   {
@@ -60081,12 +60081,12 @@
   {
    "address": "0x035DE4",
    "kind": "function",
-   "name": "ctl7904_learn_step_318C",
-   "comment": "Learning step of the kept rear trim [318C] (contract in hole9_afl_trace). (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
-   "decoded_name": "ctl7904_learn_step_318C"
+   "name": "rear_trim_learn_count_7948",
+   "comment": "Counter [7948] of the rear trim learning: 0 when [7951] = 1, +1 when allowed and [7944] >= 10; the step on [318C] is 0x0359A4. (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
+   "decoded_name": "rear_trim_learn_count_7948"
   },
   {
    "address": "0x035E2C",
@@ -60132,10 +60132,10 @@
    "address": "0x035218",
    "kind": "function",
    "name": "ctl7904_rear_target_lag",
-   "comment": "Lagged target of the rear sensor controller, record 0x0AC530 (0.6787 V). (item 409)",
-   "trace": "disassembly/analysis/names_open_loop_trace.txt",
-   "item": 409,
-   "cluster": "names_open_loop",
+   "comment": "Lagged target of the rear sensor controller: 0.70 V (0x0CC0D0); record 0x0AC530 (0.6787 V) only during the catalyst test [7941] = 1. (item 409) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
    "decoded_name": "ctl7904_rear_target_lag"
   },
   {
@@ -62462,10 +62462,10 @@
    "address": "0x030B68",
    "kind": "function",
    "name": "transient_multiplier_start",
-   "comment": "Start values of the transient fuel multiplier [7400] by coolant. (item 414)",
-   "trace": "disassembly/analysis/names_start_trace.txt",
-   "item": 414,
-   "cluster": "names_start",
+   "comment": "Start values of the transient fuel multiplier [7400] by coolant at the start [6354], and of the wall film cells [73D4] [73D0] [7408] [740C] [7410]. (item 414) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
    "decoded_name": "transient_multiplier_start"
   },
   {
@@ -66102,10 +66102,10 @@
    "address": "0x03EA62",
    "kind": "function",
    "name": "spark_state_engine_stopped",
-   "comment": "Engine stopped: spark mode [7E88] = 0, [7E76] = 1, and [7E75] = 1 only under 119 C with 0x0D8A6C at 250 or more. (item 425)",
-   "trace": "disassembly/analysis/undefined_numbers_open_loop_trace.txt",
-   "item": 425,
-   "cluster": "undefined_numbers_open_loop",
+   "comment": "Engine stopped: spark mode [7E88] = 0, [7E76] = 1, and [7E75] = 1 only at 119 C or more with 0x0D8A6C at 250 or more. (item 425) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
    "decoded_name": "spark_state_engine_stopped"
   },
   {
@@ -68901,12 +68901,12 @@
   {
    "address": "0x045A3E",
    "kind": "function",
-   "name": "flkc_window_all_ok",
-   "comment": "[8277] = 1 when rpm and load are in the window and bytes [8287]..[828A] are all 1. (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
-   "decoded_name": "flkc_window_all_ok"
+   "name": "iam_window_all_ok",
+   "comment": "[8277] = 1 when bytes [8287]..[828A] (rpm and load window of IAM learning) are all 1. FLKC has [829E]. (item 431) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
+   "decoded_name": "iam_window_all_ok"
   },
   {
    "address": "0x045EEA",
@@ -68932,10 +68932,10 @@
    "address": "0x046F82",
    "kind": "function",
    "name": "spark_dwell_room_check",
-   "comment": "While running: is enough angle left for the dwell? (item 431)",
-   "trace": "disassembly/analysis/code_names_trace.txt",
-   "item": 431,
-   "cluster": "code_names",
+   "comment": "While running: 1 when both coils of the group have more angle left than 180 deg times dwell over half-turn time. (item 431) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
    "decoded_name": "spark_dwell_room_check"
   },
   {
@@ -71652,10 +71652,10 @@
    "address": "0xFFFF78B8",
    "kind": "ram",
    "name": "rear_o2_target_smoothed",
-   "comment": "f32 volts, lag 0.1 of [7924]. (item 439)",
-   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
-   "item": 439,
-   "cluster": "cells_fuel_timing_names",
+   "comment": "f32 volts, lagged rear sensor target: 0.70 outside the catalyst test. (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
    "decoded_name": "rear_o2_target_smoothed"
   },
   {
@@ -72531,12 +72531,12 @@
   {
    "address": "0xFFFF7B68",
    "kind": "ram",
-   "name": "idle_balance_limit",
-   "comment": "f32 table 0x0AC6FC. (item 439)",
-   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
-   "item": 439,
-   "cluster": "cells_fuel_timing_names",
-   "decoded_name": "idle_balance_limit"
+   "name": "idle_balance_factor",
+   "comment": "f32 table 0x0AC6FC, 1.0: factor on the idle fuel trims. (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
+   "decoded_name": "idle_balance_factor"
   },
   {
    "address": "0xFFFF7BC8",
@@ -73341,12 +73341,12 @@
   {
    "address": "0xFFFF7E75",
    "kind": "ram",
-   "name": "cold_start_double_spark_ok",
-   "comment": "u8 1 only under 119 C with the engine stopped. (item 439)",
-   "trace": "disassembly/analysis/cells_fuel_timing_names_trace.txt",
-   "item": 439,
-   "cluster": "cells_fuel_timing_names",
-   "decoded_name": "cold_start_double_spark_ok"
+   "name": "very_hot_double_spark_ok",
+   "comment": "u8 1 only at 119 C or more with the engine stopped; 0 in normal use. (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
+   "decoded_name": "very_hot_double_spark_ok"
   },
   {
    "address": "0xFFFF7E7C",
@@ -75991,12 +75991,12 @@
   {
    "address": "0x038C50",
    "kind": "function",
-   "name": "idle_balance_limit_update",
-   "comment": "[7B68] from two constants and table 0x0AC6FC by rpm and load. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "idle_balance_limit_update"
+   "name": "idle_balance_apply",
+   "comment": "[7B44 + 4i] = learned idle fuel trim [31BC + 8i] times [7B68] (table 0x0AC6FC, all 1.0), only under 900 rpm and load 0.5. (item 225) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
+   "decoded_name": "idle_balance_apply"
   },
   {
    "address": "0x038D4C",
@@ -76062,10 +76062,10 @@
    "address": "0x03CF96",
    "kind": "function",
    "name": "kept_31E8_save_at_keyoff",
-   "comment": "[31E0] into the guarded record [31E8], once after key-off. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
+   "comment": "[31E0] into the guarded record [31E8]: on every call of the key-off sequence, and once as the engine stops. (item 440) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
    "decoded_name": "kept_31E8_save_at_keyoff"
   },
   {
@@ -76351,12 +76351,12 @@
   {
    "address": "0x04592E",
    "kind": "function",
-   "name": "iam_state_save_at_stop",
-   "comment": "state copies while the engine is stopped. (item 440)",
-   "trace": "disassembly/analysis/names_for_traced_functions_trace.txt",
-   "item": 440,
-   "cluster": "names_for_traced_functions",
-   "decoded_name": "iam_state_save_at_stop"
+   "name": "iam_cells_clear_at_stop",
+   "comment": "Engine stopped: [8274], [8276], [8260] := 0, [8286] copied, IAM window bytes renewed; nothing is kept. (item 440) (item 1162)",
+   "trace": "disassembly/analysis/blind_small_tuned_trace.txt",
+   "item": 1162,
+   "cluster": "blind_small_tuned",
+   "decoded_name": "iam_cells_clear_at_stop"
   },
   {
    "address": "0x045EF2",

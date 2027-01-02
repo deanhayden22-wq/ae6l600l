@@ -1388,7 +1388,7 @@ LISTING
 ;   pool 0x035FF4: .long 0x00003190  ROM
 
 ==== 0x035218 ====
-CONTRACT   Lagged target of the rear sensor controller, record 0x0AC530 (0.6787 V).
+CONTRACT   Lagged target of the rear sensor controller: 0.70 V; record 0x0AC530 (0.6787 V) only in the catalyst test (item 1162).
 LISTING
 ; function 0x035218..0x03528A  57 instructions  rom AE5L600L 20g rev 20.19c.bin
 035218: 4F22  sts.l pr,@-r15

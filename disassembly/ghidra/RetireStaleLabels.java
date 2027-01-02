@@ -594,6 +594,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00034EF4L, "afl_airflow_update");
         n += drop(0x000357D0L, "clol_transition_sub_B");
         n += drop(0x0003580CL, "clol_transition_core");
+        n += drop(0x00035DE4L, "ctl7904_learn_step_318C");
         n += drop(0x00035FFCL, "AF3_CorrectionLimits");
         n += drop(0x00036008L, "clol_delay_manager_A");
         n += drop(0x0003605EL, "ol_fuel_map_selector");
@@ -620,6 +621,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00037B74L, "afl_application");
         n += drop(0x00037F00L, "iat_ect_weighted_blend");
         n += drop(0x00038158L, "main_ipw_calculator");
+        n += drop(0x00038C50L, "idle_balance_limit_update");
         n += drop(0x00038D16L, "ltft_learning_init");
         n += drop(0x00038E30L, "ltft_learning_algorithm");
         n += drop(0x00039528L, "fuel_wot_enrich_calc");
@@ -694,8 +696,10 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0x00045354L, "task06_knock_det");
         n += drop(0x000455E6L, "task04_knock_thresh");
         n += drop(0x00045670L, "task03_knock_thresh");
+        n += drop(0x0004592EL, "iam_state_save_at_stop");
         n += drop(0x00045970L, "task01_knock_timing_fb");
         n += drop(0x000459F6L, "task20_knock_win_upd");
+        n += drop(0x00045A3EL, "flkc_window_all_ok");
         n += drop(0x00045A3EL, "task13_rough_corr");
         n += drop(0x00045A84L, "task15_rough_corr");
         n += drop(0x00045B44L, "task17_flkc_pre");
@@ -1801,6 +1805,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7B38L, "wot_active_flag");
         n += drop(0xFFFF7B60L, "ltft_workspace");
         n += drop(0xFFFF7B64L, "idle_balance_slot");
+        n += drop(0xFFFF7B68L, "idle_balance_limit");
         n += drop(0xFFFF7B6CL, "fuel_blend_A");
         n += drop(0xFFFF7B70L, "fuel_blend_B");
         n += drop(0xFFFF7B74L, "fuel_blend_C");
@@ -1856,6 +1861,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFF7E59L, "at_03E352_work_7E59");
         n += drop(0xFFFF7E68L, "fuel_timing_corr");
         n += drop(0xFFFF7E74L, "gbr_tim_7E74");
+        n += drop(0xFFFF7E75L, "cold_start_double_spark_ok");
         n += drop(0xFFFF7E8CL, "overrun_state");
         n += drop(0xFFFF7E8EL, "overrun_counter");
         n += drop(0xFFFF7E90L, "fn_3684A_term_7E90");
@@ -2408,7 +2414,7 @@ public class RetireStaleLabels extends GhidraScript {
         n += drop(0xFFFFB71CL, "dtc_master_enable");
         n += drop(0xFFFFBFC0L, "boot_loader_store_address");
         // <<< END retired by sync_decoded_labels.py <<<
-        println("RetireStaleLabels: removed " + n + " of 2344 stale label(s).");
+        println("RetireStaleLabels: removed " + n + " of 2350 stale label(s).");
         println("Now re-run ImportAE5L600L to apply the current names.");
     }
 }

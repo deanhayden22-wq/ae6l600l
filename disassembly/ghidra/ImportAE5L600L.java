@@ -9982,7 +9982,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "(item 230) Trace: cranking_fuel_trace.txt (corrections item 230).");
         count += labelComment(0x0002F718L, "start_history_bytes",
             "[DECODED] Kept [3160] := 1 once running; kept [315E] := 1 when the key is off with the engine "
-            + "stopped. (item 230) Trace: cranking_fuel_trace.txt (corrections item 230).");
+            + "stopped, 0 while the engine is not cranking. (item 230) (item 1162) Trace: "
+            + "blind_small_tuned_trace.txt (corrections item 1162).");
         count += labelComment(0x0002F768L, "start_history_clear",
             "[DECODED] Clears the kept [3158]..[3160] with the key off: after 1875 passes of 32 ms (60 s) "
             + "cold, 63 (2 s) warm, by coolant; with the battery under 11.0 V after 63 passes at any coolant. "
@@ -10160,8 +10161,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Cold enrichment [73A4] from tables 0x0AD604 / 0x0AD5E8 by coolant and load; its first "
             + "part [73AC] is 0. (item 414) Trace: names_start_trace.txt (corrections item 414).");
         count += labelComment(0x00030B68L, "transient_multiplier_start",
-            "[DECODED] Start values of the transient fuel multiplier [7400] by coolant. (item 414) Trace: "
-            + "names_start_trace.txt (corrections item 414).");
+            "[DECODED] Start values of the transient fuel multiplier [7400] by coolant at the start [6354], "
+            + "and of the wall film cells [73D4] [73D0] [7408] [740C] [7410]. (item 414) (item 1162) Trace: "
+            + "blind_small_tuned_trace.txt (corrections item 1162).");
         count += labelComment(0x00030BCAL, "wall_model_reset_at_stop",
             "[DECODED] wall model cells reset while the engine is stopped. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
@@ -10461,8 +10463,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] The four learned fuel cells [316C] [3174] [317C] [3184] := 0. (item 423) Trace: "
             + "kept_cells_named_trace.txt (corrections item 423).");
         count += labelComment(0x000344EEL, "afl_cells_damaged",
-            "[DECODED] r0 = 1 when one of the four learned fuel cells fails its check. (item 408) Trace: "
-            + "names_closed_loop_trace.txt (corrections item 408).");
+            "[DECODED] r0 = 1 when one of the four learned fuel cells fails both its check words; with one "
+            + "good it is repaired. (item 408) (item 1162) Trace: blind_small_tuned_trace.txt (corrections item "
+            + "1162).");
         count += labelComment(0x0003452AL, "afl_pass",
             "[DECODED] Each pass: [78A6]=old [78A1]; [78A1]=byte [6254]; copies [6350],[6364],[63FC],[69FC] "
             + "to [7888]..[7894], word [6A22] to [7898], ([65F6]==1) to [78A0]; then calls 0x034D52, 0x0345A4, "
@@ -10548,8 +10551,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [78B4] = lagged rear sensor voltage [43FC]. (item 409) Trace: "
             + "names_open_loop_trace.txt (corrections item 409).");
         count += labelComment(0x00035218L, "ctl7904_rear_target_lag",
-            "[DECODED] Lagged target of the rear sensor controller, record 0x0AC530 (0.6787 V). (item 409) "
-            + "Trace: names_open_loop_trace.txt (corrections item 409).");
+            "[DECODED] Lagged target of the rear sensor controller: 0.70 V (0x0CC0D0); record 0x0AC530 "
+            + "(0.6787 V) only during the catalyst test [7941] = 1. (item 409) (item 1162) Trace: "
+            + "blind_small_tuned_trace.txt (corrections item 1162).");
         count += labelComment(0x0003528AL, "ctl7904_offset_by_speed",
             "[DECODED] [78AC] = record 0x0AC544 by speed (all 0) or 0x0CC0DC (0). (item 409) Trace: "
             + "names_open_loop_trace.txt (corrections item 409).");
@@ -10594,9 +10598,10 @@ public class ImportAE5L600L extends GhidraScript {
             + "casts one vote and makes at most one 0.0005 step of L=[318C] (six sites, limited at +-0.05 or "
             + "+-0.06). Every path tail-jumps to 0x035F48(0, L), so the tuned image always stores +0.0. Trace: "
             + "hole9_afl_trace.txt (corrections item 107).");
-        count += labelComment(0x00035DE4L, "ctl7904_learn_step_318C",
-            "[DECODED] Learning step of the kept rear trim [318C] (contract in hole9_afl_trace). (item 409) "
-            + "Trace: names_open_loop_trace.txt (corrections item 409).");
+        count += labelComment(0x00035DE4L, "rear_trim_learn_count_7948",
+            "[DECODED] Counter [7948] of the rear trim learning: 0 when [7951] = 1, +1 when allowed and "
+            + "[7944] >= 10; the step on [318C] is 0x0359A4. (item 1162) Trace: blind_small_tuned_trace.txt "
+            + "(corrections item 1162).");
         count += labelComment(0x00035E2CL, "ctl7904_far_off_count_7948",
             "[DECODED] Counts passes with [7944] at 10 or more. (item 409) Trace: names_open_loop_trace.txt "
             + "(corrections item 409).");
@@ -10852,8 +10857,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] runs the trip trim. (item 440) Trace: names_for_traced_functions_trace.txt "
             + "(corrections item 440).");
         count += labelComment(0x00037FBAL, "trip_count_31B8",
-            "[DECODED] Kept [31B8] + 1 once per start after 50 km/h. (item 232) Trace: "
-            + "neutral_fuel_terms_trace.txt (corrections item 232).");
+            "[DECODED] Kept [31B8] + 1 once per start after 50 km/h and about 330 s of running. (item 232) "
+            + "(item 1162) Trace: blind_small_tuned_trace.txt (corrections item 1162).");
         count += labelComment(0x00038002L, "neutral_fuel_mode",
             "[DECODED] Mode byte from 0x0CBBFC. (item 410) Trace: names_fuel_cut_trace.txt (corrections item "
             + "410).");
@@ -10905,9 +10910,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x00038BD2L, "idle_balance_fuel_trims",
             "[DECODED] Kept trims [31BC+8j]: roughest +0.001, steadiest -0.001, limits +/-0.03. (item 225) "
             + "Trace: idle_cylinder_balance_trace.txt (corrections item 225).");
-        count += labelComment(0x00038C50L, "idle_balance_limit_update",
-            "[DECODED] [7B68] from two constants and table 0x0AC6FC by rpm and load. (item 440) Trace: "
-            + "names_for_traced_functions_trace.txt (corrections item 440).");
+        count += labelComment(0x00038C50L, "idle_balance_apply",
+            "[DECODED] [7B44 + 4i] = learned idle fuel trim [31BC + 8i] times [7B68] (table 0x0AC6FC, all "
+            + "1.0), only under 900 rpm and load 0.5. (item 225) (item 1162) Trace: blind_small_tuned_trace.txt "
+            + "(corrections item 1162).");
         count += labelComment(0x00038CA6L, "idle_fuel_trims_clear",
             "[DECODED] Writes 0 to the four records at [31BC]. (item 276) Trace: "
             + "unread_tuned_branches_trace.txt (corrections item 276).");
@@ -11367,8 +11373,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "clamped passes). The bit-6-of-[6A29] term is constant true in these bins. Trace: "
             + "afl_other_readers_trace.txt (corrections item 120).");
         count += labelComment(0x0003CF96L, "kept_31E8_save_at_keyoff",
-            "[DECODED] [31E0] into the guarded record [31E8], once after key-off. (item 440) Trace: "
-            + "names_for_traced_functions_trace.txt (corrections item 440).");
+            "[DECODED] [31E0] into the guarded record [31E8]: on every call of the key-off sequence, and once "
+            + "as the engine stops. (item 440) (item 1162) Trace: blind_small_tuned_trace.txt (corrections item "
+            + "1162).");
         count += labelComment(0x0003CFDAL, "vapour_fuel_share_step",
             "[DECODED] [7D6C], the vapour share of the fuel: copies [7D68], or steps it 0.000244 down / "
             + "0.000488 up in the leak test case. (item 425) Trace: undefined_numbers_open_loop_trace.txt "
@@ -11553,11 +11560,12 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [7E64] := [4328] and two raw words. (item 253) Trace: tank_pressure_pair_trace.txt "
             + "(corrections item 253).");
         count += labelComment(0x0003E77EL, "atm_estimate_slow_copy",
-            "[DECODED] [7E68]: slow copy of [2240], read by fault monitors. (item 245) Trace: "
-            + "air_pressure_trace.txt (corrections item 245).");
+            "[DECODED] [7E68]: [2240] copied for the first 16 passes, then a slow copy of [7E64]; read by "
+            + "fault monitors. (item 245) (item 1162) Trace: blind_small_tuned_trace.txt (corrections item "
+            + "1162).");
         count += labelComment(0x0003E7C0L, "test_pressure_filter_soak",
-            "[DECODED] [7E68] := slow copy of [7E64] when byte [8ECC] = 1 or the count [68A0] is reached. "
-            + "(item 253) Trace: tank_pressure_pair_trace.txt (corrections item 253).");
+            "[DECODED] [7E68] := [7E64] when byte [8ECC] = 1, from 16 passes on as a slow copy. (item 253) "
+            + "(item 1162) Trace: blind_small_tuned_trace.txt (corrections item 1162).");
         count += labelComment(0x0003E868L, "kept_check_ignition_group",
             "[DECODED] r0 = 1 if any idle-balance, IAM or FLKC record is damaged. (item 244) Trace: "
             + "kept_memory_checks_trace.txt (corrections item 244).");
@@ -11569,15 +11577,15 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] Counts without spark by coolant: 4 at -25..-15, 3 at -15..-3, else 0. (item 227) "
             + "Trace: cold_restart_no_spark_trace.txt (corrections item 227).");
         count += labelComment(0x0003EA0CL, "last_start_ok_3202",
-            "[DECODED] [3202] := 0 while cranking, 1 above idle target - 300 rpm. (item 227) Trace: "
-            + "cold_restart_no_spark_trace.txt (corrections item 227).");
+            "[DECODED] [3202] := 0 while cranking with the ignition on, 1 above idle target - 300 rpm. (item "
+            + "227) (item 1162) Trace: blind_small_tuned_trace.txt (corrections item 1162).");
         count += labelComment(0x0003EA5AL, "set_7E75_0",
             "[DECODED] Shape class 8: byte [K] = I Member parameters: K=0xFFFF7E75 I=0 (byte 0x00). "
             + "Shape-matched and emulated per member. Trace: stub_shapes_a_trace.txt (corrections item 108).");
         count += labelComment(0x0003EA62L, "spark_state_engine_stopped",
-            "[DECODED] Engine stopped: spark mode [7E88] = 0, [7E76] = 1, and [7E75] = 1 only under 119 C "
-            + "with 0x0D8A6C at 250 or more. (item 425) Trace: undefined_numbers_open_loop_trace.txt "
-            + "(corrections item 425).");
+            "[DECODED] Engine stopped: spark mode [7E88] = 0, [7E76] = 1, and [7E75] = 1 only at 119 C or "
+            + "more with 0x0D8A6C at 250 or more. (item 425) (item 1162) Trace: blind_small_tuned_trace.txt "
+            + "(corrections item 1162).");
         count += labelComment(0x0003EAA8L, "spark_mode_powerup",
             "[DECODED] Power-up: [3200] := 0 if [3202] == 1. (item 227) Trace: "
             + "cold_restart_no_spark_trace.txt (corrections item 227).");
@@ -12064,9 +12072,10 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0x0004590AL, "iam_range_flags_start",
             "[DECODED] start of the rpm and load flags [8287]..[828A]. (item 440) Trace: "
             + "names_for_traced_functions_trace.txt (corrections item 440).");
-        count += labelComment(0x0004592EL, "iam_state_save_at_stop",
-            "[DECODED] state copies while the engine is stopped. (item 440) Trace: "
-            + "names_for_traced_functions_trace.txt (corrections item 440).");
+        count += labelComment(0x0004592EL, "iam_cells_clear_at_stop",
+            "[DECODED] Engine stopped: [8274], [8276], [8260] := 0, [8286] copied, IAM window bytes renewed; "
+            + "nothing is kept. (item 440) (item 1162) Trace: blind_small_tuned_trace.txt (corrections item "
+            + "1162).");
         count += labelComment(0x00045970L, "kc_adv_max_blend",
             "[DECODED] [826C] = T(0x0AE664) = 0.0 (the table is all zero). [8258] = (1-w)T(0x0AE680) + "
             + "wT(0x0AE69C), w=[90A8]. It overwrites [8258] and does not accumulate. Trace: fn_0448F4_trace.txt "
@@ -12075,9 +12084,10 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] [8260] = knock advance [8258] times the learned advance, plus [8268] (table 0x0AE6B8, "
             + "all 0) times [8200] when byte 0x0D299B is set. No knock window. (item 431) Trace: "
             + "code_names_trace.txt (corrections item 431).");
-        count += labelComment(0x00045A3EL, "flkc_window_all_ok",
-            "[DECODED] [8277] = 1 when rpm and load are in the window and bytes [8287]..[828A] are all 1. "
-            + "(item 431) Trace: code_names_trace.txt (corrections item 431).");
+        count += labelComment(0x00045A3EL, "iam_window_all_ok",
+            "[DECODED] [8277] = 1 when bytes [8287]..[828A] (rpm and load window of IAM learning) are all 1. "
+            + "FLKC has [829E]. (item 431) (item 1162) Trace: blind_small_tuned_trace.txt (corrections item "
+            + "1162).");
         count += labelComment(0x00045A84L, "iam_learning_allowed",
             "[DECODED] [8278] := 1 in IAM-learning mode, inside the IAM window, knock advance >= 3.8, [8233] "
             + "= 0. (item 243) Trace: knock_learning_first_run_trace.txt (corrections item 243).");
@@ -12222,8 +12232,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[DECODED] extra dwell [4210 + 4i] := 0. (item 440) Trace: names_for_traced_functions_trace.txt "
             + "(corrections item 440).");
         count += labelComment(0x00046E60L, "spark_request_cranking",
-            "[DECODED] Hands the angle to 0x0082B6. (item 233) Trace: spark_output_trace.txt (corrections "
-            + "item 233).");
+            "[DECODED] Hands the angle to 0x0082B6, only for entries not yet handed over. (item 233) (item "
+            + "1162) Trace: blind_small_tuned_trace.txt (corrections item 1162).");
         count += labelComment(0x00046E64L, "mid_spark_request_cranking",
             "[TRACED] Third instruction of 0x046E60. (item 431) Trace: code_names_trace.txt (corrections item "
             + "431).");
@@ -12235,8 +12245,9 @@ public class ImportAE5L600L extends GhidraScript {
             + "angle straight to [41F0 + 8 x coil], so a late timing change still counts. (item 1150) Trace: "
             + "blind_medium_knock_idle_trace.txt (corrections item 1150).");
         count += labelComment(0x00046F82L, "spark_dwell_room_check",
-            "[DECODED] While running: is enough angle left for the dwell? (item 431) Trace: "
-            + "code_names_trace.txt (corrections item 431).");
+            "[DECODED] While running: 1 when both coils of the group have more angle left than 180 deg times "
+            + "dwell over half-turn time. (item 431) (item 1162) Trace: blind_small_tuned_trace.txt "
+            + "(corrections item 1162).");
         count += labelComment(0x00047018L, "spark_driver_init",
             "[DECODED] Sets up two coil groups at 0 and 180 deg. (item 233) Trace: spark_output_trace.txt "
             + "(corrections item 233).");
@@ -32651,8 +32662,8 @@ public class ImportAE5L600L extends GhidraScript {
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
         count += labelComment(0xFFFF787EL, "afc_lag_window_countdown",
             "[TRACED] Decremented by 0x034C54 when non-zero and 0.95 < [7708] < 1.05 (with bytes [7448] == 1 "
-            + "and [7453] == 1); zeroed when byte [789E] reaches cal 0x0CBBEE. Its setter is not traced. Trace: "
-            + "afc_coefficients_trace.txt (corrections item 111).");
+            + "and [7453] == 1); zeroed when byte [789E] reaches cal 0x0CBBEE. Set by 0x034C18. (item 1162) "
+            + "Trace: blind_small_tuned_trace.txt (corrections item 1162).");
         count += labelComment(0xFFFF787FL, "afl_cell_index_787F",
             "[TRACED] 0..3 from [63C4] vs 0x0CC074/78/7C (0x034D52); 0 when [78A0]==1. Trace: "
             + "afl_learning_trace.txt (corrections item 114).");
@@ -32739,8 +32750,8 @@ public class ImportAE5L600L extends GhidraScript {
             "[TRACED] f32 lag of [43FC] for the rich / lean side flag. (item 439) Trace: "
             + "cells_fuel_timing_names_trace.txt (corrections item 439).");
         count += labelComment(0xFFFF78B8L, "rear_o2_target_smoothed",
-            "[TRACED] f32 volts, lag 0.1 of [7924]. (item 439) Trace: cells_fuel_timing_names_trace.txt "
-            + "(corrections item 439).");
+            "[TRACED] f32 volts, lagged rear sensor target: 0.70 outside the catalyst test. (item 1162) "
+            + "Trace: blind_small_tuned_trace.txt (corrections item 1162).");
         count += labelComment(0xFFFF7904L, "cl_target_trim_7904",
             "[TRACED] Output of the windowed PI controller 0x0355B8, added with weight +1 into the CL lambda "
             + "target [77BC] by 0x033460: positive = higher target lambda (leaner by the definitions' AFR "
@@ -33366,9 +33377,9 @@ public class ImportAE5L600L extends GhidraScript {
             "[UNVERIFIED] u8 hold flag: 1 = no fuel trim step this time (gate closed, a reading not ready, or two "
             + "cylinders within 0.2). Not a slot number. (item 1132) Trace: blind_fuel_trace.txt (corrections "
             + "item 1132).");
-        count += labelComment(0xFFFF7B68L, "idle_balance_limit",
-            "[TRACED] f32 table 0x0AC6FC. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections "
-            + "item 439).");
+        count += labelComment(0xFFFF7B68L, "idle_balance_factor",
+            "[TRACED] f32 table 0x0AC6FC, 1.0: factor on the idle fuel trims. (item 1162) Trace: "
+            + "blind_small_tuned_trace.txt (corrections item 1162).");
         count += labelComment(0xFFFF7B6CL, "injector_trim_cyl_a",
             "[TRACED] f32 per-cylinder injector factor. No blend. (item 410) Trace: names_fuel_cut_trace.txt "
             + "(corrections item 410).");
@@ -34180,9 +34191,9 @@ public class ImportAE5L600L extends GhidraScript {
         count += labelComment(0xFFFF7E74L, "no_spark_counts_allowed",
             "[TRACED] u8 by coolant. (item 439) Trace: cells_fuel_timing_names_trace.txt (corrections item "
             + "439).");
-        count += labelComment(0xFFFF7E75L, "cold_start_double_spark_ok",
-            "[TRACED] u8 1 only under 119 C with the engine stopped. (item 439) Trace: "
-            + "cells_fuel_timing_names_trace.txt (corrections item 439).");
+        count += labelComment(0xFFFF7E75L, "very_hot_double_spark_ok",
+            "[TRACED] u8 1 only at 119 C or more with the engine stopped; 0 in normal use. (item 1162) Trace: "
+            + "blind_small_tuned_trace.txt (corrections item 1162).");
         count += labelComment(0xFFFF7E76L, "engine_not_started",
             "[TRACED] u8: 1 below the start speed (500 rpm up, 300 rpm down). (item 292) Trace: "
             + "cruise_unit_messages_trace.txt (corrections item 292).");

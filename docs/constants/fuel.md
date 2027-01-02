@@ -314,7 +314,7 @@
 | `0x0CC158` | f32 | 0.05 | same | min(([318C] + 0.0005), **it**)<br>limit(([318C] - 0.0005), 0 to **it**) | `0x0359A4` filter_vote_step_318C |
 | `0x0CC15C` | f32 | 0.0005 | same | ([318C] + **it**)<br>limit(([318C] + **it**), -0.05 to 0) | `0x0359A4` filter_vote_step_318C |
 | `0x0CC160` | f32 | 0.0005 | same | ([318C] - **it**)<br>limit(([318C] - **it**), 0 to 0.05) | `0x0359A4` filter_vote_step_318C |
-| `0x0CC164` | f32 | 10 | same | **it** > [7944] | `0x035DE4` ctl7904_learn_step_318C |
+| `0x0CC164` | f32 | 10 | same | **it** > [7944] | `0x035DE4` rear_trim_learn_count_7948 |
 | `0x0CC168` | f32 | -1 | same | [7944] > **it** | `0x035E2C` ctl7904_far_off_count_7948 |
 | `0x0CC5F0` | f32 | 11 | same | **it** > [4130] | `0x02F768` start_history_clear |
 

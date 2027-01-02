@@ -17074,3 +17074,13 @@ Trace: `disassembly/analysis/blind_small_sensors_trace.txt`. Checks: `scripts/tr
 * **Outside air estimate `0xFFFF2270`:** falls at once, climbs 0.5 °C in 100 s at 30 g/s and not at all at 15 g/s or less. Do not read it as the weather.
 * **`0x05CA42`** resets the wake-up timer when it is about to run out; **`0x059348`** sets port registers, not timers.
 * **42 of 52** functions agree, 8 were thin. Nothing in the tune moves.
+
+---
+
+## 1162. The small functions of the tuned area: 114 of 131 read blind agree, four had a wrong name or sentence, no tune number moves — **CORRECTS items 245, 409, 425 and 431; EMULATION; ANSWERS plan row 964; 2027-01-02; THREE BLIND READERS, DIFFERENCES RUN**
+
+Trace: `disassembly/analysis/blind_small_tuned_trace.txt`. Checks: `scripts/trace/blind_small_tuned.py`.
+
+* **114 of 131** functions of 30 to 60 instructions agree, 13 were thin. **Nothing in the tune moves.**
+* **Wrong:** `0x045A3E` is the window of IAM, not FLKC; `[7E75]` needs 119 °C or more, not less; `0x035DE4` is a counter, not the learning step; `[7E68]` follows `[7E64]` after 16 passes.
+* **Log:** the rear sensor target `0xFFFF78B8` reads 0.70 V, and 0.68 only in the catalyst test.
