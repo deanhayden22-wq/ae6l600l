@@ -16374,3 +16374,16 @@ Trace: `disassembly/analysis/throttle_table_names_trace.txt`. Emulation: `script
 - **Not reached in the runs:** 3: `0x0AF328`, `0x0AF344`, `0x0AF360`. Their labels say that the input was not measured.
 - **Care:** "moves" is the next cell, not the end effect. Follow that cell before editing a table.
 - **Lever:** none new. No table here was tried on the car.
+
+---
+
+## 877. 79 lookup tables of idle speed and idle air are named after what they move and what they follow (row 677)
+
+Trace: `disassembly/analysis/idle_table_names_trace.txt`. Emulation: `scripts/trace/emu_idle_table_names.py` (3 checks, all PASS).
+
+- **Method:** every routine that reads a table ran on random states in which each RAM float carries its own address. The value at the lookup names the cell it came from. Then the looked-up value was changed, and the cells that moved are the effect.
+- **Flat:** 18 tables hold one value in every cell: `0x0AEC10`, `0x0AEC24`, `0x0AEC38`, `0x0AE7EC`, `0x0AEFB4`, `0x0AEC88`, `0x0AEC9C`, `0x0AED0C`, `0x0AEDF4`, `0x0AEF04`, `0x0AEF24`, `0x0AEEA8`, `0x0AEEBC`, `0x0AE828`, `0x0AE880`, `0x0AF3AC` and 2 more. Their input does not matter as shipped.
+- **Changed by the tune:** 0.
+- **Not reached in the runs:** 8: `0x0AEFA8`, `0x0AEE1C`, `0x0AEE30`, `0x0AEE44`, `0x0AEE58`, `0x0AEE6C`, `0x0AEEA8`, `0x0AEEE4`. Their labels say that the input was not measured.
+- **Care:** "moves" is the next cell, not the end effect. Follow that cell before editing a table.
+- **Lever:** none new. No table here was tried on the car.

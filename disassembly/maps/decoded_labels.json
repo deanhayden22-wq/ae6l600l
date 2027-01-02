@@ -178931,6 +178931,796 @@
    "item": 876,
    "cluster": "throttle_table_names",
    "decoded_name": "desc_plate_angle_low_cam_part_by_request_part_of_base_and_map_rpm_flat"
+  },
+  {
+   "address": "0x0AE7D8",
+   "kind": "rom",
+   "name": "desc_idle_feedback_tracking_state_by_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0D6938). 20 cells, 0.09375 to 1. Read by 0x051EF4 idle_feedback_candidate_and_tracking. Measured: in a value worked out in the code; moves [899C] idle_feedback_tracking_state, [89D8] idle_slow_part_share. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_feedback_tracking_state_by_worked_out_value"
+  },
+  {
+   "address": "0x0AE7EC",
+   "kind": "rom",
+   "name": "desc_idle_air_fill_term_by_worked_out_value_flat",
+   "comment": "record: Record without a definition (data 0x0D699C). 20 cells, every cell 1. Read by 0x051E34 idle_air_terms_from_pressure. Measured: in a value worked out in the code; moves [89CC] idle_air_fill_term, [89D0] idle_air_engine_term. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_fill_term_by_worked_out_value_flat"
+  },
+  {
+   "address": "0x0AE800",
+   "kind": "rom",
+   "name": "desc_idle_hand_over_air_top_by_throttle",
+   "comment": "record: Record without a definition (data 0x0D69D8). 10 cells, 0.102 to 1. Read by 0x0553C4 idle_feedback_carry_over_calc. Measured: in [62F8] plate_opening_above_idle_plate; moves [8BFC] idle_hand_over_air_top, [8C04] idle_carry_share_left. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_hand_over_air_top_by_throttle"
+  },
+  {
+   "address": "0x0AE814",
+   "kind": "rom",
+   "name": "desc_idle_hand_over_air_bottom_by_throttle",
+   "comment": "record: Record without a definition (data 0x0D6A0C). 10 cells, 0 to 1. Read by 0x0553C4 idle_feedback_carry_over_calc. Measured: in [62F8] plate_opening_above_idle_plate; moves [8C00] idle_hand_over_air_bottom, [8C04] idle_carry_share_left. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_hand_over_air_bottom_by_throttle"
+  },
+  {
+   "address": "0x0AE828",
+   "kind": "rom",
+   "name": "desc_torque_cap_base_part_by_intake_air_temp_flat",
+   "comment": "record: Record without a definition (data 0x0D6A20). 2 cells, every cell 100. Read by 0x055A3C torque_cap_base. Measured: in [6364] intake_air_temp; moves [8C5C] torque_cap_base_part, [8C68] outside_cap_air_factor. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_torque_cap_base_part_by_intake_air_temp_flat"
+  },
+  {
+   "address": "0x0AE83C",
+   "kind": "rom",
+   "name": "desc_torque_cap_feedback_p_by_outside_cap_minus_torque",
+   "comment": "record: Record without a definition (data 0x0D6A60). 15 cells, -18 to 381. Read by 0x055A74 torque_cap_feedback. Measured: in [8C6C] outside_cap_minus_torque; moves [8C60] torque_cap_feedback_p. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_torque_cap_feedback_p_by_outside_cap_minus_torque"
+  },
+  {
+   "address": "0x0AE850",
+   "kind": "rom",
+   "name": "desc_throttle_gain_p_by_error_by_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0D6A90). 4 cells, 3.347e+04 to 3.354e+04. Read by 0x05721E throttle_gains_scaled. Measured: in a value worked out in the code; moves [8D1E] throttle_gain_p_by_error, [8D22] servo_p_gain_hold. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_throttle_gain_p_by_error_by_worked_out_value"
+  },
+  {
+   "address": "0x0AE85C",
+   "kind": "rom",
+   "name": "desc_throttle_gain_i_by_error_by_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0D6AA8). 4 cells, 3.373e+04 to 3.405e+04. Read by 0x05721E throttle_gains_scaled. Measured: in a value worked out in the code; moves [8D20] throttle_gain_i_by_error, [8D24] throttle_gain_i_held. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_throttle_gain_i_by_error_by_worked_out_value"
+  },
+  {
+   "address": "0x0AE868",
+   "kind": "rom",
+   "name": "desc_throttle_kick_size_by_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0D6AC0). 4 cells, 3.277e+04 to 3.506e+04. Read by 0x05735A servo_ff_size_and_reversal. Measured: in a value worked out in the code; moves [8D2E] throttle_kick_size. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_throttle_kick_size_by_worked_out_value"
+  },
+  {
+   "address": "0x0AE874",
+   "kind": "rom",
+   "name": "desc_servo_output_by_throttle_motor_supply",
+   "comment": "record: Record without a definition (data 0x0D6AE0). 6 cells, 224 to 597. Read by 0x0577E6 throttle_command_by_voltage. Measured: in [6598] throttle_motor_supply_volts; moves [8D3A] servo_output. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_servo_output_by_throttle_motor_supply"
+  },
+  {
+   "address": "0x0AE880",
+   "kind": "rom",
+   "name": "desc_throttle_command_limited_by_throttle_motor_supply_flat",
+   "comment": "record: Record without a definition (data 0x0D6AF4). 2 cells, every cell 2048. Read by 0x05783C throttle_command_limit. Measured: in [6598] throttle_motor_supply_volts; moves [8D40] throttle_command_limited, [8D55] throttle_command_at_limit. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_throttle_command_limited_by_throttle_motor_supply_flat"
+  },
+  {
+   "address": "0x0AEBFC",
+   "kind": "rom",
+   "name": "desc_idle_target_by_cams_by_cam_position_ch1_f32",
+   "comment": "record: Record without a definition (data 0x0D70B0). 7 cells, 0 to 850. Read by 0x051400 idle_target_by_cams_calc. Measured: in [9168] cam_position_ch1_f32; moves [8968] idle_target_by_cams. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_target_by_cams_by_cam_position_ch1_f32"
+  },
+  {
+   "address": "0x0AEC10",
+   "kind": "rom",
+   "name": "desc_idle_floor_cranking_by_start_coolant_flat_1",
+   "comment": "record: Record without a definition (data 0x0D70BE). 16 cells, every cell 650. Read by 0x051558 idle_target_low_battery_calc. Measured: in [6354] coolant_at_start; moves [8950] idle_floor_cranking. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_floor_cranking_by_start_coolant_flat_1"
+  },
+  {
+   "address": "0x0AEC24",
+   "kind": "rom",
+   "name": "desc_idle_floor_cranking_by_start_coolant_flat_2",
+   "comment": "record: Record without a definition (data 0x0D70DE). 16 cells, every cell 0.9766. Read by 0x051558 idle_target_low_battery_calc. Measured: in [6354] coolant_at_start; moves [8950] idle_floor_cranking. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_floor_cranking_by_start_coolant_flat_2"
+  },
+  {
+   "address": "0x0AEC38",
+   "kind": "rom",
+   "name": "desc_idle_speed_target_final_by_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0D70FE). 16 cells, every cell 1000. Read by 0x0517A0 idle_target_final. Measured: in [6350] coolant_temp; moves [895C] idle_speed_target_final, [8964] idle_target_second_copy. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_speed_target_final_by_coolant_flat"
+  },
+  {
+   "address": "0x0AEC4C",
+   "kind": "rom",
+   "name": "desc_idle_air_for_aim_by_idle_speed_aim",
+   "comment": "record: Record without a definition (data 0x0D7138). 6 cells, 2.56 to 9.052. Read by 0x051D70 idle_wanted_manifold_pressure. Measured: in [89B0] idle_speed_aim; moves [89BC] idle_air_for_aim, [89C0] idle_air_per_turn. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_for_aim_by_idle_speed_aim"
+  },
+  {
+   "address": "0x0AEC60",
+   "kind": "rom",
+   "name": "desc_idle_steady_rpm_window_by_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0D7194). 20 cells, 40.04 to 400. Read by 0x051C6A idle_steady_clock. Measured: in a value worked out in the code; moves [89F4] idle_steady_rpm_window. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_steady_rpm_window_by_worked_out_value"
+  },
+  {
+   "address": "0x0AEC74",
+   "kind": "rom",
+   "name": "desc_idle_air_raised_target_by_idle_target_after",
+   "comment": "record: Record without a definition (data 0x0D71E0). 9 cells, -0.9995 to 0.9995. Read by 0x053124 idle_air_target_offset. Measured: in [8924] idle_target_after_ramp and [8964] idle_target_second_copy; moves [8A54] idle_air_raised_target. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_raised_target_by_idle_target_after"
+  },
+  {
+   "address": "0x0AEC88",
+   "kind": "rom",
+   "name": "desc_idle_air_aircon_by_coolant_flat_1",
+   "comment": "record: Record without a definition (data 0x0D71F2). 16 cells, every cell 1.1. Read by 0x0531C4 idle_air_ac. Measured: in [6350] coolant_temp; moves [8A5C] idle_air_aircon. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_aircon_by_coolant_flat_1"
+  },
+  {
+   "address": "0x0AEC9C",
+   "kind": "rom",
+   "name": "desc_idle_air_aircon_by_coolant_flat_2",
+   "comment": "record: Record without a definition (data 0x0D7212). 16 cells, every cell 1.1. Read by 0x0531C4 idle_air_ac. Measured: in [6350] coolant_temp; moves [8A5C] idle_air_aircon. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_aircon_by_coolant_flat_2"
+  },
+  {
+   "address": "0x0AECB0",
+   "kind": "rom",
+   "name": "desc_automatic_gear_idle_air_by_coolant",
+   "comment": "record: Record without a definition (data 0x0D7232). 16 cells, 0.5493 to 7.5. Read by 0x0536BC idle_air_in_gear_at. Measured: in [6350] coolant_temp; moves [8A90] automatic_gear_idle_air, [8AA8] at_air_in_gear_wanted. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_automatic_gear_idle_air_by_coolant"
+  },
+  {
+   "address": "0x0AECC4",
+   "kind": "rom",
+   "name": "desc_at_air_to_let_down_by_coolant",
+   "comment": "record: Record without a definition (data 0x0D7252). 16 cells, 1.5 to 10. Read by 0x0536BC idle_air_in_gear_at. Measured: in [6350] coolant_temp; moves [8A94] at_air_to_let_down. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_at_air_to_let_down_by_coolant"
+  },
+  {
+   "address": "0x0AECD8",
+   "kind": "rom",
+   "name": "desc_at_air_in_gear_part_by_coolant",
+   "comment": "record: Record without a definition (data 0x0D7272). 16 cells, 0.004578 to 0.007629. Read by 0x0536BC idle_air_in_gear_at. Measured: in [6350] coolant_temp; moves [8AAC] at_air_in_gear_part, [8A94] at_air_to_let_down. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_at_air_in_gear_part_by_coolant"
+  },
+  {
+   "address": "0x0AECEC",
+   "kind": "rom",
+   "name": "desc_automatic_gear_wait_passes_by_coolant",
+   "comment": "record: Record without a definition (data 0x0D7292). 16 cells, 38 to 63. Read by 0x0536BC idle_air_in_gear_at. Measured: in [6350] coolant_temp; moves [8AA2] automatic_gear_wait_passes. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_automatic_gear_wait_passes_by_coolant"
+  },
+  {
+   "address": "0x0AECF8",
+   "kind": "rom",
+   "name": "desc_air_pump_idle_air_by_coolant",
+   "comment": "record: Record without a definition (data 0x0D72B2). 16 cells, 0 to 0.5005. Read by 0x053A76 idle_air_for_air_pump. Measured: in [6350] coolant_temp; moves [8AD4] air_pump_idle_air, [8ADC] idle_air_sai_pump. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_air_pump_idle_air_by_coolant"
+  },
+  {
+   "address": "0x0AED0C",
+   "kind": "rom",
+   "name": "desc_air_pump_start_idle_air_by_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0D72D2). 16 cells, every cell 0. Read by 0x053A76 idle_air_for_air_pump. Measured: in [6350] coolant_temp; moves [8AD8] air_pump_start_idle_air, [8ADC] idle_air_sai_pump. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_air_pump_start_idle_air_by_coolant_flat"
+  },
+  {
+   "address": "0x0AED20",
+   "kind": "rom",
+   "name": "desc_idle_air_after_start_warm_by_coolant_1",
+   "comment": "record: Record without a definition (data 0x0D72F2). 16 cells, 0 to 2.4. Read by 0x053C44 after_start_air_warm_load. Measured: in [6350] coolant_temp; moves [8AE8] idle_air_after_start_warm. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_after_start_warm_by_coolant_1"
+  },
+  {
+   "address": "0x0AED34",
+   "kind": "rom",
+   "name": "desc_idle_air_after_start_warm_by_coolant_2",
+   "comment": "record: Record without a definition (data 0x0D7312). 16 cells, 0.96 to 0.99. Read by 0x053C7E after_start_air_warm_fade. Measured: in [6350] coolant_temp; moves [8AE8] idle_air_after_start_warm. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_after_start_warm_by_coolant_2"
+  },
+  {
+   "address": "0x0AED48",
+   "kind": "rom",
+   "name": "desc_idle_air_after_start_cold_by_coolant_1",
+   "comment": "record: Record without a definition (data 0x0D7332). 16 cells, 2.499 to 20. Read by 0x053CEA after_start_air_load. Measured: in [6350] coolant_temp; moves [8AEC] idle_air_after_start_cold. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_after_start_cold_by_coolant_1"
+  },
+  {
+   "address": "0x0AED5C",
+   "kind": "rom",
+   "name": "desc_idle_air_after_start_cold_by_coolant_2",
+   "comment": "record: Record without a definition (data 0x0D7352). 16 cells, 2.499 to 8. Read by 0x053CEA after_start_air_load. Measured: in [6350] coolant_temp; moves [8AEC] idle_air_after_start_cold. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_after_start_cold_by_coolant_2"
+  },
+  {
+   "address": "0x0AED70",
+   "kind": "rom",
+   "name": "desc_idle_air_after_start_cold_by_coolant_3",
+   "comment": "record: Record without a definition (data 0x0D7372). 16 cells, 1.75 to 12. Read by 0x053CEA after_start_air_load. Measured: in [6350] coolant_temp; moves [8AEC] idle_air_after_start_cold. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_after_start_cold_by_coolant_3"
+  },
+  {
+   "address": "0x0AED84",
+   "kind": "rom",
+   "name": "desc_idle_air_after_start_cold_by_coolant_4",
+   "comment": "record: Record without a definition (data 0x0D7392). 16 cells, 1.75 to 7.5. Read by 0x053CEA after_start_air_load. Measured: in [6350] coolant_temp; moves [8AEC] idle_air_after_start_cold. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_after_start_cold_by_coolant_4"
+  },
+  {
+   "address": "0x0AED98",
+   "kind": "rom",
+   "name": "desc_idle_air_after_start_cold_by_coolant_5",
+   "comment": "record: Record without a definition (data 0x0D73B2). 16 cells, 2.499 to 8. Read by 0x053CEA after_start_air_load. Measured: in [6350] coolant_temp; moves [8AEC] idle_air_after_start_cold. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_after_start_cold_by_coolant_5"
+  },
+  {
+   "address": "0x0AEDAC",
+   "kind": "rom",
+   "name": "desc_idle_air_after_start_cold_by_coolant_6",
+   "comment": "record: Record without a definition (data 0x0D73D2). 16 cells, 1.75 to 7.5. Read by 0x053CEA after_start_air_load. Measured: in [6350] coolant_temp; moves [8AEC] idle_air_after_start_cold. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_after_start_cold_by_coolant_6"
+  },
+  {
+   "address": "0x0AEDC0",
+   "kind": "rom",
+   "name": "desc_idle_air_after_start_cold_by_start_coolant",
+   "comment": "record: Record without a definition (data 0x0D73F2). 16 cells, 0 to 125. Read by 0x053D78 after_start_air_fade. Measured: in [6354] coolant_at_start; moves [8AEC] idle_air_after_start_cold. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_after_start_cold_by_start_coolant"
+  },
+  {
+   "address": "0x0AEDCC",
+   "kind": "rom",
+   "name": "desc_idle_air_after_start_factor_by_coolant_1",
+   "comment": "record: Record without a definition (data 0x0D7412). 16 cells, 0.99 to 0.992. Read by 0x053D78 after_start_air_fade. Measured: in [6350] coolant_temp; moves [8AF0] idle_air_after_start_factor, [8AEC] idle_air_after_start_cold. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_after_start_factor_by_coolant_1"
+  },
+  {
+   "address": "0x0AEDE0",
+   "kind": "rom",
+   "name": "desc_idle_air_after_start_factor_by_coolant_2",
+   "comment": "record: Record without a definition (data 0x0D7432). 16 cells, 0.97 to 0.99. Read by 0x053D78 after_start_air_fade. Measured: in [6350] coolant_temp; moves [8AF0] idle_air_after_start_factor, [8AEC] idle_air_after_start_cold. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_after_start_factor_by_coolant_2"
+  },
+  {
+   "address": "0x0AEDF4",
+   "kind": "rom",
+   "name": "desc_idle_air_after_start_factor_by_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0D7452). 16 cells, every cell 0.99. Read by 0x053D78 after_start_air_fade. Measured: in [6350] coolant_temp; moves [8AF0] idle_air_after_start_factor, [8AEC] idle_air_after_start_cold. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_after_start_factor_by_coolant_flat"
+  },
+  {
+   "address": "0x0AEE08",
+   "kind": "rom",
+   "name": "desc_idle_air_after_start_factor_by_coolant_3",
+   "comment": "record: Record without a definition (data 0x0D7472). 16 cells, 0.98 to 0.99. Read by 0x053D78 after_start_air_fade. Measured: in [6350] coolant_temp; moves [8AF0] idle_air_after_start_factor, [8AEC] idle_air_after_start_cold. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_after_start_factor_by_coolant_3"
+  },
+  {
+   "address": "0x0AEE1C",
+   "kind": "rom",
+   "name": "desc_anti_stall_air_table_1",
+   "comment": "record: Record without a definition (data 0x0D74B8). 9 cells, 0 to 1.75. Read by 0x054CA2 anti_stall_air_calc. Not reached in the emulator runs: input and effect not measured. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_anti_stall_air_table_1"
+  },
+  {
+   "address": "0x0AEE30",
+   "kind": "rom",
+   "name": "desc_anti_stall_air_table_2",
+   "comment": "record: Record without a definition (data 0x0D74F0). 9 cells, 0 to 3. Read by 0x054CA2 anti_stall_air_calc. Not reached in the emulator runs: input and effect not measured. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_anti_stall_air_table_2"
+  },
+  {
+   "address": "0x0AEE44",
+   "kind": "rom",
+   "name": "desc_anti_stall_air_table_3",
+   "comment": "record: Record without a definition (data 0x0D752C). 10 cells, 0 to 0.001526. Read by 0x054CA2 anti_stall_air_calc. Not reached in the emulator runs: input and effect not measured. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_anti_stall_air_table_3"
+  },
+  {
+   "address": "0x0AEE58",
+   "kind": "rom",
+   "name": "desc_anti_stall_air_table_4",
+   "comment": "record: Record without a definition (data 0x0D7568). 10 cells, 0 to 3. Read by 0x054CA2 anti_stall_air_calc. Not reached in the emulator runs: input and effect not measured. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_anti_stall_air_table_4"
+  },
+  {
+   "address": "0x0AEE6C",
+   "kind": "rom",
+   "name": "desc_anti_stall_air_table_5",
+   "comment": "record: Record without a definition (data 0x0D75A4). 10 cells, 0 to 3. Read by 0x054CA2 anti_stall_air_calc. Not reached in the emulator runs: input and effect not measured. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_anti_stall_air_table_5"
+  },
+  {
+   "address": "0x0AEE80",
+   "kind": "rom",
+   "name": "desc_idle_carry_by_rpm_change_1",
+   "comment": "record: Record without a definition (data 0x0D75E8). 12 cells, 0 to 1. Read by 0x0553C4 idle_feedback_carry_over_calc. Measured: in [6634] rpm_change; moves [8C08] idle_carry_step, [8BF4] idle_feedback_carry_over. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_carry_by_rpm_change_1"
+  },
+  {
+   "address": "0x0AEE94",
+   "kind": "rom",
+   "name": "desc_idle_carry_by_rpm_change_2",
+   "comment": "record: Record without a definition (data 0x0D7630). 12 cells, 0.007782 to 1. Read by 0x0553C4 idle_feedback_carry_over_calc. Measured: in [6634] rpm_change; moves [8C08] idle_carry_step, [8BF4] idle_feedback_carry_over. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_carry_by_rpm_change_2"
+  },
+  {
+   "address": "0x0AEEA8",
+   "kind": "rom",
+   "name": "desc_idle_air_subtract_conditions_table_flat",
+   "comment": "record: Record without a definition (data 0x0D7648). 16 cells, every cell 1000. Read by 0x0555A0 idle_air_subtract_conditions. Not reached in the emulator runs: input and effect not measured. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_subtract_conditions_table_flat"
+  },
+  {
+   "address": "0x0AEEBC",
+   "kind": "rom",
+   "name": "desc_idle_air_less_limit_by_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0D7668). 16 cells, every cell 50. Read by 0x055716 idle_air_subtract_limit. Measured: in [6350] coolant_temp; moves [8C3C] idle_air_less_limit. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_less_limit_by_coolant_flat"
+  },
+  {
+   "address": "0x0AEED0",
+   "kind": "rom",
+   "name": "desc_idle_air_less_limit_by_coolant",
+   "comment": "record: Record without a definition (data 0x0D7688). 16 cells, 2.119 to 6.2. Read by 0x055716 idle_air_subtract_limit. Measured: in [6350] coolant_temp; moves [8C3C] idle_air_less_limit. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_less_limit_by_coolant"
+  },
+  {
+   "address": "0x0AEEE4",
+   "kind": "rom",
+   "name": "desc_throttle_rundown_target_table",
+   "comment": "record: Record without a definition (data 0x0D76C4). 7 cells, 0 to 9.399. Read by 0x055D10 throttle_rundown_target. Not reached in the emulator runs: input and effect not measured. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_throttle_rundown_target_table"
+  },
+  {
+   "address": "0x0AEEF8",
+   "kind": "rom",
+   "name": "desc_rundown_slow_enough_by_coolant",
+   "comment": "record: Record without a definition (data 0x0D76D2). 16 cells, 24 to 55. Read by 0x055E5E throttle_rundown_slow_enough. Measured: in [6350] coolant_temp; moves [8C8E] rundown_slow_enough. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_rundown_slow_enough_by_coolant"
+  },
+  {
+   "address": "0x0AEF04",
+   "kind": "rom",
+   "name": "desc_idle_air_rpm_falls_by_worked_out_value_flat",
+   "comment": "record: Record without a definition (data 0x0D76FC). 2 cells, every cell 0. Read by 0x05408C idle_air_rpm_falls_term. Measured: in a value worked out in the code; moves [8B14] idle_air_rpm_falls. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_rpm_falls_by_worked_out_value_flat"
+  },
+  {
+   "address": "0x0AEF18",
+   "kind": "rom",
+   "name": "desc_idle_mean_share_by_worked_out_value_1",
+   "comment": "record: Record without a definition (data 0x0D7718). 6 cells, 0.002 to 0.1. Read by 0x0550EE idle_air_average_learn. Measured: in [9000]; moves [8BE8] idle_mean_share. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_mean_share_by_worked_out_value_1"
+  },
+  {
+   "address": "0x0AEF24",
+   "kind": "rom",
+   "name": "desc_idle_mean_share_by_worked_out_value_flat",
+   "comment": "record: Record without a definition (data 0x0D7748). 6 cells, every cell 0.001. Read by 0x0550EE idle_air_average_learn. Measured: in a value worked out in the code; moves [8BE8] idle_mean_share. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_mean_share_by_worked_out_value_flat"
+  },
+  {
+   "address": "0x0AEF30",
+   "kind": "rom",
+   "name": "desc_idle_mean_share_by_worked_out_value_2",
+   "comment": "record: Record without a definition (data 0x0D7778). 6 cells, 0.001 to 0.1. Read by 0x0550EE idle_air_average_learn. Measured: in a value worked out in the code; moves [8BE8] idle_mean_share. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_mean_share_by_worked_out_value_2"
+  },
+  {
+   "address": "0x0AEF3C",
+   "kind": "rom",
+   "name": "desc_idle_speed_history_by_speed",
+   "comment": "record: Record without a definition (data 0x0D77B0). 8 cells, -0.7 to 3. Read by 0x0552CE speed_warmth_term. Measured: in [65FC] vehicle_speed_kmh; moves [8BDC] idle_speed_history, [8BD8] idle_air_speed_history_part. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_speed_history_by_speed"
+  },
+  {
+   "address": "0x0AEF48",
+   "kind": "rom",
+   "name": "desc_idle_air_speed_history_part_by_worked_out_value",
+   "comment": "record: Record without a definition (data 0x0D77E8). 6 cells, -0.2 to 0.2. Read by 0x0552CE speed_warmth_term. Measured: in [9000]; moves [8BD8] idle_air_speed_history_part. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_speed_history_part_by_worked_out_value"
+  },
+  {
+   "address": "0x0AEF9C",
+   "kind": "rom",
+   "name": "desc_idle_wanted_rpm_error_share_by_idle_speed_target_final",
+   "comment": "record: Record without a definition (data 0x0D7974). 9 cells, 0.93 to 1. Read by 0x051BCE idle_speed_aim_path. Measured: in [895C] idle_speed_target_final and [89AC] idle_feedback_rpm; moves [89B4] idle_wanted_rpm_error_share, [89B0] idle_speed_aim. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_wanted_rpm_error_share_by_idle_speed_target_final"
+  },
+  {
+   "address": "0x0AEFA8",
+   "kind": "rom",
+   "name": "desc_idle_feedback_term_limiter_table",
+   "comment": "record: Record without a definition (data 0x0D79C0). 10 cells, 0 to 2. Read by 0x052084 idle_feedback_term_limiter. Not reached in the emulator runs: input and effect not measured. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_feedback_term_limiter_table"
+  },
+  {
+   "address": "0x0AEFB4",
+   "kind": "rom",
+   "name": "desc_idle_feedback_term_limiter_by_worked_out_value_flat",
+   "comment": "record: Record without a definition (data 0x0D7A10). 10 cells, every cell 1. Read by 0x052084 idle_feedback_term_limiter. Measured: in a value worked out in the code; moves nothing in these runs (a limit or a count). As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_feedback_term_limiter_by_worked_out_value_flat"
+  },
+  {
+   "address": "0x0AEFC0",
+   "kind": "rom",
+   "name": "desc_at_slip_high_1_by_coolant",
+   "comment": "record: Record without a definition (data 0x0D7A38). 16 cells, 0 to 180. Read by 0x0536BC idle_air_in_gear_at. Measured: in [6350] coolant_temp; moves [8AB0] at_slip_high_1, [8ABD] automatic_slip_over_low_line. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_at_slip_high_1_by_coolant"
+  },
+  {
+   "address": "0x0AEFCC",
+   "kind": "rom",
+   "name": "desc_at_slip_high_2_by_coolant",
+   "comment": "record: Record without a definition (data 0x0D7A78). 16 cells, 250 to 400. Read by 0x0536BC idle_air_in_gear_at. Measured: in [6350] coolant_temp; moves [8AB4] at_slip_high_2. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_at_slip_high_2_by_coolant"
+  },
+  {
+   "address": "0x0AEFD8",
+   "kind": "rom",
+   "name": "desc_idle_air_in_gear_at_cell_by_coolant",
+   "comment": "record: Record without a definition (data 0x0D7AB8). 16 cells, 0 to 0.3. Read by 0x0536BC idle_air_in_gear_at. Measured: in [6350] coolant_temp; moves [8A8C] idle_air_in_gear_at_cell, [8AB8] at_air_weight. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_in_gear_at_cell_by_coolant"
+  },
+  {
+   "address": "0x0AF008",
+   "kind": "rom",
+   "name": "desc_at_air_takeoff_base_by_coolant_1",
+   "comment": "record: Record without a definition (data 0x0D7BD4). 11 cells, 1.477 to 3.204. Read by 0x0558AC idle_air_subtract_parts. Measured: in [6350] coolant_temp; moves [8C28] at_air_takeoff_base. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_at_air_takeoff_base_by_coolant_1"
+  },
+  {
+   "address": "0x0AF014",
+   "kind": "rom",
+   "name": "desc_at_air_takeoff_base_by_coolant_2",
+   "comment": "record: Record without a definition (data 0x0D7C2C). 11 cells, 1.477 to 3.204. Read by 0x0558AC idle_air_subtract_parts. Measured: in [6350] coolant_temp; moves [8C28] at_air_takeoff_base. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_at_air_takeoff_base_by_coolant_2"
+  },
+  {
+   "address": "0x0AF020",
+   "kind": "rom",
+   "name": "desc_idle_air_for_retarded_timing_by_cold_start_retard_and_idle_speed_target_final_1",
+   "comment": "record: Record without a definition (data 0x0D7C90). 48 cells, 0 to 1.898. Read by 0x053ED8 idle_air_timing_term. Measured: in [7FBC] cold_start_retard and [8000] ol_timing_retard x [895C] idle_speed_target_final; moves [8AFC] idle_air_for_retarded_timing, [8B00] cold_retard_air_wanted. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_for_retarded_timing_by_cold_start_retard_and_idle_speed_target_final_1"
+  },
+  {
+   "address": "0x0AF03C",
+   "kind": "rom",
+   "name": "desc_idle_air_for_retarded_timing_by_cold_start_retard_and_idle_speed_target_final_2",
+   "comment": "record: Record without a definition (data 0x0D7CF8). 48 cells, 0 to 1.898. Read by 0x053ED8 idle_air_timing_term. Measured: in [7FBC] cold_start_retard and [8000] ol_timing_retard x [895C] idle_speed_target_final; moves [8AFC] idle_air_for_retarded_timing, [8B00] cold_retard_air_wanted. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_for_retarded_timing_by_cold_start_retard_and_idle_speed_target_final_2"
+  },
+  {
+   "address": "0x0AF058",
+   "kind": "rom",
+   "name": "desc_idle_air_for_retarded_timing_by_cold_start_retard_and_idle_speed_target_final_3",
+   "comment": "record: Record without a definition (data 0x0D7D60). 48 cells, 0 to 1.281. Read by 0x053ED8 idle_air_timing_term. Measured: in [7FBC] cold_start_retard and [8000] ol_timing_retard x [895C] idle_speed_target_final; moves [8AFC] idle_air_for_retarded_timing, [8B00] cold_retard_air_wanted. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_for_retarded_timing_by_cold_start_retard_and_idle_speed_target_final_3"
+  },
+  {
+   "address": "0x0AF074",
+   "kind": "rom",
+   "name": "desc_idle_air_for_retarded_timing_by_cold_start_retard_and_idle_speed_target_final_4",
+   "comment": "record: Record without a definition (data 0x0D7DC8). 48 cells, 0 to 1.281. Read by 0x053ED8 idle_air_timing_term. Measured: in [7FBC] cold_start_retard and [8000] ol_timing_retard x [895C] idle_speed_target_final; moves [8AFC] idle_air_for_retarded_timing, [8B00] cold_retard_air_wanted. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_for_retarded_timing_by_cold_start_retard_and_idle_speed_target_final_4"
+  },
+  {
+   "address": "0x0AF0E4",
+   "kind": "rom",
+   "name": "desc_idle_air_for_retard_weight_by_coolant_and_start_coolant",
+   "comment": "record: Record without a definition (data 0x0D8210). 96 cells, 1 to 3.8. Read by 0x053ED8 idle_air_timing_term. Measured: in [6350] coolant_temp x [6354] coolant_at_start; moves [8B08] idle_air_for_retard_weight, [8B00] cold_retard_air_wanted. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_idle_air_for_retard_weight_by_coolant_and_start_coolant"
+  },
+  {
+   "address": "0x0AF100",
+   "kind": "rom",
+   "name": "desc_outside_torque_floor_plate_by_rpm_and_rx_501_torque_request",
+   "comment": "record: Record without a definition (data 0x0D8350). 256 cells, 0 to 86. Read by 0x0554EC idle_plate_floor_calc. Measured: in [6624] rpm x [5F5C] rx_501_torque_request; moves [8C1C] outside_torque_floor_plate, [8C14] idle_air_plate_floor. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_outside_torque_floor_plate_by_rpm_and_rx_501_torque_request"
+  },
+  {
+   "address": "0x0AF11C",
+   "kind": "rom",
+   "name": "desc_at_air_takeoff_rpm_part_by_coolant_and_rpm",
+   "comment": "record: Record without a definition (data 0x0D859C). 88 cells, -0.5462 to 3.277. Read by 0x0558AC idle_air_subtract_parts. Measured: in [6350] coolant_temp x [6624] rpm and [895C] idle_speed_target_final; moves [8C2C] at_air_takeoff_rpm_part. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_at_air_takeoff_rpm_part_by_coolant_and_rpm"
+  },
+  {
+   "address": "0x0AF3AC",
+   "kind": "rom",
+   "name": "desc_rear_heater_battery_factor_by_battery_flat",
+   "comment": "record: Record without a definition (data 0x0D8778). 5 cells, every cell 0.9961. Read by 0x057FCC rear_o2_heater_duty. Measured: in [4130] battery_voltage; moves [8D98] rear_heater_battery_factor, [4400] slow_output_duty. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_rear_heater_battery_factor_by_battery_flat"
+  },
+  {
+   "address": "0x0AF3C0",
+   "kind": "rom",
+   "name": "desc_rear_heater_load_limit_by_rpm",
+   "comment": "record: Record without a definition (data 0x0D8794). 5 cells, 0 to 0.8. Read by 0x057FCC rear_o2_heater_duty. Measured: in [6624] rpm; moves [8D84] rear_heater_load_limit, [8D9E] rear_o2_heater_load_ok. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_rear_heater_load_limit_by_rpm"
+  },
+  {
+   "address": "0x0AF3D4",
+   "kind": "rom",
+   "name": "desc_rear_heater_wait_seconds_by_start_coolant",
+   "comment": "record: Record without a definition (data 0x0D879E). 16 cells, 0 to 61. Read by 0x057FCC rear_o2_heater_duty. Measured: in [6354] coolant_at_start; moves [8D9C] rear_heater_wait_seconds, [4400] slow_output_duty. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_rear_heater_wait_seconds_by_start_coolant"
+  },
+  {
+   "address": "0x0AF3E0",
+   "kind": "rom",
+   "name": "desc_rear_heater_duty_first_time_by_start_coolant",
+   "comment": "record: Record without a definition (data 0x0D87BE). 16 cells, 50 to 99.2. Read by 0x057FCC rear_o2_heater_duty. Measured: in [6354] coolant_at_start; moves [8D88] rear_heater_duty_first_time. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_rear_heater_duty_first_time_by_start_coolant"
+  },
+  {
+   "address": "0x0AF3F4",
+   "kind": "rom",
+   "name": "desc_rear_heater_duty_second_time_by_start_coolant",
+   "comment": "record: Record without a definition (data 0x0D87DE). 16 cells, 29.69 to 59.77. Read by 0x057FCC rear_o2_heater_duty. Measured: in [6354] coolant_at_start; moves [8D8C] rear_heater_duty_second_time. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_rear_heater_duty_second_time_by_start_coolant"
+  },
+  {
+   "address": "0x0AF408",
+   "kind": "rom",
+   "name": "desc_rear_heater_duty_third_time_by_start_coolant_flat",
+   "comment": "record: Record without a definition (data 0x0D87FE). 16 cells, every cell 29.7. Read by 0x057FCC rear_o2_heater_duty. Measured: in [6354] coolant_at_start; moves [8D90] rear_heater_duty_third_time. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_rear_heater_duty_third_time_by_start_coolant_flat"
+  },
+  {
+   "address": "0x0AF41C",
+   "kind": "rom",
+   "name": "desc_rear_heater_duty_normal_by_rpm_and_load_before_last_smoothing_flat",
+   "comment": "record: Record without a definition (data 0x0D8850). 36 cells, every cell 29.7. Read by 0x057FCC rear_o2_heater_duty. Measured: in [6624] rpm x [63E8] load_before_last_smoothing; moves [8D94] rear_heater_duty_normal, [4400] slow_output_duty. As shipped the input does not matter. (item 877)",
+   "trace": "disassembly/analysis/idle_table_names_trace.txt",
+   "item": 877,
+   "cluster": "idle_table_names",
+   "decoded_name": "desc_rear_heater_duty_normal_by_rpm_and_load_before_last_smoothing_flat"
   }
  ]
 }
