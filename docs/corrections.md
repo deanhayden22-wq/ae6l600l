@@ -21547,3 +21547,26 @@ Trace: `disassembly/analysis/front_test_two_sides_trace.txt`. Script: `scripts/t
 * **In a log** the test should show as AFC jumping 3 % either side of where it was, about once a second (inferred).
 
 No lever, and the same in stock, 20.19e and 20.19g.
+
+---
+
+## 1707. A warm start with too little air is almost normal if the air went slowly, and bad if it went at once; the edge is 0.7 g/s — **ANSWERS plan row 1713; ADDS to items 1702 and 1703; 2027-01-02; SINGLE READER; EMULATION WITH AN ENGINE MODEL**
+
+Trace: `disassembly/analysis/warm_start_learned_air_trace.txt`. Script: `scripts/trace/warm_start_learned_air.py` (8 checks, all PASS).
+
+Lowest speed after a warm start, rpm (797 with nothing wrong):
+
+| Less air | Nothing learned | Gone between two drives | All learned |
+|---|---|---|---|
+| 2 g/s | 650 | 730 | 799 |
+| 3 g/s | 440 | 557 | 797 |
+| 4 g/s | stalls | 320, a stall | 767 |
+| 6 g/s | | | 709 |
+| 8 g/s | | | 303, a stall |
+
+* **The edge:** up to 0.7 g/s of change the ECU can learn it at key-off. From 0.8 the slow count `[346C]` stands still and it never does.
+* **Slow dirt:** the floor air `[345C]` follows by 0.07 per key-off, up to 6.0.
+* **Cold starts** (20 °C) stay over 1150 rpm in every state, so they say nothing.
+* **Do not clear codes before the repair:** it empties the learned air and makes the next warm start the worst one.
+
+Not established: real dirt takes less air as the plate opens, so the car will do somewhat better than the model. No log of this car shows too little air.
